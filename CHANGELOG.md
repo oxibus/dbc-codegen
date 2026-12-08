@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1](https://github.com/oxibus/dbc-codegen/compare/v0.4.0...v0.4.1) - 2026-12-08
+
+### Other
+
+- *(deps)* bump approx from 0.5.1 to 0.7.0 in the all-cargo-version-updates group across 1 directory ([#214](https://github.com/oxibus/dbc-codegen/pull/214))
+- fix security audit on Dependabot pushes ([#215](https://github.com/oxibus/dbc-codegen/pull/215))
+- cargo update, fix serde_json advisories ([#213](https://github.com/oxibus/dbc-codegen/pull/213))
+
 ## [0.4.0](https://github.com/oxibus/dbc-codegen/compare/v0.3.0...v0.4.0) - 2026-09-22
 
 ### Added
