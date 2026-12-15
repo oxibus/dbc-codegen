@@ -29,7 +29,7 @@ heck = "0.5.0"
 prettyplease = "0.3.0"
 quote = "1.0.45"
 syn = "3.0.6"
-typed-builder = "0.23.0"
+typed-builder = "0.24.0"
 
 [dev-dependencies]
 bitvec = "1.1.1"
@@ -37,7 +37,7 @@ embedded-can = "0.4.1"
 insta = "1.48.0"
 test_each_file = "0.3.6"
 trybuild = "1.0.115"
-walkdir = "2.5.0"
+walkdir = "3.1.0"
 
 [lints.rust]
 unsafe_code = "forbid"
