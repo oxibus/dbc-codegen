@@ -185,10 +185,11 @@ impl Aft1psi2 {
         let factor = 250;
         let value = value
             .checked_sub(0)
+            .and_then(|v| v.checked_div(factor))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
             })?;
-        let value = (value / factor) as u16;
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
     }

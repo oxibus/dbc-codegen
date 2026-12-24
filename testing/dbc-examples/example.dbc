@@ -51,6 +51,10 @@ BO_ 1344 NegativeFactorTest: 4 Sit
  SG_ UnsignedNegativeFactorSignal : 0|16@1+ (-1,0) [-65535|0] "" Vector__XXX
  SG_ WidthMoreThanMinMax : 16|10@1- (1,0) [-2|2] "" Vector__XXX
 
+BO_ 1345 ScaledSignals: 2 Sit
+ SG_ State : 0|8@1- (0.5,0) [-64|63.5] "" Vector__XXX
+ SG_ Negated : 8|8@1+ (-1,0) [-32768|0] "" Vector__XXX
+
 BO_ 1338 LargerIntsWithOffsets: 8 Sit
  SG_ Twelve : 0|12@1+ (1,-1000) [-1000|3000] "" XXX
  SG_ Sixteen : 12|16@1+ (1,-1000) [-1000|64535] "" XXX
@@ -71,3 +75,4 @@ VAL_ 512 Four 0 "Off" 1 "On" 2 "Oner" 3 "Onest";
 VAL_ 512 Type 0 "0Off" 1 "1On";
 VAL_ 768 _4DRIVE 0 "OFF" 1 "2WD" 2 "4WD" 3 "ALL";
 VAL_ 1028 OneFloat 3 "Dolor" 5 "Other";
+VAL_ 1345 State -1 "Invalid" 0 "Off" 1 "On";

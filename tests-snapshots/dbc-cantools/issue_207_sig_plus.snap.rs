@@ -124,10 +124,11 @@ impl MyMsg {
         let factor = 1;
         let value = value
             .checked_add(128)
+            .and_then(|v| v.checked_div(factor))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
             })?;
-        let value = (value / factor) as i8;
+        let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
         Ok(())
@@ -173,10 +174,11 @@ impl MyMsg {
         let factor = 1;
         let value = value
             .checked_add(128)
+            .and_then(|v| v.checked_div(factor))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
             })?;
-        let value = (value / factor) as i8;
+        let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
         Ok(())

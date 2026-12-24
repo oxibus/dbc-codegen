@@ -1167,10 +1167,11 @@ impl SystemStatus {
         let factor = 1;
         let value = value
             .checked_add(60)
+            .and_then(|v| v.checked_div(factor))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: SystemStatus::MESSAGE_ID,
             })?;
-        let value = (value / factor) as u8;
+        let value = value as u8;
         self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
         Ok(())
     }

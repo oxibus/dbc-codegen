@@ -7,7 +7,7 @@
 use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargerIntsWithOffsets, MsgExtendedId,
     MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, NegativeFactorTest,
-    TruncatedBeSignal, TruncatedLeSignal,
+    ScaledSignals, ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal,
 };
 use embedded_can::{ExtendedId, Id, StandardId};
 
@@ -215,6 +215,33 @@ fn negative_factor() {
         -65535_i32,
         "Rust type should expand to i32 to hold the negated u16"
     );
+}
+
+#[test]
+fn scaled_signed_enum_matches_raw_values() {
+    let state = |raw: u8| {
+        ScaledSignals::try_from([raw, 0].as_slice())
+            .unwrap()
+            .state()
+    };
+    assert_eq!(state(0xff), ScaledSignalsState::Invalid);
+    assert_eq!(state(1), ScaledSignalsState::On);
+    assert_eq!(state(0xfd), ScaledSignalsState::_Other(-1.5));
+}
+
+#[test]
+fn negative_factor_setter_overflow_is_an_error() {
+    let mut m = ScaledSignals::try_from([0, 0].as_slice()).unwrap();
+    m.set_negated(-255).unwrap();
+    assert_eq!(m.negated(), -255);
+    // `i16::MIN / -1` does not fit into `i16`
+    assert_eq!(
+        m.set_negated(i16::MIN),
+        Err(CanError::ParameterOutOfRange {
+            message_id: ScaledSignals::MESSAGE_ID
+        })
+    );
+    assert_eq!(m.negated(), -255);
 }
 
 #[test]
