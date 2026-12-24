@@ -38,6 +38,8 @@ repos:
         description: "Automatically format Rust code with cargo fmt"
         entry: sh -c "cargo fmt --all"
         language: rust
+        # pre-commit.ci cannot download the version pinned in rust-toolchain.toml at run time
+        language_version: stable
         pass_filenames: false
 
   - repo: https://github.com/editorconfig-checker/editorconfig-checker.python
