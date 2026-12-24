@@ -1339,13 +1339,15 @@ fn signal_to_payload(
     msg: &Message,
     range_checked: bool,
 ) -> Result<()> {
-    let (low, high) = get_signal_raw_range(signal).context("unsupported signal size")?;
+    let (low, high) =
+        get_signal_raw_range(signal).context("only signals of 1 to 64 bits are supported")?;
+    let typ = ValType::from_signal(signal);
     let raw_typ = ValType::from_signal_int(signal);
     let err = format!(
         "CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}",
         msg.type_name(),
     );
-    match ValType::from_signal(signal) {
+    match typ {
         ValType::Bool => {
             // Map boolean to byte so we can pack it
             writeln!(w, "let value = value as u8;")?;
@@ -1388,6 +1390,10 @@ fn signal_to_payload(
             } else {
                 writeln!(w, "let value = value.checked_add({})", signal.offset.abs())?;
             }
+            // The physical type can be too small for some raw values, e.g. `i8` for a `u8` signal
+            // with a factor of -1 and an offset of 127. Their limits would not compile, and cannot be exceeded.
+            let (typ_low, typ_high) = typ.int_range().context("not an integer type")?;
+            let (low, high) = (low.max(typ_low), high.min(typ_high));
             // Dividing the minimum value by -1 overflows
             writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
             writeln!(w, "    .filter(|v| ({low}..={high}).contains(v))")?;

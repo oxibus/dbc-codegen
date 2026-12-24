@@ -75,19 +75,34 @@ impl ValType {
         }
     }
 
+    /// The values that an integer type can hold, limited to `i128`.
+    pub(crate) fn int_range(self) -> Option<(i128, i128)> {
+        match self {
+            SignedInt(size) => {
+                let unused = 128u32.checked_sub(size.bits().into())?;
+                Some((
+                    i128::MIN.checked_shr(unused)?,
+                    i128::MAX.checked_shr(unused)?,
+                ))
+            }
+            UnsignedInt(size) => {
+                let unused = 127u32.saturating_sub(size.bits().into());
+                Some((0, i128::MAX.checked_shr(unused)?))
+            }
+            Bool | F32 => None,
+        }
+    }
+
     /// Convert the relevant parameters of a [`Signal`] into a Rust type.
     fn from_signal_range(signal: &Signal) -> Option<Self> {
-        if signal.size > 64 {
-            return None;
-        }
         get_signal_value_range(signal).map(|(low, high)| Self::from_range(low, high))
     }
 }
 
-/// Find the range of raw values that fit into the signal's bits.
+/// Find the range of raw values that fit into the signal's bits, or `None` if it is not 1 to 64 bits.
 pub(crate) fn get_signal_raw_range(signal: &Signal) -> Option<(i128, i128)> {
     let signal_size: u32 = signal.size.try_into().ok()?;
-    if signal_size == 0 {
+    if !(1..=64).contains(&signal_size) {
         return None;
     }
     Some(match signal.value_type {
@@ -243,6 +258,15 @@ mod tests {
         assert_eq!(ValType::from_range(-129, -127), SignedInt(Size16));
         assert_eq!(ValType::from_range(0, 1i128 << 65), UnsignedInt(Size128));
         assert_eq!(ValType::from_range(-(1i128 << 65), 0), SignedInt(Size128));
+    }
+
+    #[test]
+    fn test_int_range() {
+        let range = |typ: ValType| typ.int_range().unwrap();
+        assert_eq!(range(SignedInt(Size8)), (-128, 127));
+        assert_eq!(range(UnsignedInt(Size64)), (0, u64::MAX.into()));
+        assert_eq!(range(SignedInt(Size128)), (i128::MIN, i128::MAX));
+        assert_eq!(range(UnsignedInt(Size128)), (0, i128::MAX));
     }
 
     #[test]

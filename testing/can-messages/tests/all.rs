@@ -250,7 +250,7 @@ fn setters_reject_values_not_fitting_the_signal() {
     let err = Err(CanError::ParameterOutOfRange {
         message_id: RangesWiderThanSignals::MESSAGE_ID,
     });
-    let mut m = RangesWiderThanSignals::try_from([0; 8].as_slice()).unwrap();
+    let mut m = RangesWiderThanSignals::try_from([0; 16].as_slice()).unwrap();
 
     m.set_plain(4095).unwrap();
     assert_eq!(m.set_plain(4096), err);
@@ -272,6 +272,10 @@ fn setters_reject_values_not_fitting_the_signal() {
     // The maximum is not exactly representable as `f32`, and must not wrap around
     m.set_tenth(RangesWiderThanSignals::TENTH_MAX).unwrap();
     assert_eq!(m.tenth_raw_val(), (1 << 28) - 1);
+
+    // The raw maximum of 255 does not fit into the `i8` physical type
+    m.set_mirrored(0).unwrap();
+    assert_eq!(m.mirrored_raw_val(), 127);
 }
 
 #[test]
