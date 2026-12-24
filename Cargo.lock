@@ -111,6 +111,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "bit-access-equivalence"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "bitvec",
+ "dbc-codegen",
+ "embedded-can",
+]
+
+[[package]]
 name = "bitflags"
 version = "1.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -162,7 +172,6 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "arbitrary",
- "bitvec",
  "can-messages",
  "dbc-codegen",
  "defmt",
@@ -175,7 +184,6 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "arbitrary",
- "bitvec",
  "dbc-codegen",
  "defmt",
  "embedded-can",
@@ -294,7 +302,6 @@ name = "dbc-codegen"
 version = "0.4.0"
 dependencies = [
  "anyhow",
- "bitvec",
  "can-dbc",
  "embedded-can",
  "heck",

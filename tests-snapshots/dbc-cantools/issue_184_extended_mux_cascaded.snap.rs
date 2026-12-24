@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "issue_184_extended_mux_cascaded";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -95,14 +91,14 @@ impl ExtMuxCascaded {
     /// - Value type: Signed
     #[inline(always)]
     pub fn mux_a_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `MUX_A`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_mux_a_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `MUX_A`.
     pub fn mux_a_multiplexed(&mut self) -> Result<ExtMuxCascadedMuxAIndex, CanError> {
@@ -138,24 +134,24 @@ impl ExtMuxCascaded {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Sets the value of `MUX_A`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtMuxCascadedMuxAM0) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mux_a(0)?;
         Ok(())
     }
     /// Sets the value of `MUX_A`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtMuxCascadedMuxAM1) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mux_a(1)?;
         Ok(())
     }
@@ -258,13 +254,13 @@ impl ExtMuxCascadedMuxAM0 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn muxed_b_0_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<i8>()
+        self.raw[2].cast_signed()
     }
     /// Sets the raw value of `muxed_B_0`.
     #[inline(always)]
     pub fn set_muxed_b_0_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `muxed_B_0`.
     #[inline(always)]
@@ -275,7 +271,7 @@ impl ExtMuxCascadedMuxAM0 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
 }
@@ -325,13 +321,13 @@ impl ExtMuxCascadedMuxAM1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn muxed_b_1_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<i8>()
+        self.raw[3].cast_signed()
     }
     /// Sets the raw value of `muxed_B_1`.
     #[inline(always)]
     pub fn set_muxed_b_1_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `muxed_B_1`.
     #[inline(always)]
@@ -342,7 +338,7 @@ impl ExtMuxCascadedMuxAM1 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `muxed_A_1`.
@@ -365,13 +361,13 @@ impl ExtMuxCascadedMuxAM1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn muxed_a_1_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `muxed_A_1`.
     #[inline(always)]
     pub fn set_muxed_a_1_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `muxed_A_1`.
     #[inline(always)]
@@ -382,7 +378,7 @@ impl ExtMuxCascadedMuxAM1 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
 }

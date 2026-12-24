@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "test_multiplex_dump";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -106,13 +102,13 @@ impl MuxedFrame {
     /// - Value type: Signed
     #[inline(always)]
     pub fn unmultiplexed_sig_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<i8>()
+        self.raw[2].cast_signed()
     }
     /// Sets the raw value of `UnmultiplexedSig`.
     #[inline(always)]
     pub fn set_unmultiplexed_sig_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `UnmultiplexedSig`.
     #[inline(always)]
@@ -123,7 +119,7 @@ impl MuxedFrame {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the raw value of `MultiplexorSig`.
@@ -134,13 +130,13 @@ impl MuxedFrame {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn multiplexor_sig_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `MultiplexorSig`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_multiplexor_sig_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `MultiplexorSig`.
     pub fn multiplexor_sig_multiplexed(
@@ -170,7 +166,7 @@ impl MuxedFrame {
                 message_id: MuxedFrame::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Sets the value of `MultiplexorSig`.
@@ -179,9 +175,9 @@ impl MuxedFrame {
         &mut self,
         value: MuxedFrameMultiplexorSigM42,
     ) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_multiplexor_sig(42)?;
         Ok(())
     }
@@ -283,13 +279,13 @@ impl MuxedFrameMultiplexorSigM42 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn multiplexed_sig_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `MultiplexedSig`.
     #[inline(always)]
     pub fn set_multiplexed_sig_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `MultiplexedSig`.
     #[inline(always)]
@@ -300,7 +296,7 @@ impl MuxedFrameMultiplexorSigM42 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
 }

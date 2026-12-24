@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "signed";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -171,13 +167,13 @@ impl Message378910 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s3big_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Msb0>()[32..35].load_be::<i8>()
+        ((self.raw[4] >> 5).cast_signed() << 5) >> 5
     }
     /// Sets the raw value of `s3big`.
     #[inline(always)]
     pub fn set_s3big_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[32..35].store_be(value);
+        self.raw[4] = (self.raw[4] & 0x1f) | ((value << 5) & 0xe0);
     }
     /// Sets the value of `s3big`.
     #[inline(always)]
@@ -188,7 +184,7 @@ impl Message378910 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[32..35].store_be(value);
+        self.raw[4] = (self.raw[4] & 0x1f) | ((value << 5) & 0xe0);
         Ok(())
     }
     /// Returns the value of `s3`.
@@ -211,13 +207,13 @@ impl Message378910 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s3_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[34..37].load_le::<i8>()
+        (((self.raw[4] >> 2) & 0x07).cast_signed() << 5) >> 5
     }
     /// Sets the raw value of `s3`.
     #[inline(always)]
     pub fn set_s3_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[34..37].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xe3) | ((value << 2) & 0x1c);
     }
     /// Sets the value of `s3`.
     #[inline(always)]
@@ -228,7 +224,7 @@ impl Message378910 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[34..37].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xe3) | ((value << 2) & 0x1c);
         Ok(())
     }
     /// Returns the value of `s10big`.
@@ -251,13 +247,17 @@ impl Message378910 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s10big_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Msb0>()[47..57].load_be::<i16>()
+        (((u16::from(self.raw[5] & 0x01) << 9) | (u16::from(self.raw[6]) << 1)
+            | u16::from(self.raw[7] >> 7))
+            .cast_signed() << 6) >> 6
     }
     /// Sets the raw value of `s10big`.
     #[inline(always)]
     pub fn set_s10big_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[47..57].store_be(value);
+        self.raw[5] = (self.raw[5] & 0xfe) | ((value >> 9).to_le_bytes()[0] & 0x01);
+        self.raw[6] = (value >> 1).to_le_bytes()[0];
+        self.raw[7] = (self.raw[7] & 0x7f) | ((value.to_le_bytes()[0] << 7) & 0x80);
     }
     /// Sets the value of `s10big`.
     #[inline(always)]
@@ -268,7 +268,9 @@ impl Message378910 {
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[47..57].store_be(value);
+        self.raw[5] = (self.raw[5] & 0xfe) | ((value >> 9).to_le_bytes()[0] & 0x01);
+        self.raw[6] = (value >> 1).to_le_bytes()[0];
+        self.raw[7] = (self.raw[7] & 0x7f) | ((value.to_le_bytes()[0] << 7) & 0x80);
         Ok(())
     }
     /// Returns the value of `s8big`.
@@ -291,13 +293,14 @@ impl Message378910 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s8big_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Msb0>()[7..15].load_be::<i8>()
+        (((self.raw[0] & 0x01) << 7) | (self.raw[1] >> 1)).cast_signed()
     }
     /// Sets the raw value of `s8big`.
     #[inline(always)]
     pub fn set_s8big_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[7..15].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 7) & 0x01);
+        self.raw[1] = (self.raw[1] & 0x01) | ((value << 1) & 0xfe);
     }
     /// Sets the value of `s8big`.
     #[inline(always)]
@@ -308,7 +311,8 @@ impl Message378910 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[7..15].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 7) & 0x01);
+        self.raw[1] = (self.raw[1] & 0x01) | ((value << 1) & 0xfe);
         Ok(())
     }
     /// Returns the value of `s7big`.
@@ -331,13 +335,13 @@ impl Message378910 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s7big_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Msb0>()[57..64].load_be::<i8>()
+        ((self.raw[7] & 0x7f).cast_signed() << 1) >> 1
     }
     /// Sets the raw value of `s7big`.
     #[inline(always)]
     pub fn set_s7big_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[57..64].store_be(value);
+        self.raw[7] = (self.raw[7] & 0x80) | (value & 0x7f);
     }
     /// Sets the value of `s7big`.
     #[inline(always)]
@@ -348,7 +352,7 @@ impl Message378910 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[57..64].store_be(value);
+        self.raw[7] = (self.raw[7] & 0x80) | (value & 0x7f);
         Ok(())
     }
     /// Returns the value of `s9`.
@@ -371,13 +375,15 @@ impl Message378910 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s9_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[17..26].load_le::<i16>()
+        ((u16::from(self.raw[2] >> 1) | (u16::from(self.raw[3] & 0x03) << 7))
+            .cast_signed() << 7) >> 7
     }
     /// Sets the raw value of `s9`.
     #[inline(always)]
     pub fn set_s9_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[17..26].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
+        self.raw[3] = (self.raw[3] & 0xfc) | ((value >> 7).to_le_bytes()[0] & 0x03);
     }
     /// Sets the value of `s9`.
     #[inline(always)]
@@ -388,7 +394,8 @@ impl Message378910 {
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[17..26].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
+        self.raw[3] = (self.raw[3] & 0xfc) | ((value >> 7).to_le_bytes()[0] & 0x03);
         Ok(())
     }
     /// Returns the value of `s8`.
@@ -411,13 +418,14 @@ impl Message378910 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s8_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[26..34].load_le::<i8>()
+        ((self.raw[3] >> 2) | ((self.raw[4] & 0x03) << 6)).cast_signed()
     }
     /// Sets the raw value of `s8`.
     #[inline(always)]
     pub fn set_s8_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[26..34].store_le(value);
+        self.raw[3] = (self.raw[3] & 0x03) | ((value << 2) & 0xfc);
+        self.raw[4] = (self.raw[4] & 0xfc) | ((value >> 6) & 0x03);
     }
     /// Sets the value of `s8`.
     #[inline(always)]
@@ -428,7 +436,8 @@ impl Message378910 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[26..34].store_le(value);
+        self.raw[3] = (self.raw[3] & 0x03) | ((value << 2) & 0xfc);
+        self.raw[4] = (self.raw[4] & 0xfc) | ((value >> 6) & 0x03);
         Ok(())
     }
     /// Returns the value of `s7`.
@@ -451,13 +460,13 @@ impl Message378910 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s7_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[1..8].load_le::<i8>()
+        ((self.raw[0] >> 1).cast_signed() << 1) >> 1
     }
     /// Sets the raw value of `s7`.
     #[inline(always)]
     pub fn set_s7_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[1..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x01) | ((value << 1) & 0xfe);
     }
     /// Sets the value of `s7`.
     #[inline(always)]
@@ -468,7 +477,7 @@ impl Message378910 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[1..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x01) | ((value << 1) & 0xfe);
         Ok(())
     }
 }
@@ -562,13 +571,24 @@ impl Message63big1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s63big_raw_val(&self) -> i64 {
-        self.raw.view_bits::<Msb0>()[1..64].load_be::<i64>()
+        (((u64::from(self.raw[0] & 0x7f) << 56) | (u64::from(self.raw[1]) << 48)
+            | (u64::from(self.raw[2]) << 40) | (u64::from(self.raw[3]) << 32)
+            | (u64::from(self.raw[4]) << 24) | (u64::from(self.raw[5]) << 16)
+            | (u64::from(self.raw[6]) << 8) | u64::from(self.raw[7]))
+            .cast_signed() << 1) >> 1
     }
     /// Sets the raw value of `s63big`.
     #[inline(always)]
     pub fn set_s63big_raw_val(&mut self, value: i64) {
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[1..64].store_be(value);
+        self.raw[0] = (self.raw[0] & 0x80) | ((value >> 56).to_le_bytes()[0] & 0x7f);
+        self.raw[1] = (value >> 48).to_le_bytes()[0];
+        self.raw[2] = (value >> 40).to_le_bytes()[0];
+        self.raw[3] = (value >> 32).to_le_bytes()[0];
+        self.raw[4] = (value >> 24).to_le_bytes()[0];
+        self.raw[5] = (value >> 16).to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = value.to_le_bytes()[0];
     }
     /// Sets the value of `s63big`.
     #[inline(always)]
@@ -579,7 +599,14 @@ impl Message63big1 {
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[1..64].store_be(value);
+        self.raw[0] = (self.raw[0] & 0x80) | ((value >> 56).to_le_bytes()[0] & 0x7f);
+        self.raw[1] = (value >> 48).to_le_bytes()[0];
+        self.raw[2] = (value >> 40).to_le_bytes()[0];
+        self.raw[3] = (value >> 32).to_le_bytes()[0];
+        self.raw[4] = (value >> 24).to_le_bytes()[0];
+        self.raw[5] = (value >> 16).to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -673,13 +700,24 @@ impl Message631 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s63_raw_val(&self) -> i64 {
-        self.raw.view_bits::<Lsb0>()[1..64].load_le::<i64>()
+        ((u64::from(self.raw[0] >> 1) | (u64::from(self.raw[1]) << 7)
+            | (u64::from(self.raw[2]) << 15) | (u64::from(self.raw[3]) << 23)
+            | (u64::from(self.raw[4]) << 31) | (u64::from(self.raw[5]) << 39)
+            | (u64::from(self.raw[6]) << 47) | (u64::from(self.raw[7]) << 55))
+            .cast_signed() << 1) >> 1
     }
     /// Sets the raw value of `s63`.
     #[inline(always)]
     pub fn set_s63_raw_val(&mut self, value: i64) {
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[1..64].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
+        self.raw[1] = (value >> 7).to_le_bytes()[0];
+        self.raw[2] = (value >> 15).to_le_bytes()[0];
+        self.raw[3] = (value >> 23).to_le_bytes()[0];
+        self.raw[4] = (value >> 31).to_le_bytes()[0];
+        self.raw[5] = (value >> 39).to_le_bytes()[0];
+        self.raw[6] = (value >> 47).to_le_bytes()[0];
+        self.raw[7] = (value >> 55).to_le_bytes()[0];
     }
     /// Sets the value of `s63`.
     #[inline(always)]
@@ -690,7 +728,14 @@ impl Message631 {
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[1..64].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
+        self.raw[1] = (value >> 7).to_le_bytes()[0];
+        self.raw[2] = (value >> 15).to_le_bytes()[0];
+        self.raw[3] = (value >> 23).to_le_bytes()[0];
+        self.raw[4] = (value >> 31).to_le_bytes()[0];
+        self.raw[5] = (value >> 39).to_le_bytes()[0];
+        self.raw[6] = (value >> 47).to_le_bytes()[0];
+        self.raw[7] = (value >> 55).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -784,13 +829,24 @@ impl Message63big {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s63big_raw_val(&self) -> i64 {
-        self.raw.view_bits::<Msb0>()[0..63].load_be::<i64>()
+        (((u64::from(self.raw[0]) << 55) | (u64::from(self.raw[1]) << 47)
+            | (u64::from(self.raw[2]) << 39) | (u64::from(self.raw[3]) << 31)
+            | (u64::from(self.raw[4]) << 23) | (u64::from(self.raw[5]) << 15)
+            | (u64::from(self.raw[6]) << 7) | u64::from(self.raw[7] >> 1))
+            .cast_signed() << 1) >> 1
     }
     /// Sets the raw value of `s63big`.
     #[inline(always)]
     pub fn set_s63big_raw_val(&mut self, value: i64) {
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[0..63].store_be(value);
+        self.raw[0] = (value >> 55).to_le_bytes()[0];
+        self.raw[1] = (value >> 47).to_le_bytes()[0];
+        self.raw[2] = (value >> 39).to_le_bytes()[0];
+        self.raw[3] = (value >> 31).to_le_bytes()[0];
+        self.raw[4] = (value >> 23).to_le_bytes()[0];
+        self.raw[5] = (value >> 15).to_le_bytes()[0];
+        self.raw[6] = (value >> 7).to_le_bytes()[0];
+        self.raw[7] = (self.raw[7] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
     }
     /// Sets the value of `s63big`.
     #[inline(always)]
@@ -801,7 +857,14 @@ impl Message63big {
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[0..63].store_be(value);
+        self.raw[0] = (value >> 55).to_le_bytes()[0];
+        self.raw[1] = (value >> 47).to_le_bytes()[0];
+        self.raw[2] = (value >> 39).to_le_bytes()[0];
+        self.raw[3] = (value >> 31).to_le_bytes()[0];
+        self.raw[4] = (value >> 23).to_le_bytes()[0];
+        self.raw[5] = (value >> 15).to_le_bytes()[0];
+        self.raw[6] = (value >> 7).to_le_bytes()[0];
+        self.raw[7] = (self.raw[7] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
         Ok(())
     }
 }
@@ -895,13 +958,24 @@ impl Message63 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s63_raw_val(&self) -> i64 {
-        self.raw.view_bits::<Lsb0>()[0..63].load_le::<i64>()
+        ((u64::from(self.raw[0]) | (u64::from(self.raw[1]) << 8)
+            | (u64::from(self.raw[2]) << 16) | (u64::from(self.raw[3]) << 24)
+            | (u64::from(self.raw[4]) << 32) | (u64::from(self.raw[5]) << 40)
+            | (u64::from(self.raw[6]) << 48) | (u64::from(self.raw[7] & 0x7f) << 56))
+            .cast_signed() << 1) >> 1
     }
     /// Sets the raw value of `s63`.
     #[inline(always)]
     pub fn set_s63_raw_val(&mut self, value: i64) {
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..63].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (self.raw[7] & 0x80) | ((value >> 56).to_le_bytes()[0] & 0x7f);
     }
     /// Sets the value of `s63`.
     #[inline(always)]
@@ -912,7 +986,14 @@ impl Message63 {
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..63].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (self.raw[7] & 0x80) | ((value >> 56).to_le_bytes()[0] & 0x7f);
         Ok(())
     }
 }
@@ -1006,13 +1087,18 @@ impl Message32big {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s32big_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Msb0>()[0..32].load_be::<i32>()
+        ((u32::from(self.raw[0]) << 24) | (u32::from(self.raw[1]) << 16)
+            | (u32::from(self.raw[2]) << 8) | u32::from(self.raw[3]))
+            .cast_signed()
     }
     /// Sets the raw value of `s32big`.
     #[inline(always)]
     pub fn set_s32big_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[0..32].store_be(value);
+        self.raw[0] = (value >> 24).to_le_bytes()[0];
+        self.raw[1] = (value >> 16).to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = value.to_le_bytes()[0];
     }
     /// Sets the value of `s32big`.
     #[inline(always)]
@@ -1023,7 +1109,10 @@ impl Message32big {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[0..32].store_be(value);
+        self.raw[0] = (value >> 24).to_le_bytes()[0];
+        self.raw[1] = (value >> 16).to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1117,13 +1206,20 @@ impl Message33big {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s33big_raw_val(&self) -> i64 {
-        self.raw.view_bits::<Msb0>()[0..33].load_be::<i64>()
+        (((u64::from(self.raw[0]) << 25) | (u64::from(self.raw[1]) << 17)
+            | (u64::from(self.raw[2]) << 9) | (u64::from(self.raw[3]) << 1)
+            | u64::from(self.raw[4] >> 7))
+            .cast_signed() << 31) >> 31
     }
     /// Sets the raw value of `s33big`.
     #[inline(always)]
     pub fn set_s33big_raw_val(&mut self, value: i64) {
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[0..33].store_be(value);
+        self.raw[0] = (value >> 25).to_le_bytes()[0];
+        self.raw[1] = (value >> 17).to_le_bytes()[0];
+        self.raw[2] = (value >> 9).to_le_bytes()[0];
+        self.raw[3] = (value >> 1).to_le_bytes()[0];
+        self.raw[4] = (self.raw[4] & 0x7f) | ((value.to_le_bytes()[0] << 7) & 0x80);
     }
     /// Sets the value of `s33big`.
     #[inline(always)]
@@ -1134,7 +1230,11 @@ impl Message33big {
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[0..33].store_be(value);
+        self.raw[0] = (value >> 25).to_le_bytes()[0];
+        self.raw[1] = (value >> 17).to_le_bytes()[0];
+        self.raw[2] = (value >> 9).to_le_bytes()[0];
+        self.raw[3] = (value >> 1).to_le_bytes()[0];
+        self.raw[4] = (self.raw[4] & 0x7f) | ((value.to_le_bytes()[0] << 7) & 0x80);
         Ok(())
     }
 }
@@ -1228,13 +1328,24 @@ impl Message64big {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s64big_raw_val(&self) -> i64 {
-        self.raw.view_bits::<Msb0>()[0..64].load_be::<i64>()
+        ((u64::from(self.raw[0]) << 56) | (u64::from(self.raw[1]) << 48)
+            | (u64::from(self.raw[2]) << 40) | (u64::from(self.raw[3]) << 32)
+            | (u64::from(self.raw[4]) << 24) | (u64::from(self.raw[5]) << 16)
+            | (u64::from(self.raw[6]) << 8) | u64::from(self.raw[7]))
+            .cast_signed()
     }
     /// Sets the raw value of `s64big`.
     #[inline(always)]
     pub fn set_s64big_raw_val(&mut self, value: i64) {
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[0..64].store_be(value);
+        self.raw[0] = (value >> 56).to_le_bytes()[0];
+        self.raw[1] = (value >> 48).to_le_bytes()[0];
+        self.raw[2] = (value >> 40).to_le_bytes()[0];
+        self.raw[3] = (value >> 32).to_le_bytes()[0];
+        self.raw[4] = (value >> 24).to_le_bytes()[0];
+        self.raw[5] = (value >> 16).to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = value.to_le_bytes()[0];
     }
     /// Sets the value of `s64big`.
     #[inline(always)]
@@ -1245,7 +1356,14 @@ impl Message64big {
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[0..64].store_be(value);
+        self.raw[0] = (value >> 56).to_le_bytes()[0];
+        self.raw[1] = (value >> 48).to_le_bytes()[0];
+        self.raw[2] = (value >> 40).to_le_bytes()[0];
+        self.raw[3] = (value >> 32).to_le_bytes()[0];
+        self.raw[4] = (value >> 24).to_le_bytes()[0];
+        self.raw[5] = (value >> 16).to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1339,13 +1457,24 @@ impl Message64 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s64_raw_val(&self) -> i64 {
-        self.raw.view_bits::<Lsb0>()[0..64].load_le::<i64>()
+        (u64::from(self.raw[0]) | (u64::from(self.raw[1]) << 8)
+            | (u64::from(self.raw[2]) << 16) | (u64::from(self.raw[3]) << 24)
+            | (u64::from(self.raw[4]) << 32) | (u64::from(self.raw[5]) << 40)
+            | (u64::from(self.raw[6]) << 48) | (u64::from(self.raw[7]) << 56))
+            .cast_signed()
     }
     /// Sets the raw value of `s64`.
     #[inline(always)]
     pub fn set_s64_raw_val(&mut self, value: i64) {
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..64].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (value >> 56).to_le_bytes()[0];
     }
     /// Sets the value of `s64`.
     #[inline(always)]
@@ -1356,7 +1485,14 @@ impl Message64 {
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..64].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (value >> 56).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1450,13 +1586,20 @@ impl Message33 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s33_raw_val(&self) -> i64 {
-        self.raw.view_bits::<Lsb0>()[0..33].load_le::<i64>()
+        ((u64::from(self.raw[0]) | (u64::from(self.raw[1]) << 8)
+            | (u64::from(self.raw[2]) << 16) | (u64::from(self.raw[3]) << 24)
+            | (u64::from(self.raw[4] & 0x01) << 32))
+            .cast_signed() << 31) >> 31
     }
     /// Sets the raw value of `s33`.
     #[inline(always)]
     pub fn set_s33_raw_val(&mut self, value: i64) {
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..33].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (self.raw[4] & 0xfe) | ((value >> 32).to_le_bytes()[0] & 0x01);
     }
     /// Sets the value of `s33`.
     #[inline(always)]
@@ -1467,7 +1610,11 @@ impl Message33 {
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..33].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (self.raw[4] & 0xfe) | ((value >> 32).to_le_bytes()[0] & 0x01);
         Ok(())
     }
 }
@@ -1561,13 +1708,18 @@ impl Message32 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s32_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>()
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `s32`.
     #[inline(always)]
     pub fn set_s32_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `s32`.
     #[inline(always)]
@@ -1578,7 +1730,10 @@ impl Message32 {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }

@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "padding_bit_order";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "VER";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -115,12 +111,13 @@ impl Msg0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn a_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[1..16].load_be::<u16>()
+        (u16::from(self.raw[0] & 0x7f) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `A`.
     #[inline(always)]
     pub fn set_a_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[1..16].store_be(value);
+        self.raw[0] = (self.raw[0] & 0x80) | ((value >> 8).to_le_bytes()[0] & 0x7f);
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `A`.
     #[inline(always)]
@@ -130,7 +127,8 @@ impl Msg0 {
                 message_id: Msg0::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[1..16].store_be(value);
+        self.raw[0] = (self.raw[0] & 0x80) | ((value >> 8).to_le_bytes()[0] & 0x7f);
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `B`.
@@ -153,18 +151,18 @@ impl Msg0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn b_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[0..1].load_be::<u8>()
+        self.raw[0] >> 7
     }
     /// Sets the raw value of `B`.
     #[inline(always)]
     pub fn set_b_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[0..1].store_be(value);
+        self.raw[0] = (self.raw[0] & 0x7f) | ((value << 7) & 0x80);
     }
     /// Sets the value of `B`.
     #[inline(always)]
     pub fn set_b(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Msb0>()[0..1].store_be(value);
+        self.raw[0] = (self.raw[0] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
     }
     /// Returns the value of `C`.
@@ -187,12 +185,13 @@ impl Msg0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn c_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[33..48].load_be::<u16>()
+        (u16::from(self.raw[4] & 0x7f) << 8) | u16::from(self.raw[5])
     }
     /// Sets the raw value of `C`.
     #[inline(always)]
     pub fn set_c_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[33..48].store_be(value);
+        self.raw[4] = (self.raw[4] & 0x80) | ((value >> 8).to_le_bytes()[0] & 0x7f);
+        self.raw[5] = value.to_le_bytes()[0];
     }
     /// Sets the value of `C`.
     #[inline(always)]
@@ -202,7 +201,8 @@ impl Msg0 {
                 message_id: Msg0::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[33..48].store_be(value);
+        self.raw[4] = (self.raw[4] & 0x80) | ((value >> 8).to_le_bytes()[0] & 0x7f);
+        self.raw[5] = value.to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `D`.
@@ -225,18 +225,18 @@ impl Msg0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn d_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[32..33].load_be::<u8>()
+        self.raw[4] >> 7
     }
     /// Sets the raw value of `D`.
     #[inline(always)]
     pub fn set_d_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[32..33].store_be(value);
+        self.raw[4] = (self.raw[4] & 0x7f) | ((value << 7) & 0x80);
     }
     /// Sets the value of `D`.
     #[inline(always)]
     pub fn set_d(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Msb0>()[32..33].store_be(value);
+        self.raw[4] = (self.raw[4] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
     }
 }
@@ -336,18 +336,18 @@ impl Msg1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn e_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `E`.
     #[inline(always)]
     pub fn set_e_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `E`.
     #[inline(always)]
     pub fn set_e(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `F`.
@@ -370,12 +370,13 @@ impl Msg1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn f_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[1..16].load_le::<u16>()
+        u16::from(self.raw[0] >> 1) | (u16::from(self.raw[1]) << 7)
     }
     /// Sets the raw value of `F`.
     #[inline(always)]
     pub fn set_f_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[1..16].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
+        self.raw[1] = (value >> 7).to_le_bytes()[0];
     }
     /// Sets the value of `F`.
     #[inline(always)]
@@ -385,7 +386,8 @@ impl Msg1 {
                 message_id: Msg1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[1..16].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
+        self.raw[1] = (value >> 7).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `G`.
@@ -408,18 +410,18 @@ impl Msg1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn g_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..33].load_le::<u8>()
+        self.raw[4] & 0x01
     }
     /// Sets the raw value of `G`.
     #[inline(always)]
     pub fn set_g_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..33].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `G`.
     #[inline(always)]
     pub fn set_g(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[32..33].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `H`.
@@ -442,12 +444,13 @@ impl Msg1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn h_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[33..48].load_le::<u16>()
+        u16::from(self.raw[4] >> 1) | (u16::from(self.raw[5]) << 7)
     }
     /// Sets the raw value of `H`.
     #[inline(always)]
     pub fn set_h_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[33..48].store_le(value);
+        self.raw[4] = (self.raw[4] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
+        self.raw[5] = (value >> 7).to_le_bytes()[0];
     }
     /// Sets the value of `H`.
     #[inline(always)]
@@ -457,7 +460,8 @@ impl Msg1 {
                 message_id: Msg1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[33..48].store_le(value);
+        self.raw[4] = (self.raw[4] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
+        self.raw[5] = (value >> 7).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -558,12 +562,12 @@ impl Msg2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn i_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..4].load_le::<u8>()
+        self.raw[0] & 0x0f
     }
     /// Sets the raw value of `I`.
     #[inline(always)]
     pub fn set_i_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
     }
     /// Sets the value of `I`.
     #[inline(always)]
@@ -573,7 +577,7 @@ impl Msg2 {
                 message_id: Msg2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
     /// Returns the value of `J`.
@@ -596,12 +600,12 @@ impl Msg2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn j_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[4..8].load_le::<u8>()
+        self.raw[0] >> 4
     }
     /// Sets the raw value of `J`.
     #[inline(always)]
     pub fn set_j_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[4..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
     }
     /// Sets the value of `J`.
     #[inline(always)]
@@ -611,7 +615,7 @@ impl Msg2 {
                 message_id: Msg2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[4..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
         Ok(())
     }
     /// Returns the value of `K`.
@@ -634,12 +638,12 @@ impl Msg2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn k_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..12].load_le::<u8>()
+        self.raw[1] & 0x0f
     }
     /// Sets the raw value of `K`.
     #[inline(always)]
     pub fn set_k_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..12].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xf0) | (value & 0x0f);
     }
     /// Sets the value of `K`.
     #[inline(always)]
@@ -649,7 +653,7 @@ impl Msg2 {
                 message_id: Msg2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..12].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xf0) | (value & 0x0f);
         Ok(())
     }
 }
@@ -744,12 +748,22 @@ impl Msg3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn l_raw_val(&self) -> u64 {
-        self.raw.view_bits::<Msb0>()[0..64].load_be::<u64>()
+        (u64::from(self.raw[0]) << 56) | (u64::from(self.raw[1]) << 48)
+            | (u64::from(self.raw[2]) << 40) | (u64::from(self.raw[3]) << 32)
+            | (u64::from(self.raw[4]) << 24) | (u64::from(self.raw[5]) << 16)
+            | (u64::from(self.raw[6]) << 8) | u64::from(self.raw[7])
     }
     /// Sets the raw value of `L`.
     #[inline(always)]
     pub fn set_l_raw_val(&mut self, value: u64) {
-        self.raw.view_bits_mut::<Msb0>()[0..64].store_be(value);
+        self.raw[0] = (value >> 56).to_le_bytes()[0];
+        self.raw[1] = (value >> 48).to_le_bytes()[0];
+        self.raw[2] = (value >> 40).to_le_bytes()[0];
+        self.raw[3] = (value >> 32).to_le_bytes()[0];
+        self.raw[4] = (value >> 24).to_le_bytes()[0];
+        self.raw[5] = (value >> 16).to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = value.to_le_bytes()[0];
     }
     /// Sets the value of `L`.
     #[inline(always)]
@@ -759,7 +773,14 @@ impl Msg3 {
                 message_id: Msg3::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[0..64].store_be(value);
+        self.raw[0] = (value >> 56).to_le_bytes()[0];
+        self.raw[1] = (value >> 48).to_le_bytes()[0];
+        self.raw[2] = (value >> 40).to_le_bytes()[0];
+        self.raw[3] = (value >> 32).to_le_bytes()[0];
+        self.raw[4] = (value >> 24).to_le_bytes()[0];
+        self.raw[5] = (value >> 16).to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -854,12 +875,22 @@ impl Msg4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn m_raw_val(&self) -> u64 {
-        self.raw.view_bits::<Lsb0>()[0..64].load_le::<u64>()
+        u64::from(self.raw[0]) | (u64::from(self.raw[1]) << 8)
+            | (u64::from(self.raw[2]) << 16) | (u64::from(self.raw[3]) << 24)
+            | (u64::from(self.raw[4]) << 32) | (u64::from(self.raw[5]) << 40)
+            | (u64::from(self.raw[6]) << 48) | (u64::from(self.raw[7]) << 56)
     }
     /// Sets the raw value of `M`.
     #[inline(always)]
     pub fn set_m_raw_val(&mut self, value: u64) {
-        self.raw.view_bits_mut::<Lsb0>()[0..64].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (value >> 56).to_le_bytes()[0];
     }
     /// Sets the value of `M`.
     #[inline(always)]
@@ -869,7 +900,14 @@ impl Msg4 {
                 message_id: Msg4::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..64].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (value >> 56).to_le_bytes()[0];
         Ok(())
     }
 }

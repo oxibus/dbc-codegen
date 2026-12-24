@@ -66,6 +66,10 @@ fn main() {
 dbc-codegen generates a Rust file that is usually placed into the `OUT_DIR` directory.
 Here is an example [`testing/can-messages/Cargo.toml`](testing/can-messages/Cargo.toml) which defines dependencies and features that are used in generated message file.
 
+The generated code is `no_std` and alloc-free. It depends only on the [`embedded-can`](https://crates.io/crates/embedded-can) crate,
+plus any optional crates enabled in the configuration (e.g. `arbitrary`, `defmt`, `serde`).
+Signals are read and written with plain shift and mask operations on the payload bytes, so the accessors contain no panic paths.
+
 ### Project setup
 
 To use the code, add this code to your `lib.rs` (or `main.rs`):

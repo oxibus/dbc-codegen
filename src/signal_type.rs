@@ -18,7 +18,7 @@ pub enum IntSize {
 }
 
 impl IntSize {
-    fn bits(self) -> u8 {
+    pub(crate) fn bits(self) -> u8 {
         match self {
             Size8 => 8,
             Size16 => 16,
@@ -28,7 +28,7 @@ impl IntSize {
         }
     }
 
-    fn from_size(size: u64) -> Self {
+    pub(crate) fn from_size(size: u64) -> Self {
         match size {
             n if n <= 8 => Size8,
             n if n <= 16 => Size16,

@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "bug_dbc-codegen_98";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -98,13 +94,13 @@ impl TestInput {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn test_input_mux_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[56..60].load_le::<u8>()
+        self.raw[7] & 0x0f
     }
     /// Sets the raw value of `Test_input_Mux`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_test_input_mux_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[56..60].store_le(value);
+        self.raw[7] = (self.raw[7] & 0xf0) | (value & 0x0f);
     }
     /// Selects the active multiplexed sub-message for `Test_input_Mux`.
     pub fn test_input_mux_multiplexed(
@@ -155,42 +151,42 @@ impl TestInput {
                 message_id: TestInput::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[56..60].store_le(value);
+        self.raw[7] = (self.raw[7] & 0xf0) | (value & 0x0f);
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: TestInputTestInputMuxM0) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_test_input_mux(0)?;
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: TestInputTestInputMuxM1) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_test_input_mux(1)?;
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
     #[inline(always)]
     pub fn set_m2(&mut self, value: TestInputTestInputMuxM2) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_test_input_mux(2)?;
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
     #[inline(always)]
     pub fn set_m3(&mut self, value: TestInputTestInputMuxM3) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_test_input_mux(3)?;
         Ok(())
     }
@@ -324,12 +320,13 @@ impl TestInputTestInputMuxM0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn var1_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Var1`.
     #[inline(always)]
     pub fn set_var1_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Var1`.
     #[inline(always)]
@@ -339,7 +336,8 @@ impl TestInputTestInputMuxM0 {
                 message_id: TestInput::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -389,12 +387,13 @@ impl TestInputTestInputMuxM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn var2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Var2`.
     #[inline(always)]
     pub fn set_var2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Var2`.
     #[inline(always)]
@@ -404,7 +403,8 @@ impl TestInputTestInputMuxM1 {
                 message_id: TestInput::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -454,12 +454,13 @@ impl TestInputTestInputMuxM2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn var3_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Var3`.
     #[inline(always)]
     pub fn set_var3_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Var3`.
     #[inline(always)]
@@ -469,7 +470,8 @@ impl TestInputTestInputMuxM2 {
                 message_id: TestInput::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -519,12 +521,13 @@ impl TestInputTestInputMuxM3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn var4_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Var4`.
     #[inline(always)]
     pub fn set_var4_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Var4`.
     #[inline(always)]
@@ -534,7 +537,8 @@ impl TestInputTestInputMuxM3 {
                 message_id: TestInput::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -586,13 +590,13 @@ impl TestOutput {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn test_output_mux_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[56..60].load_le::<u8>()
+        self.raw[7] & 0x0f
     }
     /// Sets the raw value of `Test_output_Mux`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_test_output_mux_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[56..60].store_le(value);
+        self.raw[7] = (self.raw[7] & 0xf0) | (value & 0x0f);
     }
     /// Selects the active multiplexed sub-message for `Test_output_Mux`.
     pub fn test_output_mux_multiplexed(
@@ -643,42 +647,42 @@ impl TestOutput {
                 message_id: TestOutput::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[56..60].store_le(value);
+        self.raw[7] = (self.raw[7] & 0xf0) | (value & 0x0f);
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: TestOutputTestOutputMuxM0) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_test_output_mux(0)?;
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: TestOutputTestOutputMuxM1) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_test_output_mux(1)?;
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
     #[inline(always)]
     pub fn set_m2(&mut self, value: TestOutputTestOutputMuxM2) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_test_output_mux(2)?;
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
     #[inline(always)]
     pub fn set_m3(&mut self, value: TestOutputTestOutputMuxM3) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_test_output_mux(3)?;
         Ok(())
     }
@@ -812,12 +816,13 @@ impl TestOutputTestOutputMuxM0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn var5_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Var5`.
     #[inline(always)]
     pub fn set_var5_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Var5`.
     #[inline(always)]
@@ -827,7 +832,8 @@ impl TestOutputTestOutputMuxM0 {
                 message_id: TestOutput::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -877,12 +883,13 @@ impl TestOutputTestOutputMuxM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn var6_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Var6`.
     #[inline(always)]
     pub fn set_var6_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Var6`.
     #[inline(always)]
@@ -892,7 +899,8 @@ impl TestOutputTestOutputMuxM1 {
                 message_id: TestOutput::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -942,12 +950,13 @@ impl TestOutputTestOutputMuxM2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn var7_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Var7`.
     #[inline(always)]
     pub fn set_var7_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Var7`.
     #[inline(always)]
@@ -957,7 +966,8 @@ impl TestOutputTestOutputMuxM2 {
                 message_id: TestOutput::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1007,12 +1017,13 @@ impl TestOutputTestOutputMuxM3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn var8_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Var8`.
     #[inline(always)]
     pub fn set_var8_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Var8`.
     #[inline(always)]
@@ -1022,7 +1033,8 @@ impl TestOutputTestOutputMuxM3 {
                 message_id: TestOutput::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }

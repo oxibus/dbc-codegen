@@ -7,6 +7,7 @@
     doc = "Documentation is only available with the `std` feature."
 )]
 
+mod bit_access;
 mod feature_config;
 mod keywords;
 mod pad;
@@ -228,10 +229,6 @@ impl Config<'_> {
         writeln!(w, "pub const DBC_FILE_VERSION: &str = {dbc_version};")?;
 
         writeln!(w, "#[allow(unused_imports)]")?;
-        writeln!(w, "use core::ops::BitOr;")?;
-        writeln!(w, "#[allow(unused_imports)]")?;
-        writeln!(w, "use bitvec::prelude::*;")?;
-        writeln!(w, "#[allow(unused_imports)]")?;
         writeln!(w, "use embedded_can::{{Id, StandardId, ExtendedId}};")?;
 
         self.impl_arbitrary.fmt_cfg(&mut w, |w| {
@@ -253,6 +250,18 @@ impl Config<'_> {
     }
 
     fn render_dbc(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
+        for msg in get_relevant_messages(dbc) {
+            for signal in &msg.signals {
+                // Checked before any `ValType::from_signal`, which cannot represent such sizes.
+                ensure!(
+                    (1..=64).contains(&signal.size),
+                    "signal `{}` of message `{}` has {} bits, but only 1 to 64 bits are supported",
+                    signal.name,
+                    msg.name,
+                    signal.size,
+                );
+            }
+        }
         self.render_root_enum(w, dbc)?;
 
         for msg in get_relevant_messages(dbc) {
@@ -864,13 +873,8 @@ impl Config<'_> {
                 // Value descriptions list raw values, so load the raw integer rather than the
                 // physical type. Use a signed type only if there are negative values to match.
                 let has_negative_values = variants.iter().any(|v| v.id < 0);
-                let load_type = if signal.value_type == Signed && has_negative_values {
-                    ValType::from_signal_int(signal)
-                } else {
-                    ValType::from_signal_uint(signal)
-                };
-
-                let read = read_fn_with_type(signal, msg, load_type)?;
+                let signed = signal.value_type == Signed && has_negative_values;
+                let read = read_fn(signal, msg, signed)?;
                 writeln!(w, r"let signal = {read};")?;
                 writeln!(w)?;
                 writeln!(w, "match signal {{")?;
@@ -1170,9 +1174,7 @@ fn render_set_signal_multiplexer(
     {
         let mut w = PadAdapter::wrap(w);
 
-        writeln!(w, "let b0 = BitArray::<_, LocalBits>::new(self.raw);")?;
-        writeln!(w, "let b1 = BitArray::<_, LocalBits>::new(value.raw);")?;
-        writeln!(w, "self.raw = b0.bitor(b1).into_inner();")?;
+        bit_access::bitor_stmts(&mut w)?;
         writeln!(w, "self.set_{}({switch_index})?;", multiplexor.field_name())?;
         writeln!(w, "Ok(())")?;
     }
@@ -1181,6 +1183,16 @@ fn render_set_signal_multiplexer(
     writeln!(w)?;
 
     Ok(())
+}
+
+/// The signal's bit range within the message payload, validated to fit into the payload.
+///
+/// Little endian signals use `Lsb0` bit numbering, big endian signals use `Msb0` bit numbering.
+fn start_end_bit(signal: &Signal, msg: &Message) -> Result<(u64, u64)> {
+    match signal.byte_order {
+        LittleEndian => le_start_end_bit(signal, msg),
+        BigEndian => be_start_end_bit(signal, msg),
+    }
 }
 
 fn be_start_end_bit(signal: &Signal, msg: &Message) -> Result<(u64, u64)> {
@@ -1262,7 +1274,11 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
         return Ok(());
     }
 
-    writeln!(w, r"let signal = {};", read_fn(signal, msg)?)?;
+    writeln!(
+        w,
+        r"let signal = {};",
+        read_fn(signal, msg, signal.value_type == Signed)?
+    )?;
     writeln!(w)?;
 
     let typ = ValType::from_signal(signal);
@@ -1302,21 +1318,11 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
     Ok(())
 }
 
-fn read_fn(signal: &Signal, msg: &Message) -> Result<String> {
-    read_fn_with_type(signal, msg, ValType::from_signal_int(signal))
-}
-
-fn read_fn_with_type(signal: &Signal, msg: &Message, typ: ValType) -> Result<String> {
-    Ok(match signal.byte_order {
-        LittleEndian => {
-            let (start, end) = le_start_end_bit(signal, msg)?;
-            format!("self.raw.view_bits::<Lsb0>()[{start}..{end}].load_le::<{typ}>()")
-        }
-        BigEndian => {
-            let (start, end) = be_start_end_bit(signal, msg)?;
-            format!("self.raw.view_bits::<Msb0>()[{start}..{end}].load_be::<{typ}>()")
-        }
-    })
+/// Expression reading the raw integer value of a signal.
+fn read_fn(signal: &Signal, msg: &Message, signed: bool) -> Result<String> {
+    let (start, end) = start_end_bit(signal, msg)?;
+    let size = IntSize::from_size(signal.size);
+    bit_access::read_expr(signal.byte_order, start, end, size, signed)
 }
 
 fn signal_to_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
@@ -1370,24 +1376,9 @@ fn pack_bits(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
         writeln!(w, "let value = {typ}::from_ne_bytes(value.to_ne_bytes());")?;
     }
 
-    match signal.byte_order {
-        LittleEndian => {
-            let (start, end) = le_start_end_bit(signal, msg)?;
-            writeln!(
-                w,
-                r"self.raw.view_bits_mut::<Lsb0>()[{start}..{end}].store_le(value);",
-            )?;
-        }
-        BigEndian => {
-            let (start, end) = be_start_end_bit(signal, msg)?;
-            writeln!(
-                w,
-                r"self.raw.view_bits_mut::<Msb0>()[{start}..{end}].store_be(value);",
-            )?;
-        }
-    }
-
-    Ok(())
+    let (start, end) = start_end_bit(signal, msg)?;
+    let size = IntSize::from_size(signal.size);
+    bit_access::write_stmts(w, signal.byte_order, start, end, size)
 }
 
 /// Generate the raw getter and setter for a signal.
@@ -1405,7 +1396,7 @@ fn render_raw_accessors(w: &mut impl Write, signal: &Signal, msg: &Message) -> R
     writeln!(w, "pub fn {field}_raw_val(&self) -> {typ} {{")?;
     {
         let mut w = PadAdapter::wrap(&mut *w);
-        writeln!(w, "{}", read_fn(signal, msg)?)?;
+        writeln!(w, "{}", read_fn(signal, msg, signal.value_type == Signed)?)?;
     }
     writeln!(w, "}}")?;
     writeln!(w)?;

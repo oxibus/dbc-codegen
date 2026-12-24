@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "long_names_multiple_relations_dumped";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -150,13 +146,17 @@ impl MsgLongName5678912345678912 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn rx_twice_short_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[16..34].load_le::<i32>()
+        ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4] & 0x03) << 16))
+            .cast_signed() << 14) >> 14
     }
     /// Sets the raw value of `rx_twice_short`.
     #[inline(always)]
     pub fn set_rx_twice_short_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..34].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (self.raw[4] & 0xfc) | ((value >> 16).to_le_bytes()[0] & 0x03);
     }
     /// Sets the value of `rx_twice_short`.
     #[inline(always)]
@@ -167,7 +167,9 @@ impl MsgLongName5678912345678912 {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..34].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (self.raw[4] & 0xfc) | ((value >> 16).to_le_bytes()[0] & 0x03);
         Ok(())
     }
     /// Returns the value of `rx_twice_11111111111111111111111`.
@@ -190,13 +192,13 @@ impl MsgLongName5678912345678912 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn rx_twice_11111111111111111111111_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `rx_twice_11111111111111111111111`.
     #[inline(always)]
     pub fn set_rx_twice_11111111111111111111111_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `rx_twice_11111111111111111111111`.
     #[inline(always)]
@@ -210,7 +212,7 @@ impl MsgLongName5678912345678912 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefghi_ab`.
@@ -233,13 +235,13 @@ impl MsgLongName5678912345678912 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sig_used_twice_efgh_abcdefghi_ab_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..6].load_le::<i8>()
+        ((self.raw[0] & 0x3f).cast_signed() << 2) >> 2
     }
     /// Sets the raw value of `Sig_used_twice_efgh_abcdefghi_ab`.
     #[inline(always)]
     pub fn set_sig_used_twice_efgh_abcdefghi_ab_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..6].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xc0) | (value & 0x3f);
     }
     /// Sets the value of `Sig_used_twice_efgh_abcdefghi_ab`.
     #[inline(always)]
@@ -253,7 +255,7 @@ impl MsgLongName5678912345678912 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..6].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xc0) | (value & 0x3f);
         Ok(())
     }
 }
@@ -354,13 +356,13 @@ impl TxTwice {
     /// - Value type: Signed
     #[inline(always)]
     pub fn rx_twice_long_yyyyyyyyyyyyyyyyyy_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `rx_twice_long_yyyyyyyyyyyyyyyyyy`.
     #[inline(always)]
     pub fn set_rx_twice_long_yyyyyyyyyyyyyyyyyy_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `rx_twice_long_yyyyyyyyyyyyyyyyyy`.
     #[inline(always)]
@@ -374,7 +376,7 @@ impl TxTwice {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `rx_twice_short`.
@@ -397,13 +399,13 @@ impl TxTwice {
     /// - Value type: Signed
     #[inline(always)]
     pub fn rx_twice_short_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `rx_twice_short`.
     #[inline(always)]
     pub fn set_rx_twice_short_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `rx_twice_short`.
     #[inline(always)]
@@ -414,7 +416,7 @@ impl TxTwice {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -509,13 +511,15 @@ impl RxTx1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sig_used_twice_efgh_abcdefg_0000_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..9].load_le::<i16>()
+        ((u16::from(self.raw[0]) | (u16::from(self.raw[1] & 0x01) << 8)).cast_signed()
+            << 7) >> 7
     }
     /// Sets the raw value of `Sig_used_twice_efgh_abcdefg_0000`.
     #[inline(always)]
     pub fn set_sig_used_twice_efgh_abcdefg_0000_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..9].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (self.raw[1] & 0xfe) | ((value >> 8).to_le_bytes()[0] & 0x01);
     }
     /// Sets the value of `Sig_used_twice_efgh_abcdefg_0000`.
     #[inline(always)]
@@ -529,7 +533,8 @@ impl RxTx1 {
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..9].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (self.raw[1] & 0xfe) | ((value >> 8).to_le_bytes()[0] & 0x01);
         Ok(())
     }
 }
@@ -757,7 +762,7 @@ impl MsgWithValueTableSigs {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn sig_with_short_val_table(&self) -> MsgWithValueTableSigsSigWithShortValTable {
-        let signal = self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>();
+        let signal = self.raw[2];
         match signal {
             1 => {
                 MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x1
@@ -784,13 +789,13 @@ impl MsgWithValueTableSigs {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sig_with_short_val_table_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<i8>()
+        self.raw[2].cast_signed()
     }
     /// Sets the raw value of `Sig_with_short_val_table`.
     #[inline(always)]
     pub fn set_sig_with_short_val_table_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Sig_with_short_val_table`.
     #[inline(always)]
@@ -805,7 +810,7 @@ impl MsgWithValueTableSigs {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Sig_with_long_val_table_2`.
@@ -818,7 +823,7 @@ impl MsgWithValueTableSigs {
     pub fn sig_with_long_val_table_2(
         &self,
     ) -> MsgWithValueTableSigsSigWithLongValTable2 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>();
+        let signal = self.raw[1];
         match signal {
             13 => MsgWithValueTableSigsSigWithLongValTable2::Value0xD,
             12 => MsgWithValueTableSigsSigWithLongValTable2::Dvalue0xC,
@@ -853,13 +858,13 @@ impl MsgWithValueTableSigs {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sig_with_long_val_table_2_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `Sig_with_long_val_table_2`.
     #[inline(always)]
     pub fn set_sig_with_long_val_table_2_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Sig_with_long_val_table_2`.
     #[inline(always)]
@@ -874,7 +879,7 @@ impl MsgWithValueTableSigs {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Sig_with_long_val_table_1`.
@@ -887,7 +892,7 @@ impl MsgWithValueTableSigs {
     pub fn sig_with_long_val_table_1(
         &self,
     ) -> MsgWithValueTableSigsSigWithLongValTable1 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>();
+        let signal = self.raw[0];
         match signal {
             3 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x3,
             2 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2,
@@ -912,13 +917,13 @@ impl MsgWithValueTableSigs {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sig_with_long_val_table_1_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `Sig_with_long_val_table_1`.
     #[inline(always)]
     pub fn set_sig_with_long_val_table_1_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `Sig_with_long_val_table_1`.
     #[inline(always)]
@@ -933,7 +938,7 @@ impl MsgWithValueTableSigs {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -1140,13 +1145,13 @@ impl MsgLongName5678912345670000 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn rx_twice_11111111111111111111111_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..10].load_le::<i8>()
+        ((self.raw[1] & 0x03).cast_signed() << 6) >> 6
     }
     /// Sets the raw value of `rx_twice_11111111111111111111111`.
     #[inline(always)]
     pub fn set_rx_twice_11111111111111111111111_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..10].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xfc) | (value & 0x03);
     }
     /// Sets the value of `rx_twice_11111111111111111111111`.
     #[inline(always)]
@@ -1160,7 +1165,7 @@ impl MsgLongName5678912345670000 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..10].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xfc) | (value & 0x03);
         Ok(())
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefg_0001`.
@@ -1183,13 +1188,13 @@ impl MsgLongName5678912345670000 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sig_used_twice_efgh_abcdefg_0001_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `Sig_used_twice_efgh_abcdefg_0001`.
     #[inline(always)]
     pub fn set_sig_used_twice_efgh_abcdefg_0001_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `Sig_used_twice_efgh_abcdefg_0001`.
     #[inline(always)]
@@ -1203,7 +1208,7 @@ impl MsgLongName5678912345670000 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -1303,13 +1308,13 @@ impl MsgLongName5678912345670001 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn rx_twice_short_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `rx_twice_short`.
     #[inline(always)]
     pub fn set_rx_twice_short_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `rx_twice_short`.
     #[inline(always)]
@@ -1320,7 +1325,7 @@ impl MsgLongName5678912345670001 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefg_0002`.
@@ -1343,13 +1348,13 @@ impl MsgLongName5678912345670001 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sig_used_twice_efgh_abcdefg_0002_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..6].load_le::<i8>()
+        ((self.raw[0] & 0x3f).cast_signed() << 2) >> 2
     }
     /// Sets the raw value of `Sig_used_twice_efgh_abcdefg_0002`.
     #[inline(always)]
     pub fn set_sig_used_twice_efgh_abcdefg_0002_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..6].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xc0) | (value & 0x3f);
     }
     /// Sets the value of `Sig_used_twice_efgh_abcdefg_0002`.
     #[inline(always)]
@@ -1363,7 +1368,7 @@ impl MsgLongName5678912345670001 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..6].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xc0) | (value & 0x3f);
         Ok(())
     }
 }

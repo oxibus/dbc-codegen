@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "BU_BO_REL_Message";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -86,7 +82,7 @@ impl Message1 {
     /// - Receivers: ECU2
     #[inline(always)]
     pub fn signal_1(&self) -> Message1Signal1 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>();
+        let signal = self.raw[0];
         match signal {
             255 => Message1Signal1::Invalid,
             _ => Message1Signal1::_Other(self.signal_1_phys_val()),
@@ -104,12 +100,12 @@ impl Message1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn signal_1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `signal_1`.
     #[inline(always)]
     pub fn set_signal_1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `signal_1`.
     #[inline(always)]
@@ -120,7 +116,7 @@ impl Message1 {
                 message_id: Message1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }

@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "multiple_senders";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -98,13 +94,18 @@ impl Bar {
     /// - Value type: Signed
     #[inline(always)]
     pub fn binary32_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>()
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `Binary32`.
     #[inline(always)]
     pub fn set_binary32_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Binary32`.
     #[inline(always)]
@@ -115,7 +116,10 @@ impl Bar {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }

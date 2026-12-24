@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "comments_hex_and_motorola_converted_from_sym";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "6.0";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -95,13 +91,13 @@ impl Msg1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sig1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[0..8].load_be::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `sig1`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_sig1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[0..8].store_be(value);
+        self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `sig1`.
     pub fn sig1_multiplexed(&mut self) -> Result<Msg1Sig1Index, CanError> {
@@ -124,24 +120,24 @@ impl Msg1 {
                 message_id: Msg1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[0..8].store_be(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Sets the value of `sig1`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: Msg1Sig1M1) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_sig1(1)?;
         Ok(())
     }
     /// Sets the value of `sig1`.
     #[inline(always)]
     pub fn set_m2(&mut self, value: Msg1Sig1M2) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_sig1(2)?;
         Ok(())
     }
@@ -246,12 +242,12 @@ impl Msg1Sig1M1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sig12_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[8..16].load_be::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `sig12`.
     #[inline(always)]
     pub fn set_sig12_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[8..16].store_be(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `sig12`.
     #[inline(always)]
@@ -261,7 +257,7 @@ impl Msg1Sig1M1 {
                 message_id: Msg1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[8..16].store_be(value);
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -313,12 +309,12 @@ impl Msg1Sig1M2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sig22_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[8..16].load_be::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `sig22`.
     #[inline(always)]
     pub fn set_sig22_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[8..16].store_be(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `sig22`.
     #[inline(always)]
@@ -328,7 +324,7 @@ impl Msg1Sig1M2 {
                 message_id: Msg1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[8..16].store_be(value);
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -407,7 +403,7 @@ impl Msg2 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn test7(&self) -> Msg2Test7 {
-        let signal = self.raw.view_bits::<Msb0>()[56..64].load_be::<u8>();
+        let signal = self.raw[7];
         match signal {
             1 => Msg2Test7::A,
             2 => Msg2Test7::B,
@@ -428,12 +424,12 @@ impl Msg2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn test7_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[56..64].load_be::<u8>()
+        self.raw[7]
     }
     /// Sets the raw value of `Test7`.
     #[inline(always)]
     pub fn set_test7_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[56..64].store_be(value);
+        self.raw[7] = value;
     }
     /// Sets the value of `Test7`.
     #[inline(always)]
@@ -444,7 +440,7 @@ impl Msg2 {
                 message_id: Msg2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[56..64].store_be(value);
+        self.raw[7] = value;
         Ok(())
     }
     /// Returns the value of `Test6`.
@@ -467,12 +463,12 @@ impl Msg2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn test6_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[48..56].load_be::<u8>()
+        self.raw[6]
     }
     /// Sets the raw value of `Test6`.
     #[inline(always)]
     pub fn set_test6_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[48..56].store_be(value);
+        self.raw[6] = value;
     }
     /// Sets the value of `Test6`.
     #[inline(always)]
@@ -482,7 +478,7 @@ impl Msg2 {
                 message_id: Msg2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[48..56].store_be(value);
+        self.raw[6] = value;
         Ok(())
     }
     /// Returns the value of `Test5`.
@@ -505,12 +501,12 @@ impl Msg2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn test5_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[40..48].load_be::<u8>()
+        self.raw[5]
     }
     /// Sets the raw value of `Test5`.
     #[inline(always)]
     pub fn set_test5_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[40..48].store_be(value);
+        self.raw[5] = value;
     }
     /// Sets the value of `Test5`.
     #[inline(always)]
@@ -520,7 +516,7 @@ impl Msg2 {
                 message_id: Msg2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[40..48].store_be(value);
+        self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `Test4`.
@@ -543,12 +539,12 @@ impl Msg2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn test4_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[32..40].load_be::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `Test4`.
     #[inline(always)]
     pub fn set_test4_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[32..40].store_be(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `Test4`.
     #[inline(always)]
@@ -558,7 +554,7 @@ impl Msg2 {
                 message_id: Msg2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[32..40].store_be(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `Test3`.
@@ -581,12 +577,12 @@ impl Msg2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn test3_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[24..32].load_be::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Test3`.
     #[inline(always)]
     pub fn set_test3_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[24..32].store_be(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Test3`.
     #[inline(always)]
@@ -596,7 +592,7 @@ impl Msg2 {
                 message_id: Msg2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[24..32].store_be(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Test2`.
@@ -619,12 +615,12 @@ impl Msg2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn test2_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[16..24].load_be::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Test2`.
     #[inline(always)]
     pub fn set_test2_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[16..24].store_be(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Test2`.
     #[inline(always)]
@@ -634,7 +630,7 @@ impl Msg2 {
                 message_id: Msg2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[16..24].store_be(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Test1`.
@@ -657,12 +653,12 @@ impl Msg2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn test1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[8..16].load_be::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Test1`.
     #[inline(always)]
     pub fn set_test1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[8..16].store_be(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Test1`.
     #[inline(always)]
@@ -672,7 +668,7 @@ impl Msg2 {
                 message_id: Msg2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[8..16].store_be(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Test0`.
@@ -695,12 +691,12 @@ impl Msg2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn test0_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[0..8].load_be::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `Test0`.
     #[inline(always)]
     pub fn set_test0_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[0..8].store_be(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `Test0`.
     #[inline(always)]
@@ -710,7 +706,7 @@ impl Msg2 {
                 message_id: Msg2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[0..8].store_be(value);
+        self.raw[0] = value;
         Ok(())
     }
 }

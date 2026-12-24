@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "emc32";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "HINBNYYYYYYYYYYYYYYYYYYYYYYYYYYYNNNNNNNNNN/4/%%%/4/'%**4NNN///";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -108,18 +104,18 @@ impl EmvStati {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn emv_aktion_status_5_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[4..5].load_le::<u8>()
+        (self.raw[0] >> 4) & 0x01
     }
     /// Sets the raw value of `EMV_Aktion_Status_5`.
     #[inline(always)]
     pub fn set_emv_aktion_status_5_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[4..5].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xef) | ((value << 4) & 0x10);
     }
     /// Sets the value of `EMV_Aktion_Status_5`.
     #[inline(always)]
     pub fn set_emv_aktion_status_5(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[4..5].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xef) | ((value << 4) & 0x10);
         Ok(())
     }
     /// Returns the value of `EMV_Aktion_Status_4`.
@@ -142,18 +138,18 @@ impl EmvStati {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn emv_aktion_status_4_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[3..4].load_le::<u8>()
+        (self.raw[0] >> 3) & 0x01
     }
     /// Sets the raw value of `EMV_Aktion_Status_4`.
     #[inline(always)]
     pub fn set_emv_aktion_status_4_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[3..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf7) | ((value << 3) & 0x08);
     }
     /// Sets the value of `EMV_Aktion_Status_4`.
     #[inline(always)]
     pub fn set_emv_aktion_status_4(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[3..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf7) | ((value << 3) & 0x08);
         Ok(())
     }
     /// Returns the value of `EMV_Aktion_Status_3`.
@@ -176,18 +172,18 @@ impl EmvStati {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn emv_aktion_status_3_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `EMV_Aktion_Status_3`.
     #[inline(always)]
     pub fn set_emv_aktion_status_3_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `EMV_Aktion_Status_3`.
     #[inline(always)]
     pub fn set_emv_aktion_status_3(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `EMV_Aktion_Status_2`.
@@ -210,18 +206,18 @@ impl EmvStati {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn emv_aktion_status_2_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[6..7].load_le::<u8>()
+        (self.raw[0] >> 6) & 0x01
     }
     /// Sets the raw value of `EMV_Aktion_Status_2`.
     #[inline(always)]
     pub fn set_emv_aktion_status_2_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[6..7].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xbf) | ((value << 6) & 0x40);
     }
     /// Sets the value of `EMV_Aktion_Status_2`.
     #[inline(always)]
     pub fn set_emv_aktion_status_2(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[6..7].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xbf) | ((value << 6) & 0x40);
         Ok(())
     }
     /// Returns the value of `EMV_Aktion_Status_1`.
@@ -244,18 +240,18 @@ impl EmvStati {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn emv_aktion_status_1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[5..6].load_le::<u8>()
+        (self.raw[0] >> 5) & 0x01
     }
     /// Sets the raw value of `EMV_Aktion_Status_1`.
     #[inline(always)]
     pub fn set_emv_aktion_status_1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[5..6].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xdf) | ((value << 5) & 0x20);
     }
     /// Sets the value of `EMV_Aktion_Status_1`.
     #[inline(always)]
     pub fn set_emv_aktion_status_1(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[5..6].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xdf) | ((value << 5) & 0x20);
         Ok(())
     }
 }

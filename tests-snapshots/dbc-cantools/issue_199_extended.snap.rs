@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "issue_199_extended";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -138,7 +134,7 @@ impl DriverDoorStatus {
     /// - Receivers: NEO
     #[inline(always)]
     pub fn driver_door_opened(&self) -> DriverDoorStatusDriverDoorOpened {
-        let signal = self.raw.view_bits::<Msb0>()[7..8].load_be::<u8>();
+        let signal = self.raw[0] & 0x01;
         match signal {
             1 => DriverDoorStatusDriverDoorOpened::Opened,
             0 => DriverDoorStatusDriverDoorOpened::Closed,
@@ -161,12 +157,12 @@ impl DriverDoorStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn driver_door_opened_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[7..8].load_be::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `DriverDoorOpened`.
     #[inline(always)]
     pub fn set_driver_door_opened_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[7..8].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `DriverDoorOpened`.
     #[inline(always)]
@@ -176,7 +172,7 @@ impl DriverDoorStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Msb0>()[7..8].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -314,12 +310,12 @@ impl Chime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn chime_type_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[0..8].load_be::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `ChimeType`.
     #[inline(always)]
     pub fn set_chime_type_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[0..8].store_be(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `ChimeType`.
     #[inline(always)]
@@ -329,7 +325,7 @@ impl Chime {
                 message_id: Chime::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[0..8].store_be(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `ChimeRepeat`.
@@ -352,12 +348,12 @@ impl Chime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn chime_repeat_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[16..24].load_be::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `ChimeRepeat`.
     #[inline(always)]
     pub fn set_chime_repeat_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[16..24].store_be(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `ChimeRepeat`.
     #[inline(always)]
@@ -367,7 +363,7 @@ impl Chime {
                 message_id: Chime::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[16..24].store_be(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `ChimeDuration`.
@@ -390,12 +386,12 @@ impl Chime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn chime_duration_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[8..16].load_be::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `ChimeDuration`.
     #[inline(always)]
     pub fn set_chime_duration_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[8..16].store_be(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `ChimeDuration`.
     #[inline(always)]
@@ -405,7 +401,7 @@ impl Chime {
                 message_id: Chime::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[8..16].store_be(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `ChimeByte5`.
@@ -428,12 +424,12 @@ impl Chime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn chime_byte5_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[32..40].load_be::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `ChimeByte5`.
     #[inline(always)]
     pub fn set_chime_byte5_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[32..40].store_be(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `ChimeByte5`.
     #[inline(always)]
@@ -443,7 +439,7 @@ impl Chime {
                 message_id: Chime::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[32..40].store_be(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `ChimeByte4`.
@@ -466,12 +462,12 @@ impl Chime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn chime_byte4_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[24..32].load_be::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `ChimeByte4`.
     #[inline(always)]
     pub fn set_chime_byte4_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[24..32].store_be(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `ChimeByte4`.
     #[inline(always)]
@@ -481,7 +477,7 @@ impl Chime {
                 message_id: Chime::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[24..32].store_be(value);
+        self.raw[3] = value;
         Ok(())
     }
 }
@@ -570,7 +566,7 @@ impl BlinkerStatus {
     /// - Receivers: NEO
     #[inline(always)]
     pub fn right_blinker(&self) -> BlinkerStatusRightBlinker {
-        let signal = self.raw.view_bits::<Msb0>()[1..2].load_be::<u8>();
+        let signal = (self.raw[0] >> 6) & 0x01;
         match signal {
             1 => BlinkerStatusRightBlinker::Active,
             0 => BlinkerStatusRightBlinker::Inactive,
@@ -589,12 +585,12 @@ impl BlinkerStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn right_blinker_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[1..2].load_be::<u8>()
+        (self.raw[0] >> 6) & 0x01
     }
     /// Sets the raw value of `RightBlinker`.
     #[inline(always)]
     pub fn set_right_blinker_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[1..2].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xbf) | ((value << 6) & 0x40);
     }
     /// Sets the value of `RightBlinker`.
     #[inline(always)]
@@ -604,7 +600,7 @@ impl BlinkerStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Msb0>()[1..2].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xbf) | ((value << 6) & 0x40);
         Ok(())
     }
     /// Returns the value of `LeftBlinker`.
@@ -615,7 +611,7 @@ impl BlinkerStatus {
     /// - Receivers: NEO
     #[inline(always)]
     pub fn left_blinker(&self) -> BlinkerStatusLeftBlinker {
-        let signal = self.raw.view_bits::<Msb0>()[0..1].load_be::<u8>();
+        let signal = self.raw[0] >> 7;
         match signal {
             1 => BlinkerStatusLeftBlinker::Active,
             0 => BlinkerStatusLeftBlinker::Inactive,
@@ -634,12 +630,12 @@ impl BlinkerStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn left_blinker_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[0..1].load_be::<u8>()
+        self.raw[0] >> 7
     }
     /// Sets the raw value of `LeftBlinker`.
     #[inline(always)]
     pub fn set_left_blinker_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[0..1].store_be(value);
+        self.raw[0] = (self.raw[0] & 0x7f) | ((value << 7) & 0x80);
     }
     /// Sets the value of `LeftBlinker`.
     #[inline(always)]
@@ -649,7 +645,7 @@ impl BlinkerStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Msb0>()[0..1].store_be(value);
+        self.raw[0] = (self.raw[0] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
     }
     /// Returns the value of `BlinkerLight`.
@@ -660,7 +656,7 @@ impl BlinkerStatus {
     /// - Receivers: NEO
     #[inline(always)]
     pub fn blinker_light(&self) -> BlinkerStatusBlinkerLight {
-        let signal = self.raw.view_bits::<Msb0>()[30..31].load_be::<u8>();
+        let signal = (self.raw[3] >> 1) & 0x01;
         match signal {
             1 => BlinkerStatusBlinkerLight::Active,
             0 => BlinkerStatusBlinkerLight::Inactive,
@@ -679,12 +675,12 @@ impl BlinkerStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn blinker_light_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[30..31].load_be::<u8>()
+        (self.raw[3] >> 1) & 0x01
     }
     /// Sets the raw value of `BlinkerLight`.
     #[inline(always)]
     pub fn set_blinker_light_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[30..31].store_be(value);
+        self.raw[3] = (self.raw[3] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `BlinkerLight`.
     #[inline(always)]
@@ -694,7 +690,7 @@ impl BlinkerStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Msb0>()[30..31].store_be(value);
+        self.raw[3] = (self.raw[3] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
 }
@@ -854,7 +850,8 @@ impl SteeringWheelAngle {
     /// - Offset: 0
     #[inline(always)]
     pub fn steering_wheel_angle(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[32..48].load_be::<i16>();
+        let signal = ((u16::from(self.raw[4]) << 8) | u16::from(self.raw[5]))
+            .cast_signed();
         let factor = 0.0625_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -867,13 +864,14 @@ impl SteeringWheelAngle {
     /// - Value type: Signed
     #[inline(always)]
     pub fn steering_wheel_angle_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Msb0>()[32..48].load_be::<i16>()
+        ((u16::from(self.raw[4]) << 8) | u16::from(self.raw[5])).cast_signed()
     }
     /// Sets the raw value of `SteeringWheelAngle`.
     #[inline(always)]
     pub fn set_steering_wheel_angle_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[32..48].store_be(value);
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
+        self.raw[5] = value.to_le_bytes()[0];
     }
     /// Sets the value of `SteeringWheelAngle`.
     #[inline(always)]
@@ -887,7 +885,8 @@ impl SteeringWheelAngle {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[32..48].store_be(value);
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
+        self.raw[5] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -972,7 +971,7 @@ impl GearShifter {
     /// - Receivers: NEO
     #[inline(always)]
     pub fn gear_shifter(&self) -> GearShifterGearShifter {
-        let signal = self.raw.view_bits::<Msb0>()[22..24].load_be::<u8>();
+        let signal = self.raw[2] & 0x03;
         match signal {
             3 => GearShifterGearShifter::Park,
             0 => GearShifterGearShifter::DriveLow,
@@ -991,12 +990,12 @@ impl GearShifter {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gear_shifter_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[22..24].load_be::<u8>()
+        self.raw[2] & 0x03
     }
     /// Sets the raw value of `GearShifter`.
     #[inline(always)]
     pub fn set_gear_shifter_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[22..24].store_be(value);
+        self.raw[2] = (self.raw[2] & 0xfc) | (value & 0x03);
     }
     /// Sets the value of `GearShifter`.
     #[inline(always)]
@@ -1010,7 +1009,7 @@ impl GearShifter {
                 message_id: GearShifter::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[22..24].store_be(value);
+        self.raw[2] = (self.raw[2] & 0xfc) | (value & 0x03);
         Ok(())
     }
 }
@@ -1180,7 +1179,7 @@ impl GasPedalRegenCruise {
     /// - Receivers: GMLAN
     #[inline(always)]
     pub fn cruise_control_active(&self) -> GasPedalRegenCruiseCruiseControlActive {
-        let signal = self.raw.view_bits::<Msb0>()[63..64].load_be::<u8>();
+        let signal = self.raw[7] & 0x01;
         match signal {
             1 => GasPedalRegenCruiseCruiseControlActive::Active,
             0 => GasPedalRegenCruiseCruiseControlActive::Inactive,
@@ -1203,12 +1202,12 @@ impl GasPedalRegenCruise {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn cruise_control_active_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[63..64].load_be::<u8>()
+        self.raw[7] & 0x01
     }
     /// Sets the raw value of `CruiseControlActive`.
     #[inline(always)]
     pub fn set_cruise_control_active_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[63..64].store_be(value);
+        self.raw[7] = (self.raw[7] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `CruiseControlActive`.
     #[inline(always)]
@@ -1218,7 +1217,7 @@ impl GasPedalRegenCruise {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Msb0>()[63..64].store_be(value);
+        self.raw[7] = (self.raw[7] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `MaxRegen`.
@@ -1241,18 +1240,18 @@ impl GasPedalRegenCruise {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn max_regen_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[11..12].load_be::<u8>()
+        (self.raw[1] >> 4) & 0x01
     }
     /// Sets the raw value of `MaxRegen`.
     #[inline(always)]
     pub fn set_max_regen_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[11..12].store_be(value);
+        self.raw[1] = (self.raw[1] & 0xef) | ((value << 4) & 0x10);
     }
     /// Sets the value of `MaxRegen`.
     #[inline(always)]
     pub fn set_max_regen(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Msb0>()[11..12].store_be(value);
+        self.raw[1] = (self.raw[1] & 0xef) | ((value << 4) & 0x10);
         Ok(())
     }
     /// Returns the value of `GasPedal`.
@@ -1275,12 +1274,12 @@ impl GasPedalRegenCruise {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gas_pedal_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[40..48].load_be::<u8>()
+        self.raw[5]
     }
     /// Sets the raw value of `GasPedal`.
     #[inline(always)]
     pub fn set_gas_pedal_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[40..48].store_be(value);
+        self.raw[5] = value;
     }
     /// Sets the value of `GasPedal`.
     #[inline(always)]
@@ -1290,7 +1289,7 @@ impl GasPedalRegenCruise {
                 message_id: GasPedalRegenCruise::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[40..48].store_be(value);
+        self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `GearShifter2NotUsed`.
@@ -1313,12 +1312,12 @@ impl GasPedalRegenCruise {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gear_shifter2_not_used_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[48..56].load_be::<u8>()
+        self.raw[6]
     }
     /// Sets the raw value of `GearShifter2NotUsed`.
     #[inline(always)]
     pub fn set_gear_shifter2_not_used_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[48..56].store_be(value);
+        self.raw[6] = value;
     }
     /// Sets the value of `GearShifter2NotUsed`.
     #[inline(always)]
@@ -1328,7 +1327,7 @@ impl GasPedalRegenCruise {
                 message_id: GasPedalRegenCruise::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[48..56].store_be(value);
+        self.raw[6] = value;
         Ok(())
     }
 }
@@ -1451,12 +1450,12 @@ impl BrakePedal {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn brake_level_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[5..7].load_be::<u8>()
+        (self.raw[0] >> 1) & 0x03
     }
     /// Sets the raw value of `BrakeLevel`.
     #[inline(always)]
     pub fn set_brake_level_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[5..7].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xf9) | ((value << 1) & 0x06);
     }
     /// Sets the value of `BrakeLevel`.
     #[inline(always)]
@@ -1466,7 +1465,7 @@ impl BrakePedal {
                 message_id: BrakePedal::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[5..7].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xf9) | ((value << 1) & 0x06);
         Ok(())
     }
     /// Returns the value of `BrakeSensor`.
@@ -1489,12 +1488,12 @@ impl BrakePedal {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn brake_sensor_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[8..16].load_be::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `BrakeSensor`.
     #[inline(always)]
     pub fn set_brake_sensor_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[8..16].store_be(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `BrakeSensor`.
     #[inline(always)]
@@ -1504,7 +1503,7 @@ impl BrakePedal {
                 message_id: BrakePedal::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[8..16].store_be(value);
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -1605,7 +1604,7 @@ impl WheelSpeed {
     /// - Offset: 0
     #[inline(always)]
     pub fn wheel_speed_fl(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1618,12 +1617,13 @@ impl WheelSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn wheel_speed_fl_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `WheelSpeedFL`.
     #[inline(always)]
     pub fn set_wheel_speed_fl_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `WheelSpeedFL`.
     #[inline(always)]
@@ -1636,7 +1636,8 @@ impl WheelSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `WheelSpeedFR`.
@@ -1649,7 +1650,7 @@ impl WheelSpeed {
     /// - Offset: 0
     #[inline(always)]
     pub fn wheel_speed_fr(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[32..48].load_be::<u16>();
+        let signal = (u16::from(self.raw[4]) << 8) | u16::from(self.raw[5]);
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1662,12 +1663,13 @@ impl WheelSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn wheel_speed_fr_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[32..48].load_be::<u16>()
+        (u16::from(self.raw[4]) << 8) | u16::from(self.raw[5])
     }
     /// Sets the raw value of `WheelSpeedFR`.
     #[inline(always)]
     pub fn set_wheel_speed_fr_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[32..48].store_be(value);
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
+        self.raw[5] = value.to_le_bytes()[0];
     }
     /// Sets the value of `WheelSpeedFR`.
     #[inline(always)]
@@ -1680,7 +1682,8 @@ impl WheelSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[32..48].store_be(value);
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
+        self.raw[5] = value.to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `WheelSpeedRL`.
@@ -1693,7 +1696,7 @@ impl WheelSpeed {
     /// - Offset: 0
     #[inline(always)]
     pub fn wheel_speed_rl(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[16..32].load_be::<u16>();
+        let signal = (u16::from(self.raw[2]) << 8) | u16::from(self.raw[3]);
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1706,12 +1709,13 @@ impl WheelSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn wheel_speed_rl_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[16..32].load_be::<u16>()
+        (u16::from(self.raw[2]) << 8) | u16::from(self.raw[3])
     }
     /// Sets the raw value of `WheelSpeedRL`.
     #[inline(always)]
     pub fn set_wheel_speed_rl_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[16..32].store_be(value);
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = value.to_le_bytes()[0];
     }
     /// Sets the value of `WheelSpeedRL`.
     #[inline(always)]
@@ -1724,7 +1728,8 @@ impl WheelSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[16..32].store_be(value);
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = value.to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `WheelSpeedRR`.
@@ -1737,7 +1742,7 @@ impl WheelSpeed {
     /// - Offset: 0
     #[inline(always)]
     pub fn wheel_speed_rr(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[48..64].load_be::<u16>();
+        let signal = (u16::from(self.raw[6]) << 8) | u16::from(self.raw[7]);
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1750,12 +1755,13 @@ impl WheelSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn wheel_speed_rr_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[48..64].load_be::<u16>()
+        (u16::from(self.raw[6]) << 8) | u16::from(self.raw[7])
     }
     /// Sets the raw value of `WheelSpeedRR`.
     #[inline(always)]
     pub fn set_wheel_speed_rr_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[48..64].store_be(value);
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = value.to_le_bytes()[0];
     }
     /// Sets the value of `WheelSpeedRR`.
     #[inline(always)]
@@ -1768,7 +1774,8 @@ impl WheelSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[48..64].store_be(value);
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1856,7 +1863,7 @@ impl VehicleSpeed {
     /// - Offset: 0
     #[inline(always)]
     pub fn vehicle_speed1(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1869,12 +1876,13 @@ impl VehicleSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn vehicle_speed1_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `VehicleSpeed1`.
     #[inline(always)]
     pub fn set_vehicle_speed1_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `VehicleSpeed1`.
     #[inline(always)]
@@ -1887,7 +1895,8 @@ impl VehicleSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `VehicleSpeed2`.
@@ -1900,7 +1909,7 @@ impl VehicleSpeed {
     /// - Offset: 0
     #[inline(always)]
     pub fn vehicle_speed2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[32..48].load_be::<u16>();
+        let signal = (u16::from(self.raw[4]) << 8) | u16::from(self.raw[5]);
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1913,12 +1922,13 @@ impl VehicleSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn vehicle_speed2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[32..48].load_be::<u16>()
+        (u16::from(self.raw[4]) << 8) | u16::from(self.raw[5])
     }
     /// Sets the raw value of `VehicleSpeed2`.
     #[inline(always)]
     pub fn set_vehicle_speed2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[32..48].store_be(value);
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
+        self.raw[5] = value.to_le_bytes()[0];
     }
     /// Sets the value of `VehicleSpeed2`.
     #[inline(always)]
@@ -1931,7 +1941,8 @@ impl VehicleSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[32..48].store_be(value);
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
+        self.raw[5] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -2016,7 +2027,7 @@ impl CruiseButtons {
     /// - Receivers: NEO
     #[inline(always)]
     pub fn cruise_buttons(&self) -> CruiseButtonsCruiseButtons {
-        let signal = self.raw.view_bits::<Msb0>()[4..7].load_be::<u8>();
+        let signal = (self.raw[0] >> 1) & 0x07;
         match signal {
             6 => CruiseButtonsCruiseButtons::Cancel,
             5 => CruiseButtonsCruiseButtons::Main,
@@ -2038,12 +2049,12 @@ impl CruiseButtons {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn cruise_buttons_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[4..7].load_be::<u8>()
+        (self.raw[0] >> 1) & 0x07
     }
     /// Sets the raw value of `CruiseButtons`.
     #[inline(always)]
     pub fn set_cruise_buttons_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[4..7].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xf1) | ((value << 1) & 0x0e);
     }
     /// Sets the value of `CruiseButtons`.
     #[inline(always)]
@@ -2057,7 +2068,7 @@ impl CruiseButtons {
                 message_id: CruiseButtons::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[4..7].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xf1) | ((value << 1) & 0x0e);
         Ok(())
     }
 }
@@ -2142,7 +2153,7 @@ impl CruiseButtons2 {
     /// - Receivers: NEO
     #[inline(always)]
     pub fn lka_gap_button(&self) -> CruiseButtons2LkaGapButton {
-        let signal = self.raw.view_bits::<Msb0>()[6..8].load_be::<u8>();
+        let signal = self.raw[0] & 0x03;
         match signal {
             2 => CruiseButtons2LkaGapButton::X(2),
             1 => CruiseButtons2LkaGapButton::X(1),
@@ -2162,12 +2173,12 @@ impl CruiseButtons2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn lka_gap_button_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Msb0>()[6..8].load_be::<u8>()
+        self.raw[0] & 0x03
     }
     /// Sets the raw value of `LKAGapButton`.
     #[inline(always)]
     pub fn set_lka_gap_button_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Msb0>()[6..8].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xfc) | (value & 0x03);
     }
     /// Sets the value of `LKAGapButton`.
     #[inline(always)]
@@ -2181,7 +2192,7 @@ impl CruiseButtons2 {
                 message_id: CruiseButtons2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Msb0>()[6..8].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xfc) | (value & 0x03);
         Ok(())
     }
 }

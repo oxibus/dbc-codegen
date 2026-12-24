@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "issue_207_sig_plus";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -93,7 +89,7 @@ impl MyMsg {
     /// - Offset: -128
     #[inline(always)]
     pub fn my_extra_sig_with_plus(&self) -> i16 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>();
+        let signal = self.raw[1].cast_signed();
         let factor = 1;
         i16::from(signal).saturating_mul(factor).saturating_sub(128)
     }
@@ -105,13 +101,13 @@ impl MyMsg {
     /// - Value type: Signed
     #[inline(always)]
     pub fn my_extra_sig_with_plus_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `myExtraSigWithPlus`.
     #[inline(always)]
     pub fn set_my_extra_sig_with_plus_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `myExtraSigWithPlus`.
     #[inline(always)]
@@ -130,7 +126,7 @@ impl MyMsg {
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `myNormalSig`.
@@ -143,7 +139,7 @@ impl MyMsg {
     /// - Offset: -128
     #[inline(always)]
     pub fn my_normal_sig(&self) -> i16 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>();
+        let signal = self.raw[0].cast_signed();
         let factor = 1;
         i16::from(signal).saturating_mul(factor).saturating_sub(128)
     }
@@ -155,13 +151,13 @@ impl MyMsg {
     /// - Value type: Signed
     #[inline(always)]
     pub fn my_normal_sig_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `myNormalSig`.
     #[inline(always)]
     pub fn set_my_normal_sig_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `myNormalSig`.
     #[inline(always)]
@@ -180,7 +176,7 @@ impl MyMsg {
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }

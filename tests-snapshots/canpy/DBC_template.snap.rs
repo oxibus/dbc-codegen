@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "DBC_template";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "1.0";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -101,13 +97,13 @@ impl CanMultiplexed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn multiplexer_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `Multiplexer`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_multiplexer_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `Multiplexer`.
     pub fn multiplexer_multiplexed(
@@ -144,7 +140,7 @@ impl CanMultiplexed {
                 message_id: CanMultiplexed::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Sets the value of `Multiplexer`.
@@ -153,9 +149,9 @@ impl CanMultiplexed {
         &mut self,
         value: CanMultiplexedMultiplexerM0,
     ) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_multiplexer(0)?;
         Ok(())
     }
@@ -165,9 +161,9 @@ impl CanMultiplexed {
         &mut self,
         value: CanMultiplexedMultiplexerM1,
     ) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_multiplexer(1)?;
         Ok(())
     }
@@ -314,7 +310,7 @@ impl CanMultiplexedMultiplexerM0 {
     /// - Receivers: Node0
     #[inline(always)]
     pub fn value0(&self) -> CanMultiplexedValue0 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>();
+        let signal = self.raw[1];
         match signal {
             2 => CanMultiplexedValue0::Value2,
             1 => CanMultiplexedValue0::Value1,
@@ -334,12 +330,12 @@ impl CanMultiplexedMultiplexerM0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn value0_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Value0`.
     #[inline(always)]
     pub fn set_value0_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Value0`.
     #[inline(always)]
@@ -350,7 +346,7 @@ impl CanMultiplexedMultiplexerM0 {
                 message_id: CanMultiplexed::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -388,7 +384,7 @@ impl CanMultiplexedMultiplexerM1 {
     /// - Receivers: Node1
     #[inline(always)]
     pub fn value1(&self) -> CanMultiplexedValue1 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>();
+        let signal = self.raw[1];
         match signal {
             3 => CanMultiplexedValue1::Three,
             2 => CanMultiplexedValue1::Two,
@@ -409,12 +405,12 @@ impl CanMultiplexedMultiplexerM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn value1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Value1`.
     #[inline(always)]
     pub fn set_value1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Value1`.
     #[inline(always)]
@@ -425,7 +421,7 @@ impl CanMultiplexedMultiplexerM1 {
                 message_id: CanMultiplexed::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -477,7 +473,8 @@ impl CanMessage {
     /// - Offset: 0
     #[inline(always)]
     pub fn signal1(&self) -> u64 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<u32>();
+        let signal = u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24);
         let factor = 100;
         u64::from(signal).saturating_mul(factor).saturating_add(0)
     }
@@ -489,12 +486,16 @@ impl CanMessage {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn signal1_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<u32>()
+        u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24)
     }
     /// Sets the raw value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Signal1`.
     #[inline(always)]
@@ -512,7 +513,10 @@ impl CanMessage {
                 message_id: CanMessage::MESSAGE_ID,
             })?;
         let value = value as u32;
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Signal0`.
@@ -537,13 +541,18 @@ impl CanMessage {
     /// - Value type: Signed
     #[inline(always)]
     pub fn signal0_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>()
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `Signal0`.
     #[inline(always)]
     pub fn set_signal0_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Signal0`.
     #[inline(always)]
@@ -554,7 +563,10 @@ impl CanMessage {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }

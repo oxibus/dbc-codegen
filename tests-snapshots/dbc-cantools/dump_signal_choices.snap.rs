@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "dump_signal_choices";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "HIPBNYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY/4/%%%/4/'%**4YYY///";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -94,7 +90,7 @@ impl Message0 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn foo_signal(&self) -> Message0FooSignal {
-        let signal = self.raw.view_bits::<Lsb0>()[0..2].load_le::<u8>();
+        let signal = self.raw[0] & 0x03;
         match signal {
             0 => Message0FooSignal::FooA,
             1 => Message0FooSignal::FooB,
@@ -115,12 +111,12 @@ impl Message0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn foo_signal_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..2].load_le::<u8>()
+        self.raw[0] & 0x03
     }
     /// Sets the raw value of `FooSignal`.
     #[inline(always)]
     pub fn set_foo_signal_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfc) | (value & 0x03);
     }
     /// Sets the value of `FooSignal`.
     #[inline(always)]
@@ -131,7 +127,7 @@ impl Message0 {
                 message_id: Message0::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfc) | (value & 0x03);
         Ok(())
     }
     /// Returns the value of `BarSignal`.
@@ -142,7 +138,7 @@ impl Message0 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn bar_signal(&self) -> Message0BarSignal {
-        let signal = self.raw.view_bits::<Lsb0>()[2..5].load_le::<u8>();
+        let signal = (self.raw[0] >> 2) & 0x07;
         match signal {
             0 => Message0BarSignal::BarA,
             1 => Message0BarSignal::BarB,
@@ -167,12 +163,12 @@ impl Message0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bar_signal_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..5].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x07
     }
     /// Sets the raw value of `BarSignal`.
     #[inline(always)]
     pub fn set_bar_signal_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..5].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xe3) | ((value << 2) & 0x1c);
     }
     /// Sets the value of `BarSignal`.
     #[inline(always)]
@@ -183,7 +179,7 @@ impl Message0 {
                 message_id: Message0::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[2..5].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xe3) | ((value << 2) & 0x1c);
         Ok(())
     }
 }

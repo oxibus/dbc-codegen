@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "issue_636_negative_scaling";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "1.0";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -92,7 +88,7 @@ impl ExampleMessage {
     /// - Receivers: PCM1, FOO
     #[inline(always)]
     pub fn temperature(&self) -> ExampleMessageTemperature {
-        let signal = self.raw.view_bits::<Msb0>()[4..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0] & 0x0f) << 8) | u16::from(self.raw[1]);
         match signal {
             4095 => ExampleMessageTemperature::Error,
             4094 => ExampleMessageTemperature::Init,
@@ -101,7 +97,7 @@ impl ExampleMessage {
     }
     #[inline(always)]
     fn temperature_phys_val(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[4..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0] & 0x0f) << 8) | u16::from(self.raw[1]);
         let factor = -0.01_f32;
         let offset = 4100_f32;
         (signal as f32) * factor + offset
@@ -114,12 +110,13 @@ impl ExampleMessage {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn temperature_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[4..16].load_be::<u16>()
+        (u16::from(self.raw[0] & 0x0f) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Temperature`.
     #[inline(always)]
     pub fn set_temperature_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[4..16].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Temperature`.
     #[inline(always)]
@@ -136,7 +133,8 @@ impl ExampleMessage {
         let factor = -0.01_f32;
         let offset = 4100_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[4..16].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }

@@ -1,0 +1,31 @@
+use dbc_codegen::Config;
+
+fn generate(signal: &str) -> String {
+    let dbc =
+        format!("VERSION \"\"\n\nNS_ :\n\nBS_:\n\nBU_: ECU\n\nBO_ 1 Msg: 32 ECU\n {signal} ECU\n");
+    let err = Config::builder()
+        .dbc_name("size.dbc")
+        .dbc_content(&dbc)
+        .build()
+        .write(Vec::new())
+        .expect_err("unsupported signal size must fail");
+    format!("{err:#}")
+}
+
+#[test]
+fn unsupported_signal_sizes() {
+    for signal in [
+        r#"SG_ Zero : 0|0@1+ (1,0) [0|0] """#,
+        r#"SG_ Zero : 0|0@1+ (0.5,0) [0|0] """#,
+        r#"SG_ Big : 0|128@1+ (1,0) [0|0] """#,
+        r#"SG_ Big : 0|128@1+ (0.5,0) [0|0] """#,
+    ] {
+        let err = generate(signal);
+        let name = signal.split_whitespace().nth(1).unwrap();
+        assert!(
+            err.contains(&format!("signal `{name}` of message `Msg`")),
+            "{err}"
+        );
+        assert!(err.contains("only 1 to 64 bits are supported"), "{err}");
+    }
+}

@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "sig_groups_del";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -107,13 +103,13 @@ impl Test {
     /// - Value type: Signed
     #[inline(always)]
     pub fn test_sig_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `TestSig`.
     #[inline(always)]
     pub fn set_test_sig_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `TestSig`.
     #[inline(always)]
@@ -124,7 +120,7 @@ impl Test {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -232,13 +228,13 @@ impl SgMsgM {
     /// - Value type: Signed
     #[inline(always)]
     pub fn dupsig_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<i8>()
+        self.raw[3].cast_signed()
     }
     /// Sets the raw value of `dupsig`.
     #[inline(always)]
     pub fn set_dupsig_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `dupsig`.
     #[inline(always)]
@@ -249,7 +245,7 @@ impl SgMsgM {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `subSig2_1`.
@@ -272,13 +268,13 @@ impl SgMsgM {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sub_sig2_1_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<i8>()
+        self.raw[2].cast_signed()
     }
     /// Sets the raw value of `subSig2_1`.
     #[inline(always)]
     pub fn set_sub_sig2_1_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `subSig2_1`.
     #[inline(always)]
@@ -289,7 +285,7 @@ impl SgMsgM {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `subSig1_2`.
@@ -312,13 +308,13 @@ impl SgMsgM {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sub_sig1_2_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `subSig1_2`.
     #[inline(always)]
     pub fn set_sub_sig1_2_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `subSig1_2`.
     #[inline(always)]
@@ -329,7 +325,7 @@ impl SgMsgM {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `subSig1_1`.
@@ -352,13 +348,13 @@ impl SgMsgM {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sub_sig1_1_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `subSig1_1`.
     #[inline(always)]
     pub fn set_sub_sig1_1_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `subSig1_1`.
     #[inline(always)]
@@ -369,7 +365,7 @@ impl SgMsgM {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -469,13 +465,13 @@ impl SgMsg {
     /// - Value type: Signed
     #[inline(always)]
     pub fn dupsig_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<i8>()
+        self.raw[2].cast_signed()
     }
     /// Sets the raw value of `dupsig`.
     #[inline(always)]
     pub fn set_dupsig_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `dupsig`.
     #[inline(always)]
@@ -486,7 +482,7 @@ impl SgMsg {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `SG2`.
@@ -509,13 +505,13 @@ impl SgMsg {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sg2_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `SG2`.
     #[inline(always)]
     pub fn set_sg2_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `SG2`.
     #[inline(always)]
@@ -526,7 +522,7 @@ impl SgMsg {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `SG1`.
@@ -549,13 +545,13 @@ impl SgMsg {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sg1_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `SG1`.
     #[inline(always)]
     pub fn set_sg1_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `SG1`.
     #[inline(always)]
@@ -566,7 +562,7 @@ impl SgMsg {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -663,13 +659,13 @@ impl NormalMsg {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sig_2_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `Sig_2`.
     #[inline(always)]
     pub fn set_sig_2_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Sig_2`.
     #[inline(always)]
@@ -680,7 +676,7 @@ impl NormalMsg {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Sig_1`.
@@ -703,13 +699,13 @@ impl NormalMsg {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sig_1_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `Sig_1`.
     #[inline(always)]
     pub fn set_sig_1_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `Sig_1`.
     #[inline(always)]
@@ -720,7 +716,7 @@ impl NormalMsg {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }

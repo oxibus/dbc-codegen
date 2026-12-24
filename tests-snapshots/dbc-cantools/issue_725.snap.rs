@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "issue_725";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -100,12 +96,12 @@ impl TestMessage {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn signal1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `Signal1`.
     #[inline(always)]
@@ -115,7 +111,7 @@ impl TestMessage {
                 message_id: TestMessage::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }

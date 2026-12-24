@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "multiplex_choices";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -93,13 +89,13 @@ impl Message1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn multiplexor_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..8].load_le::<u8>()
+        self.raw[0] >> 2
     }
     /// Sets the raw value of `Multiplexor`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_multiplexor_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
     }
     /// Selects the active multiplexed sub-message for `Multiplexor`.
     pub fn multiplexor_multiplexed(
@@ -136,24 +132,24 @@ impl Message1 {
                 message_id: Message1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[2..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m8(&mut self, value: Message1MultiplexorM8) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_multiplexor(8)?;
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m24(&mut self, value: Message1MultiplexorM24) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_multiplexor(24)?;
         Ok(())
     }
@@ -296,7 +292,7 @@ impl Message1MultiplexorM8 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn bit_l(&self) -> Message1BitL {
-        let signal = self.raw.view_bits::<Lsb0>()[24..25].load_le::<u8>();
+        let signal = self.raw[3] & 0x01;
         match signal {
             0 => Message1BitL::Off,
             1 => Message1BitL::On,
@@ -315,19 +311,19 @@ impl Message1MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_l_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..25].load_le::<u8>()
+        self.raw[3] & 0x01
     }
     /// Sets the raw value of `BIT_L`.
     #[inline(always)]
     pub fn set_bit_l_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..25].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `BIT_L`.
     #[inline(always)]
     pub fn set_bit_l(&mut self, value: Message1BitL) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[24..25].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `BIT_G`.
@@ -350,18 +346,18 @@ impl Message1MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_g_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[23..24].load_le::<u8>()
+        self.raw[2] >> 7
     }
     /// Sets the raw value of `BIT_G`.
     #[inline(always)]
     pub fn set_bit_g_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[23..24].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
     }
     /// Sets the value of `BIT_G`.
     #[inline(always)]
     pub fn set_bit_g(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[23..24].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
     }
     /// Returns the value of `BIT_C`.
@@ -384,18 +380,18 @@ impl Message1MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_c_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[19..20].load_le::<u8>()
+        (self.raw[2] >> 3) & 0x01
     }
     /// Sets the raw value of `BIT_C`.
     #[inline(always)]
     pub fn set_bit_c_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[19..20].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
     }
     /// Sets the value of `BIT_C`.
     #[inline(always)]
     pub fn set_bit_c(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[19..20].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
         Ok(())
     }
     /// Returns the value of `BIT_J`.
@@ -418,18 +414,18 @@ impl Message1MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_j_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[18..19].load_le::<u8>()
+        (self.raw[2] >> 2) & 0x01
     }
     /// Sets the raw value of `BIT_J`.
     #[inline(always)]
     pub fn set_bit_j_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[18..19].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `BIT_J`.
     #[inline(always)]
     pub fn set_bit_j(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[18..19].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
 }
@@ -479,18 +475,18 @@ impl Message1MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_k_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[28..29].load_le::<u8>()
+        (self.raw[3] >> 4) & 0x01
     }
     /// Sets the raw value of `BIT_K`.
     #[inline(always)]
     pub fn set_bit_k_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[28..29].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xef) | ((value << 4) & 0x10);
     }
     /// Sets the value of `BIT_K`.
     #[inline(always)]
     pub fn set_bit_k(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[28..29].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xef) | ((value << 4) & 0x10);
         Ok(())
     }
     /// Returns the value of `BIT_D`.
@@ -513,18 +509,18 @@ impl Message1MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_d_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..33].load_le::<u8>()
+        self.raw[4] & 0x01
     }
     /// Sets the raw value of `BIT_D`.
     #[inline(always)]
     pub fn set_bit_d_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..33].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `BIT_D`.
     #[inline(always)]
     pub fn set_bit_d(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[32..33].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `BIT_B`.
@@ -547,18 +543,18 @@ impl Message1MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_b_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[33..34].load_le::<u8>()
+        (self.raw[4] >> 1) & 0x01
     }
     /// Sets the raw value of `BIT_B`.
     #[inline(always)]
     pub fn set_bit_b_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[33..34].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `BIT_B`.
     #[inline(always)]
     pub fn set_bit_b(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[33..34].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `BIT_F`.
@@ -581,18 +577,18 @@ impl Message1MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_f_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[39..40].load_le::<u8>()
+        self.raw[4] >> 7
     }
     /// Sets the raw value of `BIT_F`.
     #[inline(always)]
     pub fn set_bit_f_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[39..40].store_le(value);
+        self.raw[4] = (self.raw[4] & 0x7f) | ((value << 7) & 0x80);
     }
     /// Sets the value of `BIT_F`.
     #[inline(always)]
     pub fn set_bit_f(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[39..40].store_le(value);
+        self.raw[4] = (self.raw[4] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
     }
     /// Returns the value of `BIT_H`.
@@ -615,18 +611,18 @@ impl Message1MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_h_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[38..39].load_le::<u8>()
+        (self.raw[4] >> 6) & 0x01
     }
     /// Sets the raw value of `BIT_H`.
     #[inline(always)]
     pub fn set_bit_h_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[38..39].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xbf) | ((value << 6) & 0x40);
     }
     /// Sets the value of `BIT_H`.
     #[inline(always)]
     pub fn set_bit_h(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[38..39].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xbf) | ((value << 6) & 0x40);
         Ok(())
     }
     /// Returns the value of `BIT_E`.
@@ -649,18 +645,18 @@ impl Message1MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_e_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[29..30].load_le::<u8>()
+        (self.raw[3] >> 5) & 0x01
     }
     /// Sets the raw value of `BIT_E`.
     #[inline(always)]
     pub fn set_bit_e_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[29..30].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xdf) | ((value << 5) & 0x20);
     }
     /// Sets the value of `BIT_E`.
     #[inline(always)]
     pub fn set_bit_e(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[29..30].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xdf) | ((value << 5) & 0x20);
         Ok(())
     }
     /// Returns the value of `BIT_A`.
@@ -683,18 +679,18 @@ impl Message1MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_a_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[26..27].load_le::<u8>()
+        (self.raw[3] >> 2) & 0x01
     }
     /// Sets the raw value of `BIT_A`.
     #[inline(always)]
     pub fn set_bit_a_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[26..27].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `BIT_A`.
     #[inline(always)]
     pub fn set_bit_a(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[26..27].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
 }
@@ -740,13 +736,13 @@ impl Message2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn multiplexor_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..8].load_le::<u8>()
+        self.raw[0] >> 2
     }
     /// Sets the raw value of `Multiplexor`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_multiplexor_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
     }
     /// Selects the active multiplexed sub-message for `Multiplexor`.
     pub fn multiplexor_multiplexed(
@@ -783,24 +779,24 @@ impl Message2 {
                 message_id: Message2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[2..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m8(&mut self, value: Message2MultiplexorM8) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_multiplexor(8)?;
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m24(&mut self, value: Message2MultiplexorM24) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_multiplexor(24)?;
         Ok(())
     }
@@ -932,18 +928,18 @@ impl Message2MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_l_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..25].load_le::<u8>()
+        self.raw[3] & 0x01
     }
     /// Sets the raw value of `BIT_L`.
     #[inline(always)]
     pub fn set_bit_l_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..25].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `BIT_L`.
     #[inline(always)]
     pub fn set_bit_l(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[24..25].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `BIT_G`.
@@ -966,18 +962,18 @@ impl Message2MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_g_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[23..24].load_le::<u8>()
+        self.raw[2] >> 7
     }
     /// Sets the raw value of `BIT_G`.
     #[inline(always)]
     pub fn set_bit_g_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[23..24].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
     }
     /// Sets the value of `BIT_G`.
     #[inline(always)]
     pub fn set_bit_g(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[23..24].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
     }
     /// Returns the value of `BIT_C`.
@@ -1000,18 +996,18 @@ impl Message2MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_c_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[19..20].load_le::<u8>()
+        (self.raw[2] >> 3) & 0x01
     }
     /// Sets the raw value of `BIT_C`.
     #[inline(always)]
     pub fn set_bit_c_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[19..20].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
     }
     /// Sets the value of `BIT_C`.
     #[inline(always)]
     pub fn set_bit_c(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[19..20].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
         Ok(())
     }
     /// Returns the value of `BIT_J`.
@@ -1034,18 +1030,18 @@ impl Message2MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_j_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[18..19].load_le::<u8>()
+        (self.raw[2] >> 2) & 0x01
     }
     /// Sets the raw value of `BIT_J`.
     #[inline(always)]
     pub fn set_bit_j_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[18..19].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `BIT_J`.
     #[inline(always)]
     pub fn set_bit_j(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[18..19].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
 }
@@ -1095,18 +1091,18 @@ impl Message2MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_k_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[28..29].load_le::<u8>()
+        (self.raw[3] >> 4) & 0x01
     }
     /// Sets the raw value of `BIT_K`.
     #[inline(always)]
     pub fn set_bit_k_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[28..29].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xef) | ((value << 4) & 0x10);
     }
     /// Sets the value of `BIT_K`.
     #[inline(always)]
     pub fn set_bit_k(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[28..29].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xef) | ((value << 4) & 0x10);
         Ok(())
     }
     /// Returns the value of `BIT_D`.
@@ -1129,18 +1125,18 @@ impl Message2MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_d_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..33].load_le::<u8>()
+        self.raw[4] & 0x01
     }
     /// Sets the raw value of `BIT_D`.
     #[inline(always)]
     pub fn set_bit_d_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..33].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `BIT_D`.
     #[inline(always)]
     pub fn set_bit_d(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[32..33].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `BIT_B`.
@@ -1163,18 +1159,18 @@ impl Message2MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_b_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[33..34].load_le::<u8>()
+        (self.raw[4] >> 1) & 0x01
     }
     /// Sets the raw value of `BIT_B`.
     #[inline(always)]
     pub fn set_bit_b_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[33..34].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `BIT_B`.
     #[inline(always)]
     pub fn set_bit_b(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[33..34].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `BIT_F`.
@@ -1197,18 +1193,18 @@ impl Message2MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_f_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[39..40].load_le::<u8>()
+        self.raw[4] >> 7
     }
     /// Sets the raw value of `BIT_F`.
     #[inline(always)]
     pub fn set_bit_f_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[39..40].store_le(value);
+        self.raw[4] = (self.raw[4] & 0x7f) | ((value << 7) & 0x80);
     }
     /// Sets the value of `BIT_F`.
     #[inline(always)]
     pub fn set_bit_f(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[39..40].store_le(value);
+        self.raw[4] = (self.raw[4] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
     }
     /// Returns the value of `BIT_H`.
@@ -1231,18 +1227,18 @@ impl Message2MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_h_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[38..39].load_le::<u8>()
+        (self.raw[4] >> 6) & 0x01
     }
     /// Sets the raw value of `BIT_H`.
     #[inline(always)]
     pub fn set_bit_h_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[38..39].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xbf) | ((value << 6) & 0x40);
     }
     /// Sets the value of `BIT_H`.
     #[inline(always)]
     pub fn set_bit_h(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[38..39].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xbf) | ((value << 6) & 0x40);
         Ok(())
     }
     /// Returns the value of `BIT_E`.
@@ -1265,18 +1261,18 @@ impl Message2MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_e_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[29..30].load_le::<u8>()
+        (self.raw[3] >> 5) & 0x01
     }
     /// Sets the raw value of `BIT_E`.
     #[inline(always)]
     pub fn set_bit_e_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[29..30].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xdf) | ((value << 5) & 0x20);
     }
     /// Sets the value of `BIT_E`.
     #[inline(always)]
     pub fn set_bit_e(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[29..30].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xdf) | ((value << 5) & 0x20);
         Ok(())
     }
     /// Returns the value of `BIT_A`.
@@ -1299,18 +1295,18 @@ impl Message2MultiplexorM24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_a_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[26..27].load_le::<u8>()
+        (self.raw[3] >> 2) & 0x01
     }
     /// Sets the raw value of `BIT_A`.
     #[inline(always)]
     pub fn set_bit_a_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[26..27].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `BIT_A`.
     #[inline(always)]
     pub fn set_bit_a(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[26..27].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
 }
@@ -1356,13 +1352,13 @@ impl Message3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn multiplexor_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..8].load_le::<u8>()
+        self.raw[0] >> 2
     }
     /// Sets the raw value of `Multiplexor`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_multiplexor_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
     }
     /// Selects the active multiplexed sub-message for `Multiplexor`.
     pub fn multiplexor_multiplexed(
@@ -1392,15 +1388,15 @@ impl Message3 {
                 message_id: Message3::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[2..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m8(&mut self, value: Message3MultiplexorM8) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_multiplexor(8)?;
         Ok(())
     }
@@ -1502,18 +1498,18 @@ impl Message3MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_l_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..25].load_le::<u8>()
+        self.raw[3] & 0x01
     }
     /// Sets the raw value of `BIT_L`.
     #[inline(always)]
     pub fn set_bit_l_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..25].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `BIT_L`.
     #[inline(always)]
     pub fn set_bit_l(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[24..25].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `BIT_G`.
@@ -1536,18 +1532,18 @@ impl Message3MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_g_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[23..24].load_le::<u8>()
+        self.raw[2] >> 7
     }
     /// Sets the raw value of `BIT_G`.
     #[inline(always)]
     pub fn set_bit_g_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[23..24].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
     }
     /// Sets the value of `BIT_G`.
     #[inline(always)]
     pub fn set_bit_g(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[23..24].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
     }
     /// Returns the value of `BIT_C`.
@@ -1570,18 +1566,18 @@ impl Message3MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_c_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[19..20].load_le::<u8>()
+        (self.raw[2] >> 3) & 0x01
     }
     /// Sets the raw value of `BIT_C`.
     #[inline(always)]
     pub fn set_bit_c_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[19..20].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
     }
     /// Sets the value of `BIT_C`.
     #[inline(always)]
     pub fn set_bit_c(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[19..20].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
         Ok(())
     }
     /// Returns the value of `BIT_J`.
@@ -1604,18 +1600,18 @@ impl Message3MultiplexorM8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bit_j_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[18..19].load_le::<u8>()
+        (self.raw[2] >> 2) & 0x01
     }
     /// Sets the raw value of `BIT_J`.
     #[inline(always)]
     pub fn set_bit_j_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[18..19].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `BIT_J`.
     #[inline(always)]
     pub fn set_bit_j(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[18..19].store_le(value);
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
 }
