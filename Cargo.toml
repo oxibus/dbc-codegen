@@ -37,7 +37,7 @@ embedded-can = "0.4.1"
 insta = "1.48.0"
 test_each_file = "0.3.6"
 trybuild = "1.0.115"
-walkdir = "2.5.0"
+walkdir = "3.1.1"
 
 [lints.rust]
 unsafe_code = "forbid"
