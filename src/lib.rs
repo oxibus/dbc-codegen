@@ -861,10 +861,11 @@ impl Config<'_> {
             {
                 let mut w = PadAdapter::wrap(w);
 
-                // Use signed type for loading when signal is signed and has negative values
+                // Value descriptions list raw values, so load the raw integer rather than the
+                // physical type. Use a signed type only if there are negative values to match.
                 let has_negative_values = variants.iter().any(|v| v.id < 0);
                 let load_type = if signal.value_type == Signed && has_negative_values {
-                    signal_ty
+                    ValType::from_signal_int(signal)
                 } else {
                     ValType::from_signal_uint(signal)
                 };
@@ -1343,13 +1344,15 @@ fn signal_to_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Resu
             } else {
                 writeln!(w, "let value = value.checked_add({})", signal.offset.abs())?;
             }
+            // Dividing the minimum value by -1 overflows
+            writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
             writeln!(
                 w,
                 "    .ok_or(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }})?;",
                 msg.type_name(),
             )?;
             let typ = ValType::from_signal_int(signal);
-            writeln!(w, "let value = (value / factor) as {typ};")?;
+            writeln!(w, "let value = value as {typ};")?;
             writeln!(w)?;
         }
     }

@@ -209,8 +209,6 @@ static BAD_TESTS: &[&str] = &[
     "psa_aee2010_r3.snap.rs",
     "rivian_primary_actuator.snap.rs",
     "tesla_can.snap.rs",
-    "tesla_model3_party.snap.rs",
-    "tesla_powertrain.snap.rs",
     "toyota_iQ_2009_can.snap.rs",
     "toyota_prius_2010_pt.snap.rs",
     "toyota_radar_dsu_tssp.snap.rs",

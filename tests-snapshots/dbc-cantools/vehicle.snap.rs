@@ -13315,10 +13315,11 @@ impl RtDl1mk3Aux22 {
         let factor = 10;
         let value = value
             .checked_sub(0)
+            .and_then(|v| v.checked_div(factor))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux22::MESSAGE_ID,
             })?;
-        let value = (value / factor) as u16;
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -31837,10 +31838,11 @@ impl RtSbTriggerTimestamp {
         let factor = 1;
         let value = value
             .checked_sub(1)
+            .and_then(|v| v.checked_div(factor))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
             })?;
-        let value = (value / factor) as u8;
+        let value = value as u8;
         self.raw.view_bits_mut::<Lsb0>()[16..23].store_le(value);
         Ok(())
     }

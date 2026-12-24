@@ -507,10 +507,11 @@ impl CanMessage {
         let factor = 100;
         let value = value
             .checked_sub(0)
+            .and_then(|v| v.checked_div(factor))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: CanMessage::MESSAGE_ID,
             })?;
-        let value = (value / factor) as u32;
+        let value = value as u32;
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
     }
