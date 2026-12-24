@@ -25,8 +25,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
       - uses: taiki-e/install-action@v2
         with: { tool: 'just,cargo-binstall' }
-      - uses: dtolnay/rust-toolchain@stable
-        with: { toolchain: '1.97.0', components: 'rust-src,rust-docs,rustfmt,clippy' }
+      - run: rustup toolchain install
       - run: just ci-test
 
   test-msrv:
@@ -49,7 +48,7 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: ${{ steps.msrv.outputs.value }}
-      - run: just ci-test-msrv
+      - run: just ci-test-msrv-with-toolchain
 
   coverage:
     name: Code Coverage
@@ -61,8 +60,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - uses: taiki-e/install-action@v2
         with: { tool: 'just,cargo-llvm-cov' }
-      - uses: dtolnay/rust-toolchain@stable
-        with: { toolchain: '1.97.0', components: 'rust-src,rust-docs,rustfmt,clippy' }
+      - run: rustup toolchain install
       - run: just ci-coverage
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v7
@@ -92,6 +90,9 @@ jobs:
       && github.ref == 'refs/heads/main'
       && github.repository_owner == 'oxibus'
     runs-on: ubuntu-latest
+    env:
+      # Publish with the latest stable, not the version pinned in rust-toolchain.toml
+      RUSTUP_TOOLCHAIN: stable
     permissions:
       contents: write
       id-token: write

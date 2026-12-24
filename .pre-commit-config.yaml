@@ -6,6 +6,10 @@ exclude: |
     | (.*/)?tests-snapshots.*/.*
   )$
 
+ci:
+  # pre-commit.ci cannot download the version pinned in rust-toolchain.toml; `just ci-test` checks formatting
+  skip: [ cargo-fmt ]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

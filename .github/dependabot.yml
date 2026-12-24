@@ -25,3 +25,8 @@ updates:
       all-cargo-security-updates:
         applies-to: security-updates
         patterns: [ '*' ]
+
+  # Update the Rust version in rust-toolchain.toml
+  - package-ecosystem: rust-toolchain
+    directory: '/'
+    schedule: { interval: weekly }
