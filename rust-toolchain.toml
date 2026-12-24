@@ -1,0 +1,4 @@
+# Used by CI and local builds. Dependabot bumps the channel.
+[toolchain]
+channel = "1.97.0"
+components = ["clippy", "rust-docs", "rust-src", "rustfmt"]
