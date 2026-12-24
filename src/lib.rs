@@ -25,8 +25,8 @@ use can_dbc::MultiplexIndicator::{
 };
 use can_dbc::ValueType::Signed;
 use can_dbc::{
-    AttributeValue, AttributeValueForRelationType, Dbc, Message, MessageId, Signal, ValDescription,
-    ValueDescription,
+    AttributeValue, AttributeValueForRelationType, Dbc, Message, MessageId, NumericValue, Signal,
+    ValDescription, ValueDescription,
 };
 use heck::ToSnakeCase;
 use quote::ToTokens;
@@ -34,7 +34,7 @@ use typed_builder::TypedBuilder;
 
 pub use crate::feature_config::FeatureConfig;
 use crate::pad::PadAdapter;
-use crate::signal_type::{IntSize, ValType};
+use crate::signal_type::{IntSize, ValType, get_signal_raw_range};
 use crate::utils::{
     MessageExt as _, SignalExt as _, enum_name, enum_variant_name, is_screaming_snake_case,
     is_valid_ident, is_valid_type_path, multiplex_enum_name, multiplexed_enum_variant_name,
@@ -993,7 +993,8 @@ impl Config<'_> {
                 writeln!(w, r"}}")?;
             }
         }
-        signal_to_payload(&mut *w, signal, msg).context("signal to payload")?;
+        let range_checked = matches!(self.check_ranges, FeatureConfig::Always);
+        signal_to_payload(&mut *w, signal, msg, range_checked).context("signal to payload")?;
 
         Ok(())
     }
@@ -1319,23 +1320,66 @@ fn read_fn_with_type(signal: &Signal, msg: &Message, typ: ValType) -> Result<Str
     })
 }
 
-fn signal_to_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
-    let typ = ValType::from_signal(signal);
-    match typ {
+/// Signals up to this size are scaled as `f32` with an error of less than one raw unit.
+const F32_EXACT_BITS: u64 = 22;
+
+fn numeric_to_i128(value: NumericValue) -> i128 {
+    match value {
+        NumericValue::Uint(v) => v.into(),
+        NumericValue::Int(v) => v.into(),
+        NumericValue::Double(v) => v as i128,
+    }
+}
+
+/// Convert the physical `value` to the raw one, returning an error if it does not fit into the signal.
+/// `range_checked` tells if `value` was already checked against the DBC minimum and maximum.
+fn signal_to_payload(
+    w: &mut impl Write,
+    signal: &Signal,
+    msg: &Message,
+    range_checked: bool,
+) -> Result<()> {
+    let (low, high) = get_signal_raw_range(signal).context("unsupported signal size")?;
+    let raw_typ = ValType::from_signal_int(signal);
+    let err = format!(
+        "CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}",
+        msg.type_name(),
+    );
+    match ValType::from_signal(signal) {
         ValType::Bool => {
             // Map boolean to byte so we can pack it
             writeln!(w, "let value = value as u8;")?;
         }
         ValType::F32 => {
-            // Massage value into an int
+            // Fractions are dropped, so values less than 1 out of range still fit. Wide signals need
+            // a bigger margin and a clamp, because `f32` cannot represent their limits exactly.
+            let extra_bits = signal.size.saturating_sub(F32_EXACT_BITS);
+            let margin = 1i128.checked_shl(extra_bits as u32).context("margin")?;
+            let above = low.checked_sub(margin).context("lower limit")? as f32;
+            let below = high.checked_add(margin).context("upper limit")? as f32;
             writeln!(w, "let factor = {}_f32;", signal.factor)?;
             writeln!(w, "let offset = {}_f32;", signal.offset)?;
-            let typ = ValType::from_signal_int(signal);
-            writeln!(w, "let value = ((value - offset) / factor) as {typ};")?;
+            writeln!(w, "let value = (value - offset) / factor;")?;
+            // Negated to also reject NaN
+            writeln!(w, "if !(value > {above}_f32 && value < {below}_f32) {{")?;
+            writeln!(w, "    return Err({err});")?;
+            writeln!(w, "}}")?;
+            if extra_bits > 0 {
+                writeln!(w, "let value = (value as {raw_typ}).clamp({low}, {high});")?;
+            } else {
+                writeln!(w, "let value = value as {raw_typ};")?;
+            }
             writeln!(w)?;
         }
         _ if is_unscaled(signal) => {
-            // `value` is already the raw type.
+            // `value` is already the raw type, but it can have more bits than the signal.
+            let fits = |v: NumericValue| (low..=high).contains(&numeric_to_i128(v));
+            let known_to_fit = range_checked && fits(signal.min) && fits(signal.max);
+            if !known_to_fit && !matches!(signal.size, 8 | 16 | 32 | 64) {
+                writeln!(w, "if !({low}..={high}).contains(&value) {{")?;
+                writeln!(w, "    return Err({err});")?;
+                writeln!(w, "}}")?;
+            }
         }
         _ => {
             writeln!(w, "let factor = {};", signal.factor)?;
@@ -1346,13 +1390,9 @@ fn signal_to_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Resu
             }
             // Dividing the minimum value by -1 overflows
             writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
-            writeln!(
-                w,
-                "    .ok_or(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }})?;",
-                msg.type_name(),
-            )?;
-            let typ = ValType::from_signal_int(signal);
-            writeln!(w, "let value = value as {typ};")?;
+            writeln!(w, "    .filter(|v| ({low}..={high}).contains(v))")?;
+            writeln!(w, "    .ok_or({err})?;")?;
+            writeln!(w, "let value = value as {raw_typ};")?;
             writeln!(w)?;
         }
     }

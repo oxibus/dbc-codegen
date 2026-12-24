@@ -337,7 +337,13 @@ impl ControlCmd {
         }
         let factor = 0.0154286_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ControlCmd::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -386,7 +392,13 @@ impl ControlCmd {
         }
         let factor = 0.0166667_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -513_f32 && value < 512_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ControlCmd::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..42].store_le(value);
         Ok(())
@@ -438,7 +450,13 @@ impl ControlCmd {
         }
         let factor = 0.186666_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 64_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ControlCmd::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw.view_bits_mut::<Lsb0>()[42..48].store_le(value);
         Ok(())
     }
@@ -918,7 +936,13 @@ impl ControlStatus {
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -513_f32 && value < 512_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ControlStatus::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..26].store_le(value);
         Ok(())
@@ -963,7 +987,13 @@ impl ControlStatus {
         }
         let factor = 0.125_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 64_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ControlStatus::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw.view_bits_mut::<Lsb0>()[26..32].store_le(value);
         Ok(())
     }
@@ -1168,6 +1198,7 @@ impl SystemStatus {
         let value = value
             .checked_add(60)
             .and_then(|v| v.checked_div(factor))
+            .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: SystemStatus::MESSAGE_ID,
             })?;
@@ -1378,7 +1409,13 @@ impl TorqueSensorData {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -2049_f32 && value < 2048_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: TorqueSensorData::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[12..24].store_le(value);
         Ok(())

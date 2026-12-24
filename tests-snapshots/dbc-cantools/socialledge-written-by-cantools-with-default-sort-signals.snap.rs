@@ -313,7 +313,13 @@ impl IoDebug {
         }
         let factor = 0.5_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 256_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: IoDebug::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
         Ok(())
     }
@@ -628,6 +634,7 @@ impl MotorCmd {
         let value = value
             .checked_add(5)
             .and_then(|v| v.checked_div(factor))
+            .filter(|v| (-8..=7).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MotorCmd::MESSAGE_ID,
             })?;
@@ -755,7 +762,13 @@ impl MotorStatus {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MotorStatus::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[8..24].store_le(value);
         Ok(())
     }
@@ -1125,7 +1138,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[52..64].store_le(value);
         Ok(())
     }
@@ -1169,7 +1188,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[40..52].store_le(value);
         Ok(())
     }
@@ -1213,7 +1238,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[28..40].store_le(value);
         Ok(())
     }
@@ -1257,7 +1288,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[16..28].store_le(value);
         Ok(())
     }
@@ -1331,7 +1368,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[52..64].store_le(value);
         Ok(())
     }
@@ -1378,7 +1421,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[40..52].store_le(value);
         Ok(())
     }
@@ -1425,7 +1474,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[28..40].store_le(value);
         Ok(())
     }
@@ -1472,7 +1527,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[16..28].store_le(value);
         Ok(())
     }

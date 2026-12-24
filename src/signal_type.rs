@@ -84,29 +84,24 @@ impl ValType {
     }
 }
 
-/// Using the signal's parameters, find the range of values that it spans.
-fn get_signal_value_range(signal: &Signal) -> Option<(i128, i128)> {
+/// Find the range of raw values that fit into the signal's bits.
+pub(crate) fn get_signal_raw_range(signal: &Signal) -> Option<(i128, i128)> {
     let signal_size: u32 = signal.size.try_into().ok()?;
     if signal_size == 0 {
         return None;
     }
-    let (low, high) = match signal.value_type {
-        Signed => (
-            1i128
-                .checked_shl(signal_size.saturating_sub(1))
-                .and_then(|n| n.checked_mul(-1)),
-            1i128
-                .checked_shl(signal_size.saturating_sub(1))
-                .and_then(|n| n.checked_sub(1)),
-        ),
-        Unsigned => (
-            Some(0),
-            1i128
-                .checked_shl(signal_size)
-                .and_then(|n| n.checked_sub(1)),
-        ),
-    };
+    Some(match signal.value_type {
+        Signed => {
+            let n = 1i128.checked_shl(signal_size.saturating_sub(1))?;
+            (n.checked_mul(-1)?, n.checked_sub(1)?)
+        }
+        Unsigned => (0, 1i128.checked_shl(signal_size)?.checked_sub(1)?),
+    })
+}
 
+/// Using the signal's parameters, find the range of values that it spans.
+fn get_signal_value_range(signal: &Signal) -> Option<(i128, i128)> {
+    let (low, high) = get_signal_raw_range(signal)?;
     let factor = signal.factor as i64;
     let offset = signal.offset as i64;
     let range1 = apply_factor_and_offset(low, factor, offset);
@@ -117,9 +112,9 @@ fn get_signal_value_range(signal: &Signal) -> Option<(i128, i128)> {
     }
 }
 
-fn apply_factor_and_offset(input: Option<i128>, factor: i64, offset: i64) -> Option<i128> {
+fn apply_factor_and_offset(input: i128, factor: i64, offset: i64) -> Option<i128> {
     input
-        .and_then(|n| n.checked_mul(factor.into()))
+        .checked_mul(factor.into())
         .and_then(|n| n.checked_add(offset.into()))
 }
 

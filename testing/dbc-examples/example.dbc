@@ -55,6 +55,12 @@ BO_ 1345 ScaledSignals: 2 Sit
  SG_ State : 0|8@1- (0.5,0) [-64|63.5] "" Vector__XXX
  SG_ Negated : 8|8@1+ (-1,0) [-32768|0] "" Vector__XXX
 
+BO_ 1346 RangesWiderThanSignals: 8 Sit
+ SG_ Plain : 0|12@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ Negated : 12|8@1+ (-1,0) [-32768|0] "" Vector__XXX
+ SG_ Half : 20|12@1- (0.5,0) [-10000|10000] "" Vector__XXX
+ SG_ Tenth : 32|28@1+ (0.1,0) [0|26843545.5] "" Vector__XXX
+
 BO_ 1338 LargerIntsWithOffsets: 8 Sit
  SG_ Twelve : 0|12@1+ (1,-1000) [-1000|3000] "" XXX
  SG_ Sixteen : 12|16@1+ (1,-1000) [-1000|64535] "" XXX

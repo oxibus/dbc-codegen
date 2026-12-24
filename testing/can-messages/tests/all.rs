@@ -7,7 +7,8 @@
 use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargerIntsWithOffsets, MsgExtendedId,
     MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, NegativeFactorTest,
-    ScaledSignals, ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal,
+    RangesWiderThanSignals, ScaledSignals, ScaledSignalsState, TruncatedBeSignal,
+    TruncatedLeSignal,
 };
 use embedded_can::{ExtendedId, Id, StandardId};
 
@@ -242,6 +243,35 @@ fn negative_factor_setter_overflow_is_an_error() {
         })
     );
     assert_eq!(m.negated(), -255);
+}
+
+#[test]
+fn setters_reject_values_not_fitting_the_signal() {
+    let err = Err(CanError::ParameterOutOfRange {
+        message_id: RangesWiderThanSignals::MESSAGE_ID,
+    });
+    let mut m = RangesWiderThanSignals::try_from([0; 8].as_slice()).unwrap();
+
+    m.set_plain(4095).unwrap();
+    assert_eq!(m.set_plain(4096), err);
+    assert_eq!(m.plain(), 4095);
+
+    m.set_negated(-255).unwrap();
+    assert_eq!(m.set_negated(-256), err);
+    assert_eq!(m.negated(), -255);
+
+    m.set_half(-1024.0).unwrap();
+    assert_eq!(m.half(), -1024.0);
+    // Rounded towards zero
+    m.set_half(1023.9).unwrap();
+    assert_eq!(m.set_half(1024.0), err);
+    assert_eq!(m.set_half(-1024.5), err);
+    assert_eq!(m.set_half(f32::NAN), err);
+    assert_eq!(m.half(), 1023.5);
+
+    // The maximum is not exactly representable as `f32`, and must not wrap around
+    m.set_tenth(RangesWiderThanSignals::TENTH_MAX).unwrap();
+    assert_eq!(m.tenth_raw_val(), (1 << 28) - 1);
 }
 
 #[test]

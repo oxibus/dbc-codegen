@@ -1236,7 +1236,13 @@ impl RtSbInsVelBodyAxes {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
         Ok(())
@@ -1284,7 +1290,13 @@ impl RtSbInsVelBodyAxes {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
         Ok(())
@@ -1529,7 +1541,13 @@ impl RtDl1mk3Speed {
         }
         let factor = 0.00001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Speed::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
         Ok(())
@@ -1777,7 +1795,13 @@ impl RtDl1mk3GpsTime {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -1024_f32 && value < 4294968300_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3GpsTime::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 4294967295);
         self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
         Ok(())
     }
@@ -2011,7 +2035,13 @@ impl RtDl1mk3GpsPosLlh2 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
@@ -2057,7 +2087,13 @@ impl RtDl1mk3GpsPosLlh2 {
         }
         let factor = 0.0000001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
         Ok(())
@@ -2196,7 +2232,13 @@ impl RtDl1mk3GpsPosLlh1 {
         }
         let factor = 0.0000001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
@@ -2576,7 +2618,13 @@ impl RtDl1mk3GpsSpeed {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
         Ok(())
     }
@@ -2622,7 +2670,13 @@ impl RtDl1mk3GpsSpeed {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
         Ok(())
     }
@@ -2852,7 +2906,13 @@ impl RtIrTempTemp7 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp7::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -2985,7 +3045,13 @@ impl RtIrTempTempRr2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRr2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -3031,7 +3097,13 @@ impl RtIrTempTempRr2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRr2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -3077,7 +3149,13 @@ impl RtIrTempTempRr2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRr2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -3123,7 +3201,13 @@ impl RtIrTempTempRr2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRr2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -3256,7 +3340,13 @@ impl RtIrTempTempRl2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRl2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -3302,7 +3392,13 @@ impl RtIrTempTempRl2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRl2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -3348,7 +3444,13 @@ impl RtIrTempTempRl2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRl2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -3394,7 +3496,13 @@ impl RtIrTempTempRl2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRl2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -3527,7 +3635,13 @@ impl RtIrTempTempFr2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFr2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -3573,7 +3687,13 @@ impl RtIrTempTempFr2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFr2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -3619,7 +3739,13 @@ impl RtIrTempTempFr2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFr2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -3665,7 +3791,13 @@ impl RtIrTempTempFr2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFr2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -3798,7 +3930,13 @@ impl RtIrTempTempFl2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFl2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -3844,7 +3982,13 @@ impl RtIrTempTempFl2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFl2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -3890,7 +4034,13 @@ impl RtIrTempTempFl2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFl2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -3936,7 +4086,13 @@ impl RtIrTempTempFl2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFl2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -4069,7 +4225,13 @@ impl RtIrTempTempRr1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRr1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -4115,7 +4277,13 @@ impl RtIrTempTempRr1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRr1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -4161,7 +4329,13 @@ impl RtIrTempTempRr1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRr1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -4207,7 +4381,13 @@ impl RtIrTempTempRr1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRr1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -4340,7 +4520,13 @@ impl RtIrTempTempRl1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRl1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -4386,7 +4572,13 @@ impl RtIrTempTempRl1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRl1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -4432,7 +4624,13 @@ impl RtIrTempTempRl1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRl1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -4478,7 +4676,13 @@ impl RtIrTempTempRl1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempRl1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -4611,7 +4815,13 @@ impl RtIrTempTempFr1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFr1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -4657,7 +4867,13 @@ impl RtIrTempTempFr1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFr1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -4703,7 +4919,13 @@ impl RtIrTempTempFr1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFr1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -4749,7 +4971,13 @@ impl RtIrTempTempFr1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFr1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -4882,7 +5110,13 @@ impl RtIrTempTempFl1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFl1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -4928,7 +5162,13 @@ impl RtIrTempTempFl1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFl1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -4974,7 +5214,13 @@ impl RtIrTempTempFl1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFl1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -5020,7 +5266,13 @@ impl RtIrTempTempFl1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTempFl1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -5139,7 +5391,13 @@ impl RtIrTempTemp32 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp32::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -5258,7 +5516,13 @@ impl RtIrTempTemp31 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp31::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -5377,7 +5641,13 @@ impl RtIrTempTemp30 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp30::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -5496,7 +5766,13 @@ impl RtIrTempTemp29 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp29::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -5615,7 +5891,13 @@ impl RtIrTempTemp28 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp28::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -5734,7 +6016,13 @@ impl RtIrTempTemp27 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp27::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -5853,7 +6141,13 @@ impl RtIrTempTemp26 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp26::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -5972,7 +6266,13 @@ impl RtIrTempTemp25 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp25::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -6091,7 +6391,13 @@ impl RtIrTempTemp24 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp24::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -6210,7 +6516,13 @@ impl RtIrTempTemp22 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp22::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -6329,7 +6641,13 @@ impl RtIrTempTemp23 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp23::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -6448,7 +6766,13 @@ impl RtIrTempTemp21 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp21::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -6567,7 +6891,13 @@ impl RtIrTempTemp20 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp20::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -6686,7 +7016,13 @@ impl RtIrTempTemp19 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp19::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -6805,7 +7141,13 @@ impl RtIrTempTemp18 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp18::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -6924,7 +7266,13 @@ impl RtIrTempTemp16 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp16::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -7043,7 +7391,13 @@ impl RtIrTempTemp15 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp15::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -7162,7 +7516,13 @@ impl RtIrTempTemp14 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp14::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -7281,7 +7641,13 @@ impl RtIrTempTemp13 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp13::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -7400,7 +7766,13 @@ impl RtIrTempTemp12 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp12::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -7519,7 +7891,13 @@ impl RtIrTempTemp11 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp11::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -7638,7 +8016,13 @@ impl RtIrTempTemp10 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp10::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -7757,7 +8141,13 @@ impl RtIrTempTemp8 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp8::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -7876,7 +8266,13 @@ impl RtIrTempTemp9 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp9::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -7995,7 +8391,13 @@ impl RtIrTempTemp17 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp17::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -8114,7 +8516,13 @@ impl RtIrTempTemp6 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp6::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -8233,7 +8641,13 @@ impl RtIrTempTemp5 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp5::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -8352,7 +8766,13 @@ impl RtIrTempTemp4 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp4::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -8471,7 +8891,13 @@ impl RtIrTempTemp3 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp3::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -8590,7 +9016,13 @@ impl RtIrTempTemp2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -8709,7 +9141,13 @@ impl RtIrTempTemp1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtIrTempTemp1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -8830,7 +9268,13 @@ impl RtSbTrigFinalCondition {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTrigFinalCondition::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
         Ok(())
     }
@@ -9080,7 +9524,13 @@ impl RtSbTrigInitialCondition {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTrigInitialCondition::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -9127,7 +9577,13 @@ impl RtSbTrigInitialCondition {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTrigInitialCondition::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
         Ok(())
     }
@@ -9321,7 +9777,13 @@ impl RtSbTrigDirectDist {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -1024_f32 && value < 4294968300_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTrigDirectDist::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 4294967295);
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
     }
@@ -9367,7 +9829,13 @@ impl RtSbTrigDirectDist {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -1024_f32 && value < 4294968300_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTrigDirectDist::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 4294967295);
         self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
         Ok(())
     }
@@ -9493,7 +9961,13 @@ impl RtSbTrigForwardDist {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTrigForwardDist::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
@@ -9541,7 +10015,13 @@ impl RtSbTrigForwardDist {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTrigForwardDist::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
         Ok(())
@@ -9661,7 +10141,13 @@ impl RtSbTrigPathDist {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -1024_f32 && value < 4294968300_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTrigPathDist::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 4294967295);
         self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
         Ok(())
     }
@@ -9796,7 +10282,13 @@ impl RtSbTrigAccel {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTrigAccel::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
         Ok(())
     }
@@ -9843,7 +10335,13 @@ impl RtSbTrigAccel {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTrigAccel::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[24..40].store_le(value);
         Ok(())
@@ -9891,7 +10389,13 @@ impl RtSbTrigAccel {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTrigAccel::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[8..24].store_le(value);
         Ok(())
@@ -11560,7 +12064,13 @@ impl RtDl1mk3Freq4 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Freq4::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -11677,7 +12187,13 @@ impl RtDl1mk3Freq3 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Freq3::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -11794,7 +12310,13 @@ impl RtDl1mk3Freq2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Freq2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -11911,7 +12433,13 @@ impl RtDl1mk3Misc3 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Misc3::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -12028,7 +12556,13 @@ impl RtDl1mk3Misc2 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Misc2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -12145,7 +12679,13 @@ impl RtDl1mk3Misc1 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Misc1::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -12262,7 +12802,13 @@ impl RtDl1mk3Aux31 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux31::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -12379,7 +12925,13 @@ impl RtDl1mk3Aux30 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux30::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -12496,7 +13048,13 @@ impl RtDl1mk3Aux29 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux29::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -12613,7 +13171,13 @@ impl RtDl1mk3Aux28 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux28::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -12730,7 +13294,13 @@ impl RtDl1mk3Aux27 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux27::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -12847,7 +13417,13 @@ impl RtDl1mk3Aux26 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux26::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -12964,7 +13540,13 @@ impl RtDl1mk3Aux25 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux25::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -13081,7 +13663,13 @@ impl RtDl1mk3Aux24 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux24::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -13198,7 +13786,13 @@ impl RtDl1mk3Aux23 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux23::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -13316,6 +13910,7 @@ impl RtDl1mk3Aux22 {
         let value = value
             .checked_sub(0)
             .and_then(|v| v.checked_div(factor))
+            .filter(|v| (0..=65535).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux22::MESSAGE_ID,
             })?;
@@ -13436,7 +14031,13 @@ impl RtDl1mk3Aux21 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux21::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -13553,7 +14154,13 @@ impl RtDl1mk3Aux20 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux20::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -13670,7 +14277,13 @@ impl RtDl1mk3Aux19 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux19::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -13787,7 +14400,13 @@ impl RtDl1mk3Aux18 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux18::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -13904,7 +14523,13 @@ impl RtDl1mk3Aux17 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux17::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -14021,7 +14646,13 @@ impl RtDl1mk3Aux16 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux16::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -14138,7 +14769,13 @@ impl RtDl1mk3Aux15 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux15::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -14255,7 +14892,13 @@ impl RtDl1mk3Aux14 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux14::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -14372,7 +15015,13 @@ impl RtDl1mk3Aux13 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux13::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -14489,7 +15138,13 @@ impl RtDl1mk3Aux12 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux12::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -14606,7 +15261,13 @@ impl RtDl1mk3Aux11 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux11::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -14723,7 +15384,13 @@ impl RtDl1mk3Aux9 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux9::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -14840,7 +15507,13 @@ impl RtDl1mk3Aux10 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux10::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -14957,7 +15630,13 @@ impl RtDl1mk3Aux8 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux8::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -15074,7 +15753,13 @@ impl RtDl1mk3Aux7 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux7::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -15191,7 +15876,13 @@ impl RtDl1mk3Aux6 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux6::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -15308,7 +15999,13 @@ impl RtDl1mk3Aux5 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux5::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -15425,7 +16122,13 @@ impl RtDl1mk3Aux4 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux4::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -15542,7 +16245,13 @@ impl RtDl1mk3Aux3 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux3::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -15659,7 +16368,13 @@ impl RtDl1mk3Aux2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -15776,7 +16491,13 @@ impl RtDl1mk3Aux1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Aux1::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
     }
@@ -15893,7 +16614,13 @@ impl RtDl1mk3Pressure5 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Pressure5::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
     }
@@ -16010,7 +16737,13 @@ impl RtDl1mk3Pressure4 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Pressure4::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
     }
@@ -16127,7 +16860,13 @@ impl RtDl1mk3Pressure3 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Pressure3::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
     }
@@ -16244,7 +16983,13 @@ impl RtDl1mk3Pressure2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Pressure2::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
     }
@@ -16361,7 +17106,13 @@ impl RtDl1mk3Pressure1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Pressure1::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
     }
@@ -16479,7 +17230,13 @@ impl RtDl1mk3Angle3 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Angle3::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -16598,7 +17355,13 @@ impl RtDl1mk3Angle2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Angle2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -16717,7 +17480,13 @@ impl RtDl1mk3Angle1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Angle1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -16836,7 +17605,13 @@ impl RtDl1mk3Temp25 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp25::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -16955,7 +17730,13 @@ impl RtDl1mk3Temp24 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp24::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -17074,7 +17855,13 @@ impl RtDl1mk3Temp23 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp23::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -17193,7 +17980,13 @@ impl RtDl1mk3Temp22 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp22::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -17312,7 +18105,13 @@ impl RtDl1mk3Temp21 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp21::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -17431,7 +18230,13 @@ impl RtDl1mk3Temp20 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp20::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -17550,7 +18355,13 @@ impl RtDl1mk3Temp19 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp19::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -17669,7 +18480,13 @@ impl RtDl1mk3Temp18 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp18::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -17788,7 +18605,13 @@ impl RtDl1mk3Temp17 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp17::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -17907,7 +18730,13 @@ impl RtDl1mk3Temp16 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp16::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -18026,7 +18855,13 @@ impl RtDl1mk3Temp15 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp15::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -18145,7 +18980,13 @@ impl RtDl1mk3Temp14 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp14::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -18264,7 +19105,13 @@ impl RtDl1mk3Temp13 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp13::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -18383,7 +19230,13 @@ impl RtDl1mk3Temp12 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp12::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -18502,7 +19355,13 @@ impl RtDl1mk3Temp11 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp11::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -18621,7 +19480,13 @@ impl RtDl1mk3Temp10 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp10::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -18740,7 +19605,13 @@ impl RtDl1mk3Temp9 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp9::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -18859,7 +19730,13 @@ impl RtDl1mk3Temp8 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp8::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -18978,7 +19855,13 @@ impl RtDl1mk3Temp7 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp7::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -19097,7 +19980,13 @@ impl RtDl1mk3Temp6 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp6::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -19216,7 +20105,13 @@ impl RtDl1mk3Temp5 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp5::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -19335,7 +20230,13 @@ impl RtDl1mk3Temp4 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp4::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -19454,7 +20355,13 @@ impl RtDl1mk3Temp3 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp3::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -19573,7 +20480,13 @@ impl RtDl1mk3Temp2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -19692,7 +20605,13 @@ impl RtDl1mk3Temp1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Temp1::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -19810,7 +20729,13 @@ impl RtDl1mk3Analog32 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog32::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -19927,7 +20852,13 @@ impl RtDl1mk3Analog31 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog31::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -20044,7 +20975,13 @@ impl RtDl1mk3Analog30 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog30::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -20161,7 +21098,13 @@ impl RtDl1mk3Analog29 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog29::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -20278,7 +21221,13 @@ impl RtDl1mk3Analog28 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog28::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -20395,7 +21344,13 @@ impl RtDl1mk3Analog27 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog27::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -20512,7 +21467,13 @@ impl RtDl1mk3Analog26 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog26::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -20629,7 +21590,13 @@ impl RtDl1mk3Analog25 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog25::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -20746,7 +21713,13 @@ impl RtDl1mk3Analog15 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog15::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -20863,7 +21836,13 @@ impl RtDl1mk3Analog14 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog14::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -20980,7 +21959,13 @@ impl RtDl1mk3Analog17 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog17::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -21097,7 +22082,13 @@ impl RtDl1mk3Analog24 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog24::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -21214,7 +22205,13 @@ impl RtDl1mk3Analog23 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog23::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -21331,7 +22328,13 @@ impl RtDl1mk3Analog22 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog22::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -21448,7 +22451,13 @@ impl RtDl1mk3Analog21 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog21::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -21565,7 +22574,13 @@ impl RtDl1mk3Analog20 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog20::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -21682,7 +22697,13 @@ impl RtDl1mk3Analog19 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog19::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -21799,7 +22820,13 @@ impl RtDl1mk3Analog16 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog16::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -21916,7 +22943,13 @@ impl RtDl1mk3Analog18 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog18::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -22033,7 +23066,13 @@ impl RtDl1mk3Analog12 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog12::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -22150,7 +23189,13 @@ impl RtDl1mk3Analog11 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog11::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -22267,7 +23312,13 @@ impl RtDl1mk3Analog10 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog10::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -22384,7 +23435,13 @@ impl RtDl1mk3Analog9 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog9::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -22501,7 +23558,13 @@ impl RtDl1mk3Analog8 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog8::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -22618,7 +23681,13 @@ impl RtDl1mk3Analog7 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog7::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -22735,7 +23804,13 @@ impl RtDl1mk3Analog6 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog6::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -22852,7 +23927,13 @@ impl RtDl1mk3Analog5 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog5::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -22969,7 +24050,13 @@ impl RtDl1mk3Analog4 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog4::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -23086,7 +24173,13 @@ impl RtDl1mk3Analog3 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog3::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -23203,7 +24296,13 @@ impl RtDl1mk3Analog2 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -23320,7 +24419,13 @@ impl RtDl1mk3Analog1 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Analog1::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -23460,7 +24565,13 @@ impl RtDl1mk3Accel {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Accel::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -23508,7 +24619,13 @@ impl RtDl1mk3Accel {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Accel::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -23556,7 +24673,13 @@ impl RtDl1mk3Accel {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtDl1mk3Accel::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -23838,7 +24961,13 @@ impl RtSbInsVpt4VelNed2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -23886,7 +25015,13 @@ impl RtSbInsVpt4VelNed2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -23934,7 +25069,13 @@ impl RtSbInsVpt4VelNed2 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
@@ -24061,7 +25202,13 @@ impl RtSbInsVpt4VelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
         Ok(())
@@ -24109,7 +25256,13 @@ impl RtSbInsVpt4VelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
@@ -24240,7 +25393,13 @@ impl RtSbInsVpt4Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt4Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -24288,7 +25447,13 @@ impl RtSbInsVpt4Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt4Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -24336,7 +25501,13 @@ impl RtSbInsVpt4Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt4Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -24467,7 +25638,13 @@ impl RtSbInsVpt3VelNed2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -24515,7 +25692,13 @@ impl RtSbInsVpt3VelNed2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -24563,7 +25746,13 @@ impl RtSbInsVpt3VelNed2 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
@@ -24690,7 +25879,13 @@ impl RtSbInsVpt3VelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
         Ok(())
@@ -24738,7 +25933,13 @@ impl RtSbInsVpt3VelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
@@ -24869,7 +26070,13 @@ impl RtSbInsVpt3Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt3Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -24917,7 +26124,13 @@ impl RtSbInsVpt3Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt3Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -24965,7 +26178,13 @@ impl RtSbInsVpt3Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt3Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -25096,7 +26315,13 @@ impl RtSbInsVpt2VelNed2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -25144,7 +26369,13 @@ impl RtSbInsVpt2VelNed2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -25192,7 +26423,13 @@ impl RtSbInsVpt2VelNed2 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
@@ -25319,7 +26556,13 @@ impl RtSbInsVpt2VelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
         Ok(())
@@ -25367,7 +26610,13 @@ impl RtSbInsVpt2VelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
@@ -25498,7 +26747,13 @@ impl RtSbInsVpt2Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt2Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -25546,7 +26801,13 @@ impl RtSbInsVpt2Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt2Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -25594,7 +26855,13 @@ impl RtSbInsVpt2Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt2Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -25725,7 +26992,13 @@ impl RtSbInsVpt1VelNed2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -25773,7 +27046,13 @@ impl RtSbInsVpt1VelNed2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -25821,7 +27100,13 @@ impl RtSbInsVpt1VelNed2 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
@@ -25948,7 +27233,13 @@ impl RtSbInsVpt1VelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
         Ok(())
@@ -25996,7 +27287,13 @@ impl RtSbInsVpt1VelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
         Ok(())
@@ -26127,7 +27424,13 @@ impl RtSbInsVpt1Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt1Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -26175,7 +27478,13 @@ impl RtSbInsVpt1Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt1Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -26223,7 +27532,13 @@ impl RtSbInsVpt1Offset {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVpt1Offset::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
         Ok(())
@@ -26362,7 +27677,13 @@ impl RtSbInsSlip {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsSlip::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
         Ok(())
@@ -26450,7 +27771,13 @@ impl RtSbInsSlip {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsSlip::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -26689,7 +28016,13 @@ impl RtSbInsVelEcef2 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVelEcef2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
         Ok(())
@@ -26737,7 +28070,13 @@ impl RtSbInsVelEcef2 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVelEcef2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
         Ok(())
@@ -26946,7 +28285,13 @@ impl RtSbInsVelEcef1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVelEcef1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
         Ok(())
@@ -27225,7 +28570,13 @@ impl RtSbInsVelNed2 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVelNed2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
         Ok(())
@@ -27434,7 +28785,13 @@ impl RtSbInsVelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
         Ok(())
@@ -27482,7 +28839,13 @@ impl RtSbInsVelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsVelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
         Ok(())
@@ -27716,7 +29079,13 @@ impl RtSbInsPosEcef2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsPosEcef2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
@@ -27764,7 +29133,13 @@ impl RtSbInsPosEcef2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsPosEcef2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
         Ok(())
@@ -27905,7 +29280,13 @@ impl RtSbInsPosEcef1 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsPosEcef1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
@@ -28258,7 +29639,13 @@ impl RtSbInsPosLlh2 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsPosLlh2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
@@ -28304,7 +29691,13 @@ impl RtSbInsPosLlh2 {
         }
         let factor = 0.0000001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsPosLlh2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
         Ok(())
@@ -28443,7 +29836,13 @@ impl RtSbInsPosLlh1 {
         }
         let factor = 0.0000001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsPosLlh1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
@@ -28828,7 +30227,13 @@ impl RtSbInsHeadingGradient2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
         Ok(())
@@ -28915,7 +30320,13 @@ impl RtSbInsHeadingGradient2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
     }
@@ -29165,7 +30576,13 @@ impl RtSbInsHeadingGradient {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsHeadingGradient::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
         Ok(())
@@ -29253,7 +30670,13 @@ impl RtSbInsHeadingGradient {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsHeadingGradient::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -29654,7 +31077,13 @@ impl RtSbInsAttitude {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsAttitude::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -29700,7 +31129,13 @@ impl RtSbInsAttitude {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsAttitude::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -29746,7 +31181,13 @@ impl RtSbInsAttitude {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbInsAttitude::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -30134,7 +31575,13 @@ impl RtSbOutputStatus {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -1024_f32 && value < 4294968300_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbOutputStatus::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 4294967295);
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
     }
@@ -30915,7 +32362,13 @@ impl RtSbGpsHeadingGradient2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
         Ok(())
@@ -31002,7 +32455,13 @@ impl RtSbGpsHeadingGradient2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
     }
@@ -31243,7 +32702,13 @@ impl RtSbCumulativeDistance2 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -1024_f32 && value < 4294968300_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbCumulativeDistance2::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 4294967295);
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
     }
@@ -31287,7 +32752,13 @@ impl RtSbCumulativeDistance2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbCumulativeDistance2::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
         Ok(())
     }
@@ -31491,7 +32962,13 @@ impl RtSbCumulativeDistance1 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -1024_f32 && value < 4294968300_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbCumulativeDistance1::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 4294967295);
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
     }
@@ -31535,7 +33012,13 @@ impl RtSbCumulativeDistance1 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbCumulativeDistance1::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
         Ok(())
     }
@@ -31743,7 +33226,13 @@ impl RtSbTriggerTimestamp {
         }
         let factor = 0.000001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u64;
+        let value = (value - offset) / factor;
+        if !(value > -262144_f32 && value < 1099511900000_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbTriggerTimestamp::MESSAGE_ID,
+            });
+        }
+        let value = (value as u64).clamp(0, 1099511627775);
         self.raw.view_bits_mut::<Lsb0>()[24..64].store_le(value);
         Ok(())
     }
@@ -31839,6 +33328,7 @@ impl RtSbTriggerTimestamp {
         let value = value
             .checked_sub(1)
             .and_then(|v| v.checked_div(factor))
+            .filter(|v| (0..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
             })?;
@@ -32086,7 +33576,13 @@ impl RtImu06GyroRates {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtImu06GyroRates::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -32134,7 +33630,13 @@ impl RtImu06GyroRates {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtImu06GyroRates::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -32182,7 +33684,13 @@ impl RtImu06GyroRates {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtImu06GyroRates::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -32471,7 +33979,13 @@ impl RtImu06Accel {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtImu06Accel::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -32519,7 +34033,13 @@ impl RtImu06Accel {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtImu06Accel::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -32567,7 +34087,13 @@ impl RtImu06Accel {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtImu06Accel::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -32845,7 +34371,13 @@ impl RtSbSpeed {
         }
         let factor = 0.00001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbSpeed::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
         Ok(())
@@ -33102,7 +34634,13 @@ impl RtSbRtkSlip {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbRtkSlip::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -33150,7 +34688,13 @@ impl RtSbRtkSlip {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbRtkSlip::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -33437,7 +34981,13 @@ impl RtSbRtkAttitude {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbRtkAttitude::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -33485,7 +35035,13 @@ impl RtSbRtkAttitude {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbRtkAttitude::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -33533,7 +35089,13 @@ impl RtSbRtkAttitude {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbRtkAttitude::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -33816,7 +35378,13 @@ impl RtSbGpsMcycleLean {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsMcycleLean::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -33864,7 +35432,13 @@ impl RtSbGpsMcycleLean {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsMcycleLean::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -34627,7 +36201,13 @@ impl RtSbGpsPosEcef2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsPosEcef2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
@@ -34675,7 +36255,13 @@ impl RtSbGpsPosEcef2 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsPosEcef2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
         Ok(())
@@ -34816,7 +36402,13 @@ impl RtSbGpsPosEcef1 {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsPosEcef1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
@@ -35169,7 +36761,13 @@ impl RtSbGpsPosLlh2 {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsPosLlh2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
@@ -35215,7 +36813,13 @@ impl RtSbGpsPosLlh2 {
         }
         let factor = 0.0000001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsPosLlh2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
         Ok(())
@@ -35354,7 +36958,13 @@ impl RtSbGpsPosLlh1 {
         }
         let factor = 0.0000001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsPosLlh1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
         Ok(())
@@ -35739,7 +37349,13 @@ impl RtSbGpsHeadingGradient {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
         Ok(())
@@ -35827,7 +37443,13 @@ impl RtSbGpsHeadingGradient {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -36070,7 +37692,13 @@ impl RtSbGpsVelEcef2 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsVelEcef2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
         Ok(())
@@ -36118,7 +37746,13 @@ impl RtSbGpsVelEcef2 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsVelEcef2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
         Ok(())
@@ -36327,7 +37961,13 @@ impl RtSbGpsVelEcef1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsVelEcef1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
         Ok(())
@@ -36606,7 +38246,13 @@ impl RtSbGpsVelNed2 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsVelNed2::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
         Ok(())
@@ -36815,7 +38461,13 @@ impl RtSbGpsVelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsVelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
         Ok(())
@@ -36863,7 +38515,13 @@ impl RtSbGpsVelNed1 {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -8388612_f32 && value < 8388611_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsVelNed1::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
         Ok(())
@@ -37107,7 +38765,13 @@ impl RtSbGpsSpeed {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsSpeed::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
         Ok(())
     }
@@ -37153,7 +38817,13 @@ impl RtSbGpsSpeed {
         }
         let factor = 0.0001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -4_f32 && value < 16777220_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsSpeed::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 16777215);
         self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
         Ok(())
     }
@@ -37436,7 +39106,13 @@ impl RtSbGpsTime {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u32;
+        let value = (value - offset) / factor;
+        if !(value > -1024_f32 && value < 4294968300_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGpsTime::MESSAGE_ID,
+            });
+        }
+        let value = (value as u32).clamp(0, 4294967295);
         self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
         Ok(())
     }
@@ -37686,7 +39362,13 @@ impl RtSbAccel {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbAccel::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -37734,7 +39416,13 @@ impl RtSbAccel {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbAccel::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -37782,7 +39470,13 @@ impl RtSbAccel {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbAccel::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
@@ -38074,7 +39768,13 @@ impl RtSbGyroRates {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGyroRates::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
         Ok(())
@@ -38122,7 +39822,13 @@ impl RtSbGyroRates {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGyroRates::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
         Ok(())
@@ -38170,7 +39876,13 @@ impl RtSbGyroRates {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RtSbGyroRates::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())

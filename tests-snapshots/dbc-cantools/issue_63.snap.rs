@@ -141,7 +141,13 @@ impl Aft1psi2 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Aft1psi2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
         Ok(())
     }
@@ -186,6 +192,7 @@ impl Aft1psi2 {
         let value = value
             .checked_sub(0)
             .and_then(|v| v.checked_div(factor))
+            .filter(|v| (0..=65535).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
             })?;
@@ -233,7 +240,13 @@ impl Aft1psi2 {
         }
         let factor = 0.03125_f32;
         let offset = -273_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Aft1psi2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
         Ok(())
     }

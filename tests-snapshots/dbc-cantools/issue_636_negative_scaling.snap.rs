@@ -135,7 +135,13 @@ impl ExampleMessage {
         }
         let factor = -0.01_f32;
         let offset = 4100_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ExampleMessage::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[4..16].store_be(value);
         Ok(())
     }

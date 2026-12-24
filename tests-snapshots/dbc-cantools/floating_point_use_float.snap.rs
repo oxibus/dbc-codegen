@@ -396,7 +396,13 @@ impl Message3 {
         }
         let factor = 0.001_f32;
         let offset = -0.125_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 256_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Message3::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
         Ok(())
     }

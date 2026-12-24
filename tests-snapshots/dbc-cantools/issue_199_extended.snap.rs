@@ -885,7 +885,13 @@ impl SteeringWheelAngle {
         }
         let factor = 0.0625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SteeringWheelAngle::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw.view_bits_mut::<Msb0>()[32..48].store_be(value);
         Ok(())
@@ -1635,7 +1641,13 @@ impl WheelSpeed {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: WheelSpeed::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -1679,7 +1691,13 @@ impl WheelSpeed {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: WheelSpeed::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[32..48].store_be(value);
         Ok(())
     }
@@ -1723,7 +1741,13 @@ impl WheelSpeed {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: WheelSpeed::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[16..32].store_be(value);
         Ok(())
     }
@@ -1767,7 +1791,13 @@ impl WheelSpeed {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: WheelSpeed::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[48..64].store_be(value);
         Ok(())
     }
@@ -1886,7 +1916,13 @@ impl VehicleSpeed {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: VehicleSpeed::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
         Ok(())
     }
@@ -1930,7 +1966,13 @@ impl VehicleSpeed {
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: VehicleSpeed::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw.view_bits_mut::<Msb0>()[32..48].store_be(value);
         Ok(())
     }
@@ -2053,6 +2095,11 @@ impl CruiseButtons {
     ) -> Result<(), CanError> {
         let value = u8::from(value);
         if value < 0_u8 || 12_u8 < value {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: CruiseButtons::MESSAGE_ID,
+            });
+        }
+        if !(0..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CruiseButtons::MESSAGE_ID,
             });
