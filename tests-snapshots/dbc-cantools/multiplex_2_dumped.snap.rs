@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "multiplex_2_dumped";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -102,14 +98,14 @@ impl Shared {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s0_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..4].load_le::<i8>()
+        ((self.raw[0] & 0x0f).cast_signed() << 4) >> 4
     }
     /// Sets the raw value of `S0`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_s0_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
     }
     /// Selects the active multiplexed sub-message for `S0`.
     pub fn s0_multiplexed(&mut self) -> Result<SharedS0Index, CanError> {
@@ -133,24 +129,24 @@ impl Shared {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
     /// Sets the value of `S0`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: SharedS0M1) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s0(1)?;
         Ok(())
     }
     /// Sets the value of `S0`.
     #[inline(always)]
     pub fn set_m2(&mut self, value: SharedS0M2) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s0(2)?;
         Ok(())
     }
@@ -253,13 +249,13 @@ impl SharedS0M1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s1_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[4..8].load_le::<i8>()
+        ((self.raw[0] >> 4).cast_signed() << 4) >> 4
     }
     /// Sets the raw value of `S1`.
     #[inline(always)]
     pub fn set_s1_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[4..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
     }
     /// Sets the value of `S1`.
     #[inline(always)]
@@ -270,7 +266,7 @@ impl SharedS0M1 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[4..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
         Ok(())
     }
 }
@@ -320,13 +316,13 @@ impl SharedS0M2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s2_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `S2`.
     #[inline(always)]
     pub fn set_s2_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `S2`.
     #[inline(always)]
@@ -337,7 +333,7 @@ impl SharedS0M2 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -387,14 +383,14 @@ impl Normal {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s0_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..4].load_le::<i8>()
+        ((self.raw[0] & 0x0f).cast_signed() << 4) >> 4
     }
     /// Sets the raw value of `S0`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_s0_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
     }
     /// Selects the active multiplexed sub-message for `S0`.
     pub fn s0_multiplexed(&mut self) -> Result<NormalS0Index, CanError> {
@@ -418,24 +414,24 @@ impl Normal {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
     /// Sets the value of `S0`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: NormalS0M0) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s0(0)?;
         Ok(())
     }
     /// Sets the value of `S0`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: NormalS0M1) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s0(1)?;
         Ok(())
     }
@@ -538,13 +534,13 @@ impl NormalS0M0 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s1_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[4..8].load_le::<i8>()
+        ((self.raw[0] >> 4).cast_signed() << 4) >> 4
     }
     /// Sets the raw value of `S1`.
     #[inline(always)]
     pub fn set_s1_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[4..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
     }
     /// Sets the value of `S1`.
     #[inline(always)]
@@ -555,7 +551,7 @@ impl NormalS0M0 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[4..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
         Ok(())
     }
 }
@@ -605,13 +601,13 @@ impl NormalS0M1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s2_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `S2`.
     #[inline(always)]
     pub fn set_s2_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `S2`.
     #[inline(always)]
@@ -622,7 +618,7 @@ impl NormalS0M1 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -686,14 +682,14 @@ impl Extended {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s6_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<i8>()
+        self.raw[4].cast_signed()
     }
     /// Sets the raw value of `S6`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_s6_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Selects the active multiplexed sub-message for `S6`.
     pub fn s6_multiplexed(&mut self) -> Result<ExtendedS6Index, CanError> {
@@ -718,33 +714,33 @@ impl Extended {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Sets the value of `S6`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s6(0)?;
         Ok(())
     }
     /// Sets the value of `S6`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s6(1)?;
         Ok(())
     }
     /// Sets the value of `S6`.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s6(2)?;
         Ok(())
     }
@@ -756,14 +752,14 @@ impl Extended {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s1_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[4..8].load_le::<i8>()
+        ((self.raw[0] >> 4).cast_signed() << 4) >> 4
     }
     /// Sets the raw value of `S1`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_s1_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[4..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
     }
     /// Selects the active multiplexed sub-message for `S1`.
     pub fn s1_multiplexed(&mut self) -> Result<ExtendedS1Index, CanError> {
@@ -788,33 +784,33 @@ impl Extended {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[4..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
         Ok(())
     }
     /// Sets the value of `S1`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedS1M0) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s1(0)?;
         Ok(())
     }
     /// Sets the value of `S1`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtendedS1M1) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s1(1)?;
         Ok(())
     }
     /// Sets the value of `S1`.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtendedS1M2) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s1(2)?;
         Ok(())
     }
@@ -826,14 +822,14 @@ impl Extended {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s0_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..4].load_le::<i8>()
+        ((self.raw[0] & 0x0f).cast_signed() << 4) >> 4
     }
     /// Sets the raw value of `S0`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_s0_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
     }
     /// Selects the active multiplexed sub-message for `S0`.
     pub fn s0_multiplexed(&mut self) -> Result<ExtendedS0Index, CanError> {
@@ -858,33 +854,33 @@ impl Extended {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
     /// Sets the value of `S0`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedS0M0) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s0(0)?;
         Ok(())
     }
     /// Sets the value of `S0`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtendedS0M1) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s0(1)?;
         Ok(())
     }
     /// Sets the value of `S0`.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtendedS0M2) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s0(2)?;
         Ok(())
     }
@@ -988,13 +984,14 @@ impl ExtendedS6M0 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s3_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `S3`.
     #[inline(always)]
     pub fn set_s3_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `S3`.
     #[inline(always)]
@@ -1005,7 +1002,8 @@ impl ExtendedS6M0 {
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `S2`.
@@ -1028,13 +1026,13 @@ impl ExtendedS6M0 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s2_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `S2`.
     #[inline(always)]
     pub fn set_s2_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `S2`.
     #[inline(always)]
@@ -1045,7 +1043,7 @@ impl ExtendedS6M0 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -1095,13 +1093,17 @@ impl ExtendedS6M1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s7_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[40..64].load_le::<i32>()
+        ((u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `S7`.
     #[inline(always)]
     pub fn set_s7_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `S7`.
     #[inline(always)]
@@ -1112,7 +1114,9 @@ impl ExtendedS6M1 {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `S5`.
@@ -1135,13 +1139,18 @@ impl ExtendedS6M1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s5_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[4..32].load_le::<i32>()
+        ((u32::from(self.raw[0] >> 4) | (u32::from(self.raw[1]) << 4)
+            | (u32::from(self.raw[2]) << 12) | (u32::from(self.raw[3]) << 20))
+            .cast_signed() << 4) >> 4
     }
     /// Sets the raw value of `S5`.
     #[inline(always)]
     pub fn set_s5_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[4..32].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[1] = (value >> 4).to_le_bytes()[0];
+        self.raw[2] = (value >> 12).to_le_bytes()[0];
+        self.raw[3] = (value >> 20).to_le_bytes()[0];
     }
     /// Sets the value of `S5`.
     #[inline(always)]
@@ -1152,7 +1161,10 @@ impl ExtendedS6M1 {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[4..32].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[1] = (value >> 4).to_le_bytes()[0];
+        self.raw[2] = (value >> 12).to_le_bytes()[0];
+        self.raw[3] = (value >> 20).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1202,13 +1214,13 @@ impl ExtendedS6M2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s8_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[40..48].load_le::<i8>()
+        self.raw[5].cast_signed()
     }
     /// Sets the raw value of `S8`.
     #[inline(always)]
     pub fn set_s8_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
     }
     /// Sets the value of `S8`.
     #[inline(always)]
@@ -1219,7 +1231,7 @@ impl ExtendedS6M2 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `S4`.
@@ -1242,13 +1254,17 @@ impl ExtendedS6M2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s4_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[8..32].load_le::<i32>()
+        ((u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `S4`.
     #[inline(always)]
     pub fn set_s4_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `S4`.
     #[inline(always)]
@@ -1259,7 +1275,9 @@ impl ExtendedS6M2 {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1312,14 +1330,14 @@ impl ExtendedTypes {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s0_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..12].load_le::<i8>()
+        ((self.raw[1] & 0x0f).cast_signed() << 4) >> 4
     }
     /// Sets the raw value of `S0`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_s0_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..12].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xf0) | (value & 0x0f);
     }
     /// Selects the active multiplexed sub-message for `S0`.
     pub fn s0_multiplexed(&mut self) -> Result<ExtendedTypesS0Index, CanError> {
@@ -1343,24 +1361,24 @@ impl ExtendedTypes {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..12].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xf0) | (value & 0x0f);
         Ok(())
     }
     /// Sets the value of `S0`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedTypesS0M0) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s0(0)?;
         Ok(())
     }
     /// Sets the value of `S0`.
     #[inline(always)]
     pub fn set_m5(&mut self, value: ExtendedTypesS0M5) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s0(5)?;
         Ok(())
     }
@@ -1372,13 +1390,13 @@ impl ExtendedTypes {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn s11_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..5].load_le::<u8>()
+        self.raw[0] & 0x1f
     }
     /// Sets the raw value of `S11`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_s11_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..5].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xe0) | (value & 0x1f);
     }
     /// Selects the active multiplexed sub-message for `S11`.
     pub fn s11_multiplexed(&mut self) -> Result<ExtendedTypesS11Index, CanError> {
@@ -1413,24 +1431,24 @@ impl ExtendedTypes {
                 message_id: ExtendedTypes::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..5].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xe0) | (value & 0x1f);
         Ok(())
     }
     /// Sets the value of `S11`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedTypesS11M0) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s11(0)?;
         Ok(())
     }
     /// Sets the value of `S11`.
     #[inline(always)]
     pub fn set_m5(&mut self, value: ExtendedTypesS11M5) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_s11(5)?;
         Ok(())
     }
@@ -1533,13 +1551,18 @@ impl ExtendedTypesS0M0 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s10_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[16..48].load_le::<i32>()
+        (u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16) | (u32::from(self.raw[5]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `S10`.
     #[inline(always)]
     pub fn set_s10_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `S10`.
     #[inline(always)]
@@ -1552,7 +1575,10 @@ impl ExtendedTypesS0M0 {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1602,13 +1628,18 @@ impl ExtendedTypesS0M5 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s9_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[24..56].load_le::<i32>()
+        (u32::from(self.raw[3]) | (u32::from(self.raw[4]) << 8)
+            | (u32::from(self.raw[5]) << 16) | (u32::from(self.raw[6]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `S9`.
     #[inline(always)]
     pub fn set_s9_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..56].store_le(value);
+        self.raw[3] = value.to_le_bytes()[0];
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
+        self.raw[5] = (value >> 16).to_le_bytes()[0];
+        self.raw[6] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `S9`.
     #[inline(always)]
@@ -1619,7 +1650,10 @@ impl ExtendedTypesS0M5 {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..56].store_le(value);
+        self.raw[3] = value.to_le_bytes()[0];
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
+        self.raw[5] = (value >> 16).to_le_bytes()[0];
+        self.raw[6] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }

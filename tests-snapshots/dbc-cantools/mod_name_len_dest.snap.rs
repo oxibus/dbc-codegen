@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "mod_name_len_dest";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -100,12 +96,13 @@ impl MsgNowShort {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sig_now_short_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..9].load_le::<u8>()
+        (self.raw[0] >> 1) | ((self.raw[1] & 0x01) << 7)
     }
     /// Sets the raw value of `sig_now_short`.
     #[inline(always)]
     pub fn set_sig_now_short_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..9].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x01) | ((value << 1) & 0xfe);
+        self.raw[1] = (self.raw[1] & 0xfe) | ((value >> 7) & 0x01);
     }
     /// Sets the value of `sig_now_short`.
     #[inline(always)]
@@ -115,7 +112,8 @@ impl MsgNowShort {
                 message_id: MsgNowShort::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[1..9].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x01) | ((value << 1) & 0xfe);
+        self.raw[1] = (self.raw[1] & 0xfe) | ((value >> 7) & 0x01);
         Ok(())
     }
 }

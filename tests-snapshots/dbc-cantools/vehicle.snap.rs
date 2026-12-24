@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "vehicle";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -1205,7 +1201,9 @@ impl RtSbInsVelBodyAxes {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_vel_sideways_2d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..64].load_le::<i32>();
+        let signal = ((u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1218,13 +1216,17 @@ impl RtSbInsVelBodyAxes {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_vel_sideways_2d_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[40..64].load_le::<i32>()
+        ((u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `INS_Vel_Sideways_2D`.
     #[inline(always)]
     pub fn set_ins_vel_sideways_2d_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Vel_Sideways_2D`.
     #[inline(always)]
@@ -1238,7 +1240,9 @@ impl RtSbInsVelBodyAxes {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `INS_Vel_Forwards_2D`.
@@ -1253,7 +1257,9 @@ impl RtSbInsVelBodyAxes {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_vel_forwards_2d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..40].load_le::<i32>();
+        let signal = ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1266,13 +1272,17 @@ impl RtSbInsVelBodyAxes {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_vel_forwards_2d_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[16..40].load_le::<i32>()
+        ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `INS_Vel_Forwards_2D`.
     #[inline(always)]
     pub fn set_ins_vel_forwards_2d_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Vel_Forwards_2D`.
     #[inline(always)]
@@ -1286,7 +1296,9 @@ impl RtSbInsVelBodyAxes {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Vel_Body`.
@@ -1311,12 +1323,12 @@ impl RtSbInsVelBodyAxes {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_vel_body_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_INS_Vel_Body`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_body_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_INS_Vel_Body`.
     #[inline(always)]
@@ -1326,7 +1338,7 @@ impl RtSbInsVelBodyAxes {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_INS_Vel_Sideways`.
@@ -1351,12 +1363,12 @@ impl RtSbInsVelBodyAxes {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_vel_sideways_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_INS_Vel_Sideways`.
     #[inline(always)]
     pub fn set_validity_ins_vel_sideways_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_INS_Vel_Sideways`.
     #[inline(always)]
@@ -1365,7 +1377,7 @@ impl RtSbInsVelBodyAxes {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_INS_Vel_Forwards`.
@@ -1390,12 +1402,12 @@ impl RtSbInsVelBodyAxes {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_vel_forwards_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_INS_Vel_Forwards`.
     #[inline(always)]
     pub fn set_validity_ins_vel_forwards_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_INS_Vel_Forwards`.
     #[inline(always)]
@@ -1404,7 +1416,7 @@ impl RtSbInsVelBodyAxes {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -1498,7 +1510,9 @@ impl RtDl1mk3Speed {
     /// - Offset: 0
     #[inline(always)]
     pub fn speed(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..48].load_le::<i32>();
+        let signal = (u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16) | (u32::from(self.raw[5]) << 24))
+            .cast_signed();
         let factor = 0.00001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1511,13 +1525,18 @@ impl RtDl1mk3Speed {
     /// - Value type: Signed
     #[inline(always)]
     pub fn speed_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[16..48].load_le::<i32>()
+        (u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16) | (u32::from(self.raw[5]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `Speed`.
     #[inline(always)]
     pub fn set_speed_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Speed`.
     #[inline(always)]
@@ -1531,7 +1550,10 @@ impl RtDl1mk3Speed {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_Speed`.
@@ -1556,12 +1578,12 @@ impl RtDl1mk3Speed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_speed_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_Speed`.
     #[inline(always)]
     pub fn set_accuracy_speed_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_Speed`.
     #[inline(always)]
@@ -1571,7 +1593,7 @@ impl RtDl1mk3Speed {
                 message_id: RtDl1mk3Speed::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_Speed`.
@@ -1596,18 +1618,18 @@ impl RtDl1mk3Speed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_speed_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Speed`.
     #[inline(always)]
     pub fn set_validity_speed_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Speed`.
     #[inline(always)]
     pub fn set_validity_speed(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -1717,12 +1739,13 @@ impl RtDl1mk3GpsTime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_week_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<u16>()
+        u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)
     }
     /// Sets the raw value of `GPS_Week`.
     #[inline(always)]
     pub fn set_gps_week_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Week`.
     #[inline(always)]
@@ -1732,7 +1755,8 @@ impl RtDl1mk3GpsTime {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `GPS_Time`.
@@ -1747,7 +1771,8 @@ impl RtDl1mk3GpsTime {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_time(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..48].load_le::<u32>();
+        let signal = u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16) | (u32::from(self.raw[5]) << 24);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1760,12 +1785,16 @@ impl RtDl1mk3GpsTime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_time_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[16..48].load_le::<u32>()
+        u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16) | (u32::from(self.raw[5]) << 24)
     }
     /// Sets the raw value of `GPS_Time`.
     #[inline(always)]
     pub fn set_gps_time_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Time`.
     #[inline(always)]
@@ -1778,7 +1807,10 @@ impl RtDl1mk3GpsTime {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Time`.
@@ -1801,12 +1833,12 @@ impl RtDl1mk3GpsTime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_time_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Time`.
     #[inline(always)]
     pub fn set_accuracy_gps_time_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Time`.
     #[inline(always)]
@@ -1816,7 +1848,7 @@ impl RtDl1mk3GpsTime {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Week`.
@@ -1841,18 +1873,18 @@ impl RtDl1mk3GpsTime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_week_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Week`.
     #[inline(always)]
     pub fn set_validity_gps_week_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Week`.
     #[inline(always)]
     pub fn set_validity_gps_week(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Time`.
@@ -1877,18 +1909,18 @@ impl RtDl1mk3GpsTime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_time_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Time`.
     #[inline(always)]
     pub fn set_validity_gps_time_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Time`.
     #[inline(always)]
     pub fn set_validity_gps_time(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -1980,7 +2012,9 @@ impl RtDl1mk3GpsPosLlh2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_pos_llh_altitude(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>();
+        let signal = (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1993,13 +2027,18 @@ impl RtDl1mk3GpsPosLlh2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_pos_llh_altitude_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `GPS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_altitude_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Pos_LLH_Altitude`.
     #[inline(always)]
@@ -2013,7 +2052,10 @@ impl RtDl1mk3GpsPosLlh2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `GPS_Pos_LLH_Longitude`.
@@ -2026,7 +2068,9 @@ impl RtDl1mk3GpsPosLlh2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_pos_llh_longitude(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>();
+        let signal = (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed();
         let factor = 0.0000001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -2039,13 +2083,18 @@ impl RtDl1mk3GpsPosLlh2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_pos_llh_longitude_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>()
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `GPS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_longitude_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Pos_LLH_Longitude`.
     #[inline(always)]
@@ -2059,7 +2108,10 @@ impl RtDl1mk3GpsPosLlh2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -2165,7 +2217,9 @@ impl RtDl1mk3GpsPosLlh1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_pos_llh_latitude(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>();
+        let signal = (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed();
         let factor = 0.0000001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -2178,13 +2232,18 @@ impl RtDl1mk3GpsPosLlh1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_pos_llh_latitude_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `GPS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_latitude_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Pos_LLH_Latitude`.
     #[inline(always)]
@@ -2198,7 +2257,10 @@ impl RtDl1mk3GpsPosLlh1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Pos_LLH_Altitude`.
@@ -2223,12 +2285,12 @@ impl RtDl1mk3GpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_pos_llh_altitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Accuracy_GPS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_llh_altitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Accuracy_GPS_Pos_LLH_Altitude`.
     #[inline(always)]
@@ -2241,7 +2303,7 @@ impl RtDl1mk3GpsPosLlh1 {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Pos_LLH_Longitude`.
@@ -2266,12 +2328,12 @@ impl RtDl1mk3GpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_pos_llh_longitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Accuracy_GPS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_llh_longitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Accuracy_GPS_Pos_LLH_Longitude`.
     #[inline(always)]
@@ -2284,7 +2346,7 @@ impl RtDl1mk3GpsPosLlh1 {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Pos_LLH_Latitude`.
@@ -2309,12 +2371,12 @@ impl RtDl1mk3GpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_pos_llh_latitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_llh_latitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Pos_LLH_Latitude`.
     #[inline(always)]
@@ -2327,7 +2389,7 @@ impl RtDl1mk3GpsPosLlh1 {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Pos_LLH_Altitude`.
@@ -2352,12 +2414,12 @@ impl RtDl1mk3GpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_pos_llh_altitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_validity_gps_pos_llh_altitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_GPS_Pos_LLH_Altitude`.
     #[inline(always)]
@@ -2366,7 +2428,7 @@ impl RtDl1mk3GpsPosLlh1 {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Pos_LLH_Longitude`.
@@ -2391,12 +2453,12 @@ impl RtDl1mk3GpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_pos_llh_longitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_validity_gps_pos_llh_longitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Pos_LLH_Longitude`.
     #[inline(always)]
@@ -2405,7 +2467,7 @@ impl RtDl1mk3GpsPosLlh1 {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Pos_LLH_Latitude`.
@@ -2430,12 +2492,12 @@ impl RtDl1mk3GpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_pos_llh_latitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_validity_gps_pos_llh_latitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Pos_LLH_Latitude`.
     #[inline(always)]
@@ -2444,7 +2506,7 @@ impl RtDl1mk3GpsPosLlh1 {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -2546,7 +2608,8 @@ impl RtDl1mk3GpsSpeed {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_speed_3d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..64].load_le::<u32>();
+        let signal = u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16);
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -2559,12 +2622,15 @@ impl RtDl1mk3GpsSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_speed_3d_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[40..64].load_le::<u32>()
+        u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16)
     }
     /// Sets the raw value of `GPS_Speed_3D`.
     #[inline(always)]
     pub fn set_gps_speed_3d_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Speed_3D`.
     #[inline(always)]
@@ -2577,7 +2643,9 @@ impl RtDl1mk3GpsSpeed {
         let factor = 0.0001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `GPS_Speed_2D`.
@@ -2592,7 +2660,8 @@ impl RtDl1mk3GpsSpeed {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_speed_2d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..40].load_le::<u32>();
+        let signal = u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16);
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -2605,12 +2674,15 @@ impl RtDl1mk3GpsSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_speed_2d_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[16..40].load_le::<u32>()
+        u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16)
     }
     /// Sets the raw value of `GPS_Speed_2D`.
     #[inline(always)]
     pub fn set_gps_speed_2d_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Speed_2D`.
     #[inline(always)]
@@ -2623,7 +2695,9 @@ impl RtDl1mk3GpsSpeed {
         let factor = 0.0001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Speed`.
@@ -2648,12 +2722,12 @@ impl RtDl1mk3GpsSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_speed_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Speed`.
     #[inline(always)]
     pub fn set_accuracy_gps_speed_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Speed`.
     #[inline(always)]
@@ -2663,7 +2737,7 @@ impl RtDl1mk3GpsSpeed {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Speed_3D`.
@@ -2688,18 +2762,18 @@ impl RtDl1mk3GpsSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_speed_3d_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Speed_3D`.
     #[inline(always)]
     pub fn set_validity_gps_speed_3d_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Speed_3D`.
     #[inline(always)]
     pub fn set_validity_gps_speed_3d(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Speed_2D`.
@@ -2724,18 +2798,18 @@ impl RtDl1mk3GpsSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_speed_2d_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Speed_2D`.
     #[inline(always)]
     pub fn set_validity_gps_speed_2d_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Speed_2D`.
     #[inline(always)]
     pub fn set_validity_gps_speed_2d(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -2821,7 +2895,8 @@ impl RtIrTempTemp7 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_7(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -2834,13 +2909,14 @@ impl RtIrTempTemp7 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_7_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_7`.
     #[inline(always)]
     pub fn set_ir_temperature_7_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_7`.
     #[inline(always)]
@@ -2854,7 +2930,8 @@ impl RtIrTempTemp7 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -2954,7 +3031,8 @@ impl RtIrTempTempRr2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_32(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -2967,13 +3045,14 @@ impl RtIrTempTempRr2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_32_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_32`.
     #[inline(always)]
     pub fn set_ir_temperature_32_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_32`.
     #[inline(always)]
@@ -2987,7 +3066,8 @@ impl RtIrTempTempRr2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_31`.
@@ -3000,7 +3080,8 @@ impl RtIrTempTempRr2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_31(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3013,13 +3094,14 @@ impl RtIrTempTempRr2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_31_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_31`.
     #[inline(always)]
     pub fn set_ir_temperature_31_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_31`.
     #[inline(always)]
@@ -3033,7 +3115,8 @@ impl RtIrTempTempRr2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_30`.
@@ -3046,7 +3129,8 @@ impl RtIrTempTempRr2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_30(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3059,13 +3143,14 @@ impl RtIrTempTempRr2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_30_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_30`.
     #[inline(always)]
     pub fn set_ir_temperature_30_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_30`.
     #[inline(always)]
@@ -3079,7 +3164,8 @@ impl RtIrTempTempRr2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_29`.
@@ -3092,7 +3178,8 @@ impl RtIrTempTempRr2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_29(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3105,13 +3192,14 @@ impl RtIrTempTempRr2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_29_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_29`.
     #[inline(always)]
     pub fn set_ir_temperature_29_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_29`.
     #[inline(always)]
@@ -3125,7 +3213,8 @@ impl RtIrTempTempRr2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -3225,7 +3314,8 @@ impl RtIrTempTempRl2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_24(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3238,13 +3328,14 @@ impl RtIrTempTempRl2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_24_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_24`.
     #[inline(always)]
     pub fn set_ir_temperature_24_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_24`.
     #[inline(always)]
@@ -3258,7 +3349,8 @@ impl RtIrTempTempRl2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_23`.
@@ -3271,7 +3363,8 @@ impl RtIrTempTempRl2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_23(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3284,13 +3377,14 @@ impl RtIrTempTempRl2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_23_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_23`.
     #[inline(always)]
     pub fn set_ir_temperature_23_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_23`.
     #[inline(always)]
@@ -3304,7 +3398,8 @@ impl RtIrTempTempRl2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_22`.
@@ -3317,7 +3412,8 @@ impl RtIrTempTempRl2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_22(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3330,13 +3426,14 @@ impl RtIrTempTempRl2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_22_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_22`.
     #[inline(always)]
     pub fn set_ir_temperature_22_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_22`.
     #[inline(always)]
@@ -3350,7 +3447,8 @@ impl RtIrTempTempRl2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_21`.
@@ -3363,7 +3461,8 @@ impl RtIrTempTempRl2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_21(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3376,13 +3475,14 @@ impl RtIrTempTempRl2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_21_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_21`.
     #[inline(always)]
     pub fn set_ir_temperature_21_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_21`.
     #[inline(always)]
@@ -3396,7 +3496,8 @@ impl RtIrTempTempRl2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -3496,7 +3597,8 @@ impl RtIrTempTempFr2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_16(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3509,13 +3611,14 @@ impl RtIrTempTempFr2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_16_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_16`.
     #[inline(always)]
     pub fn set_ir_temperature_16_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_16`.
     #[inline(always)]
@@ -3529,7 +3632,8 @@ impl RtIrTempTempFr2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_15`.
@@ -3542,7 +3646,8 @@ impl RtIrTempTempFr2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_15(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3555,13 +3660,14 @@ impl RtIrTempTempFr2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_15_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_15`.
     #[inline(always)]
     pub fn set_ir_temperature_15_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_15`.
     #[inline(always)]
@@ -3575,7 +3681,8 @@ impl RtIrTempTempFr2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_14`.
@@ -3588,7 +3695,8 @@ impl RtIrTempTempFr2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_14(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3601,13 +3709,14 @@ impl RtIrTempTempFr2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_14_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_14`.
     #[inline(always)]
     pub fn set_ir_temperature_14_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_14`.
     #[inline(always)]
@@ -3621,7 +3730,8 @@ impl RtIrTempTempFr2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_13`.
@@ -3634,7 +3744,8 @@ impl RtIrTempTempFr2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_13(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3647,13 +3758,14 @@ impl RtIrTempTempFr2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_13_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_13`.
     #[inline(always)]
     pub fn set_ir_temperature_13_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_13`.
     #[inline(always)]
@@ -3667,7 +3779,8 @@ impl RtIrTempTempFr2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -3767,7 +3880,8 @@ impl RtIrTempTempFl2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_8(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3780,13 +3894,14 @@ impl RtIrTempTempFl2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_8_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_8`.
     #[inline(always)]
     pub fn set_ir_temperature_8_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_8`.
     #[inline(always)]
@@ -3800,7 +3915,8 @@ impl RtIrTempTempFl2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_7`.
@@ -3813,7 +3929,8 @@ impl RtIrTempTempFl2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_7(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3826,13 +3943,14 @@ impl RtIrTempTempFl2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_7_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_7`.
     #[inline(always)]
     pub fn set_ir_temperature_7_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_7`.
     #[inline(always)]
@@ -3846,7 +3964,8 @@ impl RtIrTempTempFl2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_6`.
@@ -3859,7 +3978,8 @@ impl RtIrTempTempFl2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_6(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3872,13 +3992,14 @@ impl RtIrTempTempFl2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_6_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_6`.
     #[inline(always)]
     pub fn set_ir_temperature_6_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_6`.
     #[inline(always)]
@@ -3892,7 +4013,8 @@ impl RtIrTempTempFl2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_5`.
@@ -3905,7 +4027,8 @@ impl RtIrTempTempFl2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_5(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -3918,13 +4041,14 @@ impl RtIrTempTempFl2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_5_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_5`.
     #[inline(always)]
     pub fn set_ir_temperature_5_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_5`.
     #[inline(always)]
@@ -3938,7 +4062,8 @@ impl RtIrTempTempFl2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -4038,7 +4163,8 @@ impl RtIrTempTempRr1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_28(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4051,13 +4177,14 @@ impl RtIrTempTempRr1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_28_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_28`.
     #[inline(always)]
     pub fn set_ir_temperature_28_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_28`.
     #[inline(always)]
@@ -4071,7 +4198,8 @@ impl RtIrTempTempRr1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_27`.
@@ -4084,7 +4212,8 @@ impl RtIrTempTempRr1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_27(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4097,13 +4226,14 @@ impl RtIrTempTempRr1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_27_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_27`.
     #[inline(always)]
     pub fn set_ir_temperature_27_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_27`.
     #[inline(always)]
@@ -4117,7 +4247,8 @@ impl RtIrTempTempRr1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_26`.
@@ -4130,7 +4261,8 @@ impl RtIrTempTempRr1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_26(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4143,13 +4275,14 @@ impl RtIrTempTempRr1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_26_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_26`.
     #[inline(always)]
     pub fn set_ir_temperature_26_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_26`.
     #[inline(always)]
@@ -4163,7 +4296,8 @@ impl RtIrTempTempRr1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_25`.
@@ -4176,7 +4310,8 @@ impl RtIrTempTempRr1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_25(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4189,13 +4324,14 @@ impl RtIrTempTempRr1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_25_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_25`.
     #[inline(always)]
     pub fn set_ir_temperature_25_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_25`.
     #[inline(always)]
@@ -4209,7 +4345,8 @@ impl RtIrTempTempRr1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -4309,7 +4446,8 @@ impl RtIrTempTempRl1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_20(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4322,13 +4460,14 @@ impl RtIrTempTempRl1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_20_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_20`.
     #[inline(always)]
     pub fn set_ir_temperature_20_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_20`.
     #[inline(always)]
@@ -4342,7 +4481,8 @@ impl RtIrTempTempRl1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_19`.
@@ -4355,7 +4495,8 @@ impl RtIrTempTempRl1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_19(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4368,13 +4509,14 @@ impl RtIrTempTempRl1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_19_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_19`.
     #[inline(always)]
     pub fn set_ir_temperature_19_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_19`.
     #[inline(always)]
@@ -4388,7 +4530,8 @@ impl RtIrTempTempRl1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_18`.
@@ -4401,7 +4544,8 @@ impl RtIrTempTempRl1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_18(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4414,13 +4558,14 @@ impl RtIrTempTempRl1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_18_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_18`.
     #[inline(always)]
     pub fn set_ir_temperature_18_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_18`.
     #[inline(always)]
@@ -4434,7 +4579,8 @@ impl RtIrTempTempRl1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_17`.
@@ -4447,7 +4593,8 @@ impl RtIrTempTempRl1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_17(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4460,13 +4607,14 @@ impl RtIrTempTempRl1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_17_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_17`.
     #[inline(always)]
     pub fn set_ir_temperature_17_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_17`.
     #[inline(always)]
@@ -4480,7 +4628,8 @@ impl RtIrTempTempRl1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -4580,7 +4729,8 @@ impl RtIrTempTempFr1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_12(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4593,13 +4743,14 @@ impl RtIrTempTempFr1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_12_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_12`.
     #[inline(always)]
     pub fn set_ir_temperature_12_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_12`.
     #[inline(always)]
@@ -4613,7 +4764,8 @@ impl RtIrTempTempFr1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_11`.
@@ -4626,7 +4778,8 @@ impl RtIrTempTempFr1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_11(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4639,13 +4792,14 @@ impl RtIrTempTempFr1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_11_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_11`.
     #[inline(always)]
     pub fn set_ir_temperature_11_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_11`.
     #[inline(always)]
@@ -4659,7 +4813,8 @@ impl RtIrTempTempFr1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_10`.
@@ -4672,7 +4827,8 @@ impl RtIrTempTempFr1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_10(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4685,13 +4841,14 @@ impl RtIrTempTempFr1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_10_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_10`.
     #[inline(always)]
     pub fn set_ir_temperature_10_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_10`.
     #[inline(always)]
@@ -4705,7 +4862,8 @@ impl RtIrTempTempFr1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_9`.
@@ -4718,7 +4876,8 @@ impl RtIrTempTempFr1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_9(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4731,13 +4890,14 @@ impl RtIrTempTempFr1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_9_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_9`.
     #[inline(always)]
     pub fn set_ir_temperature_9_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_9`.
     #[inline(always)]
@@ -4751,7 +4911,8 @@ impl RtIrTempTempFr1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -4851,7 +5012,8 @@ impl RtIrTempTempFl1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_4(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4864,13 +5026,14 @@ impl RtIrTempTempFl1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_4_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_4`.
     #[inline(always)]
     pub fn set_ir_temperature_4_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_4`.
     #[inline(always)]
@@ -4884,7 +5047,8 @@ impl RtIrTempTempFl1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_3`.
@@ -4897,7 +5061,8 @@ impl RtIrTempTempFl1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_3(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4910,13 +5075,14 @@ impl RtIrTempTempFl1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_3_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_3`.
     #[inline(always)]
     pub fn set_ir_temperature_3_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_3`.
     #[inline(always)]
@@ -4930,7 +5096,8 @@ impl RtIrTempTempFl1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_2`.
@@ -4943,7 +5110,8 @@ impl RtIrTempTempFl1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4956,13 +5124,14 @@ impl RtIrTempTempFl1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_2_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_2`.
     #[inline(always)]
     pub fn set_ir_temperature_2_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_2`.
     #[inline(always)]
@@ -4976,7 +5145,8 @@ impl RtIrTempTempFl1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IR_Temperature_1`.
@@ -4989,7 +5159,8 @@ impl RtIrTempTempFl1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_1(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -5002,13 +5173,14 @@ impl RtIrTempTempFl1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_1_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_1`.
     #[inline(always)]
     pub fn set_ir_temperature_1_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_1`.
     #[inline(always)]
@@ -5022,7 +5194,8 @@ impl RtIrTempTempFl1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -5108,7 +5281,8 @@ impl RtIrTempTemp32 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_32(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -5121,13 +5295,14 @@ impl RtIrTempTemp32 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_32_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_32`.
     #[inline(always)]
     pub fn set_ir_temperature_32_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_32`.
     #[inline(always)]
@@ -5141,7 +5316,8 @@ impl RtIrTempTemp32 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -5227,7 +5403,8 @@ impl RtIrTempTemp31 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_31(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -5240,13 +5417,14 @@ impl RtIrTempTemp31 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_31_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_31`.
     #[inline(always)]
     pub fn set_ir_temperature_31_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_31`.
     #[inline(always)]
@@ -5260,7 +5438,8 @@ impl RtIrTempTemp31 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -5346,7 +5525,8 @@ impl RtIrTempTemp30 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_30(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -5359,13 +5539,14 @@ impl RtIrTempTemp30 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_30_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_30`.
     #[inline(always)]
     pub fn set_ir_temperature_30_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_30`.
     #[inline(always)]
@@ -5379,7 +5560,8 @@ impl RtIrTempTemp30 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -5465,7 +5647,8 @@ impl RtIrTempTemp29 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_29(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -5478,13 +5661,14 @@ impl RtIrTempTemp29 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_29_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_29`.
     #[inline(always)]
     pub fn set_ir_temperature_29_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_29`.
     #[inline(always)]
@@ -5498,7 +5682,8 @@ impl RtIrTempTemp29 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -5584,7 +5769,8 @@ impl RtIrTempTemp28 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_28(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -5597,13 +5783,14 @@ impl RtIrTempTemp28 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_28_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_28`.
     #[inline(always)]
     pub fn set_ir_temperature_28_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_28`.
     #[inline(always)]
@@ -5617,7 +5804,8 @@ impl RtIrTempTemp28 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -5703,7 +5891,8 @@ impl RtIrTempTemp27 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_27(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -5716,13 +5905,14 @@ impl RtIrTempTemp27 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_27_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_27`.
     #[inline(always)]
     pub fn set_ir_temperature_27_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_27`.
     #[inline(always)]
@@ -5736,7 +5926,8 @@ impl RtIrTempTemp27 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -5822,7 +6013,8 @@ impl RtIrTempTemp26 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_26(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -5835,13 +6027,14 @@ impl RtIrTempTemp26 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_26_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_26`.
     #[inline(always)]
     pub fn set_ir_temperature_26_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_26`.
     #[inline(always)]
@@ -5855,7 +6048,8 @@ impl RtIrTempTemp26 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -5941,7 +6135,8 @@ impl RtIrTempTemp25 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_25(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -5954,13 +6149,14 @@ impl RtIrTempTemp25 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_25_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_25`.
     #[inline(always)]
     pub fn set_ir_temperature_25_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_25`.
     #[inline(always)]
@@ -5974,7 +6170,8 @@ impl RtIrTempTemp25 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -6060,7 +6257,8 @@ impl RtIrTempTemp24 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_24(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -6073,13 +6271,14 @@ impl RtIrTempTemp24 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_24_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_24`.
     #[inline(always)]
     pub fn set_ir_temperature_24_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_24`.
     #[inline(always)]
@@ -6093,7 +6292,8 @@ impl RtIrTempTemp24 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -6179,7 +6379,8 @@ impl RtIrTempTemp22 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_22(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -6192,13 +6393,14 @@ impl RtIrTempTemp22 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_22_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_22`.
     #[inline(always)]
     pub fn set_ir_temperature_22_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_22`.
     #[inline(always)]
@@ -6212,7 +6414,8 @@ impl RtIrTempTemp22 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -6298,7 +6501,8 @@ impl RtIrTempTemp23 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_23(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -6311,13 +6515,14 @@ impl RtIrTempTemp23 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_23_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_23`.
     #[inline(always)]
     pub fn set_ir_temperature_23_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_23`.
     #[inline(always)]
@@ -6331,7 +6536,8 @@ impl RtIrTempTemp23 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -6417,7 +6623,8 @@ impl RtIrTempTemp21 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_21(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -6430,13 +6637,14 @@ impl RtIrTempTemp21 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_21_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_21`.
     #[inline(always)]
     pub fn set_ir_temperature_21_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_21`.
     #[inline(always)]
@@ -6450,7 +6658,8 @@ impl RtIrTempTemp21 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -6536,7 +6745,8 @@ impl RtIrTempTemp20 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_20(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -6549,13 +6759,14 @@ impl RtIrTempTemp20 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_20_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_20`.
     #[inline(always)]
     pub fn set_ir_temperature_20_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_20`.
     #[inline(always)]
@@ -6569,7 +6780,8 @@ impl RtIrTempTemp20 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -6655,7 +6867,8 @@ impl RtIrTempTemp19 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_19(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -6668,13 +6881,14 @@ impl RtIrTempTemp19 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_19_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_19`.
     #[inline(always)]
     pub fn set_ir_temperature_19_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_19`.
     #[inline(always)]
@@ -6688,7 +6902,8 @@ impl RtIrTempTemp19 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -6774,7 +6989,8 @@ impl RtIrTempTemp18 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_18(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -6787,13 +7003,14 @@ impl RtIrTempTemp18 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_18_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_18`.
     #[inline(always)]
     pub fn set_ir_temperature_18_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_18`.
     #[inline(always)]
@@ -6807,7 +7024,8 @@ impl RtIrTempTemp18 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -6893,7 +7111,8 @@ impl RtIrTempTemp16 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_16(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -6906,13 +7125,14 @@ impl RtIrTempTemp16 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_16_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_16`.
     #[inline(always)]
     pub fn set_ir_temperature_16_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_16`.
     #[inline(always)]
@@ -6926,7 +7146,8 @@ impl RtIrTempTemp16 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -7012,7 +7233,8 @@ impl RtIrTempTemp15 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_15(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -7025,13 +7247,14 @@ impl RtIrTempTemp15 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_15_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_15`.
     #[inline(always)]
     pub fn set_ir_temperature_15_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_15`.
     #[inline(always)]
@@ -7045,7 +7268,8 @@ impl RtIrTempTemp15 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -7131,7 +7355,8 @@ impl RtIrTempTemp14 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_14(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -7144,13 +7369,14 @@ impl RtIrTempTemp14 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_14_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_14`.
     #[inline(always)]
     pub fn set_ir_temperature_14_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_14`.
     #[inline(always)]
@@ -7164,7 +7390,8 @@ impl RtIrTempTemp14 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -7250,7 +7477,8 @@ impl RtIrTempTemp13 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_13(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -7263,13 +7491,14 @@ impl RtIrTempTemp13 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_13_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_13`.
     #[inline(always)]
     pub fn set_ir_temperature_13_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_13`.
     #[inline(always)]
@@ -7283,7 +7512,8 @@ impl RtIrTempTemp13 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -7369,7 +7599,8 @@ impl RtIrTempTemp12 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_12(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -7382,13 +7613,14 @@ impl RtIrTempTemp12 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_12_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_12`.
     #[inline(always)]
     pub fn set_ir_temperature_12_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_12`.
     #[inline(always)]
@@ -7402,7 +7634,8 @@ impl RtIrTempTemp12 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -7488,7 +7721,8 @@ impl RtIrTempTemp11 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_11(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -7501,13 +7735,14 @@ impl RtIrTempTemp11 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_11_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_11`.
     #[inline(always)]
     pub fn set_ir_temperature_11_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_11`.
     #[inline(always)]
@@ -7521,7 +7756,8 @@ impl RtIrTempTemp11 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -7607,7 +7843,8 @@ impl RtIrTempTemp10 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_10(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -7620,13 +7857,14 @@ impl RtIrTempTemp10 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_10_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_10`.
     #[inline(always)]
     pub fn set_ir_temperature_10_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_10`.
     #[inline(always)]
@@ -7640,7 +7878,8 @@ impl RtIrTempTemp10 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -7726,7 +7965,8 @@ impl RtIrTempTemp8 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_8(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -7739,13 +7979,14 @@ impl RtIrTempTemp8 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_8_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_8`.
     #[inline(always)]
     pub fn set_ir_temperature_8_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_8`.
     #[inline(always)]
@@ -7759,7 +8000,8 @@ impl RtIrTempTemp8 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -7845,7 +8087,8 @@ impl RtIrTempTemp9 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_9(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -7858,13 +8101,14 @@ impl RtIrTempTemp9 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_9_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_9`.
     #[inline(always)]
     pub fn set_ir_temperature_9_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_9`.
     #[inline(always)]
@@ -7878,7 +8122,8 @@ impl RtIrTempTemp9 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -7964,7 +8209,8 @@ impl RtIrTempTemp17 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_17(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -7977,13 +8223,14 @@ impl RtIrTempTemp17 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_17_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_17`.
     #[inline(always)]
     pub fn set_ir_temperature_17_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_17`.
     #[inline(always)]
@@ -7997,7 +8244,8 @@ impl RtIrTempTemp17 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -8083,7 +8331,8 @@ impl RtIrTempTemp6 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_6(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -8096,13 +8345,14 @@ impl RtIrTempTemp6 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_6_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_6`.
     #[inline(always)]
     pub fn set_ir_temperature_6_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_6`.
     #[inline(always)]
@@ -8116,7 +8366,8 @@ impl RtIrTempTemp6 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -8202,7 +8453,8 @@ impl RtIrTempTemp5 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_5(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -8215,13 +8467,14 @@ impl RtIrTempTemp5 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_5_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_5`.
     #[inline(always)]
     pub fn set_ir_temperature_5_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_5`.
     #[inline(always)]
@@ -8235,7 +8488,8 @@ impl RtIrTempTemp5 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -8321,7 +8575,8 @@ impl RtIrTempTemp4 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_4(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -8334,13 +8589,14 @@ impl RtIrTempTemp4 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_4_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_4`.
     #[inline(always)]
     pub fn set_ir_temperature_4_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_4`.
     #[inline(always)]
@@ -8354,7 +8610,8 @@ impl RtIrTempTemp4 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -8440,7 +8697,8 @@ impl RtIrTempTemp3 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_3(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -8453,13 +8711,14 @@ impl RtIrTempTemp3 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_3_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_3`.
     #[inline(always)]
     pub fn set_ir_temperature_3_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_3`.
     #[inline(always)]
@@ -8473,7 +8732,8 @@ impl RtIrTempTemp3 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -8559,7 +8819,8 @@ impl RtIrTempTemp2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -8572,13 +8833,14 @@ impl RtIrTempTemp2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_2_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_2`.
     #[inline(always)]
     pub fn set_ir_temperature_2_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_2`.
     #[inline(always)]
@@ -8592,7 +8854,8 @@ impl RtIrTempTemp2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -8678,7 +8941,8 @@ impl RtIrTempTemp1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ir_temperature_1(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -8691,13 +8955,14 @@ impl RtIrTempTemp1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ir_temperature_1_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `IR_Temperature_1`.
     #[inline(always)]
     pub fn set_ir_temperature_1_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `IR_Temperature_1`.
     #[inline(always)]
@@ -8711,7 +8976,8 @@ impl RtIrTempTemp1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -8800,7 +9066,8 @@ impl RtSbTrigFinalCondition {
     /// - Offset: 0
     #[inline(always)]
     pub fn final_speed(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..32].load_le::<u32>();
+        let signal = u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16);
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -8813,12 +9080,15 @@ impl RtSbTrigFinalCondition {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn final_speed_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[8..32].load_le::<u32>()
+        u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16)
     }
     /// Sets the raw value of `Final_Speed`.
     #[inline(always)]
     pub fn set_final_speed_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Final_Speed`.
     #[inline(always)]
@@ -8831,7 +9101,9 @@ impl RtSbTrigFinalCondition {
         let factor = 0.0001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Validity_Final_Speed`.
@@ -8856,18 +9128,18 @@ impl RtSbTrigFinalCondition {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_final_speed_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Final_Speed`.
     #[inline(always)]
     pub fn set_validity_final_speed_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Final_Speed`.
     #[inline(always)]
     pub fn set_validity_final_speed(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -8981,12 +9253,12 @@ impl RtSbTrigInitialCondition {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn mfdd_end_threshold_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[56..64].load_le::<u8>()
+        self.raw[7]
     }
     /// Sets the raw value of `MFDD_End_Threshold`.
     #[inline(always)]
     pub fn set_mfdd_end_threshold_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
     }
     /// Sets the value of `MFDD_End_Threshold`.
     #[inline(always)]
@@ -8996,7 +9268,7 @@ impl RtSbTrigInitialCondition {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
         Ok(())
     }
     /// Returns the value of `MFDD_Start_Threshold`.
@@ -9019,12 +9291,12 @@ impl RtSbTrigInitialCondition {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn mfdd_start_threshold_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[48..56].load_le::<u8>()
+        self.raw[6]
     }
     /// Sets the raw value of `MFDD_Start_Threshold`.
     #[inline(always)]
     pub fn set_mfdd_start_threshold_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
     }
     /// Sets the value of `MFDD_Start_Threshold`.
     #[inline(always)]
@@ -9034,7 +9306,7 @@ impl RtSbTrigInitialCondition {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
         Ok(())
     }
     /// Returns the value of `Initial_Heading`.
@@ -9049,7 +9321,8 @@ impl RtSbTrigInitialCondition {
     /// - Offset: 0
     #[inline(always)]
     pub fn initial_heading(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -9062,13 +9335,14 @@ impl RtSbTrigInitialCondition {
     /// - Value type: Signed
     #[inline(always)]
     pub fn initial_heading_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Initial_Heading`.
     #[inline(always)]
     pub fn set_initial_heading_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Initial_Heading`.
     #[inline(always)]
@@ -9082,7 +9356,8 @@ impl RtSbTrigInitialCondition {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Initial_Speed`.
@@ -9097,7 +9372,8 @@ impl RtSbTrigInitialCondition {
     /// - Offset: 0
     #[inline(always)]
     pub fn initial_speed(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..32].load_le::<u32>();
+        let signal = u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16);
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -9110,12 +9386,15 @@ impl RtSbTrigInitialCondition {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn initial_speed_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[8..32].load_le::<u32>()
+        u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16)
     }
     /// Sets the raw value of `Initial_Speed`.
     #[inline(always)]
     pub fn set_initial_speed_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Initial_Speed`.
     #[inline(always)]
@@ -9128,7 +9407,9 @@ impl RtSbTrigInitialCondition {
         let factor = 0.0001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Validity_Initial_Heading`.
@@ -9153,18 +9434,18 @@ impl RtSbTrigInitialCondition {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_initial_heading_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_Initial_Heading`.
     #[inline(always)]
     pub fn set_validity_initial_heading_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_Initial_Heading`.
     #[inline(always)]
     pub fn set_validity_initial_heading(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_Initial_Speed`.
@@ -9189,18 +9470,18 @@ impl RtSbTrigInitialCondition {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_initial_speed_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Initial_Speed`.
     #[inline(always)]
     pub fn set_validity_initial_speed_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Initial_Speed`.
     #[inline(always)]
     pub fn set_validity_initial_speed(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -9291,7 +9572,8 @@ impl RtSbTrigDirectDist {
     /// - Offset: 0
     #[inline(always)]
     pub fn path_distance_2d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<u32>();
+        let signal = u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -9304,12 +9586,16 @@ impl RtSbTrigDirectDist {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn path_distance_2d_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<u32>()
+        u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24)
     }
     /// Sets the raw value of `Path_Distance_2D`.
     #[inline(always)]
     pub fn set_path_distance_2d_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Path_Distance_2D`.
     #[inline(always)]
@@ -9322,7 +9608,10 @@ impl RtSbTrigDirectDist {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Direct_Distance`.
@@ -9337,7 +9626,8 @@ impl RtSbTrigDirectDist {
     /// - Offset: 0
     #[inline(always)]
     pub fn direct_distance(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..32].load_le::<u32>();
+        let signal = u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -9350,12 +9640,16 @@ impl RtSbTrigDirectDist {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn direct_distance_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24)
     }
     /// Sets the raw value of `Direct_Distance`.
     #[inline(always)]
     pub fn set_direct_distance_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Direct_Distance`.
     #[inline(always)]
@@ -9368,7 +9662,10 @@ impl RtSbTrigDirectDist {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -9462,7 +9759,9 @@ impl RtSbTrigForwardDist {
     /// - Offset: 0
     #[inline(always)]
     pub fn deviation_distance(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>();
+        let signal = (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -9475,13 +9774,18 @@ impl RtSbTrigForwardDist {
     /// - Value type: Signed
     #[inline(always)]
     pub fn deviation_distance_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `Deviation_Distance`.
     #[inline(always)]
     pub fn set_deviation_distance_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Deviation_Distance`.
     #[inline(always)]
@@ -9495,7 +9799,10 @@ impl RtSbTrigForwardDist {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Forward_Distance`.
@@ -9510,7 +9817,9 @@ impl RtSbTrigForwardDist {
     /// - Offset: 0
     #[inline(always)]
     pub fn forward_distance(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>();
+        let signal = (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -9523,13 +9832,18 @@ impl RtSbTrigForwardDist {
     /// - Value type: Signed
     #[inline(always)]
     pub fn forward_distance_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>()
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `Forward_Distance`.
     #[inline(always)]
     pub fn set_forward_distance_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Forward_Distance`.
     #[inline(always)]
@@ -9543,7 +9857,10 @@ impl RtSbTrigForwardDist {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -9631,7 +9948,8 @@ impl RtSbTrigPathDist {
     /// - Offset: 0
     #[inline(always)]
     pub fn path_distance_3d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..32].load_le::<u32>();
+        let signal = u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -9644,12 +9962,16 @@ impl RtSbTrigPathDist {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn path_distance_3d_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24)
     }
     /// Sets the raw value of `Path_Distance_3D`.
     #[inline(always)]
     pub fn set_path_distance_3d_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Path_Distance_3D`.
     #[inline(always)]
@@ -9662,7 +9984,10 @@ impl RtSbTrigPathDist {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -9766,7 +10091,8 @@ impl RtSbTrigAccel {
     /// - Offset: 0
     #[inline(always)]
     pub fn triggered_time(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..64].load_le::<u32>();
+        let signal = u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16);
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -9779,12 +10105,15 @@ impl RtSbTrigAccel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn triggered_time_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[40..64].load_le::<u32>()
+        u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16)
     }
     /// Sets the raw value of `Triggered_Time`.
     #[inline(always)]
     pub fn set_triggered_time_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Triggered_Time`.
     #[inline(always)]
@@ -9797,7 +10126,9 @@ impl RtSbTrigAccel {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Average_Accel`.
@@ -9812,7 +10143,8 @@ impl RtSbTrigAccel {
     /// - Offset: 0
     #[inline(always)]
     pub fn average_accel(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[24..40].load_le::<i16>();
+        let signal = (u16::from(self.raw[3]) | (u16::from(self.raw[4]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -9825,13 +10157,14 @@ impl RtSbTrigAccel {
     /// - Value type: Signed
     #[inline(always)]
     pub fn average_accel_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[24..40].load_le::<i16>()
+        (u16::from(self.raw[3]) | (u16::from(self.raw[4]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Average_Accel`.
     #[inline(always)]
     pub fn set_average_accel_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..40].store_le(value);
+        self.raw[3] = value.to_le_bytes()[0];
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Average_Accel`.
     #[inline(always)]
@@ -9845,7 +10178,8 @@ impl RtSbTrigAccel {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..40].store_le(value);
+        self.raw[3] = value.to_le_bytes()[0];
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MFDD`.
@@ -9860,7 +10194,8 @@ impl RtSbTrigAccel {
     /// - Offset: 0
     #[inline(always)]
     pub fn mfdd(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..24].load_le::<i16>();
+        let signal = (u16::from(self.raw[1]) | (u16::from(self.raw[2]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -9873,13 +10208,14 @@ impl RtSbTrigAccel {
     /// - Value type: Signed
     #[inline(always)]
     pub fn mfdd_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[8..24].load_le::<i16>()
+        (u16::from(self.raw[1]) | (u16::from(self.raw[2]) << 8)).cast_signed()
     }
     /// Sets the raw value of `MFDD`.
     #[inline(always)]
     pub fn set_mfdd_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..24].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `MFDD`.
     #[inline(always)]
@@ -9893,7 +10229,8 @@ impl RtSbTrigAccel {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..24].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Validity_Triggered_Time`.
@@ -9918,18 +10255,18 @@ impl RtSbTrigAccel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_triggered_time_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_Triggered_Time`.
     #[inline(always)]
     pub fn set_validity_triggered_time_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_Triggered_Time`.
     #[inline(always)]
     pub fn set_validity_triggered_time(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_Average_Accel`.
@@ -9954,18 +10291,18 @@ impl RtSbTrigAccel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_average_accel_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_Average_Accel`.
     #[inline(always)]
     pub fn set_validity_average_accel_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_Average_Accel`.
     #[inline(always)]
     pub fn set_validity_average_accel(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_MFDD`.
@@ -9990,18 +10327,18 @@ impl RtSbTrigAccel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_mfdd_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_MFDD`.
     #[inline(always)]
     pub fn set_validity_mfdd_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_MFDD`.
     #[inline(always)]
     pub fn set_validity_mfdd(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -10097,12 +10434,15 @@ impl RtDl1mk3MeasureTime12 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_12_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_12`.
     #[inline(always)]
     pub fn set_measured_time_12_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_12`.
     #[inline(always)]
@@ -10112,7 +10452,9 @@ impl RtDl1mk3MeasureTime12 {
                 message_id: RtDl1mk3MeasureTime12::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -10208,12 +10550,15 @@ impl RtDl1mk3MeasureTime11 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_11_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_11`.
     #[inline(always)]
     pub fn set_measured_time_11_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_11`.
     #[inline(always)]
@@ -10223,7 +10568,9 @@ impl RtDl1mk3MeasureTime11 {
                 message_id: RtDl1mk3MeasureTime11::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -10319,12 +10666,15 @@ impl RtDl1mk3MeasureTime10 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_10_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_10`.
     #[inline(always)]
     pub fn set_measured_time_10_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_10`.
     #[inline(always)]
@@ -10334,7 +10684,9 @@ impl RtDl1mk3MeasureTime10 {
                 message_id: RtDl1mk3MeasureTime10::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -10430,12 +10782,15 @@ impl RtDl1mk3MeasureTime9 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_9_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_9`.
     #[inline(always)]
     pub fn set_measured_time_9_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_9`.
     #[inline(always)]
@@ -10445,7 +10800,9 @@ impl RtDl1mk3MeasureTime9 {
                 message_id: RtDl1mk3MeasureTime9::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -10541,12 +10898,15 @@ impl RtDl1mk3MeasureTime8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_8_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_8`.
     #[inline(always)]
     pub fn set_measured_time_8_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_8`.
     #[inline(always)]
@@ -10556,7 +10916,9 @@ impl RtDl1mk3MeasureTime8 {
                 message_id: RtDl1mk3MeasureTime8::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -10652,12 +11014,15 @@ impl RtDl1mk3MeasureTime7 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_7_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_7`.
     #[inline(always)]
     pub fn set_measured_time_7_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_7`.
     #[inline(always)]
@@ -10667,7 +11032,9 @@ impl RtDl1mk3MeasureTime7 {
                 message_id: RtDl1mk3MeasureTime7::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -10763,12 +11130,15 @@ impl RtDl1mk3MeasureTime6 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_6_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_6`.
     #[inline(always)]
     pub fn set_measured_time_6_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_6`.
     #[inline(always)]
@@ -10778,7 +11148,9 @@ impl RtDl1mk3MeasureTime6 {
                 message_id: RtDl1mk3MeasureTime6::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -10874,12 +11246,15 @@ impl RtDl1mk3MeasureTime5 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_5_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_5`.
     #[inline(always)]
     pub fn set_measured_time_5_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_5`.
     #[inline(always)]
@@ -10889,7 +11264,9 @@ impl RtDl1mk3MeasureTime5 {
                 message_id: RtDl1mk3MeasureTime5::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -10985,12 +11362,15 @@ impl RtDl1mk3MeasureTime4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_4_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_4`.
     #[inline(always)]
     pub fn set_measured_time_4_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_4`.
     #[inline(always)]
@@ -11000,7 +11380,9 @@ impl RtDl1mk3MeasureTime4 {
                 message_id: RtDl1mk3MeasureTime4::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -11096,12 +11478,15 @@ impl RtDl1mk3MeasureTime3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_3_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_3`.
     #[inline(always)]
     pub fn set_measured_time_3_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_3`.
     #[inline(always)]
@@ -11111,7 +11496,9 @@ impl RtDl1mk3MeasureTime3 {
                 message_id: RtDl1mk3MeasureTime3::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -11207,12 +11594,15 @@ impl RtDl1mk3MeasureTime2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_2_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_2`.
     #[inline(always)]
     pub fn set_measured_time_2_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_2`.
     #[inline(always)]
@@ -11222,7 +11612,9 @@ impl RtDl1mk3MeasureTime2 {
                 message_id: RtDl1mk3MeasureTime2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -11318,12 +11710,15 @@ impl RtDl1mk3MeasureTime1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn measured_time_1_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Measured_Time_1`.
     #[inline(always)]
     pub fn set_measured_time_1_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Measured_Time_1`.
     #[inline(always)]
@@ -11333,7 +11728,9 @@ impl RtDl1mk3MeasureTime1 {
                 message_id: RtDl1mk3MeasureTime1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -11429,12 +11826,13 @@ impl RtDl1mk3Rpm {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn rpm_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `RPM`.
     #[inline(always)]
     pub fn set_rpm_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `RPM`.
     #[inline(always)]
@@ -11444,7 +11842,8 @@ impl RtDl1mk3Rpm {
                 message_id: RtDl1mk3Rpm::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -11530,7 +11929,7 @@ impl RtDl1mk3Freq4 {
     /// - Offset: 0
     #[inline(always)]
     pub fn frequency_4(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -11543,12 +11942,13 @@ impl RtDl1mk3Freq4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn frequency_4_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Frequency_4`.
     #[inline(always)]
     pub fn set_frequency_4_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Frequency_4`.
     #[inline(always)]
@@ -11561,7 +11961,8 @@ impl RtDl1mk3Freq4 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -11647,7 +12048,7 @@ impl RtDl1mk3Freq3 {
     /// - Offset: 0
     #[inline(always)]
     pub fn frequency_3(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -11660,12 +12061,13 @@ impl RtDl1mk3Freq3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn frequency_3_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Frequency_3`.
     #[inline(always)]
     pub fn set_frequency_3_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Frequency_3`.
     #[inline(always)]
@@ -11678,7 +12080,8 @@ impl RtDl1mk3Freq3 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -11764,7 +12167,7 @@ impl RtDl1mk3Freq2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn frequency_2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -11777,12 +12180,13 @@ impl RtDl1mk3Freq2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn frequency_2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Frequency_2`.
     #[inline(always)]
     pub fn set_frequency_2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Frequency_2`.
     #[inline(always)]
@@ -11795,7 +12199,8 @@ impl RtDl1mk3Freq2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -11881,7 +12286,7 @@ impl RtDl1mk3Misc3 {
     /// - Offset: 0
     #[inline(always)]
     pub fn misc_3(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -11894,12 +12299,13 @@ impl RtDl1mk3Misc3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn misc_3_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Misc_3`.
     #[inline(always)]
     pub fn set_misc_3_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Misc_3`.
     #[inline(always)]
@@ -11912,7 +12318,8 @@ impl RtDl1mk3Misc3 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -11998,7 +12405,7 @@ impl RtDl1mk3Misc2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn misc_2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -12011,12 +12418,13 @@ impl RtDl1mk3Misc2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn misc_2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Misc_2`.
     #[inline(always)]
     pub fn set_misc_2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Misc_2`.
     #[inline(always)]
@@ -12029,7 +12437,8 @@ impl RtDl1mk3Misc2 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -12115,7 +12524,7 @@ impl RtDl1mk3Misc1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn misc_1(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -12128,12 +12537,13 @@ impl RtDl1mk3Misc1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn misc_1_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Misc_1`.
     #[inline(always)]
     pub fn set_misc_1_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Misc_1`.
     #[inline(always)]
@@ -12146,7 +12556,8 @@ impl RtDl1mk3Misc1 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -12232,7 +12643,7 @@ impl RtDl1mk3Aux31 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_31(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -12245,12 +12656,13 @@ impl RtDl1mk3Aux31 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_31_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_31`.
     #[inline(always)]
     pub fn set_aux_31_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_31`.
     #[inline(always)]
@@ -12263,7 +12675,8 @@ impl RtDl1mk3Aux31 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -12349,7 +12762,7 @@ impl RtDl1mk3Aux30 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_30(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -12362,12 +12775,13 @@ impl RtDl1mk3Aux30 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_30_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_30`.
     #[inline(always)]
     pub fn set_aux_30_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_30`.
     #[inline(always)]
@@ -12380,7 +12794,8 @@ impl RtDl1mk3Aux30 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -12466,7 +12881,7 @@ impl RtDl1mk3Aux29 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_29(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -12479,12 +12894,13 @@ impl RtDl1mk3Aux29 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_29_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_29`.
     #[inline(always)]
     pub fn set_aux_29_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_29`.
     #[inline(always)]
@@ -12497,7 +12913,8 @@ impl RtDl1mk3Aux29 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -12583,7 +13000,7 @@ impl RtDl1mk3Aux28 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_28(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -12596,12 +13013,13 @@ impl RtDl1mk3Aux28 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_28_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_28`.
     #[inline(always)]
     pub fn set_aux_28_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_28`.
     #[inline(always)]
@@ -12614,7 +13032,8 @@ impl RtDl1mk3Aux28 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -12700,7 +13119,7 @@ impl RtDl1mk3Aux27 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_27(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -12713,12 +13132,13 @@ impl RtDl1mk3Aux27 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_27_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_27`.
     #[inline(always)]
     pub fn set_aux_27_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_27`.
     #[inline(always)]
@@ -12731,7 +13151,8 @@ impl RtDl1mk3Aux27 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -12817,7 +13238,7 @@ impl RtDl1mk3Aux26 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_26(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -12830,12 +13251,13 @@ impl RtDl1mk3Aux26 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_26_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_26`.
     #[inline(always)]
     pub fn set_aux_26_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_26`.
     #[inline(always)]
@@ -12848,7 +13270,8 @@ impl RtDl1mk3Aux26 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -12934,7 +13357,7 @@ impl RtDl1mk3Aux25 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_25(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -12947,12 +13370,13 @@ impl RtDl1mk3Aux25 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_25_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_25`.
     #[inline(always)]
     pub fn set_aux_25_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_25`.
     #[inline(always)]
@@ -12965,7 +13389,8 @@ impl RtDl1mk3Aux25 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -13051,7 +13476,7 @@ impl RtDl1mk3Aux24 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_24(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -13064,12 +13489,13 @@ impl RtDl1mk3Aux24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_24_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_24`.
     #[inline(always)]
     pub fn set_aux_24_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_24`.
     #[inline(always)]
@@ -13082,7 +13508,8 @@ impl RtDl1mk3Aux24 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -13168,7 +13595,7 @@ impl RtDl1mk3Aux23 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_23(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -13181,12 +13608,13 @@ impl RtDl1mk3Aux23 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_23_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_23`.
     #[inline(always)]
     pub fn set_aux_23_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_23`.
     #[inline(always)]
@@ -13199,7 +13627,8 @@ impl RtDl1mk3Aux23 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -13285,7 +13714,7 @@ impl RtDl1mk3Aux22 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_22(&self) -> u32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 10;
         u32::from(signal).saturating_mul(factor).saturating_add(0)
     }
@@ -13297,12 +13726,13 @@ impl RtDl1mk3Aux22 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_22_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_22`.
     #[inline(always)]
     pub fn set_aux_22_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_22`.
     #[inline(always)]
@@ -13320,7 +13750,8 @@ impl RtDl1mk3Aux22 {
                 message_id: RtDl1mk3Aux22::MESSAGE_ID,
             })?;
         let value = value as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -13406,7 +13837,7 @@ impl RtDl1mk3Aux21 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_21(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -13419,12 +13850,13 @@ impl RtDl1mk3Aux21 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_21_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_21`.
     #[inline(always)]
     pub fn set_aux_21_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_21`.
     #[inline(always)]
@@ -13437,7 +13869,8 @@ impl RtDl1mk3Aux21 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -13523,7 +13956,7 @@ impl RtDl1mk3Aux20 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_20(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -13536,12 +13969,13 @@ impl RtDl1mk3Aux20 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_20_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_20`.
     #[inline(always)]
     pub fn set_aux_20_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_20`.
     #[inline(always)]
@@ -13554,7 +13988,8 @@ impl RtDl1mk3Aux20 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -13640,7 +14075,7 @@ impl RtDl1mk3Aux19 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_19(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -13653,12 +14088,13 @@ impl RtDl1mk3Aux19 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_19_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_19`.
     #[inline(always)]
     pub fn set_aux_19_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_19`.
     #[inline(always)]
@@ -13671,7 +14107,8 @@ impl RtDl1mk3Aux19 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -13757,7 +14194,7 @@ impl RtDl1mk3Aux18 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_18(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -13770,12 +14207,13 @@ impl RtDl1mk3Aux18 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_18_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_18`.
     #[inline(always)]
     pub fn set_aux_18_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_18`.
     #[inline(always)]
@@ -13788,7 +14226,8 @@ impl RtDl1mk3Aux18 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -13874,7 +14313,7 @@ impl RtDl1mk3Aux17 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_17(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -13887,12 +14326,13 @@ impl RtDl1mk3Aux17 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_17_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_17`.
     #[inline(always)]
     pub fn set_aux_17_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_17`.
     #[inline(always)]
@@ -13905,7 +14345,8 @@ impl RtDl1mk3Aux17 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -13991,7 +14432,7 @@ impl RtDl1mk3Aux16 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_16(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -14004,12 +14445,13 @@ impl RtDl1mk3Aux16 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_16_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_16`.
     #[inline(always)]
     pub fn set_aux_16_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_16`.
     #[inline(always)]
@@ -14022,7 +14464,8 @@ impl RtDl1mk3Aux16 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -14108,7 +14551,7 @@ impl RtDl1mk3Aux15 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_15(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -14121,12 +14564,13 @@ impl RtDl1mk3Aux15 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_15_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_15`.
     #[inline(always)]
     pub fn set_aux_15_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_15`.
     #[inline(always)]
@@ -14139,7 +14583,8 @@ impl RtDl1mk3Aux15 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -14225,7 +14670,7 @@ impl RtDl1mk3Aux14 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_14(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -14238,12 +14683,13 @@ impl RtDl1mk3Aux14 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_14_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_14`.
     #[inline(always)]
     pub fn set_aux_14_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_14`.
     #[inline(always)]
@@ -14256,7 +14702,8 @@ impl RtDl1mk3Aux14 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -14342,7 +14789,7 @@ impl RtDl1mk3Aux13 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_13(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -14355,12 +14802,13 @@ impl RtDl1mk3Aux13 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_13_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_13`.
     #[inline(always)]
     pub fn set_aux_13_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_13`.
     #[inline(always)]
@@ -14373,7 +14821,8 @@ impl RtDl1mk3Aux13 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -14459,7 +14908,7 @@ impl RtDl1mk3Aux12 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_12(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -14472,12 +14921,13 @@ impl RtDl1mk3Aux12 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_12_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_12`.
     #[inline(always)]
     pub fn set_aux_12_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_12`.
     #[inline(always)]
@@ -14490,7 +14940,8 @@ impl RtDl1mk3Aux12 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -14576,7 +15027,7 @@ impl RtDl1mk3Aux11 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_11(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -14589,12 +15040,13 @@ impl RtDl1mk3Aux11 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_11_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_11`.
     #[inline(always)]
     pub fn set_aux_11_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_11`.
     #[inline(always)]
@@ -14607,7 +15059,8 @@ impl RtDl1mk3Aux11 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -14693,7 +15146,7 @@ impl RtDl1mk3Aux9 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_9(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -14706,12 +15159,13 @@ impl RtDl1mk3Aux9 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_9_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_9`.
     #[inline(always)]
     pub fn set_aux_9_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_9`.
     #[inline(always)]
@@ -14724,7 +15178,8 @@ impl RtDl1mk3Aux9 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -14810,7 +15265,7 @@ impl RtDl1mk3Aux10 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_10(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -14823,12 +15278,13 @@ impl RtDl1mk3Aux10 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_10_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_10`.
     #[inline(always)]
     pub fn set_aux_10_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_10`.
     #[inline(always)]
@@ -14841,7 +15297,8 @@ impl RtDl1mk3Aux10 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -14927,7 +15384,7 @@ impl RtDl1mk3Aux8 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_8(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -14940,12 +15397,13 @@ impl RtDl1mk3Aux8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_8_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_8`.
     #[inline(always)]
     pub fn set_aux_8_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_8`.
     #[inline(always)]
@@ -14958,7 +15416,8 @@ impl RtDl1mk3Aux8 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -15044,7 +15503,7 @@ impl RtDl1mk3Aux7 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_7(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -15057,12 +15516,13 @@ impl RtDl1mk3Aux7 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_7_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_7`.
     #[inline(always)]
     pub fn set_aux_7_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_7`.
     #[inline(always)]
@@ -15075,7 +15535,8 @@ impl RtDl1mk3Aux7 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -15161,7 +15622,7 @@ impl RtDl1mk3Aux6 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_6(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -15174,12 +15635,13 @@ impl RtDl1mk3Aux6 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_6_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_6`.
     #[inline(always)]
     pub fn set_aux_6_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_6`.
     #[inline(always)]
@@ -15192,7 +15654,8 @@ impl RtDl1mk3Aux6 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -15278,7 +15741,7 @@ impl RtDl1mk3Aux5 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_5(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -15291,12 +15754,13 @@ impl RtDl1mk3Aux5 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_5_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_5`.
     #[inline(always)]
     pub fn set_aux_5_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_5`.
     #[inline(always)]
@@ -15309,7 +15773,8 @@ impl RtDl1mk3Aux5 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -15395,7 +15860,7 @@ impl RtDl1mk3Aux4 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_4(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -15408,12 +15873,13 @@ impl RtDl1mk3Aux4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_4_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_4`.
     #[inline(always)]
     pub fn set_aux_4_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_4`.
     #[inline(always)]
@@ -15426,7 +15892,8 @@ impl RtDl1mk3Aux4 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -15512,7 +15979,7 @@ impl RtDl1mk3Aux3 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_3(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -15525,12 +15992,13 @@ impl RtDl1mk3Aux3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_3_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_3`.
     #[inline(always)]
     pub fn set_aux_3_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_3`.
     #[inline(always)]
@@ -15543,7 +16011,8 @@ impl RtDl1mk3Aux3 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -15629,7 +16098,7 @@ impl RtDl1mk3Aux2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -15642,12 +16111,13 @@ impl RtDl1mk3Aux2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_2`.
     #[inline(always)]
     pub fn set_aux_2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_2`.
     #[inline(always)]
@@ -15660,7 +16130,8 @@ impl RtDl1mk3Aux2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -15746,7 +16217,7 @@ impl RtDl1mk3Aux1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn aux_1(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -15759,12 +16230,13 @@ impl RtDl1mk3Aux1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn aux_1_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AUX_1`.
     #[inline(always)]
     pub fn set_aux_1_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AUX_1`.
     #[inline(always)]
@@ -15777,7 +16249,8 @@ impl RtDl1mk3Aux1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -15863,7 +16336,8 @@ impl RtDl1mk3Pressure5 {
     /// - Offset: 0
     #[inline(always)]
     pub fn pressure_5(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>();
+        let signal = u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -15876,12 +16350,15 @@ impl RtDl1mk3Pressure5 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn pressure_5_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Pressure_5`.
     #[inline(always)]
     pub fn set_pressure_5_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Pressure_5`.
     #[inline(always)]
@@ -15894,7 +16371,9 @@ impl RtDl1mk3Pressure5 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -15980,7 +16459,8 @@ impl RtDl1mk3Pressure4 {
     /// - Offset: 0
     #[inline(always)]
     pub fn pressure_4(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>();
+        let signal = u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -15993,12 +16473,15 @@ impl RtDl1mk3Pressure4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn pressure_4_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Pressure_4`.
     #[inline(always)]
     pub fn set_pressure_4_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Pressure_4`.
     #[inline(always)]
@@ -16011,7 +16494,9 @@ impl RtDl1mk3Pressure4 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -16097,7 +16582,8 @@ impl RtDl1mk3Pressure3 {
     /// - Offset: 0
     #[inline(always)]
     pub fn pressure_3(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>();
+        let signal = u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -16110,12 +16596,15 @@ impl RtDl1mk3Pressure3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn pressure_3_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Pressure_3`.
     #[inline(always)]
     pub fn set_pressure_3_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Pressure_3`.
     #[inline(always)]
@@ -16128,7 +16617,9 @@ impl RtDl1mk3Pressure3 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -16214,7 +16705,8 @@ impl RtDl1mk3Pressure2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn pressure_2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>();
+        let signal = u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -16227,12 +16719,15 @@ impl RtDl1mk3Pressure2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn pressure_2_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Pressure_2`.
     #[inline(always)]
     pub fn set_pressure_2_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Pressure_2`.
     #[inline(always)]
@@ -16245,7 +16740,9 @@ impl RtDl1mk3Pressure2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -16331,7 +16828,8 @@ impl RtDl1mk3Pressure1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn pressure_1(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>();
+        let signal = u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -16344,12 +16842,15 @@ impl RtDl1mk3Pressure1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn pressure_1_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<u32>()
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16)
     }
     /// Sets the raw value of `Pressure_1`.
     #[inline(always)]
     pub fn set_pressure_1_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Pressure_1`.
     #[inline(always)]
@@ -16362,7 +16863,9 @@ impl RtDl1mk3Pressure1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -16448,7 +16951,8 @@ impl RtDl1mk3Angle3 {
     /// - Offset: 0
     #[inline(always)]
     pub fn angle_3(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -16461,13 +16965,14 @@ impl RtDl1mk3Angle3 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn angle_3_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Angle_3`.
     #[inline(always)]
     pub fn set_angle_3_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Angle_3`.
     #[inline(always)]
@@ -16481,7 +16986,8 @@ impl RtDl1mk3Angle3 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -16567,7 +17073,8 @@ impl RtDl1mk3Angle2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn angle_2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -16580,13 +17087,14 @@ impl RtDl1mk3Angle2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn angle_2_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Angle_2`.
     #[inline(always)]
     pub fn set_angle_2_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Angle_2`.
     #[inline(always)]
@@ -16600,7 +17108,8 @@ impl RtDl1mk3Angle2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -16686,7 +17195,8 @@ impl RtDl1mk3Angle1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn angle_1(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -16699,13 +17209,14 @@ impl RtDl1mk3Angle1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn angle_1_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Angle_1`.
     #[inline(always)]
     pub fn set_angle_1_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Angle_1`.
     #[inline(always)]
@@ -16719,7 +17230,8 @@ impl RtDl1mk3Angle1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -16805,7 +17317,8 @@ impl RtDl1mk3Temp25 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_25(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -16818,13 +17331,14 @@ impl RtDl1mk3Temp25 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_25_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_25`.
     #[inline(always)]
     pub fn set_temperature_25_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_25`.
     #[inline(always)]
@@ -16838,7 +17352,8 @@ impl RtDl1mk3Temp25 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -16924,7 +17439,8 @@ impl RtDl1mk3Temp24 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_24(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -16937,13 +17453,14 @@ impl RtDl1mk3Temp24 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_24_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_24`.
     #[inline(always)]
     pub fn set_temperature_24_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_24`.
     #[inline(always)]
@@ -16957,7 +17474,8 @@ impl RtDl1mk3Temp24 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -17043,7 +17561,8 @@ impl RtDl1mk3Temp23 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_23(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -17056,13 +17575,14 @@ impl RtDl1mk3Temp23 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_23_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_23`.
     #[inline(always)]
     pub fn set_temperature_23_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_23`.
     #[inline(always)]
@@ -17076,7 +17596,8 @@ impl RtDl1mk3Temp23 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -17162,7 +17683,8 @@ impl RtDl1mk3Temp22 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_22(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -17175,13 +17697,14 @@ impl RtDl1mk3Temp22 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_22_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_22`.
     #[inline(always)]
     pub fn set_temperature_22_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_22`.
     #[inline(always)]
@@ -17195,7 +17718,8 @@ impl RtDl1mk3Temp22 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -17281,7 +17805,8 @@ impl RtDl1mk3Temp21 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_21(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -17294,13 +17819,14 @@ impl RtDl1mk3Temp21 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_21_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_21`.
     #[inline(always)]
     pub fn set_temperature_21_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_21`.
     #[inline(always)]
@@ -17314,7 +17840,8 @@ impl RtDl1mk3Temp21 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -17400,7 +17927,8 @@ impl RtDl1mk3Temp20 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_20(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -17413,13 +17941,14 @@ impl RtDl1mk3Temp20 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_20_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_20`.
     #[inline(always)]
     pub fn set_temperature_20_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_20`.
     #[inline(always)]
@@ -17433,7 +17962,8 @@ impl RtDl1mk3Temp20 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -17519,7 +18049,8 @@ impl RtDl1mk3Temp19 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_19(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -17532,13 +18063,14 @@ impl RtDl1mk3Temp19 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_19_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_19`.
     #[inline(always)]
     pub fn set_temperature_19_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_19`.
     #[inline(always)]
@@ -17552,7 +18084,8 @@ impl RtDl1mk3Temp19 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -17638,7 +18171,8 @@ impl RtDl1mk3Temp18 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_18(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -17651,13 +18185,14 @@ impl RtDl1mk3Temp18 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_18_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_18`.
     #[inline(always)]
     pub fn set_temperature_18_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_18`.
     #[inline(always)]
@@ -17671,7 +18206,8 @@ impl RtDl1mk3Temp18 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -17757,7 +18293,8 @@ impl RtDl1mk3Temp17 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_17(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -17770,13 +18307,14 @@ impl RtDl1mk3Temp17 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_17_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_17`.
     #[inline(always)]
     pub fn set_temperature_17_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_17`.
     #[inline(always)]
@@ -17790,7 +18328,8 @@ impl RtDl1mk3Temp17 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -17876,7 +18415,8 @@ impl RtDl1mk3Temp16 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_16(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -17889,13 +18429,14 @@ impl RtDl1mk3Temp16 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_16_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_16`.
     #[inline(always)]
     pub fn set_temperature_16_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_16`.
     #[inline(always)]
@@ -17909,7 +18450,8 @@ impl RtDl1mk3Temp16 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -17995,7 +18537,8 @@ impl RtDl1mk3Temp15 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_15(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -18008,13 +18551,14 @@ impl RtDl1mk3Temp15 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_15_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_15`.
     #[inline(always)]
     pub fn set_temperature_15_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_15`.
     #[inline(always)]
@@ -18028,7 +18572,8 @@ impl RtDl1mk3Temp15 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -18114,7 +18659,8 @@ impl RtDl1mk3Temp14 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_14(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -18127,13 +18673,14 @@ impl RtDl1mk3Temp14 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_14_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_14`.
     #[inline(always)]
     pub fn set_temperature_14_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_14`.
     #[inline(always)]
@@ -18147,7 +18694,8 @@ impl RtDl1mk3Temp14 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -18233,7 +18781,8 @@ impl RtDl1mk3Temp13 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_13(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -18246,13 +18795,14 @@ impl RtDl1mk3Temp13 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_13_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_13`.
     #[inline(always)]
     pub fn set_temperature_13_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_13`.
     #[inline(always)]
@@ -18266,7 +18816,8 @@ impl RtDl1mk3Temp13 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -18352,7 +18903,8 @@ impl RtDl1mk3Temp12 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_12(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -18365,13 +18917,14 @@ impl RtDl1mk3Temp12 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_12_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_12`.
     #[inline(always)]
     pub fn set_temperature_12_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_12`.
     #[inline(always)]
@@ -18385,7 +18938,8 @@ impl RtDl1mk3Temp12 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -18471,7 +19025,8 @@ impl RtDl1mk3Temp11 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_11(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -18484,13 +19039,14 @@ impl RtDl1mk3Temp11 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_11_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_11`.
     #[inline(always)]
     pub fn set_temperature_11_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_11`.
     #[inline(always)]
@@ -18504,7 +19060,8 @@ impl RtDl1mk3Temp11 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -18590,7 +19147,8 @@ impl RtDl1mk3Temp10 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_10(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -18603,13 +19161,14 @@ impl RtDl1mk3Temp10 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_10_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_10`.
     #[inline(always)]
     pub fn set_temperature_10_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_10`.
     #[inline(always)]
@@ -18623,7 +19182,8 @@ impl RtDl1mk3Temp10 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -18709,7 +19269,8 @@ impl RtDl1mk3Temp9 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_9(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -18722,13 +19283,14 @@ impl RtDl1mk3Temp9 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_9_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_9`.
     #[inline(always)]
     pub fn set_temperature_9_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_9`.
     #[inline(always)]
@@ -18742,7 +19304,8 @@ impl RtDl1mk3Temp9 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -18828,7 +19391,8 @@ impl RtDl1mk3Temp8 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_8(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -18841,13 +19405,14 @@ impl RtDl1mk3Temp8 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_8_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_8`.
     #[inline(always)]
     pub fn set_temperature_8_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_8`.
     #[inline(always)]
@@ -18861,7 +19426,8 @@ impl RtDl1mk3Temp8 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -18947,7 +19513,8 @@ impl RtDl1mk3Temp7 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_7(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -18960,13 +19527,14 @@ impl RtDl1mk3Temp7 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_7_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_7`.
     #[inline(always)]
     pub fn set_temperature_7_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_7`.
     #[inline(always)]
@@ -18980,7 +19548,8 @@ impl RtDl1mk3Temp7 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -19066,7 +19635,8 @@ impl RtDl1mk3Temp6 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_6(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -19079,13 +19649,14 @@ impl RtDl1mk3Temp6 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_6_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_6`.
     #[inline(always)]
     pub fn set_temperature_6_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_6`.
     #[inline(always)]
@@ -19099,7 +19670,8 @@ impl RtDl1mk3Temp6 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -19185,7 +19757,8 @@ impl RtDl1mk3Temp5 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_5(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -19198,13 +19771,14 @@ impl RtDl1mk3Temp5 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_5_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_5`.
     #[inline(always)]
     pub fn set_temperature_5_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_5`.
     #[inline(always)]
@@ -19218,7 +19792,8 @@ impl RtDl1mk3Temp5 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -19304,7 +19879,8 @@ impl RtDl1mk3Temp4 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_4(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -19317,13 +19893,14 @@ impl RtDl1mk3Temp4 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_4_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_4`.
     #[inline(always)]
     pub fn set_temperature_4_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_4`.
     #[inline(always)]
@@ -19337,7 +19914,8 @@ impl RtDl1mk3Temp4 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -19423,7 +20001,8 @@ impl RtDl1mk3Temp3 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_3(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -19436,13 +20015,14 @@ impl RtDl1mk3Temp3 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_3_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_3`.
     #[inline(always)]
     pub fn set_temperature_3_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_3`.
     #[inline(always)]
@@ -19456,7 +20036,8 @@ impl RtDl1mk3Temp3 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -19542,7 +20123,8 @@ impl RtDl1mk3Temp2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -19555,13 +20137,14 @@ impl RtDl1mk3Temp2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_2_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_2`.
     #[inline(always)]
     pub fn set_temperature_2_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_2`.
     #[inline(always)]
@@ -19575,7 +20158,8 @@ impl RtDl1mk3Temp2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -19661,7 +20245,8 @@ impl RtDl1mk3Temp1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn temperature_1(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -19674,13 +20259,14 @@ impl RtDl1mk3Temp1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn temperature_1_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Temperature_1`.
     #[inline(always)]
     pub fn set_temperature_1_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temperature_1`.
     #[inline(always)]
@@ -19694,7 +20280,8 @@ impl RtDl1mk3Temp1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -19780,7 +20367,7 @@ impl RtDl1mk3Analog32 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_32(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -19793,12 +20380,13 @@ impl RtDl1mk3Analog32 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_32_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_32`.
     #[inline(always)]
     pub fn set_analog_32_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_32`.
     #[inline(always)]
@@ -19811,7 +20399,8 @@ impl RtDl1mk3Analog32 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -19897,7 +20486,7 @@ impl RtDl1mk3Analog31 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_31(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -19910,12 +20499,13 @@ impl RtDl1mk3Analog31 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_31_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_31`.
     #[inline(always)]
     pub fn set_analog_31_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_31`.
     #[inline(always)]
@@ -19928,7 +20518,8 @@ impl RtDl1mk3Analog31 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -20014,7 +20605,7 @@ impl RtDl1mk3Analog30 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_30(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -20027,12 +20618,13 @@ impl RtDl1mk3Analog30 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_30_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_30`.
     #[inline(always)]
     pub fn set_analog_30_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_30`.
     #[inline(always)]
@@ -20045,7 +20637,8 @@ impl RtDl1mk3Analog30 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -20131,7 +20724,7 @@ impl RtDl1mk3Analog29 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_29(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -20144,12 +20737,13 @@ impl RtDl1mk3Analog29 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_29_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_29`.
     #[inline(always)]
     pub fn set_analog_29_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_29`.
     #[inline(always)]
@@ -20162,7 +20756,8 @@ impl RtDl1mk3Analog29 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -20248,7 +20843,7 @@ impl RtDl1mk3Analog28 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_28(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -20261,12 +20856,13 @@ impl RtDl1mk3Analog28 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_28_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_28`.
     #[inline(always)]
     pub fn set_analog_28_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_28`.
     #[inline(always)]
@@ -20279,7 +20875,8 @@ impl RtDl1mk3Analog28 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -20365,7 +20962,7 @@ impl RtDl1mk3Analog27 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_27(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -20378,12 +20975,13 @@ impl RtDl1mk3Analog27 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_27_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_27`.
     #[inline(always)]
     pub fn set_analog_27_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_27`.
     #[inline(always)]
@@ -20396,7 +20994,8 @@ impl RtDl1mk3Analog27 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -20482,7 +21081,7 @@ impl RtDl1mk3Analog26 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_26(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -20495,12 +21094,13 @@ impl RtDl1mk3Analog26 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_26_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_26`.
     #[inline(always)]
     pub fn set_analog_26_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_26`.
     #[inline(always)]
@@ -20513,7 +21113,8 @@ impl RtDl1mk3Analog26 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -20599,7 +21200,7 @@ impl RtDl1mk3Analog25 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_25(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -20612,12 +21213,13 @@ impl RtDl1mk3Analog25 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_25_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_25`.
     #[inline(always)]
     pub fn set_analog_25_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_25`.
     #[inline(always)]
@@ -20630,7 +21232,8 @@ impl RtDl1mk3Analog25 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -20716,7 +21319,7 @@ impl RtDl1mk3Analog15 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_15(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -20729,12 +21332,13 @@ impl RtDl1mk3Analog15 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_15_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_15`.
     #[inline(always)]
     pub fn set_analog_15_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_15`.
     #[inline(always)]
@@ -20747,7 +21351,8 @@ impl RtDl1mk3Analog15 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -20833,7 +21438,7 @@ impl RtDl1mk3Analog14 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_14(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -20846,12 +21451,13 @@ impl RtDl1mk3Analog14 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_14_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_14`.
     #[inline(always)]
     pub fn set_analog_14_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_14`.
     #[inline(always)]
@@ -20864,7 +21470,8 @@ impl RtDl1mk3Analog14 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -20950,7 +21557,7 @@ impl RtDl1mk3Analog17 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_17(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -20963,12 +21570,13 @@ impl RtDl1mk3Analog17 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_17_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_17`.
     #[inline(always)]
     pub fn set_analog_17_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_17`.
     #[inline(always)]
@@ -20981,7 +21589,8 @@ impl RtDl1mk3Analog17 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -21067,7 +21676,7 @@ impl RtDl1mk3Analog24 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_24(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -21080,12 +21689,13 @@ impl RtDl1mk3Analog24 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_24_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_24`.
     #[inline(always)]
     pub fn set_analog_24_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_24`.
     #[inline(always)]
@@ -21098,7 +21708,8 @@ impl RtDl1mk3Analog24 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -21184,7 +21795,7 @@ impl RtDl1mk3Analog23 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_23(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -21197,12 +21808,13 @@ impl RtDl1mk3Analog23 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_23_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_23`.
     #[inline(always)]
     pub fn set_analog_23_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_23`.
     #[inline(always)]
@@ -21215,7 +21827,8 @@ impl RtDl1mk3Analog23 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -21301,7 +21914,7 @@ impl RtDl1mk3Analog22 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_22(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -21314,12 +21927,13 @@ impl RtDl1mk3Analog22 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_22_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_22`.
     #[inline(always)]
     pub fn set_analog_22_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_22`.
     #[inline(always)]
@@ -21332,7 +21946,8 @@ impl RtDl1mk3Analog22 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -21418,7 +22033,7 @@ impl RtDl1mk3Analog21 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_21(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -21431,12 +22046,13 @@ impl RtDl1mk3Analog21 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_21_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_21`.
     #[inline(always)]
     pub fn set_analog_21_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_21`.
     #[inline(always)]
@@ -21449,7 +22065,8 @@ impl RtDl1mk3Analog21 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -21535,7 +22152,7 @@ impl RtDl1mk3Analog20 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_20(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -21548,12 +22165,13 @@ impl RtDl1mk3Analog20 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_20_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_20`.
     #[inline(always)]
     pub fn set_analog_20_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_20`.
     #[inline(always)]
@@ -21566,7 +22184,8 @@ impl RtDl1mk3Analog20 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -21652,7 +22271,7 @@ impl RtDl1mk3Analog19 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_19(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -21665,12 +22284,13 @@ impl RtDl1mk3Analog19 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_19_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_19`.
     #[inline(always)]
     pub fn set_analog_19_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_19`.
     #[inline(always)]
@@ -21683,7 +22303,8 @@ impl RtDl1mk3Analog19 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -21769,7 +22390,7 @@ impl RtDl1mk3Analog16 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_16(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -21782,12 +22403,13 @@ impl RtDl1mk3Analog16 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_16_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_16`.
     #[inline(always)]
     pub fn set_analog_16_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_16`.
     #[inline(always)]
@@ -21800,7 +22422,8 @@ impl RtDl1mk3Analog16 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -21886,7 +22509,7 @@ impl RtDl1mk3Analog18 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_18(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -21899,12 +22522,13 @@ impl RtDl1mk3Analog18 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_18_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_18`.
     #[inline(always)]
     pub fn set_analog_18_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_18`.
     #[inline(always)]
@@ -21917,7 +22541,8 @@ impl RtDl1mk3Analog18 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -22003,7 +22628,7 @@ impl RtDl1mk3Analog12 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_12(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -22016,12 +22641,13 @@ impl RtDl1mk3Analog12 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_12_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_12`.
     #[inline(always)]
     pub fn set_analog_12_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_12`.
     #[inline(always)]
@@ -22034,7 +22660,8 @@ impl RtDl1mk3Analog12 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -22120,7 +22747,7 @@ impl RtDl1mk3Analog11 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_11(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -22133,12 +22760,13 @@ impl RtDl1mk3Analog11 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_11_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_11`.
     #[inline(always)]
     pub fn set_analog_11_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_11`.
     #[inline(always)]
@@ -22151,7 +22779,8 @@ impl RtDl1mk3Analog11 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -22237,7 +22866,7 @@ impl RtDl1mk3Analog10 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_10(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -22250,12 +22879,13 @@ impl RtDl1mk3Analog10 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_10_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_10`.
     #[inline(always)]
     pub fn set_analog_10_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_10`.
     #[inline(always)]
@@ -22268,7 +22898,8 @@ impl RtDl1mk3Analog10 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -22354,7 +22985,7 @@ impl RtDl1mk3Analog9 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_9(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -22367,12 +22998,13 @@ impl RtDl1mk3Analog9 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_9_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_9`.
     #[inline(always)]
     pub fn set_analog_9_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_9`.
     #[inline(always)]
@@ -22385,7 +23017,8 @@ impl RtDl1mk3Analog9 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -22471,7 +23104,7 @@ impl RtDl1mk3Analog8 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_8(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -22484,12 +23117,13 @@ impl RtDl1mk3Analog8 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_8_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_8`.
     #[inline(always)]
     pub fn set_analog_8_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_8`.
     #[inline(always)]
@@ -22502,7 +23136,8 @@ impl RtDl1mk3Analog8 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -22588,7 +23223,7 @@ impl RtDl1mk3Analog7 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_7(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -22601,12 +23236,13 @@ impl RtDl1mk3Analog7 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_7_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_7`.
     #[inline(always)]
     pub fn set_analog_7_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_7`.
     #[inline(always)]
@@ -22619,7 +23255,8 @@ impl RtDl1mk3Analog7 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -22705,7 +23342,7 @@ impl RtDl1mk3Analog6 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_6(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -22718,12 +23355,13 @@ impl RtDl1mk3Analog6 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_6_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_6`.
     #[inline(always)]
     pub fn set_analog_6_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_6`.
     #[inline(always)]
@@ -22736,7 +23374,8 @@ impl RtDl1mk3Analog6 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -22822,7 +23461,7 @@ impl RtDl1mk3Analog5 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_5(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -22835,12 +23474,13 @@ impl RtDl1mk3Analog5 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_5_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_5`.
     #[inline(always)]
     pub fn set_analog_5_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_5`.
     #[inline(always)]
@@ -22853,7 +23493,8 @@ impl RtDl1mk3Analog5 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -22939,7 +23580,7 @@ impl RtDl1mk3Analog4 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_4(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -22952,12 +23593,13 @@ impl RtDl1mk3Analog4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_4_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_4`.
     #[inline(always)]
     pub fn set_analog_4_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_4`.
     #[inline(always)]
@@ -22970,7 +23612,8 @@ impl RtDl1mk3Analog4 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -23056,7 +23699,7 @@ impl RtDl1mk3Analog3 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_3(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -23069,12 +23712,13 @@ impl RtDl1mk3Analog3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_3_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_3`.
     #[inline(always)]
     pub fn set_analog_3_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_3`.
     #[inline(always)]
@@ -23087,7 +23731,8 @@ impl RtDl1mk3Analog3 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -23173,7 +23818,7 @@ impl RtDl1mk3Analog2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -23186,12 +23831,13 @@ impl RtDl1mk3Analog2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_2`.
     #[inline(always)]
     pub fn set_analog_2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_2`.
     #[inline(always)]
@@ -23204,7 +23850,8 @@ impl RtDl1mk3Analog2 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -23290,7 +23937,7 @@ impl RtDl1mk3Analog1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn analog_1(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>();
+        let signal = (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1]);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -23303,12 +23950,13 @@ impl RtDl1mk3Analog1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn analog_1_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Msb0>()[0..16].load_be::<u16>()
+        (u16::from(self.raw[0]) << 8) | u16::from(self.raw[1])
     }
     /// Sets the raw value of `Analog_1`.
     #[inline(always)]
     pub fn set_analog_1_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
     }
     /// Sets the value of `Analog_1`.
     #[inline(always)]
@@ -23321,7 +23969,8 @@ impl RtDl1mk3Analog1 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Msb0>()[0..16].store_be(value);
+        self.raw[0] = (value >> 8).to_le_bytes()[0];
+        self.raw[1] = value.to_le_bytes()[0];
         Ok(())
     }
 }
@@ -23429,7 +24078,8 @@ impl RtDl1mk3Accel {
     /// - Offset: 0
     #[inline(always)]
     pub fn accel_vertical(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -23442,13 +24092,14 @@ impl RtDl1mk3Accel {
     /// - Value type: Signed
     #[inline(always)]
     pub fn accel_vertical_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Accel_Vertical`.
     #[inline(always)]
     pub fn set_accel_vertical_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Accel_Vertical`.
     #[inline(always)]
@@ -23462,7 +24113,8 @@ impl RtDl1mk3Accel {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accel_Lateral`.
@@ -23477,7 +24129,8 @@ impl RtDl1mk3Accel {
     /// - Offset: 0
     #[inline(always)]
     pub fn accel_lateral(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -23490,13 +24143,14 @@ impl RtDl1mk3Accel {
     /// - Value type: Signed
     #[inline(always)]
     pub fn accel_lateral_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Accel_Lateral`.
     #[inline(always)]
     pub fn set_accel_lateral_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Accel_Lateral`.
     #[inline(always)]
@@ -23510,7 +24164,8 @@ impl RtDl1mk3Accel {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accel_Longitudinal`.
@@ -23525,7 +24180,8 @@ impl RtDl1mk3Accel {
     /// - Offset: 0
     #[inline(always)]
     pub fn accel_longitudinal(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -23538,13 +24194,14 @@ impl RtDl1mk3Accel {
     /// - Value type: Signed
     #[inline(always)]
     pub fn accel_longitudinal_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Accel_Longitudinal`.
     #[inline(always)]
     pub fn set_accel_longitudinal_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Accel_Longitudinal`.
     #[inline(always)]
@@ -23558,7 +24215,8 @@ impl RtDl1mk3Accel {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_Accel`.
@@ -23583,12 +24241,12 @@ impl RtDl1mk3Accel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_accel_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_Accel`.
     #[inline(always)]
     pub fn set_accuracy_accel_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_Accel`.
     #[inline(always)]
@@ -23598,7 +24256,7 @@ impl RtDl1mk3Accel {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_Accel_Vertical`.
@@ -23623,18 +24281,18 @@ impl RtDl1mk3Accel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_accel_vertical_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_Accel_Vertical`.
     #[inline(always)]
     pub fn set_validity_accel_vertical_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_Accel_Vertical`.
     #[inline(always)]
     pub fn set_validity_accel_vertical(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_Accel_Lateral`.
@@ -23659,18 +24317,18 @@ impl RtDl1mk3Accel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_accel_lateral_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_Accel_Lateral`.
     #[inline(always)]
     pub fn set_validity_accel_lateral_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_Accel_Lateral`.
     #[inline(always)]
     pub fn set_validity_accel_lateral(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_Accel_Longitudinal`.
@@ -23695,12 +24353,12 @@ impl RtDl1mk3Accel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_accel_longitudinal_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Accel_Longitudinal`.
     #[inline(always)]
     pub fn set_validity_accel_longitudinal_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Accel_Longitudinal`.
     #[inline(always)]
@@ -23709,7 +24367,7 @@ impl RtDl1mk3Accel {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -23807,7 +24465,8 @@ impl RtSbInsVpt4VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_4_slip(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -23820,13 +24479,14 @@ impl RtSbInsVpt4VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_4_slip_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_4_Slip`.
     #[inline(always)]
     pub fn set_virtual_4_slip_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_4_Slip`.
     #[inline(always)]
@@ -23840,7 +24500,8 @@ impl RtSbInsVpt4VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_4_Heading`.
@@ -23855,7 +24516,8 @@ impl RtSbInsVpt4VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_4_heading(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -23868,13 +24530,14 @@ impl RtSbInsVpt4VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_4_heading_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_4_Heading`.
     #[inline(always)]
     pub fn set_virtual_4_heading_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_4_Heading`.
     #[inline(always)]
@@ -23888,7 +24551,8 @@ impl RtSbInsVpt4VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_4_Vel_NED_D`.
@@ -23903,7 +24567,9 @@ impl RtSbInsVpt4VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_4_vel_ned_d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>();
+        let signal = ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -23916,13 +24582,17 @@ impl RtSbInsVpt4VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_4_vel_ned_d_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>()
+        ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_4_Vel_NED_D`.
     #[inline(always)]
     pub fn set_virtual_4_vel_ned_d_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_4_Vel_NED_D`.
     #[inline(always)]
@@ -23936,7 +24606,9 @@ impl RtSbInsVpt4VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -24030,7 +24702,9 @@ impl RtSbInsVpt4VelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_4_vel_ned_e(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>();
+        let signal = ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24043,13 +24717,17 @@ impl RtSbInsVpt4VelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_4_vel_ned_e_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>()
+        ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_4_Vel_NED_E`.
     #[inline(always)]
     pub fn set_virtual_4_vel_ned_e_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_4_Vel_NED_E`.
     #[inline(always)]
@@ -24063,7 +24741,9 @@ impl RtSbInsVpt4VelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_4_Vel_NED_N`.
@@ -24078,7 +24758,9 @@ impl RtSbInsVpt4VelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_4_vel_ned_n(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>();
+        let signal = ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24091,13 +24773,17 @@ impl RtSbInsVpt4VelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_4_vel_ned_n_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>()
+        ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_4_Vel_NED_N`.
     #[inline(always)]
     pub fn set_virtual_4_vel_ned_n_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_4_Vel_NED_N`.
     #[inline(always)]
@@ -24111,7 +24797,9 @@ impl RtSbInsVpt4VelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -24209,7 +24897,8 @@ impl RtSbInsVpt4Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_4_offset_z(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24222,13 +24911,14 @@ impl RtSbInsVpt4Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_4_offset_z_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_4_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_4_offset_z_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_4_Offset_Z`.
     #[inline(always)]
@@ -24242,7 +24932,8 @@ impl RtSbInsVpt4Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_4_Offset_Y`.
@@ -24257,7 +24948,8 @@ impl RtSbInsVpt4Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_4_offset_y(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24270,13 +24962,14 @@ impl RtSbInsVpt4Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_4_offset_y_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_4_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_4_offset_y_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_4_Offset_Y`.
     #[inline(always)]
@@ -24290,7 +24983,8 @@ impl RtSbInsVpt4Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_4_Offset_X`.
@@ -24305,7 +24999,8 @@ impl RtSbInsVpt4Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_4_offset_x(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24318,13 +25013,14 @@ impl RtSbInsVpt4Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_4_offset_x_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_4_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_4_offset_x_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_4_Offset_X`.
     #[inline(always)]
@@ -24338,7 +25034,8 @@ impl RtSbInsVpt4Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -24436,7 +25133,8 @@ impl RtSbInsVpt3VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_3_slip(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24449,13 +25147,14 @@ impl RtSbInsVpt3VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_3_slip_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_3_Slip`.
     #[inline(always)]
     pub fn set_virtual_3_slip_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_3_Slip`.
     #[inline(always)]
@@ -24469,7 +25168,8 @@ impl RtSbInsVpt3VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_3_Heading`.
@@ -24484,7 +25184,8 @@ impl RtSbInsVpt3VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_3_heading(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24497,13 +25198,14 @@ impl RtSbInsVpt3VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_3_heading_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_3_Heading`.
     #[inline(always)]
     pub fn set_virtual_3_heading_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_3_Heading`.
     #[inline(always)]
@@ -24517,7 +25219,8 @@ impl RtSbInsVpt3VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_3_Vel_NED_D`.
@@ -24532,7 +25235,9 @@ impl RtSbInsVpt3VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_3_vel_ned_d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>();
+        let signal = ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24545,13 +25250,17 @@ impl RtSbInsVpt3VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_3_vel_ned_d_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>()
+        ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_3_Vel_NED_D`.
     #[inline(always)]
     pub fn set_virtual_3_vel_ned_d_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_3_Vel_NED_D`.
     #[inline(always)]
@@ -24565,7 +25274,9 @@ impl RtSbInsVpt3VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -24659,7 +25370,9 @@ impl RtSbInsVpt3VelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_3_vel_ned_e(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>();
+        let signal = ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24672,13 +25385,17 @@ impl RtSbInsVpt3VelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_3_vel_ned_e_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>()
+        ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_3_Vel_NED_E`.
     #[inline(always)]
     pub fn set_virtual_3_vel_ned_e_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_3_Vel_NED_E`.
     #[inline(always)]
@@ -24692,7 +25409,9 @@ impl RtSbInsVpt3VelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_3_Vel_NED_N`.
@@ -24707,7 +25426,9 @@ impl RtSbInsVpt3VelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_3_vel_ned_n(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>();
+        let signal = ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24720,13 +25441,17 @@ impl RtSbInsVpt3VelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_3_vel_ned_n_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>()
+        ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_3_Vel_NED_N`.
     #[inline(always)]
     pub fn set_virtual_3_vel_ned_n_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_3_Vel_NED_N`.
     #[inline(always)]
@@ -24740,7 +25465,9 @@ impl RtSbInsVpt3VelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -24838,7 +25565,8 @@ impl RtSbInsVpt3Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_3_offset_z(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24851,13 +25579,14 @@ impl RtSbInsVpt3Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_3_offset_z_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_3_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_3_offset_z_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_3_Offset_Z`.
     #[inline(always)]
@@ -24871,7 +25600,8 @@ impl RtSbInsVpt3Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_3_Offset_Y`.
@@ -24886,7 +25616,8 @@ impl RtSbInsVpt3Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_3_offset_y(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24899,13 +25630,14 @@ impl RtSbInsVpt3Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_3_offset_y_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_3_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_3_offset_y_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_3_Offset_Y`.
     #[inline(always)]
@@ -24919,7 +25651,8 @@ impl RtSbInsVpt3Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_3_Offset_X`.
@@ -24934,7 +25667,8 @@ impl RtSbInsVpt3Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_3_offset_x(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -24947,13 +25681,14 @@ impl RtSbInsVpt3Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_3_offset_x_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_3_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_3_offset_x_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_3_Offset_X`.
     #[inline(always)]
@@ -24967,7 +25702,8 @@ impl RtSbInsVpt3Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -25065,7 +25801,8 @@ impl RtSbInsVpt2VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_2_slip(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25078,13 +25815,14 @@ impl RtSbInsVpt2VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_2_slip_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_2_Slip`.
     #[inline(always)]
     pub fn set_virtual_2_slip_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_2_Slip`.
     #[inline(always)]
@@ -25098,7 +25836,8 @@ impl RtSbInsVpt2VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_2_Heading`.
@@ -25113,7 +25852,8 @@ impl RtSbInsVpt2VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_2_heading(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25126,13 +25866,14 @@ impl RtSbInsVpt2VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_2_heading_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_2_Heading`.
     #[inline(always)]
     pub fn set_virtual_2_heading_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_2_Heading`.
     #[inline(always)]
@@ -25146,7 +25887,8 @@ impl RtSbInsVpt2VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_2_Vel_NED_D`.
@@ -25161,7 +25903,9 @@ impl RtSbInsVpt2VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_2_vel_ned_d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>();
+        let signal = ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25174,13 +25918,17 @@ impl RtSbInsVpt2VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_2_vel_ned_d_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>()
+        ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_2_Vel_NED_D`.
     #[inline(always)]
     pub fn set_virtual_2_vel_ned_d_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_2_Vel_NED_D`.
     #[inline(always)]
@@ -25194,7 +25942,9 @@ impl RtSbInsVpt2VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -25288,7 +26038,9 @@ impl RtSbInsVpt2VelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_2_vel_ned_e(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>();
+        let signal = ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25301,13 +26053,17 @@ impl RtSbInsVpt2VelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_2_vel_ned_e_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>()
+        ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_2_Vel_NED_E`.
     #[inline(always)]
     pub fn set_virtual_2_vel_ned_e_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_2_Vel_NED_E`.
     #[inline(always)]
@@ -25321,7 +26077,9 @@ impl RtSbInsVpt2VelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_2_Vel_NED_N`.
@@ -25336,7 +26094,9 @@ impl RtSbInsVpt2VelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_2_vel_ned_n(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>();
+        let signal = ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25349,13 +26109,17 @@ impl RtSbInsVpt2VelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_2_vel_ned_n_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>()
+        ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_2_Vel_NED_N`.
     #[inline(always)]
     pub fn set_virtual_2_vel_ned_n_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_2_Vel_NED_N`.
     #[inline(always)]
@@ -25369,7 +26133,9 @@ impl RtSbInsVpt2VelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -25467,7 +26233,8 @@ impl RtSbInsVpt2Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_2_offset_z(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25480,13 +26247,14 @@ impl RtSbInsVpt2Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_2_offset_z_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_2_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_2_offset_z_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_2_Offset_Z`.
     #[inline(always)]
@@ -25500,7 +26268,8 @@ impl RtSbInsVpt2Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_2_Offset_Y`.
@@ -25515,7 +26284,8 @@ impl RtSbInsVpt2Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_2_offset_y(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25528,13 +26298,14 @@ impl RtSbInsVpt2Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_2_offset_y_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_2_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_2_offset_y_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_2_Offset_Y`.
     #[inline(always)]
@@ -25548,7 +26319,8 @@ impl RtSbInsVpt2Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_2_Offset_X`.
@@ -25563,7 +26335,8 @@ impl RtSbInsVpt2Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_2_offset_x(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25576,13 +26349,14 @@ impl RtSbInsVpt2Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_2_offset_x_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_2_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_2_offset_x_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_2_Offset_X`.
     #[inline(always)]
@@ -25596,7 +26370,8 @@ impl RtSbInsVpt2Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -25694,7 +26469,8 @@ impl RtSbInsVpt1VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_1_slip(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25707,13 +26483,14 @@ impl RtSbInsVpt1VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_1_slip_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_1_Slip`.
     #[inline(always)]
     pub fn set_virtual_1_slip_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_1_Slip`.
     #[inline(always)]
@@ -25727,7 +26504,8 @@ impl RtSbInsVpt1VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_1_Heading`.
@@ -25742,7 +26520,8 @@ impl RtSbInsVpt1VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_1_heading(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25755,13 +26534,14 @@ impl RtSbInsVpt1VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_1_heading_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_1_Heading`.
     #[inline(always)]
     pub fn set_virtual_1_heading_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_1_Heading`.
     #[inline(always)]
@@ -25775,7 +26555,8 @@ impl RtSbInsVpt1VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_1_Vel_NED_D`.
@@ -25790,7 +26571,9 @@ impl RtSbInsVpt1VelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_1_vel_ned_d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>();
+        let signal = ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25803,13 +26586,17 @@ impl RtSbInsVpt1VelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_1_vel_ned_d_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>()
+        ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_1_Vel_NED_D`.
     #[inline(always)]
     pub fn set_virtual_1_vel_ned_d_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_1_Vel_NED_D`.
     #[inline(always)]
@@ -25823,7 +26610,9 @@ impl RtSbInsVpt1VelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -25917,7 +26706,9 @@ impl RtSbInsVpt1VelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_1_vel_ned_e(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>();
+        let signal = ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25930,13 +26721,17 @@ impl RtSbInsVpt1VelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_1_vel_ned_e_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>()
+        ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_1_Vel_NED_E`.
     #[inline(always)]
     pub fn set_virtual_1_vel_ned_e_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_1_Vel_NED_E`.
     #[inline(always)]
@@ -25950,7 +26745,9 @@ impl RtSbInsVpt1VelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_1_Vel_NED_N`.
@@ -25965,7 +26762,9 @@ impl RtSbInsVpt1VelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_1_vel_ned_n(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>();
+        let signal = ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -25978,13 +26777,17 @@ impl RtSbInsVpt1VelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_1_vel_ned_n_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..24].load_le::<i32>()
+        ((u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `Virtual_1_Vel_NED_N`.
     #[inline(always)]
     pub fn set_virtual_1_vel_ned_n_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_1_Vel_NED_N`.
     #[inline(always)]
@@ -25998,7 +26801,9 @@ impl RtSbInsVpt1VelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..24].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -26096,7 +26901,8 @@ impl RtSbInsVpt1Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_1_offset_z(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -26109,13 +26915,14 @@ impl RtSbInsVpt1Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_1_offset_z_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_1_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_1_offset_z_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_1_Offset_Z`.
     #[inline(always)]
@@ -26129,7 +26936,8 @@ impl RtSbInsVpt1Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_1_Offset_Y`.
@@ -26144,7 +26952,8 @@ impl RtSbInsVpt1Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_1_offset_y(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -26157,13 +26966,14 @@ impl RtSbInsVpt1Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_1_offset_y_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_1_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_1_offset_y_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_1_Offset_Y`.
     #[inline(always)]
@@ -26177,7 +26987,8 @@ impl RtSbInsVpt1Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Virtual_1_Offset_X`.
@@ -26192,7 +27003,8 @@ impl RtSbInsVpt1Offset {
     /// - Offset: 0
     #[inline(always)]
     pub fn virtual_1_offset_x(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>();
+        let signal = (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -26205,13 +27017,14 @@ impl RtSbInsVpt1Offset {
     /// - Value type: Signed
     #[inline(always)]
     pub fn virtual_1_offset_x_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<i16>()
+        (u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Virtual_1_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_1_offset_x_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Virtual_1_Offset_X`.
     #[inline(always)]
@@ -26225,7 +27038,8 @@ impl RtSbInsVpt1Offset {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -26331,7 +27145,8 @@ impl RtSbInsSlip {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_squat(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..56].load_le::<i16>();
+        let signal = (u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -26344,13 +27159,14 @@ impl RtSbInsSlip {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_squat_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[40..56].load_le::<i16>()
+        (u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8)).cast_signed()
     }
     /// Sets the raw value of `INS_Squat`.
     #[inline(always)]
     pub fn set_ins_squat_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Squat`.
     #[inline(always)]
@@ -26364,7 +27180,8 @@ impl RtSbInsSlip {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Squat`.
@@ -26389,12 +27206,12 @@ impl RtSbInsSlip {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_squat_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `Accuracy_INS_Squat`.
     #[inline(always)]
     pub fn set_accuracy_ins_squat_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `Accuracy_INS_Squat`.
     #[inline(always)]
@@ -26404,7 +27221,7 @@ impl RtSbInsSlip {
                 message_id: RtSbInsSlip::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `INS_Slip`.
@@ -26419,7 +27236,8 @@ impl RtSbInsSlip {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_slip(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -26432,13 +27250,14 @@ impl RtSbInsSlip {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_slip_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `INS_Slip`.
     #[inline(always)]
     pub fn set_ins_slip_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Slip`.
     #[inline(always)]
@@ -26452,7 +27271,8 @@ impl RtSbInsSlip {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Slip`.
@@ -26477,12 +27297,12 @@ impl RtSbInsSlip {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_slip_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_INS_Slip`.
     #[inline(always)]
     pub fn set_accuracy_ins_slip_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_INS_Slip`.
     #[inline(always)]
@@ -26492,7 +27312,7 @@ impl RtSbInsSlip {
                 message_id: RtSbInsSlip::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_INS_Squat`.
@@ -26515,18 +27335,18 @@ impl RtSbInsSlip {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_squat_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_INS_Squat`.
     #[inline(always)]
     pub fn set_validity_ins_squat_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_INS_Squat`.
     #[inline(always)]
     pub fn set_validity_ins_squat(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_INS_Slip`.
@@ -26549,18 +27369,18 @@ impl RtSbInsSlip {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_slip_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_INS_Slip`.
     #[inline(always)]
     pub fn set_validity_ins_slip_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_INS_Slip`.
     #[inline(always)]
     pub fn set_validity_ins_slip(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -26658,7 +27478,9 @@ impl RtSbInsVelEcef2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_vel_ecef_z(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>();
+        let signal = ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -26671,13 +27493,17 @@ impl RtSbInsVelEcef2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_vel_ecef_z_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>()
+        ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `INS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_ins_vel_ecef_z_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Vel_ECEF_Z`.
     #[inline(always)]
@@ -26691,7 +27517,9 @@ impl RtSbInsVelEcef2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `INS_Vel_ECEF_Y`.
@@ -26706,7 +27534,9 @@ impl RtSbInsVelEcef2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_vel_ecef_y(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..32].load_le::<i32>();
+        let signal = ((u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -26719,13 +27549,17 @@ impl RtSbInsVelEcef2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_vel_ecef_y_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[8..32].load_le::<i32>()
+        ((u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `INS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_ins_vel_ecef_y_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Vel_ECEF_Y`.
     #[inline(always)]
@@ -26739,7 +27573,9 @@ impl RtSbInsVelEcef2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Validity_INS_Vel_ECEF_Z`.
@@ -26764,18 +27600,18 @@ impl RtSbInsVelEcef2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_vel_ecef_z_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_INS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ecef_z_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_INS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ecef_z(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_INS_Vel_ECEF_Y`.
@@ -26800,18 +27636,18 @@ impl RtSbInsVelEcef2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_vel_ecef_y_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_INS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ecef_y_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_INS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ecef_y(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -26915,7 +27751,9 @@ impl RtSbInsVelEcef1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_vel_ecef_x(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>();
+        let signal = ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -26928,13 +27766,17 @@ impl RtSbInsVelEcef1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_vel_ecef_x_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>()
+        ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `INS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_ins_vel_ecef_x_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Vel_ECEF_X`.
     #[inline(always)]
@@ -26948,7 +27790,9 @@ impl RtSbInsVelEcef1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Vel_ECEF_Z`.
@@ -26971,12 +27815,12 @@ impl RtSbInsVelEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_vel_ecef_z_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Accuracy_INS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_ecef_z_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Accuracy_INS_Vel_ECEF_Z`.
     #[inline(always)]
@@ -26986,7 +27830,7 @@ impl RtSbInsVelEcef1 {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Vel_ECEF_Y`.
@@ -27009,12 +27853,12 @@ impl RtSbInsVelEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_vel_ecef_y_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Accuracy_INS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_ecef_y_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Accuracy_INS_Vel_ECEF_Y`.
     #[inline(always)]
@@ -27024,7 +27868,7 @@ impl RtSbInsVelEcef1 {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Vel_ECEF_X`.
@@ -27047,12 +27891,12 @@ impl RtSbInsVelEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_vel_ecef_x_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_INS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_ecef_x_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_INS_Vel_ECEF_X`.
     #[inline(always)]
@@ -27062,7 +27906,7 @@ impl RtSbInsVelEcef1 {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_INS_Vel_ECEF_X`.
@@ -27087,18 +27931,18 @@ impl RtSbInsVelEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_vel_ecef_x_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_INS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ecef_x_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_INS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ecef_x(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -27194,7 +28038,9 @@ impl RtSbInsVelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_vel_ned_d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..40].load_le::<i32>();
+        let signal = ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -27207,13 +28053,17 @@ impl RtSbInsVelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_vel_ned_d_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[16..40].load_le::<i32>()
+        ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `INS_Vel_NED_D`.
     #[inline(always)]
     pub fn set_ins_vel_ned_d_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Vel_NED_D`.
     #[inline(always)]
@@ -27227,7 +28077,9 @@ impl RtSbInsVelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Vel_D`.
@@ -27250,12 +28102,12 @@ impl RtSbInsVelNed2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_vel_d_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_INS_Vel_D`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_d_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_INS_Vel_D`.
     #[inline(always)]
@@ -27265,7 +28117,7 @@ impl RtSbInsVelNed2 {
                 message_id: RtSbInsVelNed2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_INS_Vel_NED_D`.
@@ -27290,18 +28142,18 @@ impl RtSbInsVelNed2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_vel_ned_d_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_INS_Vel_NED_D`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ned_d_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_INS_Vel_NED_D`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ned_d(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -27403,7 +28255,9 @@ impl RtSbInsVelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_vel_ned_e(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..64].load_le::<i32>();
+        let signal = ((u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -27416,13 +28270,17 @@ impl RtSbInsVelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_vel_ned_e_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[40..64].load_le::<i32>()
+        ((u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `INS_Vel_NED_E`.
     #[inline(always)]
     pub fn set_ins_vel_ned_e_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Vel_NED_E`.
     #[inline(always)]
@@ -27436,7 +28294,9 @@ impl RtSbInsVelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `INS_Vel_NED_N`.
@@ -27451,7 +28311,9 @@ impl RtSbInsVelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_vel_ned_n(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..40].load_le::<i32>();
+        let signal = ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -27464,13 +28326,17 @@ impl RtSbInsVelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_vel_ned_n_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[16..40].load_le::<i32>()
+        ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `INS_Vel_NED_N`.
     #[inline(always)]
     pub fn set_ins_vel_ned_n_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Vel_NED_N`.
     #[inline(always)]
@@ -27484,7 +28350,9 @@ impl RtSbInsVelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Vel_NE`.
@@ -27507,12 +28375,12 @@ impl RtSbInsVelNed1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_vel_ne_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_INS_Vel_NE`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_ne_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_INS_Vel_NE`.
     #[inline(always)]
@@ -27522,7 +28390,7 @@ impl RtSbInsVelNed1 {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_INS_Vel_NED_E`.
@@ -27547,18 +28415,18 @@ impl RtSbInsVelNed1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_vel_ned_e_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_INS_Vel_NED_E`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ned_e_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_INS_Vel_NED_E`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ned_e(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_INS_Vel_NED_N`.
@@ -27583,18 +28451,18 @@ impl RtSbInsVelNed1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_vel_ned_n_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_INS_Vel_NED_N`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ned_n_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_INS_Vel_NED_N`.
     #[inline(always)]
     pub fn set_validity_ins_vel_ned_n(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -27685,7 +28553,9 @@ impl RtSbInsPosEcef2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_pos_ecef_z(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>();
+        let signal = (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -27698,13 +28568,18 @@ impl RtSbInsPosEcef2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_pos_ecef_z_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `INS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_ins_pos_ecef_z_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Pos_ECEF_Z`.
     #[inline(always)]
@@ -27718,7 +28593,10 @@ impl RtSbInsPosEcef2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `INS_Pos_ECEF_Y`.
@@ -27733,7 +28611,9 @@ impl RtSbInsPosEcef2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_pos_ecef_y(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>();
+        let signal = (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -27746,13 +28626,18 @@ impl RtSbInsPosEcef2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_pos_ecef_y_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>()
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `INS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_ins_pos_ecef_y_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Pos_ECEF_Y`.
     #[inline(always)]
@@ -27766,7 +28651,10 @@ impl RtSbInsPosEcef2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -27874,7 +28762,9 @@ impl RtSbInsPosEcef1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_pos_ecef_x(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>();
+        let signal = (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -27887,13 +28777,18 @@ impl RtSbInsPosEcef1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_pos_ecef_x_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `INS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_ins_pos_ecef_x_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Pos_ECEF_X`.
     #[inline(always)]
@@ -27907,7 +28802,10 @@ impl RtSbInsPosEcef1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Pos_ECEF_Z`.
@@ -27932,12 +28830,12 @@ impl RtSbInsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_pos_ecef_z_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Accuracy_INS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_accuracy_ins_pos_ecef_z_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Accuracy_INS_Pos_ECEF_Z`.
     #[inline(always)]
@@ -27947,7 +28845,7 @@ impl RtSbInsPosEcef1 {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Pos_ECEF_Y`.
@@ -27972,12 +28870,12 @@ impl RtSbInsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_pos_ecef_y_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Accuracy_INS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_accuracy_ins_pos_ecef_y_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Accuracy_INS_Pos_ECEF_Y`.
     #[inline(always)]
@@ -27987,7 +28885,7 @@ impl RtSbInsPosEcef1 {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Pos_ECEF_X`.
@@ -28012,12 +28910,12 @@ impl RtSbInsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_pos_ecef_x_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_INS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_accuracy_ins_pos_ecef_x_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_INS_Pos_ECEF_X`.
     #[inline(always)]
@@ -28027,7 +28925,7 @@ impl RtSbInsPosEcef1 {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_INS_Pos_ECEF_Z`.
@@ -28052,18 +28950,18 @@ impl RtSbInsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_pos_ecef_z_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_INS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_validity_ins_pos_ecef_z_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_INS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_validity_ins_pos_ecef_z(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_INS_Pos_ECEF_Y`.
@@ -28088,18 +28986,18 @@ impl RtSbInsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_pos_ecef_y_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_INS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_validity_ins_pos_ecef_y_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_INS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_validity_ins_pos_ecef_y(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_INS_Pos_ECEF_X`.
@@ -28124,18 +29022,18 @@ impl RtSbInsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_pos_ecef_x_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_INS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_validity_ins_pos_ecef_x_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_INS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_validity_ins_pos_ecef_x(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -28227,7 +29125,9 @@ impl RtSbInsPosLlh2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_pos_llh_altitude(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>();
+        let signal = (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -28240,13 +29140,18 @@ impl RtSbInsPosLlh2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_pos_llh_altitude_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `INS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_ins_pos_llh_altitude_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Pos_LLH_Altitude`.
     #[inline(always)]
@@ -28260,7 +29165,10 @@ impl RtSbInsPosLlh2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `INS_Pos_LLH_Longitude`.
@@ -28273,7 +29181,9 @@ impl RtSbInsPosLlh2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_pos_llh_longitude(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>();
+        let signal = (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed();
         let factor = 0.0000001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -28286,13 +29196,18 @@ impl RtSbInsPosLlh2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_pos_llh_longitude_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>()
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `INS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_ins_pos_llh_longitude_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Pos_LLH_Longitude`.
     #[inline(always)]
@@ -28306,7 +29221,10 @@ impl RtSbInsPosLlh2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -28412,7 +29330,9 @@ impl RtSbInsPosLlh1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_pos_llh_latitude(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>();
+        let signal = (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed();
         let factor = 0.0000001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -28425,13 +29345,18 @@ impl RtSbInsPosLlh1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_pos_llh_latitude_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `INS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_ins_pos_llh_latitude_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Pos_LLH_Latitude`.
     #[inline(always)]
@@ -28445,7 +29370,10 @@ impl RtSbInsPosLlh1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Pos_LLH_Altitude`.
@@ -28470,12 +29398,12 @@ impl RtSbInsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_pos_llh_altitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Accuracy_INS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_accuracy_ins_pos_llh_altitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Accuracy_INS_Pos_LLH_Altitude`.
     #[inline(always)]
@@ -28488,7 +29416,7 @@ impl RtSbInsPosLlh1 {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Pos_LLH_Longitude`.
@@ -28513,12 +29441,12 @@ impl RtSbInsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_pos_llh_longitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Accuracy_INS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_accuracy_ins_pos_llh_longitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Accuracy_INS_Pos_LLH_Longitude`.
     #[inline(always)]
@@ -28531,7 +29459,7 @@ impl RtSbInsPosLlh1 {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Pos_LLH_Latitude`.
@@ -28556,12 +29484,12 @@ impl RtSbInsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_pos_llh_latitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_INS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_accuracy_ins_pos_llh_latitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_INS_Pos_LLH_Latitude`.
     #[inline(always)]
@@ -28574,7 +29502,7 @@ impl RtSbInsPosLlh1 {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_INS_Pos_LLH_Altitude`.
@@ -28599,12 +29527,12 @@ impl RtSbInsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_pos_llh_altitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_INS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_validity_ins_pos_llh_altitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_INS_Pos_LLH_Altitude`.
     #[inline(always)]
@@ -28613,7 +29541,7 @@ impl RtSbInsPosLlh1 {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_INS_Pos_LLH_Longitude`.
@@ -28638,12 +29566,12 @@ impl RtSbInsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_pos_llh_longitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_INS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_validity_ins_pos_llh_longitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_INS_Pos_LLH_Longitude`.
     #[inline(always)]
@@ -28652,7 +29580,7 @@ impl RtSbInsPosLlh1 {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_INS_Pos_LLH_Latitude`.
@@ -28677,12 +29605,12 @@ impl RtSbInsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_pos_llh_latitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_INS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_validity_ins_pos_llh_latitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_INS_Pos_LLH_Latitude`.
     #[inline(always)]
@@ -28691,7 +29619,7 @@ impl RtSbInsPosLlh1 {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -28797,7 +29725,8 @@ impl RtSbInsHeadingGradient2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_gradient(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..56].load_le::<i16>();
+        let signal = (u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -28810,13 +29739,14 @@ impl RtSbInsHeadingGradient2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_gradient_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[40..56].load_le::<i16>()
+        (u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8)).cast_signed()
     }
     /// Sets the raw value of `INS_Gradient`.
     #[inline(always)]
     pub fn set_ins_gradient_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Gradient`.
     #[inline(always)]
@@ -28830,7 +29760,8 @@ impl RtSbInsHeadingGradient2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Gradient`.
@@ -28855,12 +29786,12 @@ impl RtSbInsHeadingGradient2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_gradient_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `Accuracy_INS_Gradient`.
     #[inline(always)]
     pub fn set_accuracy_ins_gradient_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `Accuracy_INS_Gradient`.
     #[inline(always)]
@@ -28870,7 +29801,7 @@ impl RtSbInsHeadingGradient2 {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `INS_Heading_2`.
@@ -28885,7 +29816,7 @@ impl RtSbInsHeadingGradient2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_heading_2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>();
+        let signal = u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8);
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -28898,12 +29829,13 @@ impl RtSbInsHeadingGradient2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn ins_heading_2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>()
+        u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)
     }
     /// Sets the raw value of `INS_Heading_2`.
     #[inline(always)]
     pub fn set_ins_heading_2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Heading_2`.
     #[inline(always)]
@@ -28916,7 +29848,8 @@ impl RtSbInsHeadingGradient2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Heading`.
@@ -28941,12 +29874,12 @@ impl RtSbInsHeadingGradient2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_heading_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_INS_Heading`.
     #[inline(always)]
     pub fn set_accuracy_ins_heading_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_INS_Heading`.
     #[inline(always)]
@@ -28956,7 +29889,7 @@ impl RtSbInsHeadingGradient2 {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_INS_Gradient`.
@@ -28981,18 +29914,18 @@ impl RtSbInsHeadingGradient2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_gradient_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_INS_Gradient`.
     #[inline(always)]
     pub fn set_validity_ins_gradient_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_INS_Gradient`.
     #[inline(always)]
     pub fn set_validity_ins_gradient(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_INS_Heading`.
@@ -29017,18 +29950,18 @@ impl RtSbInsHeadingGradient2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_heading_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_INS_Heading`.
     #[inline(always)]
     pub fn set_validity_ins_heading_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_INS_Heading`.
     #[inline(always)]
     pub fn set_validity_ins_heading(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -29134,7 +30067,8 @@ impl RtSbInsHeadingGradient {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_gradient(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..56].load_le::<i16>();
+        let signal = (u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -29147,13 +30081,14 @@ impl RtSbInsHeadingGradient {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_gradient_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[40..56].load_le::<i16>()
+        (u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8)).cast_signed()
     }
     /// Sets the raw value of `INS_Gradient`.
     #[inline(always)]
     pub fn set_ins_gradient_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Gradient`.
     #[inline(always)]
@@ -29167,7 +30102,8 @@ impl RtSbInsHeadingGradient {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Gradient`.
@@ -29192,12 +30128,12 @@ impl RtSbInsHeadingGradient {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_gradient_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `Accuracy_INS_Gradient`.
     #[inline(always)]
     pub fn set_accuracy_ins_gradient_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `Accuracy_INS_Gradient`.
     #[inline(always)]
@@ -29207,7 +30143,7 @@ impl RtSbInsHeadingGradient {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `INS_Heading`.
@@ -29222,7 +30158,8 @@ impl RtSbInsHeadingGradient {
     /// - Offset: 0
     #[inline(always)]
     pub fn ins_heading(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -29235,13 +30172,14 @@ impl RtSbInsHeadingGradient {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ins_heading_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `INS_Heading`.
     #[inline(always)]
     pub fn set_ins_heading_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `INS_Heading`.
     #[inline(always)]
@@ -29255,7 +30193,8 @@ impl RtSbInsHeadingGradient {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_INS_Heading`.
@@ -29280,12 +30219,12 @@ impl RtSbInsHeadingGradient {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_ins_heading_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_INS_Heading`.
     #[inline(always)]
     pub fn set_accuracy_ins_heading_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_INS_Heading`.
     #[inline(always)]
@@ -29295,7 +30234,7 @@ impl RtSbInsHeadingGradient {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_INS_Gradient`.
@@ -29320,18 +30259,18 @@ impl RtSbInsHeadingGradient {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_gradient_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_INS_Gradient`.
     #[inline(always)]
     pub fn set_validity_ins_gradient_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_INS_Gradient`.
     #[inline(always)]
     pub fn set_validity_ins_gradient(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_INS_Heading`.
@@ -29356,18 +30295,18 @@ impl RtSbInsHeadingGradient {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_ins_heading_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_INS_Heading`.
     #[inline(always)]
     pub fn set_validity_ins_heading_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_INS_Heading`.
     #[inline(always)]
     pub fn set_validity_ins_heading(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -29451,7 +30390,7 @@ impl RtSbInsStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn ins_status(&self) -> RtSbInsStatusInsStatus {
-        let signal = self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>();
+        let signal = self.raw[0];
         match signal {
             2 => RtSbInsStatusInsStatus::Converged,
             1 => RtSbInsStatusInsStatus::Initialised,
@@ -29471,12 +30410,12 @@ impl RtSbInsStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn ins_status_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `INS_Status`.
     #[inline(always)]
     pub fn set_ins_status_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `INS_Status`.
     #[inline(always)]
@@ -29490,7 +30429,7 @@ impl RtSbInsStatus {
                 message_id: RtSbInsStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -29623,7 +30562,8 @@ impl RtSbInsAttitude {
     /// - Offset: 0
     #[inline(always)]
     pub fn attitude_roll(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -29636,13 +30576,14 @@ impl RtSbInsAttitude {
     /// - Value type: Signed
     #[inline(always)]
     pub fn attitude_roll_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Attitude_Roll`.
     #[inline(always)]
     pub fn set_attitude_roll_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Attitude_Roll`.
     #[inline(always)]
@@ -29656,7 +30597,8 @@ impl RtSbInsAttitude {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Attitude_Pitch`.
@@ -29669,7 +30611,8 @@ impl RtSbInsAttitude {
     /// - Offset: 0
     #[inline(always)]
     pub fn attitude_pitch(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -29682,13 +30625,14 @@ impl RtSbInsAttitude {
     /// - Value type: Signed
     #[inline(always)]
     pub fn attitude_pitch_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Attitude_Pitch`.
     #[inline(always)]
     pub fn set_attitude_pitch_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Attitude_Pitch`.
     #[inline(always)]
@@ -29702,7 +30646,8 @@ impl RtSbInsAttitude {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Attitude_Yaw`.
@@ -29715,7 +30660,8 @@ impl RtSbInsAttitude {
     /// - Offset: 0
     #[inline(always)]
     pub fn attitude_yaw(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -29728,13 +30674,14 @@ impl RtSbInsAttitude {
     /// - Value type: Signed
     #[inline(always)]
     pub fn attitude_yaw_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Attitude_Yaw`.
     #[inline(always)]
     pub fn set_attitude_yaw_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Attitude_Yaw`.
     #[inline(always)]
@@ -29748,7 +30695,8 @@ impl RtSbInsAttitude {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_Attitude`.
@@ -29771,12 +30719,12 @@ impl RtSbInsAttitude {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_attitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_Attitude`.
     #[inline(always)]
     pub fn set_accuracy_attitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_Attitude`.
     #[inline(always)]
@@ -29786,7 +30734,7 @@ impl RtSbInsAttitude {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_Roll`.
@@ -29797,7 +30745,7 @@ impl RtSbInsAttitude {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn validity_roll(&self) -> RtSbInsAttitudeValidityRoll {
-        let signal = self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>();
+        let signal = (self.raw[0] >> 2) & 0x01;
         match signal {
             1 => RtSbInsAttitudeValidityRoll::Valid,
             0 => RtSbInsAttitudeValidityRoll::Invalid,
@@ -29816,12 +30764,12 @@ impl RtSbInsAttitude {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_roll_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_Roll`.
     #[inline(always)]
     pub fn set_validity_roll_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_Roll`.
     #[inline(always)]
@@ -29831,7 +30779,7 @@ impl RtSbInsAttitude {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_Pitch`.
@@ -29842,7 +30790,7 @@ impl RtSbInsAttitude {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn validity_pitch(&self) -> RtSbInsAttitudeValidityPitch {
-        let signal = self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>();
+        let signal = (self.raw[0] >> 1) & 0x01;
         match signal {
             1 => RtSbInsAttitudeValidityPitch::Valid,
             0 => RtSbInsAttitudeValidityPitch::Invalid,
@@ -29861,12 +30809,12 @@ impl RtSbInsAttitude {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_pitch_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_Pitch`.
     #[inline(always)]
     pub fn set_validity_pitch_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_Pitch`.
     #[inline(always)]
@@ -29876,7 +30824,7 @@ impl RtSbInsAttitude {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_Yaw`.
@@ -29887,7 +30835,7 @@ impl RtSbInsAttitude {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn validity_yaw(&self) -> RtSbInsAttitudeValidityYaw {
-        let signal = self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>();
+        let signal = self.raw[0] & 0x01;
         match signal {
             1 => RtSbInsAttitudeValidityYaw::Valid,
             0 => RtSbInsAttitudeValidityYaw::Invalid,
@@ -29906,12 +30854,12 @@ impl RtSbInsAttitude {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_yaw_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Yaw`.
     #[inline(always)]
     pub fn set_validity_yaw_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Yaw`.
     #[inline(always)]
@@ -29921,7 +30869,7 @@ impl RtSbInsAttitude {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -30104,7 +31052,8 @@ impl RtSbOutputStatus {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_time(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<u32>();
+        let signal = u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -30117,12 +31066,16 @@ impl RtSbOutputStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_time_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<u32>()
+        u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24)
     }
     /// Sets the raw value of `GPS_Time`.
     #[inline(always)]
     pub fn set_gps_time_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Time`.
     #[inline(always)]
@@ -30135,7 +31088,10 @@ impl RtSbOutputStatus {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Status_Trigger`.
@@ -30148,7 +31104,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_trigger(&self) -> RtSbOutputStatusStatusTrigger {
-        let signal = self.raw.view_bits::<Lsb0>()[15..16].load_le::<u8>();
+        let signal = self.raw[1] >> 7;
         match signal {
             1 => RtSbOutputStatusStatusTrigger::Active,
             0 => RtSbOutputStatusStatusTrigger::Inactive,
@@ -30167,12 +31123,12 @@ impl RtSbOutputStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn status_trigger_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[15..16].load_le::<u8>()
+        self.raw[1] >> 7
     }
     /// Sets the raw value of `Status_Trigger`.
     #[inline(always)]
     pub fn set_status_trigger_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[15..16].store_le(value);
+        self.raw[1] = (self.raw[1] & 0x7f) | ((value << 7) & 0x80);
     }
     /// Sets the value of `Status_Trigger`.
     #[inline(always)]
@@ -30182,7 +31138,7 @@ impl RtSbOutputStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[15..16].store_le(value);
+        self.raw[1] = (self.raw[1] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
     }
     /// Returns the value of `Status_Serial_Output_2`.
@@ -30195,7 +31151,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_serial_output_2(&self) -> RtSbOutputStatusStatusSerialOutput2 {
-        let signal = self.raw.view_bits::<Lsb0>()[14..15].load_le::<u8>();
+        let signal = (self.raw[1] >> 6) & 0x01;
         match signal {
             1 => RtSbOutputStatusStatusSerialOutput2::Active,
             0 => RtSbOutputStatusStatusSerialOutput2::Inactive,
@@ -30218,12 +31174,12 @@ impl RtSbOutputStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn status_serial_output_2_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[14..15].load_le::<u8>()
+        (self.raw[1] >> 6) & 0x01
     }
     /// Sets the raw value of `Status_Serial_Output_2`.
     #[inline(always)]
     pub fn set_status_serial_output_2_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[14..15].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xbf) | ((value << 6) & 0x40);
     }
     /// Sets the value of `Status_Serial_Output_2`.
     #[inline(always)]
@@ -30233,7 +31189,7 @@ impl RtSbOutputStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[14..15].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xbf) | ((value << 6) & 0x40);
         Ok(())
     }
     /// Returns the value of `Status_Serial_Output_1`.
@@ -30246,7 +31202,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_serial_output_1(&self) -> RtSbOutputStatusStatusSerialOutput1 {
-        let signal = self.raw.view_bits::<Lsb0>()[13..14].load_le::<u8>();
+        let signal = (self.raw[1] >> 5) & 0x01;
         match signal {
             1 => RtSbOutputStatusStatusSerialOutput1::Active,
             0 => RtSbOutputStatusStatusSerialOutput1::Inactive,
@@ -30269,12 +31225,12 @@ impl RtSbOutputStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn status_serial_output_1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[13..14].load_le::<u8>()
+        (self.raw[1] >> 5) & 0x01
     }
     /// Sets the raw value of `Status_Serial_Output_1`.
     #[inline(always)]
     pub fn set_status_serial_output_1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[13..14].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xdf) | ((value << 5) & 0x20);
     }
     /// Sets the value of `Status_Serial_Output_1`.
     #[inline(always)]
@@ -30284,7 +31240,7 @@ impl RtSbOutputStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[13..14].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xdf) | ((value << 5) & 0x20);
         Ok(())
     }
     /// Returns the value of `Status_Pulse_Output`.
@@ -30297,7 +31253,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_pulse_output(&self) -> RtSbOutputStatusStatusPulseOutput {
-        let signal = self.raw.view_bits::<Lsb0>()[12..13].load_le::<u8>();
+        let signal = (self.raw[1] >> 4) & 0x01;
         match signal {
             1 => RtSbOutputStatusStatusPulseOutput::Active,
             0 => RtSbOutputStatusStatusPulseOutput::Inactive,
@@ -30320,12 +31276,12 @@ impl RtSbOutputStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn status_pulse_output_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[12..13].load_le::<u8>()
+        (self.raw[1] >> 4) & 0x01
     }
     /// Sets the raw value of `Status_Pulse_Output`.
     #[inline(always)]
     pub fn set_status_pulse_output_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[12..13].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xef) | ((value << 4) & 0x10);
     }
     /// Sets the value of `Status_Pulse_Output`.
     #[inline(always)]
@@ -30335,7 +31291,7 @@ impl RtSbOutputStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[12..13].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xef) | ((value << 4) & 0x10);
         Ok(())
     }
     /// Returns the value of `Status_Analogue_4`.
@@ -30348,7 +31304,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_4(&self) -> RtSbOutputStatusStatusAnalogue4 {
-        let signal = self.raw.view_bits::<Lsb0>()[11..12].load_le::<u8>();
+        let signal = (self.raw[1] >> 3) & 0x01;
         match signal {
             1 => RtSbOutputStatusStatusAnalogue4::Active,
             0 => RtSbOutputStatusStatusAnalogue4::Inactive,
@@ -30371,12 +31327,12 @@ impl RtSbOutputStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn status_analogue_4_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[11..12].load_le::<u8>()
+        (self.raw[1] >> 3) & 0x01
     }
     /// Sets the raw value of `Status_Analogue_4`.
     #[inline(always)]
     pub fn set_status_analogue_4_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[11..12].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xf7) | ((value << 3) & 0x08);
     }
     /// Sets the value of `Status_Analogue_4`.
     #[inline(always)]
@@ -30386,7 +31342,7 @@ impl RtSbOutputStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[11..12].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xf7) | ((value << 3) & 0x08);
         Ok(())
     }
     /// Returns the value of `Status_Analogue_3`.
@@ -30399,7 +31355,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_3(&self) -> RtSbOutputStatusStatusAnalogue3 {
-        let signal = self.raw.view_bits::<Lsb0>()[10..11].load_le::<u8>();
+        let signal = (self.raw[1] >> 2) & 0x01;
         match signal {
             1 => RtSbOutputStatusStatusAnalogue3::Active,
             0 => RtSbOutputStatusStatusAnalogue3::Inactive,
@@ -30422,12 +31378,12 @@ impl RtSbOutputStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn status_analogue_3_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[10..11].load_le::<u8>()
+        (self.raw[1] >> 2) & 0x01
     }
     /// Sets the raw value of `Status_Analogue_3`.
     #[inline(always)]
     pub fn set_status_analogue_3_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[10..11].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Status_Analogue_3`.
     #[inline(always)]
@@ -30437,7 +31393,7 @@ impl RtSbOutputStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[10..11].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Status_Analogue_2`.
@@ -30450,7 +31406,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_2(&self) -> RtSbOutputStatusStatusAnalogue2 {
-        let signal = self.raw.view_bits::<Lsb0>()[9..10].load_le::<u8>();
+        let signal = (self.raw[1] >> 1) & 0x01;
         match signal {
             1 => RtSbOutputStatusStatusAnalogue2::Active,
             0 => RtSbOutputStatusStatusAnalogue2::Inactive,
@@ -30473,12 +31429,12 @@ impl RtSbOutputStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn status_analogue_2_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[9..10].load_le::<u8>()
+        (self.raw[1] >> 1) & 0x01
     }
     /// Sets the raw value of `Status_Analogue_2`.
     #[inline(always)]
     pub fn set_status_analogue_2_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[9..10].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Status_Analogue_2`.
     #[inline(always)]
@@ -30488,7 +31444,7 @@ impl RtSbOutputStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[9..10].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Status_Analogue_1`.
@@ -30501,7 +31457,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_1(&self) -> RtSbOutputStatusStatusAnalogue1 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..9].load_le::<u8>();
+        let signal = self.raw[1] & 0x01;
         match signal {
             1 => RtSbOutputStatusStatusAnalogue1::Active,
             0 => RtSbOutputStatusStatusAnalogue1::Inactive,
@@ -30524,12 +31480,12 @@ impl RtSbOutputStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn status_analogue_1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..9].load_le::<u8>()
+        self.raw[1] & 0x01
     }
     /// Sets the raw value of `Status_Analogue_1`.
     #[inline(always)]
     pub fn set_status_analogue_1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..9].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Status_Analogue_1`.
     #[inline(always)]
@@ -30539,7 +31495,7 @@ impl RtSbOutputStatus {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[8..9].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `Validity_Status_Timestamp`.
@@ -30564,12 +31520,12 @@ impl RtSbOutputStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_status_timestamp_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Status_Timestamp`.
     #[inline(always)]
     pub fn set_validity_status_timestamp_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Status_Timestamp`.
     #[inline(always)]
@@ -30578,7 +31534,7 @@ impl RtSbOutputStatus {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -30884,7 +31840,8 @@ impl RtSbGpsHeadingGradient2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_gradient(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..56].load_le::<i16>();
+        let signal = (u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -30897,13 +31854,14 @@ impl RtSbGpsHeadingGradient2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_gradient_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[40..56].load_le::<i16>()
+        (u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8)).cast_signed()
     }
     /// Sets the raw value of `GPS_Gradient`.
     #[inline(always)]
     pub fn set_gps_gradient_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Gradient`.
     #[inline(always)]
@@ -30917,7 +31875,8 @@ impl RtSbGpsHeadingGradient2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Gradient`.
@@ -30942,12 +31901,12 @@ impl RtSbGpsHeadingGradient2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_gradient_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `Accuracy_GPS_Gradient`.
     #[inline(always)]
     pub fn set_accuracy_gps_gradient_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `Accuracy_GPS_Gradient`.
     #[inline(always)]
@@ -30957,7 +31916,7 @@ impl RtSbGpsHeadingGradient2 {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `GPS_Heading_2`.
@@ -30972,7 +31931,7 @@ impl RtSbGpsHeadingGradient2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_heading_2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>();
+        let signal = u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8);
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -30985,12 +31944,13 @@ impl RtSbGpsHeadingGradient2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_heading_2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>()
+        u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)
     }
     /// Sets the raw value of `GPS_Heading_2`.
     #[inline(always)]
     pub fn set_gps_heading_2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Heading_2`.
     #[inline(always)]
@@ -31003,7 +31963,8 @@ impl RtSbGpsHeadingGradient2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Heading`.
@@ -31028,12 +31989,12 @@ impl RtSbGpsHeadingGradient2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_heading_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Heading`.
     #[inline(always)]
     pub fn set_accuracy_gps_heading_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Heading`.
     #[inline(always)]
@@ -31043,7 +32004,7 @@ impl RtSbGpsHeadingGradient2 {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Gradient`.
@@ -31068,18 +32029,18 @@ impl RtSbGpsHeadingGradient2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_gradient_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Gradient`.
     #[inline(always)]
     pub fn set_validity_gps_gradient_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Gradient`.
     #[inline(always)]
     pub fn set_validity_gps_gradient(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Heading`.
@@ -31104,18 +32065,18 @@ impl RtSbGpsHeadingGradient2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_heading_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Heading`.
     #[inline(always)]
     pub fn set_validity_gps_heading_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Heading`.
     #[inline(always)]
     pub fn set_validity_gps_heading(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -31213,7 +32174,8 @@ impl RtSbCumulativeDistance2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn cumulative_distance(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<u32>();
+        let signal = u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -31226,12 +32188,16 @@ impl RtSbCumulativeDistance2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn cumulative_distance_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<u32>()
+        u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24)
     }
     /// Sets the raw value of `Cumulative_Distance`.
     #[inline(always)]
     pub fn set_cumulative_distance_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Cumulative_Distance`.
     #[inline(always)]
@@ -31244,7 +32210,10 @@ impl RtSbCumulativeDistance2 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Cumulative_Time`.
@@ -31257,7 +32226,8 @@ impl RtSbCumulativeDistance2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn cumulative_time(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..32].load_le::<u32>();
+        let signal = u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16);
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -31270,12 +32240,15 @@ impl RtSbCumulativeDistance2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn cumulative_time_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[8..32].load_le::<u32>()
+        u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16)
     }
     /// Sets the raw value of `Cumulative_Time`.
     #[inline(always)]
     pub fn set_cumulative_time_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Cumulative_Time`.
     #[inline(always)]
@@ -31288,7 +32261,9 @@ impl RtSbCumulativeDistance2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Validity_Cumulative_Distance`.
@@ -31313,12 +32288,12 @@ impl RtSbCumulativeDistance2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_cumulative_distance_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_Cumulative_Distance`.
     #[inline(always)]
     pub fn set_validity_cumulative_distance_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_Cumulative_Distance`.
     #[inline(always)]
@@ -31327,7 +32302,7 @@ impl RtSbCumulativeDistance2 {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_Cumulative_Time`.
@@ -31352,18 +32327,18 @@ impl RtSbCumulativeDistance2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_cumulative_time_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Cumulative_Time`.
     #[inline(always)]
     pub fn set_validity_cumulative_time_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Cumulative_Time`.
     #[inline(always)]
     pub fn set_validity_cumulative_time(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -31461,7 +32436,8 @@ impl RtSbCumulativeDistance1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn cumulative_distance(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<u32>();
+        let signal = u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -31474,12 +32450,16 @@ impl RtSbCumulativeDistance1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn cumulative_distance_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<u32>()
+        u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24)
     }
     /// Sets the raw value of `Cumulative_Distance`.
     #[inline(always)]
     pub fn set_cumulative_distance_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Cumulative_Distance`.
     #[inline(always)]
@@ -31492,7 +32472,10 @@ impl RtSbCumulativeDistance1 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Cumulative_Time`.
@@ -31505,7 +32488,8 @@ impl RtSbCumulativeDistance1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn cumulative_time(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..32].load_le::<u32>();
+        let signal = u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16);
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -31518,12 +32502,15 @@ impl RtSbCumulativeDistance1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn cumulative_time_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[8..32].load_le::<u32>()
+        u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16)
     }
     /// Sets the raw value of `Cumulative_Time`.
     #[inline(always)]
     pub fn set_cumulative_time_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `Cumulative_Time`.
     #[inline(always)]
@@ -31536,7 +32523,9 @@ impl RtSbCumulativeDistance1 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Validity_Cumulative_Distance`.
@@ -31561,12 +32550,12 @@ impl RtSbCumulativeDistance1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_cumulative_distance_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_Cumulative_Distance`.
     #[inline(always)]
     pub fn set_validity_cumulative_distance_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_Cumulative_Distance`.
     #[inline(always)]
@@ -31575,7 +32564,7 @@ impl RtSbCumulativeDistance1 {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_Cumulative_Time`.
@@ -31600,18 +32589,18 @@ impl RtSbCumulativeDistance1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_cumulative_time_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Cumulative_Time`.
     #[inline(always)]
     pub fn set_validity_cumulative_time_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Cumulative_Time`.
     #[inline(always)]
     pub fn set_validity_cumulative_time(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -31713,7 +32702,9 @@ impl RtSbTriggerTimestamp {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_high_resolution_time(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[24..64].load_le::<u64>();
+        let signal = u64::from(self.raw[3]) | (u64::from(self.raw[4]) << 8)
+            | (u64::from(self.raw[5]) << 16) | (u64::from(self.raw[6]) << 24)
+            | (u64::from(self.raw[7]) << 32);
         let factor = 0.000001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -31726,12 +32717,18 @@ impl RtSbTriggerTimestamp {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_high_resolution_time_raw_val(&self) -> u64 {
-        self.raw.view_bits::<Lsb0>()[24..64].load_le::<u64>()
+        u64::from(self.raw[3]) | (u64::from(self.raw[4]) << 8)
+            | (u64::from(self.raw[5]) << 16) | (u64::from(self.raw[6]) << 24)
+            | (u64::from(self.raw[7]) << 32)
     }
     /// Sets the raw value of `GPS_High_Resolution_Time`.
     #[inline(always)]
     pub fn set_gps_high_resolution_time_raw_val(&mut self, value: u64) {
-        self.raw.view_bits_mut::<Lsb0>()[24..64].store_le(value);
+        self.raw[3] = value.to_le_bytes()[0];
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
+        self.raw[5] = (value >> 16).to_le_bytes()[0];
+        self.raw[6] = (value >> 24).to_le_bytes()[0];
+        self.raw[7] = (value >> 32).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_High_Resolution_Time`.
     #[inline(always)]
@@ -31744,7 +32741,11 @@ impl RtSbTriggerTimestamp {
         let factor = 0.000001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u64;
-        self.raw.view_bits_mut::<Lsb0>()[24..64].store_le(value);
+        self.raw[3] = value.to_le_bytes()[0];
+        self.raw[4] = (value >> 8).to_le_bytes()[0];
+        self.raw[5] = (value >> 16).to_le_bytes()[0];
+        self.raw[6] = (value >> 24).to_le_bytes()[0];
+        self.raw[7] = (value >> 32).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Trigger_Timestamp_Type`.
@@ -31755,7 +32756,7 @@ impl RtSbTriggerTimestamp {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn trigger_timestamp_type(&self) -> RtSbTriggerTimestampTriggerTimestampType {
-        let signal = self.raw.view_bits::<Lsb0>()[23..24].load_le::<u8>();
+        let signal = self.raw[2] >> 7;
         match signal {
             1 => RtSbTriggerTimestampTriggerTimestampType::RisingEdge,
             0 => RtSbTriggerTimestampTriggerTimestampType::FallingEdge,
@@ -31778,12 +32779,12 @@ impl RtSbTriggerTimestamp {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn trigger_timestamp_type_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[23..24].load_le::<u8>()
+        self.raw[2] >> 7
     }
     /// Sets the raw value of `Trigger_Timestamp_Type`.
     #[inline(always)]
     pub fn set_trigger_timestamp_type_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[23..24].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
     }
     /// Sets the value of `Trigger_Timestamp_Type`.
     #[inline(always)]
@@ -31793,7 +32794,7 @@ impl RtSbTriggerTimestamp {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[23..24].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
     }
     /// Returns the value of `Trigger_Number`.
@@ -31808,7 +32809,7 @@ impl RtSbTriggerTimestamp {
     /// - Offset: 1
     #[inline(always)]
     pub fn trigger_number(&self) -> u8 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..23].load_le::<u8>();
+        let signal = self.raw[2] & 0x7f;
         let factor = 1;
         u8::from(signal).saturating_mul(factor).saturating_add(1)
     }
@@ -31820,12 +32821,12 @@ impl RtSbTriggerTimestamp {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn trigger_number_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..23].load_le::<u8>()
+        self.raw[2] & 0x7f
     }
     /// Sets the raw value of `Trigger_Number`.
     #[inline(always)]
     pub fn set_trigger_number_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..23].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x80) | (value & 0x7f);
     }
     /// Sets the value of `Trigger_Number`.
     #[inline(always)]
@@ -31843,7 +32844,7 @@ impl RtSbTriggerTimestamp {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
             })?;
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[16..23].store_le(value);
+        self.raw[2] = (self.raw[2] & 0x80) | (value & 0x7f);
         Ok(())
     }
     /// Returns the value of `Accuracy_Trigger_Timestamp`.
@@ -31868,12 +32869,12 @@ impl RtSbTriggerTimestamp {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_trigger_timestamp_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_Trigger_Timestamp`.
     #[inline(always)]
     pub fn set_accuracy_trigger_timestamp_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_Trigger_Timestamp`.
     #[inline(always)]
@@ -31883,7 +32884,7 @@ impl RtSbTriggerTimestamp {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_Trigger_Timestamp`.
@@ -31908,12 +32909,12 @@ impl RtSbTriggerTimestamp {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_trigger_timestamp_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Trigger_Timestamp`.
     #[inline(always)]
     pub fn set_validity_trigger_timestamp_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Trigger_Timestamp`.
     #[inline(always)]
@@ -31922,7 +32923,7 @@ impl RtSbTriggerTimestamp {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -32055,7 +33056,8 @@ impl RtImu06GyroRates {
     /// - Offset: 0
     #[inline(always)]
     pub fn gyro_rate_roll(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -32068,13 +33070,14 @@ impl RtImu06GyroRates {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gyro_rate_roll_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Gyro_Rate_Roll`.
     #[inline(always)]
     pub fn set_gyro_rate_roll_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Gyro_Rate_Roll`.
     #[inline(always)]
@@ -32088,7 +33091,8 @@ impl RtImu06GyroRates {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Gyro_Rate_Pitch`.
@@ -32103,7 +33107,8 @@ impl RtImu06GyroRates {
     /// - Offset: 0
     #[inline(always)]
     pub fn gyro_rate_pitch(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -32116,13 +33121,14 @@ impl RtImu06GyroRates {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gyro_rate_pitch_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Gyro_Rate_Pitch`.
     #[inline(always)]
     pub fn set_gyro_rate_pitch_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Gyro_Rate_Pitch`.
     #[inline(always)]
@@ -32136,7 +33142,8 @@ impl RtImu06GyroRates {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Gyro_Rate_Yaw`.
@@ -32151,7 +33158,8 @@ impl RtImu06GyroRates {
     /// - Offset: 0
     #[inline(always)]
     pub fn gyro_rate_yaw(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -32164,13 +33172,14 @@ impl RtImu06GyroRates {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gyro_rate_yaw_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Gyro_Rate_Yaw`.
     #[inline(always)]
     pub fn set_gyro_rate_yaw_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Gyro_Rate_Yaw`.
     #[inline(always)]
@@ -32184,7 +33193,8 @@ impl RtImu06GyroRates {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_Gyro_Rates`.
@@ -32209,12 +33219,12 @@ impl RtImu06GyroRates {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gyro_rates_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_Gyro_Rates`.
     #[inline(always)]
     pub fn set_accuracy_gyro_rates_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_Gyro_Rates`.
     #[inline(always)]
@@ -32224,7 +33234,7 @@ impl RtImu06GyroRates {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_Gyro_Rate_Roll`.
@@ -32249,18 +33259,18 @@ impl RtImu06GyroRates {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gyro_rate_roll_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_Gyro_Rate_Roll`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_roll_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_Gyro_Rate_Roll`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_roll(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_Gyro_Rate_Pitch`.
@@ -32285,18 +33295,18 @@ impl RtImu06GyroRates {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gyro_rate_pitch_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_Gyro_Rate_Pitch`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_pitch_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_Gyro_Rate_Pitch`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_pitch(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_Gyro_Rate_Yaw`.
@@ -32321,18 +33331,18 @@ impl RtImu06GyroRates {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gyro_rate_yaw_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Gyro_Rate_Yaw`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_yaw_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Gyro_Rate_Yaw`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_yaw(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -32440,7 +33450,8 @@ impl RtImu06Accel {
     /// - Offset: 0
     #[inline(always)]
     pub fn accel_vertical(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -32453,13 +33464,14 @@ impl RtImu06Accel {
     /// - Value type: Signed
     #[inline(always)]
     pub fn accel_vertical_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Accel_Vertical`.
     #[inline(always)]
     pub fn set_accel_vertical_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Accel_Vertical`.
     #[inline(always)]
@@ -32473,7 +33485,8 @@ impl RtImu06Accel {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accel_Lateral`.
@@ -32488,7 +33501,8 @@ impl RtImu06Accel {
     /// - Offset: 0
     #[inline(always)]
     pub fn accel_lateral(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -32501,13 +33515,14 @@ impl RtImu06Accel {
     /// - Value type: Signed
     #[inline(always)]
     pub fn accel_lateral_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Accel_Lateral`.
     #[inline(always)]
     pub fn set_accel_lateral_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Accel_Lateral`.
     #[inline(always)]
@@ -32521,7 +33536,8 @@ impl RtImu06Accel {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accel_Longitudinal`.
@@ -32536,7 +33552,8 @@ impl RtImu06Accel {
     /// - Offset: 0
     #[inline(always)]
     pub fn accel_longitudinal(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -32549,13 +33566,14 @@ impl RtImu06Accel {
     /// - Value type: Signed
     #[inline(always)]
     pub fn accel_longitudinal_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Accel_Longitudinal`.
     #[inline(always)]
     pub fn set_accel_longitudinal_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Accel_Longitudinal`.
     #[inline(always)]
@@ -32569,7 +33587,8 @@ impl RtImu06Accel {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_Accel`.
@@ -32594,12 +33613,12 @@ impl RtImu06Accel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_accel_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_Accel`.
     #[inline(always)]
     pub fn set_accuracy_accel_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_Accel`.
     #[inline(always)]
@@ -32609,7 +33628,7 @@ impl RtImu06Accel {
                 message_id: RtImu06Accel::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_Accel_Vertical`.
@@ -32634,18 +33653,18 @@ impl RtImu06Accel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_accel_vertical_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_Accel_Vertical`.
     #[inline(always)]
     pub fn set_validity_accel_vertical_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_Accel_Vertical`.
     #[inline(always)]
     pub fn set_validity_accel_vertical(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_Accel_Lateral`.
@@ -32670,18 +33689,18 @@ impl RtImu06Accel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_accel_lateral_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_Accel_Lateral`.
     #[inline(always)]
     pub fn set_validity_accel_lateral_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_Accel_Lateral`.
     #[inline(always)]
     pub fn set_validity_accel_lateral(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_Accel_Longitudinal`.
@@ -32706,12 +33725,12 @@ impl RtImu06Accel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_accel_longitudinal_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Accel_Longitudinal`.
     #[inline(always)]
     pub fn set_validity_accel_longitudinal_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Accel_Longitudinal`.
     #[inline(always)]
@@ -32720,7 +33739,7 @@ impl RtImu06Accel {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -32814,7 +33833,9 @@ impl RtSbSpeed {
     /// - Offset: 0
     #[inline(always)]
     pub fn speed(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..48].load_le::<i32>();
+        let signal = (u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16) | (u32::from(self.raw[5]) << 24))
+            .cast_signed();
         let factor = 0.00001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -32827,13 +33848,18 @@ impl RtSbSpeed {
     /// - Value type: Signed
     #[inline(always)]
     pub fn speed_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[16..48].load_le::<i32>()
+        (u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16) | (u32::from(self.raw[5]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `Speed`.
     #[inline(always)]
     pub fn set_speed_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Speed`.
     #[inline(always)]
@@ -32847,7 +33873,10 @@ impl RtSbSpeed {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_Speed`.
@@ -32872,12 +33901,12 @@ impl RtSbSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_speed_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_Speed`.
     #[inline(always)]
     pub fn set_accuracy_speed_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_Speed`.
     #[inline(always)]
@@ -32887,7 +33916,7 @@ impl RtSbSpeed {
                 message_id: RtSbSpeed::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_Speed`.
@@ -32912,18 +33941,18 @@ impl RtSbSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_speed_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Speed`.
     #[inline(always)]
     pub fn set_validity_speed_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Speed`.
     #[inline(always)]
     pub fn set_validity_speed(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -33041,12 +34070,13 @@ impl RtSbRtkSlip {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn rtk_baseline_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<u16>()
+        u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)
     }
     /// Sets the raw value of `RTK_Baseline`.
     #[inline(always)]
     pub fn set_rtk_baseline_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `RTK_Baseline`.
     #[inline(always)]
@@ -33056,7 +34086,8 @@ impl RtSbRtkSlip {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `RTK_Squat`.
@@ -33071,7 +34102,8 @@ impl RtSbRtkSlip {
     /// - Offset: 0
     #[inline(always)]
     pub fn rtk_squat(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -33084,13 +34116,14 @@ impl RtSbRtkSlip {
     /// - Value type: Signed
     #[inline(always)]
     pub fn rtk_squat_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `RTK_Squat`.
     #[inline(always)]
     pub fn set_rtk_squat_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `RTK_Squat`.
     #[inline(always)]
@@ -33104,7 +34137,8 @@ impl RtSbRtkSlip {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `RTK_Slip`.
@@ -33119,7 +34153,8 @@ impl RtSbRtkSlip {
     /// - Offset: 0
     #[inline(always)]
     pub fn rtk_slip(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -33132,13 +34167,14 @@ impl RtSbRtkSlip {
     /// - Value type: Signed
     #[inline(always)]
     pub fn rtk_slip_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `RTK_Slip`.
     #[inline(always)]
     pub fn set_rtk_slip_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `RTK_Slip`.
     #[inline(always)]
@@ -33152,7 +34188,8 @@ impl RtSbRtkSlip {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_RTK_Baseline`.
@@ -33175,12 +34212,12 @@ impl RtSbRtkSlip {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_rtk_baseline_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_RTK_Baseline`.
     #[inline(always)]
     pub fn set_accuracy_rtk_baseline_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_RTK_Baseline`.
     #[inline(always)]
@@ -33190,7 +34227,7 @@ impl RtSbRtkSlip {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_RTK_Baseline`.
@@ -33215,18 +34252,18 @@ impl RtSbRtkSlip {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_rtk_baseline_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_RTK_Baseline`.
     #[inline(always)]
     pub fn set_validity_rtk_baseline_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_RTK_Baseline`.
     #[inline(always)]
     pub fn set_validity_rtk_baseline(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_RTK_Squat`.
@@ -33251,18 +34288,18 @@ impl RtSbRtkSlip {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_rtk_squat_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_RTK_Squat`.
     #[inline(always)]
     pub fn set_validity_rtk_squat_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_RTK_Squat`.
     #[inline(always)]
     pub fn set_validity_rtk_squat(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_RTK_Slip`.
@@ -33287,18 +34324,18 @@ impl RtSbRtkSlip {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_rtk_slip_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_RTK_Slip`.
     #[inline(always)]
     pub fn set_validity_rtk_slip_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_RTK_Slip`.
     #[inline(always)]
     pub fn set_validity_rtk_slip(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -33406,7 +34443,8 @@ impl RtSbRtkAttitude {
     /// - Offset: 0
     #[inline(always)]
     pub fn rtk_attitude_roll(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -33419,13 +34457,14 @@ impl RtSbRtkAttitude {
     /// - Value type: Signed
     #[inline(always)]
     pub fn rtk_attitude_roll_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `RTK_Attitude_Roll`.
     #[inline(always)]
     pub fn set_rtk_attitude_roll_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `RTK_Attitude_Roll`.
     #[inline(always)]
@@ -33439,7 +34478,8 @@ impl RtSbRtkAttitude {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `RTK_Attitude_Pitch`.
@@ -33454,7 +34494,8 @@ impl RtSbRtkAttitude {
     /// - Offset: 0
     #[inline(always)]
     pub fn rtk_attitude_pitch(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -33467,13 +34508,14 @@ impl RtSbRtkAttitude {
     /// - Value type: Signed
     #[inline(always)]
     pub fn rtk_attitude_pitch_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `RTK_Attitude_Pitch`.
     #[inline(always)]
     pub fn set_rtk_attitude_pitch_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `RTK_Attitude_Pitch`.
     #[inline(always)]
@@ -33487,7 +34529,8 @@ impl RtSbRtkAttitude {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `RTK_Attitude_Yaw`.
@@ -33502,7 +34545,8 @@ impl RtSbRtkAttitude {
     /// - Offset: 0
     #[inline(always)]
     pub fn rtk_attitude_yaw(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -33515,13 +34559,14 @@ impl RtSbRtkAttitude {
     /// - Value type: Signed
     #[inline(always)]
     pub fn rtk_attitude_yaw_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `RTK_Attitude_Yaw`.
     #[inline(always)]
     pub fn set_rtk_attitude_yaw_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `RTK_Attitude_Yaw`.
     #[inline(always)]
@@ -33535,7 +34580,8 @@ impl RtSbRtkAttitude {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_RTK_Attitude`.
@@ -33560,12 +34606,12 @@ impl RtSbRtkAttitude {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_rtk_attitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_RTK_Attitude`.
     #[inline(always)]
     pub fn set_accuracy_rtk_attitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_RTK_Attitude`.
     #[inline(always)]
@@ -33575,7 +34621,7 @@ impl RtSbRtkAttitude {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_RTK_Roll`.
@@ -33600,18 +34646,18 @@ impl RtSbRtkAttitude {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_rtk_roll_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_RTK_Roll`.
     #[inline(always)]
     pub fn set_validity_rtk_roll_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_RTK_Roll`.
     #[inline(always)]
     pub fn set_validity_rtk_roll(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_RTK_Pitch`.
@@ -33636,18 +34682,18 @@ impl RtSbRtkAttitude {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_rtk_pitch_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_RTK_Pitch`.
     #[inline(always)]
     pub fn set_validity_rtk_pitch_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_RTK_Pitch`.
     #[inline(always)]
     pub fn set_validity_rtk_pitch(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_RTK_Yaw`.
@@ -33672,18 +34718,18 @@ impl RtSbRtkAttitude {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_rtk_yaw_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_RTK_Yaw`.
     #[inline(always)]
     pub fn set_validity_rtk_yaw_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_RTK_Yaw`.
     #[inline(always)]
     pub fn set_validity_rtk_yaw(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -33785,7 +34831,8 @@ impl RtSbGpsMcycleLean {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_mcycle_lean_angle(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -33798,13 +34845,14 @@ impl RtSbGpsMcycleLean {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_mcycle_lean_angle_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `GPS_Mcycle_Lean_Angle`.
     #[inline(always)]
     pub fn set_gps_mcycle_lean_angle_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Mcycle_Lean_Angle`.
     #[inline(always)]
@@ -33818,7 +34866,8 @@ impl RtSbGpsMcycleLean {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `GPS_Lateral_Accel`.
@@ -33833,7 +34882,8 @@ impl RtSbGpsMcycleLean {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_lateral_accel(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -33846,13 +34896,14 @@ impl RtSbGpsMcycleLean {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_lateral_accel_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `GPS_Lateral_Accel`.
     #[inline(always)]
     pub fn set_gps_lateral_accel_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Lateral_Accel`.
     #[inline(always)]
@@ -33866,7 +34917,8 @@ impl RtSbGpsMcycleLean {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Lateral_Accel`.
@@ -33891,12 +34943,12 @@ impl RtSbGpsMcycleLean {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_lateral_accel_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Lateral_Accel`.
     #[inline(always)]
     pub fn set_accuracy_gps_lateral_accel_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Lateral_Accel`.
     #[inline(always)]
@@ -33906,7 +34958,7 @@ impl RtSbGpsMcycleLean {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Mcycle_Lean`.
@@ -33931,18 +34983,18 @@ impl RtSbGpsMcycleLean {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_mcycle_lean_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Mcycle_Lean`.
     #[inline(always)]
     pub fn set_validity_gps_mcycle_lean_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Mcycle_Lean`.
     #[inline(always)]
     pub fn set_validity_gps_mcycle_lean(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Lateral_Accel`.
@@ -33967,12 +35019,12 @@ impl RtSbGpsMcycleLean {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_lateral_accel_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Lateral_Accel`.
     #[inline(always)]
     pub fn set_validity_gps_lateral_accel_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Lateral_Accel`.
     #[inline(always)]
@@ -33981,7 +35033,7 @@ impl RtSbGpsMcycleLean {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -34095,7 +35147,7 @@ impl RtSbGpsStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn rtk_status(&self) -> RtSbGpsStatusRtkStatus {
-        let signal = self.raw.view_bits::<Lsb0>()[56..64].load_le::<u8>();
+        let signal = self.raw[7];
         match signal {
             4 => RtSbGpsStatusRtkStatus::MultipleRtkSolutionsFound,
             3 => RtSbGpsStatusRtkStatus::RtkSolutionOk,
@@ -34117,12 +35169,12 @@ impl RtSbGpsStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn rtk_status_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[56..64].load_le::<u8>()
+        self.raw[7]
     }
     /// Sets the raw value of `RTK_Status`.
     #[inline(always)]
     pub fn set_rtk_status_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
     }
     /// Sets the value of `RTK_Status`.
     #[inline(always)]
@@ -34136,7 +35188,7 @@ impl RtSbGpsStatus {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
         Ok(())
     }
     /// Returns the value of `GPS_nSv_RTK`.
@@ -34161,12 +35213,12 @@ impl RtSbGpsStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_n_sv_rtk_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[48..56].load_le::<u8>()
+        self.raw[6]
     }
     /// Sets the raw value of `GPS_nSv_RTK`.
     #[inline(always)]
     pub fn set_gps_n_sv_rtk_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
     }
     /// Sets the value of `GPS_nSv_RTK`.
     #[inline(always)]
@@ -34176,7 +35228,7 @@ impl RtSbGpsStatus {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
         Ok(())
     }
     /// Returns the value of `GPS_nSv_2`.
@@ -34201,12 +35253,12 @@ impl RtSbGpsStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_n_sv_2_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[40..48].load_le::<u8>()
+        self.raw[5]
     }
     /// Sets the raw value of `GPS_nSv_2`.
     #[inline(always)]
     pub fn set_gps_n_sv_2_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
     }
     /// Sets the value of `GPS_nSv_2`.
     #[inline(always)]
@@ -34216,7 +35268,7 @@ impl RtSbGpsStatus {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `GPS_nSv`.
@@ -34241,12 +35293,12 @@ impl RtSbGpsStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_n_sv_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `GPS_nSv`.
     #[inline(always)]
     pub fn set_gps_n_sv_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `GPS_nSv`.
     #[inline(always)]
@@ -34256,7 +35308,7 @@ impl RtSbGpsStatus {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `Firmware_Version_Minor`.
@@ -34279,12 +35331,12 @@ impl RtSbGpsStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn firmware_version_minor_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Firmware_Version_Minor`.
     #[inline(always)]
     pub fn set_firmware_version_minor_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Firmware_Version_Minor`.
     #[inline(always)]
@@ -34294,7 +35346,7 @@ impl RtSbGpsStatus {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Firmware_Version_Intermediate`.
@@ -34317,12 +35369,12 @@ impl RtSbGpsStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn firmware_version_intermediate_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Firmware_Version_Intermediate`.
     #[inline(always)]
     pub fn set_firmware_version_intermediate_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Firmware_Version_Intermediate`.
     #[inline(always)]
@@ -34335,7 +35387,7 @@ impl RtSbGpsStatus {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Firmware_Version_Major`.
@@ -34358,12 +35410,12 @@ impl RtSbGpsStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn firmware_version_major_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Firmware_Version_Major`.
     #[inline(always)]
     pub fn set_firmware_version_major_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Firmware_Version_Major`.
     #[inline(always)]
@@ -34373,7 +35425,7 @@ impl RtSbGpsStatus {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `GPS_Status`.
@@ -34384,7 +35436,7 @@ impl RtSbGpsStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn gps_status(&self) -> RtSbGpsStatusGpsStatus {
-        let signal = self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>();
+        let signal = self.raw[0];
         match signal {
             12 => RtSbGpsStatusGpsStatus::LockCarrierSpeedAndPosition,
             11 => RtSbGpsStatusGpsStatus::LockDopplerSpeedAndPosition,
@@ -34414,12 +35466,12 @@ impl RtSbGpsStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_status_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `GPS_Status`.
     #[inline(always)]
     pub fn set_gps_status_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `GPS_Status`.
     #[inline(always)]
@@ -34433,7 +35485,7 @@ impl RtSbGpsStatus {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -34596,7 +35648,9 @@ impl RtSbGpsPosEcef2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_pos_ecef_z(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>();
+        let signal = (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -34609,13 +35663,18 @@ impl RtSbGpsPosEcef2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_pos_ecef_z_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `GPS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_gps_pos_ecef_z_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Pos_ECEF_Z`.
     #[inline(always)]
@@ -34629,7 +35688,10 @@ impl RtSbGpsPosEcef2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `GPS_Pos_ECEF_Y`.
@@ -34644,7 +35706,9 @@ impl RtSbGpsPosEcef2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_pos_ecef_y(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>();
+        let signal = (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -34657,13 +35721,18 @@ impl RtSbGpsPosEcef2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_pos_ecef_y_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>()
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `GPS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_gps_pos_ecef_y_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Pos_ECEF_Y`.
     #[inline(always)]
@@ -34677,7 +35746,10 @@ impl RtSbGpsPosEcef2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -34785,7 +35857,9 @@ impl RtSbGpsPosEcef1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_pos_ecef_x(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>();
+        let signal = (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -34798,13 +35872,18 @@ impl RtSbGpsPosEcef1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_pos_ecef_x_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `GPS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_gps_pos_ecef_x_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Pos_ECEF_X`.
     #[inline(always)]
@@ -34818,7 +35897,10 @@ impl RtSbGpsPosEcef1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Pos_ECEF_Z`.
@@ -34843,12 +35925,12 @@ impl RtSbGpsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_pos_ecef_z_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Accuracy_GPS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_ecef_z_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Accuracy_GPS_Pos_ECEF_Z`.
     #[inline(always)]
@@ -34858,7 +35940,7 @@ impl RtSbGpsPosEcef1 {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Pos_ECEF_Y`.
@@ -34883,12 +35965,12 @@ impl RtSbGpsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_pos_ecef_y_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Accuracy_GPS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_ecef_y_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Accuracy_GPS_Pos_ECEF_Y`.
     #[inline(always)]
@@ -34898,7 +35980,7 @@ impl RtSbGpsPosEcef1 {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Pos_ECEF_X`.
@@ -34923,12 +36005,12 @@ impl RtSbGpsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_pos_ecef_x_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_ecef_x_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Pos_ECEF_X`.
     #[inline(always)]
@@ -34938,7 +36020,7 @@ impl RtSbGpsPosEcef1 {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Pos_ECEF_Z`.
@@ -34963,18 +36045,18 @@ impl RtSbGpsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_pos_ecef_z_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_validity_gps_pos_ecef_z_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_GPS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_validity_gps_pos_ecef_z(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Pos_ECEF_Y`.
@@ -34999,18 +36081,18 @@ impl RtSbGpsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_pos_ecef_y_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_validity_gps_pos_ecef_y_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_validity_gps_pos_ecef_y(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Pos_ECEF_X`.
@@ -35035,18 +36117,18 @@ impl RtSbGpsPosEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_pos_ecef_x_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_validity_gps_pos_ecef_x_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_validity_gps_pos_ecef_x(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -35138,7 +36220,9 @@ impl RtSbGpsPosLlh2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_pos_llh_altitude(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>();
+        let signal = (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -35151,13 +36235,18 @@ impl RtSbGpsPosLlh2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_pos_llh_altitude_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `GPS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_altitude_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Pos_LLH_Altitude`.
     #[inline(always)]
@@ -35171,7 +36260,10 @@ impl RtSbGpsPosLlh2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `GPS_Pos_LLH_Longitude`.
@@ -35184,7 +36276,9 @@ impl RtSbGpsPosLlh2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_pos_llh_longitude(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>();
+        let signal = (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed();
         let factor = 0.0000001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -35197,13 +36291,18 @@ impl RtSbGpsPosLlh2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_pos_llh_longitude_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>()
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `GPS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_longitude_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Pos_LLH_Longitude`.
     #[inline(always)]
@@ -35217,7 +36316,10 @@ impl RtSbGpsPosLlh2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -35323,7 +36425,9 @@ impl RtSbGpsPosLlh1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_pos_llh_latitude(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>();
+        let signal = (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed();
         let factor = 0.0000001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -35336,13 +36440,18 @@ impl RtSbGpsPosLlh1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_pos_llh_latitude_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `GPS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_latitude_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Pos_LLH_Latitude`.
     #[inline(always)]
@@ -35356,7 +36465,10 @@ impl RtSbGpsPosLlh1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Pos_LLH_Altitude`.
@@ -35381,12 +36493,12 @@ impl RtSbGpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_pos_llh_altitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Accuracy_GPS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_llh_altitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Accuracy_GPS_Pos_LLH_Altitude`.
     #[inline(always)]
@@ -35399,7 +36511,7 @@ impl RtSbGpsPosLlh1 {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Pos_LLH_Longitude`.
@@ -35424,12 +36536,12 @@ impl RtSbGpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_pos_llh_longitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Accuracy_GPS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_llh_longitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Accuracy_GPS_Pos_LLH_Longitude`.
     #[inline(always)]
@@ -35442,7 +36554,7 @@ impl RtSbGpsPosLlh1 {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Pos_LLH_Latitude`.
@@ -35467,12 +36579,12 @@ impl RtSbGpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_pos_llh_latitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_llh_latitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Pos_LLH_Latitude`.
     #[inline(always)]
@@ -35485,7 +36597,7 @@ impl RtSbGpsPosLlh1 {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Pos_LLH_Altitude`.
@@ -35510,12 +36622,12 @@ impl RtSbGpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_pos_llh_altitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_validity_gps_pos_llh_altitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_GPS_Pos_LLH_Altitude`.
     #[inline(always)]
@@ -35524,7 +36636,7 @@ impl RtSbGpsPosLlh1 {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Pos_LLH_Longitude`.
@@ -35549,12 +36661,12 @@ impl RtSbGpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_pos_llh_longitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_validity_gps_pos_llh_longitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Pos_LLH_Longitude`.
     #[inline(always)]
@@ -35563,7 +36675,7 @@ impl RtSbGpsPosLlh1 {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Pos_LLH_Latitude`.
@@ -35588,12 +36700,12 @@ impl RtSbGpsPosLlh1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_pos_llh_latitude_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_validity_gps_pos_llh_latitude_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Pos_LLH_Latitude`.
     #[inline(always)]
@@ -35602,7 +36714,7 @@ impl RtSbGpsPosLlh1 {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -35708,7 +36820,8 @@ impl RtSbGpsHeadingGradient {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_gradient(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..56].load_le::<i16>();
+        let signal = (u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -35721,13 +36834,14 @@ impl RtSbGpsHeadingGradient {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_gradient_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[40..56].load_le::<i16>()
+        (u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8)).cast_signed()
     }
     /// Sets the raw value of `GPS_Gradient`.
     #[inline(always)]
     pub fn set_gps_gradient_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Gradient`.
     #[inline(always)]
@@ -35741,7 +36855,8 @@ impl RtSbGpsHeadingGradient {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Gradient`.
@@ -35766,12 +36881,12 @@ impl RtSbGpsHeadingGradient {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_gradient_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `Accuracy_GPS_Gradient`.
     #[inline(always)]
     pub fn set_accuracy_gps_gradient_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `Accuracy_GPS_Gradient`.
     #[inline(always)]
@@ -35781,7 +36896,7 @@ impl RtSbGpsHeadingGradient {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `GPS_Heading`.
@@ -35796,7 +36911,8 @@ impl RtSbGpsHeadingGradient {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_heading(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -35809,13 +36925,14 @@ impl RtSbGpsHeadingGradient {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_heading_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `GPS_Heading`.
     #[inline(always)]
     pub fn set_gps_heading_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Heading`.
     #[inline(always)]
@@ -35829,7 +36946,8 @@ impl RtSbGpsHeadingGradient {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Heading`.
@@ -35854,12 +36972,12 @@ impl RtSbGpsHeadingGradient {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_heading_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Heading`.
     #[inline(always)]
     pub fn set_accuracy_gps_heading_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Heading`.
     #[inline(always)]
@@ -35869,7 +36987,7 @@ impl RtSbGpsHeadingGradient {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Gradient`.
@@ -35894,18 +37012,18 @@ impl RtSbGpsHeadingGradient {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_gradient_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Gradient`.
     #[inline(always)]
     pub fn set_validity_gps_gradient_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Gradient`.
     #[inline(always)]
     pub fn set_validity_gps_gradient(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Heading`.
@@ -35930,18 +37048,18 @@ impl RtSbGpsHeadingGradient {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_heading_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Heading`.
     #[inline(always)]
     pub fn set_validity_gps_heading_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Heading`.
     #[inline(always)]
     pub fn set_validity_gps_heading(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -36039,7 +37157,9 @@ impl RtSbGpsVelEcef2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_vel_ecef_z(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>();
+        let signal = ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -36052,13 +37172,17 @@ impl RtSbGpsVelEcef2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_vel_ecef_z_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>()
+        ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `GPS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_gps_vel_ecef_z_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Vel_ECEF_Z`.
     #[inline(always)]
@@ -36072,7 +37196,9 @@ impl RtSbGpsVelEcef2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `GPS_Vel_ECEF_Y`.
@@ -36087,7 +37213,9 @@ impl RtSbGpsVelEcef2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_vel_ecef_y(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..32].load_le::<i32>();
+        let signal = ((u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -36100,13 +37228,17 @@ impl RtSbGpsVelEcef2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_vel_ecef_y_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[8..32].load_le::<i32>()
+        ((u32::from(self.raw[1]) | (u32::from(self.raw[2]) << 8)
+            | (u32::from(self.raw[3]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `GPS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_gps_vel_ecef_y_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Vel_ECEF_Y`.
     #[inline(always)]
@@ -36120,7 +37252,9 @@ impl RtSbGpsVelEcef2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..32].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Vel_ECEF_Z`.
@@ -36145,18 +37279,18 @@ impl RtSbGpsVelEcef2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_vel_ecef_z_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ecef_z_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ecef_z(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Vel_ECEF_Y`.
@@ -36181,18 +37315,18 @@ impl RtSbGpsVelEcef2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_vel_ecef_y_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ecef_y_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ecef_y(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -36296,7 +37430,9 @@ impl RtSbGpsVelEcef1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_vel_ecef_x(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>();
+        let signal = ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -36309,13 +37445,17 @@ impl RtSbGpsVelEcef1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_vel_ecef_x_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..56].load_le::<i32>()
+        ((u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `GPS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_gps_vel_ecef_x_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Vel_ECEF_X`.
     #[inline(always)]
@@ -36329,7 +37469,9 @@ impl RtSbGpsVelEcef1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..56].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Vel_ECEF_Z`.
@@ -36352,12 +37494,12 @@ impl RtSbGpsVelEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_vel_ecef_z_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Accuracy_GPS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_accuracy_gps_vel_ecef_z_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Accuracy_GPS_Vel_ECEF_Z`.
     #[inline(always)]
@@ -36367,7 +37509,7 @@ impl RtSbGpsVelEcef1 {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Vel_ECEF_Y`.
@@ -36390,12 +37532,12 @@ impl RtSbGpsVelEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_vel_ecef_y_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Accuracy_GPS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_accuracy_gps_vel_ecef_y_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Accuracy_GPS_Vel_ECEF_Y`.
     #[inline(always)]
@@ -36405,7 +37547,7 @@ impl RtSbGpsVelEcef1 {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Vel_ECEF_X`.
@@ -36428,12 +37570,12 @@ impl RtSbGpsVelEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_vel_ecef_x_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_accuracy_gps_vel_ecef_x_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Vel_ECEF_X`.
     #[inline(always)]
@@ -36443,7 +37585,7 @@ impl RtSbGpsVelEcef1 {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Vel_ECEF_X`.
@@ -36468,18 +37610,18 @@ impl RtSbGpsVelEcef1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_vel_ecef_x_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ecef_x_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ecef_x(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -36575,7 +37717,9 @@ impl RtSbGpsVelNed2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_vel_ned_d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..40].load_le::<i32>();
+        let signal = ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -36588,13 +37732,17 @@ impl RtSbGpsVelNed2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_vel_ned_d_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[16..40].load_le::<i32>()
+        ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `GPS_Vel_NED_D`.
     #[inline(always)]
     pub fn set_gps_vel_ned_d_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Vel_NED_D`.
     #[inline(always)]
@@ -36608,7 +37756,9 @@ impl RtSbGpsVelNed2 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Vel_D`.
@@ -36631,12 +37781,12 @@ impl RtSbGpsVelNed2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_vel_d_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Vel_D`.
     #[inline(always)]
     pub fn set_accuracy_gps_vel_d_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Vel_D`.
     #[inline(always)]
@@ -36646,7 +37796,7 @@ impl RtSbGpsVelNed2 {
                 message_id: RtSbGpsVelNed2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Vel_NED_D`.
@@ -36671,18 +37821,18 @@ impl RtSbGpsVelNed2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_vel_ned_d_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Vel_NED_D`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ned_d_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Vel_NED_D`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ned_d(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -36784,7 +37934,9 @@ impl RtSbGpsVelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_vel_ned_e(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..64].load_le::<i32>();
+        let signal = ((u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -36797,13 +37949,17 @@ impl RtSbGpsVelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_vel_ned_e_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[40..64].load_le::<i32>()
+        ((u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `GPS_Vel_NED_E`.
     #[inline(always)]
     pub fn set_gps_vel_ned_e_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Vel_NED_E`.
     #[inline(always)]
@@ -36817,7 +37973,9 @@ impl RtSbGpsVelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `GPS_Vel_NED_N`.
@@ -36832,7 +37990,9 @@ impl RtSbGpsVelNed1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_vel_ned_n(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..40].load_le::<i32>();
+        let signal = ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16))
+            .cast_signed() << 8) >> 8;
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -36845,13 +38005,17 @@ impl RtSbGpsVelNed1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gps_vel_ned_n_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[16..40].load_le::<i32>()
+        ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16))
+            .cast_signed() << 8) >> 8
     }
     /// Sets the raw value of `GPS_Vel_NED_N`.
     #[inline(always)]
     pub fn set_gps_vel_ned_n_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Vel_NED_N`.
     #[inline(always)]
@@ -36865,7 +38029,9 @@ impl RtSbGpsVelNed1 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Vel_NE`.
@@ -36888,12 +38054,12 @@ impl RtSbGpsVelNed1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_vel_ne_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Vel_NE`.
     #[inline(always)]
     pub fn set_accuracy_gps_vel_ne_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Vel_NE`.
     #[inline(always)]
@@ -36903,7 +38069,7 @@ impl RtSbGpsVelNed1 {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Vel_NED_E`.
@@ -36928,18 +38094,18 @@ impl RtSbGpsVelNed1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_vel_ned_e_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Vel_NED_E`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ned_e_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Vel_NED_E`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ned_e(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Vel_NED_N`.
@@ -36964,18 +38130,18 @@ impl RtSbGpsVelNed1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_vel_ned_n_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Vel_NED_N`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ned_n_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Vel_NED_N`.
     #[inline(always)]
     pub fn set_validity_gps_vel_ned_n(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -37077,7 +38243,8 @@ impl RtSbGpsSpeed {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_speed_3d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..64].load_le::<u32>();
+        let signal = u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16);
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -37090,12 +38257,15 @@ impl RtSbGpsSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_speed_3d_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[40..64].load_le::<u32>()
+        u32::from(self.raw[5]) | (u32::from(self.raw[6]) << 8)
+            | (u32::from(self.raw[7]) << 16)
     }
     /// Sets the raw value of `GPS_Speed_3D`.
     #[inline(always)]
     pub fn set_gps_speed_3d_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Speed_3D`.
     #[inline(always)]
@@ -37108,7 +38278,9 @@ impl RtSbGpsSpeed {
         let factor = 0.0001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[40..64].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
+        self.raw[7] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `GPS_Speed_2D`.
@@ -37123,7 +38295,8 @@ impl RtSbGpsSpeed {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_speed_2d(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..40].load_le::<u32>();
+        let signal = u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16);
         let factor = 0.0001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -37136,12 +38309,15 @@ impl RtSbGpsSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_speed_2d_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[16..40].load_le::<u32>()
+        u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16)
     }
     /// Sets the raw value of `GPS_Speed_2D`.
     #[inline(always)]
     pub fn set_gps_speed_2d_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Speed_2D`.
     #[inline(always)]
@@ -37154,7 +38330,9 @@ impl RtSbGpsSpeed {
         let factor = 0.0001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[16..40].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Speed`.
@@ -37179,12 +38357,12 @@ impl RtSbGpsSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_speed_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Speed`.
     #[inline(always)]
     pub fn set_accuracy_gps_speed_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Speed`.
     #[inline(always)]
@@ -37194,7 +38372,7 @@ impl RtSbGpsSpeed {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Speed_3D`.
@@ -37219,18 +38397,18 @@ impl RtSbGpsSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_speed_3d_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Speed_3D`.
     #[inline(always)]
     pub fn set_validity_gps_speed_3d_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Speed_3D`.
     #[inline(always)]
     pub fn set_validity_gps_speed_3d(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Speed_2D`.
@@ -37255,18 +38433,18 @@ impl RtSbGpsSpeed {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_speed_2d_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Speed_2D`.
     #[inline(always)]
     pub fn set_validity_gps_speed_2d_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Speed_2D`.
     #[inline(always)]
     pub fn set_validity_gps_speed_2d(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -37376,12 +38554,13 @@ impl RtSbGpsTime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_week_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<u16>()
+        u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)
     }
     /// Sets the raw value of `GPS_Week`.
     #[inline(always)]
     pub fn set_gps_week_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Week`.
     #[inline(always)]
@@ -37391,7 +38570,8 @@ impl RtSbGpsTime {
                 message_id: RtSbGpsTime::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `GPS_Time`.
@@ -37406,7 +38586,8 @@ impl RtSbGpsTime {
     /// - Offset: 0
     #[inline(always)]
     pub fn gps_time(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..48].load_le::<u32>();
+        let signal = u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16) | (u32::from(self.raw[5]) << 24);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -37419,12 +38600,16 @@ impl RtSbGpsTime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn gps_time_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[16..48].load_le::<u32>()
+        u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4]) << 16) | (u32::from(self.raw[5]) << 24)
     }
     /// Sets the raw value of `GPS_Time`.
     #[inline(always)]
     pub fn set_gps_time_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `GPS_Time`.
     #[inline(always)]
@@ -37437,7 +38622,10 @@ impl RtSbGpsTime {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u32;
-        self.raw.view_bits_mut::<Lsb0>()[16..48].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_GPS_Time`.
@@ -37460,12 +38648,12 @@ impl RtSbGpsTime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gps_time_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_GPS_Time`.
     #[inline(always)]
     pub fn set_accuracy_gps_time_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_GPS_Time`.
     #[inline(always)]
@@ -37475,7 +38663,7 @@ impl RtSbGpsTime {
                 message_id: RtSbGpsTime::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Week`.
@@ -37500,18 +38688,18 @@ impl RtSbGpsTime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_week_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Week`.
     #[inline(always)]
     pub fn set_validity_gps_week_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_GPS_Week`.
     #[inline(always)]
     pub fn set_validity_gps_week(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_GPS_Time`.
@@ -37536,18 +38724,18 @@ impl RtSbGpsTime {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gps_time_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_GPS_Time`.
     #[inline(always)]
     pub fn set_validity_gps_time_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_GPS_Time`.
     #[inline(always)]
     pub fn set_validity_gps_time(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -37655,7 +38843,8 @@ impl RtSbAccel {
     /// - Offset: 0
     #[inline(always)]
     pub fn accel_vertical(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -37668,13 +38857,14 @@ impl RtSbAccel {
     /// - Value type: Signed
     #[inline(always)]
     pub fn accel_vertical_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Accel_Vertical`.
     #[inline(always)]
     pub fn set_accel_vertical_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Accel_Vertical`.
     #[inline(always)]
@@ -37688,7 +38878,8 @@ impl RtSbAccel {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accel_Lateral`.
@@ -37703,7 +38894,8 @@ impl RtSbAccel {
     /// - Offset: 0
     #[inline(always)]
     pub fn accel_lateral(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -37716,13 +38908,14 @@ impl RtSbAccel {
     /// - Value type: Signed
     #[inline(always)]
     pub fn accel_lateral_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Accel_Lateral`.
     #[inline(always)]
     pub fn set_accel_lateral_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Accel_Lateral`.
     #[inline(always)]
@@ -37736,7 +38929,8 @@ impl RtSbAccel {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accel_Longitudinal`.
@@ -37751,7 +38945,8 @@ impl RtSbAccel {
     /// - Offset: 0
     #[inline(always)]
     pub fn accel_longitudinal(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -37764,13 +38959,14 @@ impl RtSbAccel {
     /// - Value type: Signed
     #[inline(always)]
     pub fn accel_longitudinal_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Accel_Longitudinal`.
     #[inline(always)]
     pub fn set_accel_longitudinal_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Accel_Longitudinal`.
     #[inline(always)]
@@ -37784,7 +38980,8 @@ impl RtSbAccel {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_Accel`.
@@ -37809,12 +39006,12 @@ impl RtSbAccel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_accel_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_Accel`.
     #[inline(always)]
     pub fn set_accuracy_accel_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_Accel`.
     #[inline(always)]
@@ -37824,7 +39021,7 @@ impl RtSbAccel {
                 message_id: RtSbAccel::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_Accel_Vertical`.
@@ -37849,18 +39046,18 @@ impl RtSbAccel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_accel_vertical_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_Accel_Vertical`.
     #[inline(always)]
     pub fn set_validity_accel_vertical_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_Accel_Vertical`.
     #[inline(always)]
     pub fn set_validity_accel_vertical(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_Accel_Lateral`.
@@ -37885,18 +39082,18 @@ impl RtSbAccel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_accel_lateral_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_Accel_Lateral`.
     #[inline(always)]
     pub fn set_validity_accel_lateral_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_Accel_Lateral`.
     #[inline(always)]
     pub fn set_validity_accel_lateral(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_Accel_Longitudinal`.
@@ -37921,12 +39118,12 @@ impl RtSbAccel {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_accel_longitudinal_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Accel_Longitudinal`.
     #[inline(always)]
     pub fn set_validity_accel_longitudinal_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Accel_Longitudinal`.
     #[inline(always)]
@@ -37935,7 +39132,7 @@ impl RtSbAccel {
         value: bool,
     ) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }
@@ -38043,7 +39240,8 @@ impl RtSbGyroRates {
     /// - Offset: 0
     #[inline(always)]
     pub fn gyro_rate_roll(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -38056,13 +39254,14 @@ impl RtSbGyroRates {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gyro_rate_roll_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Gyro_Rate_Roll`.
     #[inline(always)]
     pub fn set_gyro_rate_roll_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Gyro_Rate_Roll`.
     #[inline(always)]
@@ -38076,7 +39275,8 @@ impl RtSbGyroRates {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Gyro_Rate_Pitch`.
@@ -38091,7 +39291,8 @@ impl RtSbGyroRates {
     /// - Offset: 0
     #[inline(always)]
     pub fn gyro_rate_pitch(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>();
+        let signal = (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -38104,13 +39305,14 @@ impl RtSbGyroRates {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gyro_rate_pitch_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<i16>()
+        (u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Gyro_Rate_Pitch`.
     #[inline(always)]
     pub fn set_gyro_rate_pitch_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Gyro_Rate_Pitch`.
     #[inline(always)]
@@ -38124,7 +39326,8 @@ impl RtSbGyroRates {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Gyro_Rate_Yaw`.
@@ -38139,7 +39342,8 @@ impl RtSbGyroRates {
     /// - Offset: 0
     #[inline(always)]
     pub fn gyro_rate_yaw(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -38152,13 +39356,14 @@ impl RtSbGyroRates {
     /// - Value type: Signed
     #[inline(always)]
     pub fn gyro_rate_yaw_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `Gyro_Rate_Yaw`.
     #[inline(always)]
     pub fn set_gyro_rate_yaw_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Gyro_Rate_Yaw`.
     #[inline(always)]
@@ -38172,7 +39377,8 @@ impl RtSbGyroRates {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Accuracy_Gyro_Rates`.
@@ -38197,12 +39403,12 @@ impl RtSbGyroRates {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accuracy_gyro_rates_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Accuracy_Gyro_Rates`.
     #[inline(always)]
     pub fn set_accuracy_gyro_rates_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Accuracy_Gyro_Rates`.
     #[inline(always)]
@@ -38212,7 +39418,7 @@ impl RtSbGyroRates {
                 message_id: RtSbGyroRates::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Validity_Gyro_Rate_Roll`.
@@ -38237,18 +39443,18 @@ impl RtSbGyroRates {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gyro_rate_roll_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[2..3].load_le::<u8>()
+        (self.raw[0] >> 2) & 0x01
     }
     /// Sets the raw value of `Validity_Gyro_Rate_Roll`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_roll_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Validity_Gyro_Rate_Roll`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_roll(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[2..3].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Validity_Gyro_Rate_Pitch`.
@@ -38273,18 +39479,18 @@ impl RtSbGyroRates {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gyro_rate_pitch_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[1..2].load_le::<u8>()
+        (self.raw[0] >> 1) & 0x01
     }
     /// Sets the raw value of `Validity_Gyro_Rate_Pitch`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_pitch_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Validity_Gyro_Rate_Pitch`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_pitch(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[1..2].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Validity_Gyro_Rate_Yaw`.
@@ -38309,18 +39515,18 @@ impl RtSbGyroRates {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn validity_gyro_rate_yaw_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `Validity_Gyro_Rate_Yaw`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_yaw_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Validity_Gyro_Rate_Yaw`.
     #[inline(always)]
     pub fn set_validity_gyro_rate_yaw(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }

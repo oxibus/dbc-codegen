@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "message-dlc-zero";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(

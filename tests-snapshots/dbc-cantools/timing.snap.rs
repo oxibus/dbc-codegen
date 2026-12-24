@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "timing";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "3.0";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -92,7 +88,9 @@ impl Foo {
     /// - Offset: 250
     #[inline(always)]
     pub fn foo(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[7..19].load_be::<i16>();
+        let signal = (((u16::from(self.raw[0] & 0x01) << 11)
+            | (u16::from(self.raw[1]) << 3) | u16::from(self.raw[2] >> 5))
+            .cast_signed() << 4) >> 4;
         let factor = 0.01_f32;
         let offset = 250_f32;
         (signal as f32) * factor + offset
@@ -105,13 +103,17 @@ impl Foo {
     /// - Value type: Signed
     #[inline(always)]
     pub fn foo_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Msb0>()[7..19].load_be::<i16>()
+        (((u16::from(self.raw[0] & 0x01) << 11) | (u16::from(self.raw[1]) << 3)
+            | u16::from(self.raw[2] >> 5))
+            .cast_signed() << 4) >> 4
     }
     /// Sets the raw value of `Foo`.
     #[inline(always)]
     pub fn set_foo_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[7..19].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
+        self.raw[1] = (value >> 3).to_le_bytes()[0];
+        self.raw[2] = (self.raw[2] & 0x1f) | ((value.to_le_bytes()[0] << 5) & 0xe0);
     }
     /// Sets the value of `Foo`.
     #[inline(always)]
@@ -125,7 +127,9 @@ impl Foo {
         let offset = 250_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[7..19].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
+        self.raw[1] = (value >> 3).to_le_bytes()[0];
+        self.raw[2] = (self.raw[2] & 0x1f) | ((value.to_le_bytes()[0] << 5) & 0xe0);
         Ok(())
     }
 }
@@ -210,7 +214,9 @@ impl Bar {
     /// - Offset: 250
     #[inline(always)]
     pub fn foo(&self) -> f32 {
-        let signal = self.raw.view_bits::<Msb0>()[7..19].load_be::<i16>();
+        let signal = (((u16::from(self.raw[0] & 0x01) << 11)
+            | (u16::from(self.raw[1]) << 3) | u16::from(self.raw[2] >> 5))
+            .cast_signed() << 4) >> 4;
         let factor = 0.01_f32;
         let offset = 250_f32;
         (signal as f32) * factor + offset
@@ -223,13 +229,17 @@ impl Bar {
     /// - Value type: Signed
     #[inline(always)]
     pub fn foo_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Msb0>()[7..19].load_be::<i16>()
+        (((u16::from(self.raw[0] & 0x01) << 11) | (u16::from(self.raw[1]) << 3)
+            | u16::from(self.raw[2] >> 5))
+            .cast_signed() << 4) >> 4
     }
     /// Sets the raw value of `Foo`.
     #[inline(always)]
     pub fn set_foo_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[7..19].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
+        self.raw[1] = (value >> 3).to_le_bytes()[0];
+        self.raw[2] = (self.raw[2] & 0x1f) | ((value.to_le_bytes()[0] << 5) & 0xe0);
     }
     /// Sets the value of `Foo`.
     #[inline(always)]
@@ -243,7 +253,9 @@ impl Bar {
         let offset = 250_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Msb0>()[7..19].store_be(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
+        self.raw[1] = (value >> 3).to_le_bytes()[0];
+        self.raw[2] = (self.raw[2] & 0x1f) | ((value.to_le_bytes()[0] << 5) & 0xe0);
         Ok(())
     }
 }

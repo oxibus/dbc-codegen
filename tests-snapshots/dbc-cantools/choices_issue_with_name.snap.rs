@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "choices_issue_with_name";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -89,7 +85,7 @@ impl TestMessage {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn signal_with_choices(&self) -> TestMessageSignalWithChoices {
-        let signal = self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>();
+        let signal = self.raw[0] & 0x01;
         match signal {
             1 => TestMessageSignalWithChoices::SignalWithChoicesCmdRespOk,
             0 => TestMessageSignalWithChoices::SignalWithChoicesCmdRespErr,
@@ -110,12 +106,12 @@ impl TestMessage {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn signal_with_choices_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `SignalWithChoices`.
     #[inline(always)]
     pub fn set_signal_with_choices_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `SignalWithChoices`.
     #[inline(always)]
@@ -125,7 +121,7 @@ impl TestMessage {
     ) -> Result<(), CanError> {
         let value = bool::from(value);
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
 }

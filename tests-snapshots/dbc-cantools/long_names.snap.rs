@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "long_names";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -504,13 +500,13 @@ impl S1234567890123456789012345678901 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ss123456789012345678901234567890_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `SS123456789012345678901234567890`.
     #[inline(always)]
     pub fn set_ss123456789012345678901234567890_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `SS123456789012345678901234567890`.
     #[inline(always)]
@@ -524,7 +520,7 @@ impl S1234567890123456789012345678901 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -618,13 +614,13 @@ impl M123456789012345678901234560000 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sss12345678901234567890123456789_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `SSS12345678901234567890123456789`.
     #[inline(always)]
     pub fn set_sss12345678901234567890123456789_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `SSS12345678901234567890123456789`.
     #[inline(always)]
@@ -638,7 +634,7 @@ impl M123456789012345678901234560000 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -751,13 +747,13 @@ impl M1234567890123456789012345678901 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ss1234567890123456789012345_0000_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<i8>()
+        self.raw[4].cast_signed()
     }
     /// Sets the raw value of `SS1234567890123456789012345_0000`.
     #[inline(always)]
     pub fn set_ss1234567890123456789012345_0000_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `SS1234567890123456789012345_0000`.
     #[inline(always)]
@@ -771,7 +767,7 @@ impl M1234567890123456789012345678901 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `SS1234567890123456789012345_0001`.
@@ -794,13 +790,13 @@ impl M1234567890123456789012345678901 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ss1234567890123456789012345_0001_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<i8>()
+        self.raw[3].cast_signed()
     }
     /// Sets the raw value of `SS1234567890123456789012345_0001`.
     #[inline(always)]
     pub fn set_ss1234567890123456789012345_0001_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `SS1234567890123456789012345_0001`.
     #[inline(always)]
@@ -814,7 +810,7 @@ impl M1234567890123456789012345678901 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `SS1234567890123456789012345_0002`.
@@ -837,13 +833,13 @@ impl M1234567890123456789012345678901 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ss1234567890123456789012345_0002_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<i8>()
+        self.raw[2].cast_signed()
     }
     /// Sets the raw value of `SS1234567890123456789012345_0002`.
     #[inline(always)]
     pub fn set_ss1234567890123456789012345_0002_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `SS1234567890123456789012345_0002`.
     #[inline(always)]
@@ -857,7 +853,7 @@ impl M1234567890123456789012345678901 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `S12345678901234567890123456_0000`.
@@ -880,13 +876,13 @@ impl M1234567890123456789012345678901 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s12345678901234567890123456_0000_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `S12345678901234567890123456_0000`.
     #[inline(always)]
     pub fn set_s12345678901234567890123456_0000_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `S12345678901234567890123456_0000`.
     #[inline(always)]
@@ -900,7 +896,7 @@ impl M1234567890123456789012345678901 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `S1234567890123456789012345678901`.
@@ -923,13 +919,13 @@ impl M1234567890123456789012345678901 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s1234567890123456789012345678901_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `S1234567890123456789012345678901`.
     #[inline(always)]
     pub fn set_s1234567890123456789012345678901_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `S1234567890123456789012345678901`.
     #[inline(always)]
@@ -943,7 +939,7 @@ impl M1234567890123456789012345678901 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -1052,13 +1048,13 @@ impl M123456789012345678901234560001 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ss1234567890123456789012345_0003_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<i8>()
+        self.raw[3].cast_signed()
     }
     /// Sets the raw value of `SS1234567890123456789012345_0003`.
     #[inline(always)]
     pub fn set_ss1234567890123456789012345_0003_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `SS1234567890123456789012345_0003`.
     #[inline(always)]
@@ -1072,7 +1068,7 @@ impl M123456789012345678901234560001 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `SS1234567890123456789012345_0004`.
@@ -1095,13 +1091,13 @@ impl M123456789012345678901234560001 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ss1234567890123456789012345_0004_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<i8>()
+        self.raw[2].cast_signed()
     }
     /// Sets the raw value of `SS1234567890123456789012345_0004`.
     #[inline(always)]
     pub fn set_ss1234567890123456789012345_0004_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `SS1234567890123456789012345_0004`.
     #[inline(always)]
@@ -1115,7 +1111,7 @@ impl M123456789012345678901234560001 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `S12345678901234567890123456_0001`.
@@ -1138,13 +1134,13 @@ impl M123456789012345678901234560001 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s12345678901234567890123456_0001_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `S12345678901234567890123456_0001`.
     #[inline(always)]
     pub fn set_s12345678901234567890123456_0001_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `S12345678901234567890123456_0001`.
     #[inline(always)]
@@ -1158,7 +1154,7 @@ impl M123456789012345678901234560001 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `S12345678901234567890123456_0002`.
@@ -1181,13 +1177,13 @@ impl M123456789012345678901234560001 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn s12345678901234567890123456_0002_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `S12345678901234567890123456_0002`.
     #[inline(always)]
     pub fn set_s12345678901234567890123456_0002_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `S12345678901234567890123456_0002`.
     #[inline(always)]
@@ -1201,7 +1197,7 @@ impl M123456789012345678901234560001 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -1301,13 +1297,13 @@ impl Mm123456789012345678901234567890 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn sss123456789012345678901234_0000_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `SSS123456789012345678901234_0000`.
     #[inline(always)]
     pub fn set_sss123456789012345678901234_0000_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `SSS123456789012345678901234_0000`.
     #[inline(always)]
@@ -1321,7 +1317,7 @@ impl Mm123456789012345678901234567890 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `SS1234567890123456789012345_0005`.
@@ -1344,13 +1340,13 @@ impl Mm123456789012345678901234567890 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn ss1234567890123456789012345_0005_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `SS1234567890123456789012345_0005`.
     #[inline(always)]
     pub fn set_ss1234567890123456789012345_0005_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `SS1234567890123456789012345_0005`.
     #[inline(always)]
@@ -1364,7 +1360,7 @@ impl Mm123456789012345678901234567890 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }

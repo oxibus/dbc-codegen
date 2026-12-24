@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "empty_choice";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -110,13 +106,13 @@ impl ExampleMessage {
     /// - Value type: Signed
     #[inline(always)]
     pub fn no_choice_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<i8>()
+        self.raw[2].cast_signed()
     }
     /// Sets the raw value of `no_choice`.
     #[inline(always)]
     pub fn set_no_choice_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `no_choice`.
     #[inline(always)]
@@ -127,7 +123,7 @@ impl ExampleMessage {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `empty_choice`.
@@ -138,7 +134,7 @@ impl ExampleMessage {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn empty_choice(&self) -> ExampleMessageEmptyChoice {
-        let signal = self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>();
+        let signal = self.raw[1];
         match signal {
             _ => ExampleMessageEmptyChoice::_Other(self.empty_choice_phys_val()),
         }
@@ -155,13 +151,13 @@ impl ExampleMessage {
     /// - Value type: Signed
     #[inline(always)]
     pub fn empty_choice_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `empty_choice`.
     #[inline(always)]
     pub fn set_empty_choice_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `empty_choice`.
     #[inline(always)]
@@ -176,7 +172,7 @@ impl ExampleMessage {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `non_empty_choice`.
@@ -187,7 +183,7 @@ impl ExampleMessage {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn non_empty_choice(&self) -> ExampleMessageNonEmptyChoice {
-        let signal = self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>();
+        let signal = self.raw[0];
         match signal {
             255 => ExampleMessageNonEmptyChoice::NotAvailable,
             254 => ExampleMessageNonEmptyChoice::Error,
@@ -206,13 +202,13 @@ impl ExampleMessage {
     /// - Value type: Signed
     #[inline(always)]
     pub fn non_empty_choice_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `non_empty_choice`.
     #[inline(always)]
     pub fn set_non_empty_choice_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `non_empty_choice`.
     #[inline(always)]
@@ -227,7 +223,7 @@ impl ExampleMessage {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }

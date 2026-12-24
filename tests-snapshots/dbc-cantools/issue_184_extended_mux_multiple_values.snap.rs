@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "issue_184_extended_mux_multiple_values";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -93,14 +89,14 @@ impl ExtMuxMultipleValues {
     /// - Value type: Signed
     #[inline(always)]
     pub fn mux_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<i8>()
+        self.raw[0].cast_signed()
     }
     /// Sets the raw value of `MUX`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_mux_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `MUX`.
     pub fn mux_multiplexed(&mut self) -> Result<ExtMuxMultipleValuesMuxIndex, CanError> {
@@ -143,33 +139,33 @@ impl ExtMuxMultipleValues {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Sets the value of `MUX`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtMuxMultipleValuesMuxM0) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mux(0)?;
         Ok(())
     }
     /// Sets the value of `MUX`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtMuxMultipleValuesMuxM1) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mux(1)?;
         Ok(())
     }
     /// Sets the value of `MUX`.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtMuxMultipleValuesMuxM2) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mux(2)?;
         Ok(())
     }
@@ -273,13 +269,13 @@ impl ExtMuxMultipleValuesMuxM0 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn muxed_0_3_4_5_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `muxed_0_3_4_5`.
     #[inline(always)]
     pub fn set_muxed_0_3_4_5_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `muxed_0_3_4_5`.
     #[inline(always)]
@@ -290,7 +286,7 @@ impl ExtMuxMultipleValuesMuxM0 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -340,13 +336,13 @@ impl ExtMuxMultipleValuesMuxM1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn muxed_1_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `muxed_1`.
     #[inline(always)]
     pub fn set_muxed_1_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `muxed_1`.
     #[inline(always)]
@@ -357,7 +353,7 @@ impl ExtMuxMultipleValuesMuxM1 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -407,13 +403,13 @@ impl ExtMuxMultipleValuesMuxM2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn muxed_2_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<i8>()
+        self.raw[1].cast_signed()
     }
     /// Sets the raw value of `muxed_2`.
     #[inline(always)]
     pub fn set_muxed_2_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `muxed_2`.
     #[inline(always)]
@@ -424,7 +420,7 @@ impl ExtMuxMultipleValuesMuxM2 {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
 }

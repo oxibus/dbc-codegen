@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "floating_point";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "HIPBNYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY/4/%%%/4/'%**4YYY///";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -103,13 +99,24 @@ impl Message1 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn signal1_raw_val(&self) -> i64 {
-        self.raw.view_bits::<Lsb0>()[0..64].load_le::<i64>()
+        (u64::from(self.raw[0]) | (u64::from(self.raw[1]) << 8)
+            | (u64::from(self.raw[2]) << 16) | (u64::from(self.raw[3]) << 24)
+            | (u64::from(self.raw[4]) << 32) | (u64::from(self.raw[5]) << 40)
+            | (u64::from(self.raw[6]) << 48) | (u64::from(self.raw[7]) << 56))
+            .cast_signed()
     }
     /// Sets the raw value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1_raw_val(&mut self, value: i64) {
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..64].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (value >> 56).to_le_bytes()[0];
     }
     /// Sets the value of `Signal1`.
     #[inline(always)]
@@ -120,7 +127,14 @@ impl Message1 {
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..64].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (value >> 56).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -220,13 +234,18 @@ impl Message2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn signal2_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<i32>()
+        (u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `Signal2`.
     #[inline(always)]
     pub fn set_signal2_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Signal2`.
     #[inline(always)]
@@ -237,7 +256,10 @@ impl Message2 {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Signal1`.
@@ -260,13 +282,18 @@ impl Message2 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn signal1_raw_val(&self) -> i32 {
-        self.raw.view_bits::<Lsb0>()[0..32].load_le::<i32>()
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
     }
     /// Sets the raw value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1_raw_val(&mut self, value: i32) {
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Signal1`.
     #[inline(always)]
@@ -277,7 +304,10 @@ impl Message2 {
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..32].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }

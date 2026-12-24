@@ -109,6 +109,17 @@ fn pack_unpack_message_containing_multiplexed_signals() {
 }
 
 #[test]
+fn setting_multiplexed_signals_twice_keeps_their_value() {
+    let mut result = MultiplexTest::new(0, 2).unwrap();
+    for _ in 0..2 {
+        let mut m0 = MultiplexTestMultiplexorM0::new();
+        m0.set_multiplexed_signal_zero_a(1.2).unwrap();
+        result.set_m0(m0).unwrap();
+    }
+    assert_eq!(result.raw(), &[0x20, 0xc0, 0, 0, 0, 0, 0, 0]);
+}
+
+#[test]
 fn pack_unpack_signed_truncated_signal() {
     let result = TruncatedBeSignal::new(42).unwrap();
     assert_eq!(result.foo_raw_val(), 42);

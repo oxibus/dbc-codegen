@@ -90,7 +90,7 @@ fn non_byte_aligned_signal_keeps_unused_bits_padded() {
     );
 
     assert!(
-        code.contains("self.raw.view_bits_mut::<Lsb0>()[0..3].store_le(value);"),
+        code.contains("self.raw[0] = (self.raw[0] & 0xf8) | (value & 0x07);"),
         "expected only the signal bit range to be overwritten, got:\n{code}"
     );
 }

@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "BU_BO_REL_";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -86,7 +82,7 @@ impl Control {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn state(&self) -> ControlState {
-        let signal = self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>();
+        let signal = self.raw[0];
         match signal {
             255 => ControlState::Invalid,
             _ => ControlState::_Other(self.state_phys_val()),
@@ -104,12 +100,12 @@ impl Control {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn state_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `state`.
     #[inline(always)]
     pub fn set_state_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `state`.
     #[inline(always)]
@@ -120,7 +116,7 @@ impl Control {
                 message_id: Control::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }

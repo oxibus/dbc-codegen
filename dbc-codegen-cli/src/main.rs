@@ -48,7 +48,7 @@ fn main() {
         .build()
         .write_to_file(messages_path)
     {
-        eprintln!("could not convert `{}`: {e}", args.dbc_path.display());
+        eprintln!("could not convert `{}`: {e:#}", args.dbc_path.display());
         if args.debug {
             eprintln!("details: {e:?}");
         }

@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "abs";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -157,7 +153,7 @@ impl Bremse33 {
     /// - Offset: 0
     #[inline(always)]
     pub fn whlspeed_fl(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.015625_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -170,12 +166,13 @@ impl Bremse33 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn whlspeed_fl_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `whlspeed_FL`.
     #[inline(always)]
     pub fn set_whlspeed_fl_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `whlspeed_FL`.
     #[inline(always)]
@@ -188,7 +185,8 @@ impl Bremse33 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `whlspeed_FR`.
@@ -203,7 +201,7 @@ impl Bremse33 {
     /// - Offset: 0
     #[inline(always)]
     pub fn whlspeed_fr(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>();
+        let signal = u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8);
         let factor = 0.015625_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -216,12 +214,13 @@ impl Bremse33 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn whlspeed_fr_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>()
+        u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)
     }
     /// Sets the raw value of `whlspeed_FR`.
     #[inline(always)]
     pub fn set_whlspeed_fr_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `whlspeed_FR`.
     #[inline(always)]
@@ -234,7 +233,8 @@ impl Bremse33 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `whlspeed_RL`.
@@ -249,7 +249,7 @@ impl Bremse33 {
     /// - Offset: 0
     #[inline(always)]
     pub fn whlspeed_rl(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>();
+        let signal = u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8);
         let factor = 0.015625_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -262,12 +262,13 @@ impl Bremse33 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn whlspeed_rl_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>()
+        u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)
     }
     /// Sets the raw value of `whlspeed_RL`.
     #[inline(always)]
     pub fn set_whlspeed_rl_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `whlspeed_RL`.
     #[inline(always)]
@@ -280,7 +281,8 @@ impl Bremse33 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `whlspeed_RR`.
@@ -295,7 +297,7 @@ impl Bremse33 {
     /// - Offset: 0
     #[inline(always)]
     pub fn whlspeed_rr(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<u16>();
+        let signal = u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8);
         let factor = 0.015625_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -308,12 +310,13 @@ impl Bremse33 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn whlspeed_rr_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<u16>()
+        u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)
     }
     /// Sets the raw value of `whlspeed_RR`.
     #[inline(always)]
     pub fn set_whlspeed_rr_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `whlspeed_RR`.
     #[inline(always)]
@@ -326,7 +329,8 @@ impl Bremse33 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -773,7 +777,7 @@ impl Mm510Tx1 {
     /// - Offset: -163.84
     #[inline(always)]
     pub fn yaw_rate(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.005_f32;
         let offset = -163.84_f32;
         (signal as f32) * factor + offset
@@ -786,12 +790,13 @@ impl Mm510Tx1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn yaw_rate_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Yaw_Rate`.
     #[inline(always)]
     pub fn set_yaw_rate_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Yaw_Rate`.
     #[inline(always)]
@@ -804,7 +809,8 @@ impl Mm510Tx1 {
         let factor = 0.005_f32;
         let offset = -163.84_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `AY1`.
@@ -819,7 +825,7 @@ impl Mm510Tx1 {
     /// - Offset: -4.1768
     #[inline(always)]
     pub fn ay1(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>();
+        let signal = u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8);
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
         (signal as f32) * factor + offset
@@ -832,12 +838,13 @@ impl Mm510Tx1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn ay1_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>()
+        u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)
     }
     /// Sets the raw value of `AY1`.
     #[inline(always)]
     pub fn set_ay1_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AY1`.
     #[inline(always)]
@@ -850,7 +857,8 @@ impl Mm510Tx1 {
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -942,7 +950,7 @@ impl Mm510Tx2 {
     /// - Offset: -163.84
     #[inline(always)]
     pub fn roll_rate(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.005_f32;
         let offset = -163.84_f32;
         (signal as f32) * factor + offset
@@ -955,12 +963,13 @@ impl Mm510Tx2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn roll_rate_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `Roll_Rate`.
     #[inline(always)]
     pub fn set_roll_rate_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Roll_Rate`.
     #[inline(always)]
@@ -973,7 +982,8 @@ impl Mm510Tx2 {
         let factor = 0.005_f32;
         let offset = -163.84_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `AX1`.
@@ -988,7 +998,7 @@ impl Mm510Tx2 {
     /// - Offset: -4.1768
     #[inline(always)]
     pub fn ax1(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>();
+        let signal = u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8);
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
         (signal as f32) * factor + offset
@@ -1001,12 +1011,13 @@ impl Mm510Tx2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn ax1_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>()
+        u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)
     }
     /// Sets the raw value of `AX1`.
     #[inline(always)]
     pub fn set_ax1_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AX1`.
     #[inline(always)]
@@ -1019,7 +1030,8 @@ impl Mm510Tx2 {
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1108,7 +1120,7 @@ impl Mm510Tx3 {
     /// - Offset: -4.1768
     #[inline(always)]
     pub fn az(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>();
+        let signal = u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8);
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
         (signal as f32) * factor + offset
@@ -1121,12 +1133,13 @@ impl Mm510Tx3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn az_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>()
+        u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)
     }
     /// Sets the raw value of `AZ`.
     #[inline(always)]
     pub fn set_az_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AZ`.
     #[inline(always)]
@@ -1139,7 +1152,8 @@ impl Mm510Tx3 {
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1242,7 +1256,7 @@ impl Bremse2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn whlspeed_fl_bremse2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.015625_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1255,12 +1269,13 @@ impl Bremse2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn whlspeed_fl_bremse2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `whlspeed_FL_Bremse2`.
     #[inline(always)]
     pub fn set_whlspeed_fl_bremse2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `whlspeed_FL_Bremse2`.
     #[inline(always)]
@@ -1273,7 +1288,8 @@ impl Bremse2 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `whlspeed_FR_Bremse2`.
@@ -1288,7 +1304,7 @@ impl Bremse2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn whlspeed_fr_bremse2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>();
+        let signal = u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8);
         let factor = 0.015625_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1301,12 +1317,13 @@ impl Bremse2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn whlspeed_fr_bremse2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>()
+        u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)
     }
     /// Sets the raw value of `whlspeed_FR_Bremse2`.
     #[inline(always)]
     pub fn set_whlspeed_fr_bremse2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `whlspeed_FR_Bremse2`.
     #[inline(always)]
@@ -1319,7 +1336,8 @@ impl Bremse2 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `whlspeed_RL_Bremse2`.
@@ -1334,7 +1352,7 @@ impl Bremse2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn whlspeed_rl_bremse2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>();
+        let signal = u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8);
         let factor = 0.015625_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1347,12 +1365,13 @@ impl Bremse2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn whlspeed_rl_bremse2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>()
+        u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)
     }
     /// Sets the raw value of `whlspeed_RL_Bremse2`.
     #[inline(always)]
     pub fn set_whlspeed_rl_bremse2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `whlspeed_RL_Bremse2`.
     #[inline(always)]
@@ -1365,7 +1384,8 @@ impl Bremse2 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `whlspeed_RR_Bremse2`.
@@ -1380,7 +1400,7 @@ impl Bremse2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn whlspeed_rr_bremse2(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<u16>();
+        let signal = u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8);
         let factor = 0.015625_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1393,12 +1413,13 @@ impl Bremse2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn whlspeed_rr_bremse2_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<u16>()
+        u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)
     }
     /// Sets the raw value of `whlspeed_RR_Bremse2`.
     #[inline(always)]
     pub fn set_whlspeed_rr_bremse2_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `whlspeed_RR_Bremse2`.
     #[inline(always)]
@@ -1411,7 +1432,8 @@ impl Bremse2 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1509,12 +1531,12 @@ impl AbsSwitch {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn abs_switchposition_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `ABS_Switchposition`.
     #[inline(always)]
     pub fn set_abs_switchposition_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `ABS_Switchposition`.
     #[inline(always)]
@@ -1524,7 +1546,7 @@ impl AbsSwitch {
                 message_id: AbsSwitch::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -1692,12 +1714,13 @@ impl Bremse31 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn idle_time_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>()
+        u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)
     }
     /// Sets the raw value of `Idle_Time`.
     #[inline(always)]
     pub fn set_idle_time_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Idle_Time`.
     #[inline(always)]
@@ -1707,7 +1730,8 @@ impl Bremse31 {
                 message_id: Bremse31::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1818,7 +1842,7 @@ impl Bremse32 {
     /// - Offset: 0
     #[inline(always)]
     pub fn acc_fa(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>();
+        let signal = self.raw[0];
         let factor = 0.05_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1831,12 +1855,12 @@ impl Bremse32 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn acc_fa_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `acc_FA`.
     #[inline(always)]
     pub fn set_acc_fa_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `acc_FA`.
     #[inline(always)]
@@ -1849,7 +1873,7 @@ impl Bremse32 {
         let factor = 0.05_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `acc_RA`.
@@ -1864,7 +1888,7 @@ impl Bremse32 {
     /// - Offset: 0
     #[inline(always)]
     pub fn acc_ra(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>();
+        let signal = self.raw[1];
         let factor = 0.05_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1877,12 +1901,12 @@ impl Bremse32 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn acc_ra_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `acc_RA`.
     #[inline(always)]
     pub fn set_acc_ra_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `acc_RA`.
     #[inline(always)]
@@ -1895,7 +1919,7 @@ impl Bremse32 {
         let factor = 0.05_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u8;
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `WheelQuality_FL`.
@@ -1928,12 +1952,12 @@ impl Bremse32 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn wheel_quality_fl_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `WheelQuality_FL`.
     #[inline(always)]
     pub fn set_wheel_quality_fl_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `WheelQuality_FL`.
     #[inline(always)]
@@ -1943,7 +1967,7 @@ impl Bremse32 {
                 message_id: Bremse32::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `WheelQuality_FR`.
@@ -1976,12 +2000,12 @@ impl Bremse32 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn wheel_quality_fr_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[40..48].load_le::<u8>()
+        self.raw[5]
     }
     /// Sets the raw value of `WheelQuality_FR`.
     #[inline(always)]
     pub fn set_wheel_quality_fr_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
     }
     /// Sets the value of `WheelQuality_FR`.
     #[inline(always)]
@@ -1991,7 +2015,7 @@ impl Bremse32 {
                 message_id: Bremse32::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `WheelQuality_RL`.
@@ -2024,12 +2048,12 @@ impl Bremse32 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn wheel_quality_rl_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[48..56].load_le::<u8>()
+        self.raw[6]
     }
     /// Sets the raw value of `WheelQuality_RL`.
     #[inline(always)]
     pub fn set_wheel_quality_rl_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
     }
     /// Sets the value of `WheelQuality_RL`.
     #[inline(always)]
@@ -2039,7 +2063,7 @@ impl Bremse32 {
                 message_id: Bremse32::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
         Ok(())
     }
     /// Returns the value of `WheelQuality_RR`.
@@ -2072,12 +2096,12 @@ impl Bremse32 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn wheel_quality_rr_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[56..64].load_le::<u8>()
+        self.raw[7]
     }
     /// Sets the raw value of `WheelQuality_RR`.
     #[inline(always)]
     pub fn set_wheel_quality_rr_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
     }
     /// Sets the value of `WheelQuality_RR`.
     #[inline(always)]
@@ -2087,7 +2111,7 @@ impl Bremse32 {
                 message_id: Bremse32::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
         Ok(())
     }
 }
@@ -2194,7 +2218,7 @@ impl Bremse51 {
     /// - Offset: -4.1768
     #[inline(always)]
     pub fn ax1_abs_int(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>();
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
         let factor = 0.00012742_f32;
         let offset = -4.1768_f32;
         (signal as f32) * factor + offset
@@ -2207,12 +2231,13 @@ impl Bremse51 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn ax1_abs_int_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[0..16].load_le::<u16>()
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
     }
     /// Sets the raw value of `AX1_ABS_int`.
     #[inline(always)]
     pub fn set_ax1_abs_int_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AX1_ABS_int`.
     #[inline(always)]
@@ -2225,7 +2250,8 @@ impl Bremse51 {
         let factor = 0.00012742_f32;
         let offset = -4.1768_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[0..16].store_le(value);
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `AY1_ABS_int`.
@@ -2240,7 +2266,7 @@ impl Bremse51 {
     /// - Offset: -4.1768
     #[inline(always)]
     pub fn ay1_abs_int(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>();
+        let signal = u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8);
         let factor = 0.00012742_f32;
         let offset = -4.1768_f32;
         (signal as f32) * factor + offset
@@ -2253,12 +2279,13 @@ impl Bremse51 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn ay1_abs_int_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>()
+        u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)
     }
     /// Sets the raw value of `AY1_ABS_int`.
     #[inline(always)]
     pub fn set_ay1_abs_int_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AY1_ABS_int`.
     #[inline(always)]
@@ -2271,7 +2298,8 @@ impl Bremse51 {
         let factor = 0.00012742_f32;
         let offset = -4.1768_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `IF_variant`.
@@ -2296,12 +2324,12 @@ impl Bremse51 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn if_variant_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[48..54].load_le::<u8>()
+        self.raw[6] & 0x3f
     }
     /// Sets the raw value of `IF_variant`.
     #[inline(always)]
     pub fn set_if_variant_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[48..54].store_le(value);
+        self.raw[6] = (self.raw[6] & 0xc0) | (value & 0x3f);
     }
     /// Sets the value of `IF_variant`.
     #[inline(always)]
@@ -2311,7 +2339,7 @@ impl Bremse51 {
                 message_id: Bremse51::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..54].store_le(value);
+        self.raw[6] = (self.raw[6] & 0xc0) | (value & 0x3f);
         Ok(())
     }
     /// Returns the value of `IF_revision`.
@@ -2336,12 +2364,13 @@ impl Bremse51 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn if_revision_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[54..60].load_le::<u8>()
+        (self.raw[6] >> 6) | ((self.raw[7] & 0x0f) << 2)
     }
     /// Sets the raw value of `IF_revision`.
     #[inline(always)]
     pub fn set_if_revision_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[54..60].store_le(value);
+        self.raw[6] = (self.raw[6] & 0x3f) | ((value << 6) & 0xc0);
+        self.raw[7] = (self.raw[7] & 0xf0) | ((value >> 2) & 0x0f);
     }
     /// Sets the value of `IF_revision`.
     #[inline(always)]
@@ -2351,7 +2380,8 @@ impl Bremse51 {
                 message_id: Bremse51::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[54..60].store_le(value);
+        self.raw[6] = (self.raw[6] & 0x3f) | ((value << 6) & 0xc0);
+        self.raw[7] = (self.raw[7] & 0xf0) | ((value >> 2) & 0x0f);
         Ok(())
     }
     /// Returns the value of `IF_chksum`.
@@ -2376,12 +2406,12 @@ impl Bremse51 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn if_chksum_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[60..64].load_le::<u8>()
+        self.raw[7] >> 4
     }
     /// Sets the raw value of `IF_chksum`.
     #[inline(always)]
     pub fn set_if_chksum_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[60..64].store_le(value);
+        self.raw[7] = (self.raw[7] & 0x0f) | ((value << 4) & 0xf0);
     }
     /// Sets the value of `IF_chksum`.
     #[inline(always)]
@@ -2391,7 +2421,7 @@ impl Bremse51 {
                 message_id: Bremse51::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[60..64].store_le(value);
+        self.raw[7] = (self.raw[7] & 0x0f) | ((value << 4) & 0xf0);
         Ok(())
     }
 }
@@ -2552,13 +2582,13 @@ impl Bremse52 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn mplx_sw_info_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `Mplx_SW_Info`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_mplx_sw_info_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `Mplx_SW_Info`.
     pub fn mplx_sw_info_multiplexed(
@@ -2630,69 +2660,69 @@ impl Bremse52 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: Bremse52MplxSwInfoM1) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mplx_sw_info(1)?;
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
     #[inline(always)]
     pub fn set_m2(&mut self, value: Bremse52MplxSwInfoM2) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mplx_sw_info(2)?;
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
     #[inline(always)]
     pub fn set_m3(&mut self, value: Bremse52MplxSwInfoM3) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mplx_sw_info(3)?;
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
     #[inline(always)]
     pub fn set_m4(&mut self, value: Bremse52MplxSwInfoM4) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mplx_sw_info(4)?;
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
     #[inline(always)]
     pub fn set_m5(&mut self, value: Bremse52MplxSwInfoM5) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mplx_sw_info(5)?;
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
     #[inline(always)]
     pub fn set_m6(&mut self, value: Bremse52MplxSwInfoM6) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mplx_sw_info(6)?;
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
     #[inline(always)]
     pub fn set_m7(&mut self, value: Bremse52MplxSwInfoM7) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_mplx_sw_info(7)?;
         Ok(())
     }
@@ -2802,12 +2832,12 @@ impl Bremse52MplxSwInfoM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sw_version_high_upper_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `SW_version_High_upper`.
     #[inline(always)]
     pub fn set_sw_version_high_upper_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `SW_version_High_upper`.
     #[inline(always)]
@@ -2817,7 +2847,7 @@ impl Bremse52MplxSwInfoM1 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `SW_version_High_lower`.
@@ -2842,12 +2872,12 @@ impl Bremse52MplxSwInfoM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sw_version_high_lower_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `SW_version_High_lower`.
     #[inline(always)]
     pub fn set_sw_version_high_lower_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `SW_version_High_lower`.
     #[inline(always)]
@@ -2857,7 +2887,7 @@ impl Bremse52MplxSwInfoM1 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `SW_version_Mid_upper`.
@@ -2882,12 +2912,12 @@ impl Bremse52MplxSwInfoM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sw_version_mid_upper_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `SW_version_Mid_upper`.
     #[inline(always)]
     pub fn set_sw_version_mid_upper_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `SW_version_Mid_upper`.
     #[inline(always)]
@@ -2897,7 +2927,7 @@ impl Bremse52MplxSwInfoM1 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `SW_version_Mid_lower`.
@@ -2922,12 +2952,12 @@ impl Bremse52MplxSwInfoM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sw_version_mid_lower_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `SW_version_Mid_lower`.
     #[inline(always)]
     pub fn set_sw_version_mid_lower_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `SW_version_Mid_lower`.
     #[inline(always)]
@@ -2937,7 +2967,7 @@ impl Bremse52MplxSwInfoM1 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `SW_version_Low_upper`.
@@ -2962,12 +2992,12 @@ impl Bremse52MplxSwInfoM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sw_version_low_upper_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[40..48].load_le::<u8>()
+        self.raw[5]
     }
     /// Sets the raw value of `SW_version_Low_upper`.
     #[inline(always)]
     pub fn set_sw_version_low_upper_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
     }
     /// Sets the value of `SW_version_Low_upper`.
     #[inline(always)]
@@ -2977,7 +3007,7 @@ impl Bremse52MplxSwInfoM1 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `SW_version_Low_lower`.
@@ -3002,12 +3032,12 @@ impl Bremse52MplxSwInfoM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sw_version_low_lower_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[48..56].load_le::<u8>()
+        self.raw[6]
     }
     /// Sets the raw value of `SW_version_Low_lower`.
     #[inline(always)]
     pub fn set_sw_version_low_lower_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
     }
     /// Sets the value of `SW_version_Low_lower`.
     #[inline(always)]
@@ -3017,7 +3047,7 @@ impl Bremse52MplxSwInfoM1 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
         Ok(())
     }
 }
@@ -3067,12 +3097,12 @@ impl Bremse52MplxSwInfoM2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bb_dig1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `BB_dig1`.
     #[inline(always)]
     pub fn set_bb_dig1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `BB_dig1`.
     #[inline(always)]
@@ -3082,7 +3112,7 @@ impl Bremse52MplxSwInfoM2 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `BB_dig2`.
@@ -3105,12 +3135,12 @@ impl Bremse52MplxSwInfoM2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bb_dig2_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `BB_dig2`.
     #[inline(always)]
     pub fn set_bb_dig2_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `BB_dig2`.
     #[inline(always)]
@@ -3120,7 +3150,7 @@ impl Bremse52MplxSwInfoM2 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `BB_dig3`.
@@ -3143,12 +3173,12 @@ impl Bremse52MplxSwInfoM2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bb_dig3_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `BB_dig3`.
     #[inline(always)]
     pub fn set_bb_dig3_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `BB_dig3`.
     #[inline(always)]
@@ -3158,7 +3188,7 @@ impl Bremse52MplxSwInfoM2 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `BB_dig4`.
@@ -3181,12 +3211,12 @@ impl Bremse52MplxSwInfoM2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bb_dig4_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `BB_dig4`.
     #[inline(always)]
     pub fn set_bb_dig4_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `BB_dig4`.
     #[inline(always)]
@@ -3196,7 +3226,7 @@ impl Bremse52MplxSwInfoM2 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `BB_dig5`.
@@ -3219,12 +3249,12 @@ impl Bremse52MplxSwInfoM2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bb_dig5_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[40..48].load_le::<u8>()
+        self.raw[5]
     }
     /// Sets the raw value of `BB_dig5`.
     #[inline(always)]
     pub fn set_bb_dig5_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
     }
     /// Sets the value of `BB_dig5`.
     #[inline(always)]
@@ -3234,7 +3264,7 @@ impl Bremse52MplxSwInfoM2 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `BB_dig6`.
@@ -3257,12 +3287,12 @@ impl Bremse52MplxSwInfoM2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bb_dig6_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[48..56].load_le::<u8>()
+        self.raw[6]
     }
     /// Sets the raw value of `BB_dig6`.
     #[inline(always)]
     pub fn set_bb_dig6_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
     }
     /// Sets the value of `BB_dig6`.
     #[inline(always)]
@@ -3272,7 +3302,7 @@ impl Bremse52MplxSwInfoM2 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
         Ok(())
     }
     /// Returns the value of `BB_dig7`.
@@ -3295,12 +3325,12 @@ impl Bremse52MplxSwInfoM2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bb_dig7_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[56..64].load_le::<u8>()
+        self.raw[7]
     }
     /// Sets the raw value of `BB_dig7`.
     #[inline(always)]
     pub fn set_bb_dig7_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
     }
     /// Sets the value of `BB_dig7`.
     #[inline(always)]
@@ -3310,7 +3340,7 @@ impl Bremse52MplxSwInfoM2 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
         Ok(())
     }
 }
@@ -3360,12 +3390,12 @@ impl Bremse52MplxSwInfoM3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_01_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Appl_Id_01`.
     #[inline(always)]
     pub fn set_appl_id_01_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Appl_Id_01`.
     #[inline(always)]
@@ -3375,7 +3405,7 @@ impl Bremse52MplxSwInfoM3 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_02`.
@@ -3398,12 +3428,12 @@ impl Bremse52MplxSwInfoM3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_02_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Appl_Id_02`.
     #[inline(always)]
     pub fn set_appl_id_02_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Appl_Id_02`.
     #[inline(always)]
@@ -3413,7 +3443,7 @@ impl Bremse52MplxSwInfoM3 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_03`.
@@ -3436,12 +3466,12 @@ impl Bremse52MplxSwInfoM3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_03_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Appl_Id_03`.
     #[inline(always)]
     pub fn set_appl_id_03_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Appl_Id_03`.
     #[inline(always)]
@@ -3451,7 +3481,7 @@ impl Bremse52MplxSwInfoM3 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_04`.
@@ -3474,12 +3504,12 @@ impl Bremse52MplxSwInfoM3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_04_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `Appl_Id_04`.
     #[inline(always)]
     pub fn set_appl_id_04_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `Appl_Id_04`.
     #[inline(always)]
@@ -3489,7 +3519,7 @@ impl Bremse52MplxSwInfoM3 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_05`.
@@ -3512,12 +3542,12 @@ impl Bremse52MplxSwInfoM3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_05_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[40..48].load_le::<u8>()
+        self.raw[5]
     }
     /// Sets the raw value of `Appl_Id_05`.
     #[inline(always)]
     pub fn set_appl_id_05_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
     }
     /// Sets the value of `Appl_Id_05`.
     #[inline(always)]
@@ -3527,7 +3557,7 @@ impl Bremse52MplxSwInfoM3 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_06`.
@@ -3550,12 +3580,12 @@ impl Bremse52MplxSwInfoM3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_06_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[48..56].load_le::<u8>()
+        self.raw[6]
     }
     /// Sets the raw value of `Appl_Id_06`.
     #[inline(always)]
     pub fn set_appl_id_06_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
     }
     /// Sets the value of `Appl_Id_06`.
     #[inline(always)]
@@ -3565,7 +3595,7 @@ impl Bremse52MplxSwInfoM3 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_07`.
@@ -3588,12 +3618,12 @@ impl Bremse52MplxSwInfoM3 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_07_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[56..64].load_le::<u8>()
+        self.raw[7]
     }
     /// Sets the raw value of `Appl_Id_07`.
     #[inline(always)]
     pub fn set_appl_id_07_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
     }
     /// Sets the value of `Appl_Id_07`.
     #[inline(always)]
@@ -3603,7 +3633,7 @@ impl Bremse52MplxSwInfoM3 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
         Ok(())
     }
 }
@@ -3653,12 +3683,12 @@ impl Bremse52MplxSwInfoM4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_08_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Appl_Id_08`.
     #[inline(always)]
     pub fn set_appl_id_08_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Appl_Id_08`.
     #[inline(always)]
@@ -3668,7 +3698,7 @@ impl Bremse52MplxSwInfoM4 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_09`.
@@ -3691,12 +3721,12 @@ impl Bremse52MplxSwInfoM4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_09_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Appl_Id_09`.
     #[inline(always)]
     pub fn set_appl_id_09_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Appl_Id_09`.
     #[inline(always)]
@@ -3706,7 +3736,7 @@ impl Bremse52MplxSwInfoM4 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_10`.
@@ -3729,12 +3759,12 @@ impl Bremse52MplxSwInfoM4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_10_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Appl_Id_10`.
     #[inline(always)]
     pub fn set_appl_id_10_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Appl_Id_10`.
     #[inline(always)]
@@ -3744,7 +3774,7 @@ impl Bremse52MplxSwInfoM4 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_11`.
@@ -3767,12 +3797,12 @@ impl Bremse52MplxSwInfoM4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_11_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `Appl_Id_11`.
     #[inline(always)]
     pub fn set_appl_id_11_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `Appl_Id_11`.
     #[inline(always)]
@@ -3782,7 +3812,7 @@ impl Bremse52MplxSwInfoM4 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_12`.
@@ -3805,12 +3835,12 @@ impl Bremse52MplxSwInfoM4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_12_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[40..48].load_le::<u8>()
+        self.raw[5]
     }
     /// Sets the raw value of `Appl_Id_12`.
     #[inline(always)]
     pub fn set_appl_id_12_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
     }
     /// Sets the value of `Appl_Id_12`.
     #[inline(always)]
@@ -3820,7 +3850,7 @@ impl Bremse52MplxSwInfoM4 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_13`.
@@ -3843,12 +3873,12 @@ impl Bremse52MplxSwInfoM4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_13_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[48..56].load_le::<u8>()
+        self.raw[6]
     }
     /// Sets the raw value of `Appl_Id_13`.
     #[inline(always)]
     pub fn set_appl_id_13_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
     }
     /// Sets the value of `Appl_Id_13`.
     #[inline(always)]
@@ -3858,7 +3888,7 @@ impl Bremse52MplxSwInfoM4 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
         Ok(())
     }
     /// Returns the value of `Appl_Id_14`.
@@ -3881,12 +3911,12 @@ impl Bremse52MplxSwInfoM4 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_id_14_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[56..64].load_le::<u8>()
+        self.raw[7]
     }
     /// Sets the raw value of `Appl_Id_14`.
     #[inline(always)]
     pub fn set_appl_id_14_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
     }
     /// Sets the value of `Appl_Id_14`.
     #[inline(always)]
@@ -3896,7 +3926,7 @@ impl Bremse52MplxSwInfoM4 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
         Ok(())
     }
 }
@@ -3948,12 +3978,12 @@ impl Bremse52MplxSwInfoM5 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_date_01_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `Appl_date_01`.
     #[inline(always)]
     pub fn set_appl_date_01_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `Appl_date_01`.
     #[inline(always)]
@@ -3963,7 +3993,7 @@ impl Bremse52MplxSwInfoM5 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Appl_date_02`.
@@ -3988,12 +4018,12 @@ impl Bremse52MplxSwInfoM5 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_date_02_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `Appl_date_02`.
     #[inline(always)]
     pub fn set_appl_date_02_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `Appl_date_02`.
     #[inline(always)]
@@ -4003,7 +4033,7 @@ impl Bremse52MplxSwInfoM5 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Appl_date_03`.
@@ -4028,12 +4058,12 @@ impl Bremse52MplxSwInfoM5 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_date_03_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `Appl_date_03`.
     #[inline(always)]
     pub fn set_appl_date_03_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `Appl_date_03`.
     #[inline(always)]
@@ -4043,7 +4073,7 @@ impl Bremse52MplxSwInfoM5 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Appl_date_04`.
@@ -4068,12 +4098,12 @@ impl Bremse52MplxSwInfoM5 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_date_04_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `Appl_date_04`.
     #[inline(always)]
     pub fn set_appl_date_04_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `Appl_date_04`.
     #[inline(always)]
@@ -4083,7 +4113,7 @@ impl Bremse52MplxSwInfoM5 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `Appl_date_05`.
@@ -4108,12 +4138,12 @@ impl Bremse52MplxSwInfoM5 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_date_05_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[40..48].load_le::<u8>()
+        self.raw[5]
     }
     /// Sets the raw value of `Appl_date_05`.
     #[inline(always)]
     pub fn set_appl_date_05_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
     }
     /// Sets the value of `Appl_date_05`.
     #[inline(always)]
@@ -4123,7 +4153,7 @@ impl Bremse52MplxSwInfoM5 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[40..48].store_le(value);
+        self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `Appl_date_06`.
@@ -4148,12 +4178,12 @@ impl Bremse52MplxSwInfoM5 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn appl_date_06_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[48..56].load_le::<u8>()
+        self.raw[6]
     }
     /// Sets the raw value of `Appl_date_06`.
     #[inline(always)]
     pub fn set_appl_date_06_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
     }
     /// Sets the value of `Appl_date_06`.
     #[inline(always)]
@@ -4163,7 +4193,7 @@ impl Bremse52MplxSwInfoM5 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..56].store_le(value);
+        self.raw[6] = value;
         Ok(())
     }
 }
@@ -4213,12 +4243,12 @@ impl Bremse52MplxSwInfoM6 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sw_can_ident_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `SW_CAN_ident`.
     #[inline(always)]
     pub fn set_sw_can_ident_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `SW_CAN_ident`.
     #[inline(always)]
@@ -4228,7 +4258,7 @@ impl Bremse52MplxSwInfoM6 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -4278,12 +4308,12 @@ impl Bremse52MplxSwInfoM7 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn hu_date_year_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `HU_date_year`.
     #[inline(always)]
     pub fn set_hu_date_year_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `HU_date_year`.
     #[inline(always)]
@@ -4293,7 +4323,7 @@ impl Bremse52MplxSwInfoM7 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `HU_date_month`.
@@ -4316,12 +4346,12 @@ impl Bremse52MplxSwInfoM7 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn hu_date_month_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `HU_date_month`.
     #[inline(always)]
     pub fn set_hu_date_month_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `HU_date_month`.
     #[inline(always)]
@@ -4331,7 +4361,7 @@ impl Bremse52MplxSwInfoM7 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `HU_date_day`.
@@ -4354,12 +4384,12 @@ impl Bremse52MplxSwInfoM7 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn hu_date_day_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `HU_date_day`.
     #[inline(always)]
     pub fn set_hu_date_day_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `HU_date_day`.
     #[inline(always)]
@@ -4369,7 +4399,7 @@ impl Bremse52MplxSwInfoM7 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Ecu_serial`.
@@ -4392,12 +4422,16 @@ impl Bremse52MplxSwInfoM7 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn ecu_serial_raw_val(&self) -> u32 {
-        self.raw.view_bits::<Lsb0>()[32..64].load_le::<u32>()
+        u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+            | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24)
     }
     /// Sets the raw value of `Ecu_serial`.
     #[inline(always)]
     pub fn set_ecu_serial_raw_val(&mut self, value: u32) {
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
     }
     /// Sets the value of `Ecu_serial`.
     #[inline(always)]
@@ -4407,7 +4441,10 @@ impl Bremse52MplxSwInfoM7 {
                 message_id: Bremse52::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..64].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -4472,7 +4509,7 @@ impl Bremse50 {
     /// - Offset: 0
     #[inline(always)]
     pub fn brake_bal_at50(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>();
+        let signal = u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4485,12 +4522,13 @@ impl Bremse50 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn brake_bal_at50_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>()
+        u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)
     }
     /// Sets the raw value of `Brake_bal_at50`.
     #[inline(always)]
     pub fn set_brake_bal_at50_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Brake_bal_at50`.
     #[inline(always)]
@@ -4503,7 +4541,8 @@ impl Bremse50 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Brake_bal_at50_advice`.
@@ -4528,12 +4567,12 @@ impl Bremse50 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn brake_bal_at50_advice_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..40].load_le::<u8>()
+        self.raw[4]
     }
     /// Sets the raw value of `Brake_bal_at50_advice`.
     #[inline(always)]
     pub fn set_brake_bal_at50_advice_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
     }
     /// Sets the value of `Brake_bal_at50_advice`.
     #[inline(always)]
@@ -4543,7 +4582,7 @@ impl Bremse50 {
                 message_id: Bremse50::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..40].store_le(value);
+        self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `Brake_bal_pct`.
@@ -4558,7 +4597,7 @@ impl Bremse50 {
     /// - Offset: 0
     #[inline(always)]
     pub fn brake_bal_pct(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..56].load_le::<u16>();
+        let signal = u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4571,12 +4610,13 @@ impl Bremse50 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn brake_bal_pct_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[40..56].load_le::<u16>()
+        u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8)
     }
     /// Sets the raw value of `Brake_bal_pct`.
     #[inline(always)]
     pub fn set_brake_bal_pct_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Brake_bal_pct`.
     #[inline(always)]
@@ -4589,7 +4629,8 @@ impl Bremse50 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Brake_bal_pct_advice`.
@@ -4614,12 +4655,12 @@ impl Bremse50 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn brake_bal_pct_advice_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[56..64].load_le::<u8>()
+        self.raw[7]
     }
     /// Sets the raw value of `Brake_bal_pct_advice`.
     #[inline(always)]
     pub fn set_brake_bal_pct_advice_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
     }
     /// Sets the value of `Brake_bal_pct_advice`.
     #[inline(always)]
@@ -4629,7 +4670,7 @@ impl Bremse50 {
                 message_id: Bremse50::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[56..64].store_le(value);
+        self.raw[7] = value;
         Ok(())
     }
 }
@@ -4784,12 +4825,12 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn switch_position_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `SwitchPosition`.
     #[inline(always)]
     pub fn set_switch_position_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `SwitchPosition`.
     #[inline(always)]
@@ -4799,7 +4840,7 @@ impl Bremse53 {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `P_FA`.
@@ -4814,7 +4855,8 @@ impl Bremse53 {
     /// - Offset: 0
     #[inline(always)]
     pub fn p_fa(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..24].load_le::<i16>();
+        let signal = (u16::from(self.raw[1]) | (u16::from(self.raw[2]) << 8))
+            .cast_signed();
         let factor = 0.01526_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -4827,13 +4869,14 @@ impl Bremse53 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn p_fa_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[8..24].load_le::<i16>()
+        (u16::from(self.raw[1]) | (u16::from(self.raw[2]) << 8)).cast_signed()
     }
     /// Sets the raw value of `P_FA`.
     #[inline(always)]
     pub fn set_p_fa_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..24].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `P_FA`.
     #[inline(always)]
@@ -4847,7 +4890,8 @@ impl Bremse53 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[8..24].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `BLS`.
@@ -4872,18 +4916,18 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bls_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..25].load_le::<u8>()
+        self.raw[3] & 0x01
     }
     /// Sets the raw value of `BLS`.
     #[inline(always)]
     pub fn set_bls_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..25].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `BLS`.
     #[inline(always)]
     pub fn set_bls(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[24..25].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `Bremse_53_cnt`.
@@ -4906,12 +4950,12 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn bremse_53_cnt_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[26..28].load_le::<u8>()
+        (self.raw[3] >> 2) & 0x03
     }
     /// Sets the raw value of `Bremse_53_cnt`.
     #[inline(always)]
     pub fn set_bremse_53_cnt_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[26..28].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xf3) | ((value << 2) & 0x0c);
     }
     /// Sets the value of `Bremse_53_cnt`.
     #[inline(always)]
@@ -4921,7 +4965,7 @@ impl Bremse53 {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[26..28].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xf3) | ((value << 2) & 0x0c);
         Ok(())
     }
     /// Returns the value of `ABS_Malfunction`.
@@ -4946,18 +4990,18 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn abs_malfunction_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[28..29].load_le::<u8>()
+        (self.raw[3] >> 4) & 0x01
     }
     /// Sets the raw value of `ABS_Malfunction`.
     #[inline(always)]
     pub fn set_abs_malfunction_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[28..29].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xef) | ((value << 4) & 0x10);
     }
     /// Sets the value of `ABS_Malfunction`.
     #[inline(always)]
     pub fn set_abs_malfunction(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[28..29].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xef) | ((value << 4) & 0x10);
         Ok(())
     }
     /// Returns the value of `ABS_Active`.
@@ -4982,18 +5026,18 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn abs_active_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[29..30].load_le::<u8>()
+        (self.raw[3] >> 5) & 0x01
     }
     /// Sets the raw value of `ABS_Active`.
     #[inline(always)]
     pub fn set_abs_active_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[29..30].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xdf) | ((value << 5) & 0x20);
     }
     /// Sets the value of `ABS_Active`.
     #[inline(always)]
     pub fn set_abs_active(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[29..30].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xdf) | ((value << 5) & 0x20);
         Ok(())
     }
     /// Returns the value of `EBD_Lamp`.
@@ -5018,18 +5062,18 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn ebd_lamp_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[30..31].load_le::<u8>()
+        (self.raw[3] >> 6) & 0x01
     }
     /// Sets the raw value of `EBD_Lamp`.
     #[inline(always)]
     pub fn set_ebd_lamp_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[30..31].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xbf) | ((value << 6) & 0x40);
     }
     /// Sets the value of `EBD_Lamp`.
     #[inline(always)]
     pub fn set_ebd_lamp(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[30..31].store_le(value);
+        self.raw[3] = (self.raw[3] & 0xbf) | ((value << 6) & 0x40);
         Ok(())
     }
     /// Returns the value of `ABS_Lamp`.
@@ -5054,18 +5098,18 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn abs_lamp_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[31..32].load_le::<u8>()
+        self.raw[3] >> 7
     }
     /// Sets the raw value of `ABS_Lamp`.
     #[inline(always)]
     pub fn set_abs_lamp_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[31..32].store_le(value);
+        self.raw[3] = (self.raw[3] & 0x7f) | ((value << 7) & 0x80);
     }
     /// Sets the value of `ABS_Lamp`.
     #[inline(always)]
     pub fn set_abs_lamp(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[31..32].store_le(value);
+        self.raw[3] = (self.raw[3] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
     }
     /// Returns the value of `Diag_FL`.
@@ -5079,7 +5123,7 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_fl(&self) -> Bremse53DiagFl {
-        let signal = self.raw.view_bits::<Lsb0>()[32..34].load_le::<u8>();
+        let signal = self.raw[4] & 0x03;
         match signal {
             2 => Bremse53DiagFl::SignalError,
             1 => Bremse53DiagFl::LineError,
@@ -5099,12 +5143,12 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn diag_fl_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[32..34].load_le::<u8>()
+        self.raw[4] & 0x03
     }
     /// Sets the raw value of `Diag_FL`.
     #[inline(always)]
     pub fn set_diag_fl_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[32..34].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfc) | (value & 0x03);
     }
     /// Sets the value of `Diag_FL`.
     #[inline(always)]
@@ -5115,7 +5159,7 @@ impl Bremse53 {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..34].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xfc) | (value & 0x03);
         Ok(())
     }
     /// Returns the value of `Diag_FR`.
@@ -5129,7 +5173,7 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_fr(&self) -> Bremse53DiagFr {
-        let signal = self.raw.view_bits::<Lsb0>()[34..36].load_le::<u8>();
+        let signal = (self.raw[4] >> 2) & 0x03;
         match signal {
             2 => Bremse53DiagFr::SignalError,
             1 => Bremse53DiagFr::LineError,
@@ -5149,12 +5193,12 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn diag_fr_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[34..36].load_le::<u8>()
+        (self.raw[4] >> 2) & 0x03
     }
     /// Sets the raw value of `Diag_FR`.
     #[inline(always)]
     pub fn set_diag_fr_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[34..36].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xf3) | ((value << 2) & 0x0c);
     }
     /// Sets the value of `Diag_FR`.
     #[inline(always)]
@@ -5165,7 +5209,7 @@ impl Bremse53 {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[34..36].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xf3) | ((value << 2) & 0x0c);
         Ok(())
     }
     /// Returns the value of `Diag_RL`.
@@ -5179,7 +5223,7 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_rl(&self) -> Bremse53DiagRl {
-        let signal = self.raw.view_bits::<Lsb0>()[36..38].load_le::<u8>();
+        let signal = (self.raw[4] >> 4) & 0x03;
         match signal {
             2 => Bremse53DiagRl::SignalError,
             1 => Bremse53DiagRl::LineError,
@@ -5199,12 +5243,12 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn diag_rl_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[36..38].load_le::<u8>()
+        (self.raw[4] >> 4) & 0x03
     }
     /// Sets the raw value of `Diag_RL`.
     #[inline(always)]
     pub fn set_diag_rl_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[36..38].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xcf) | ((value << 4) & 0x30);
     }
     /// Sets the value of `Diag_RL`.
     #[inline(always)]
@@ -5215,7 +5259,7 @@ impl Bremse53 {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[36..38].store_le(value);
+        self.raw[4] = (self.raw[4] & 0xcf) | ((value << 4) & 0x30);
         Ok(())
     }
     /// Returns the value of `Diag_RR`.
@@ -5229,7 +5273,7 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_rr(&self) -> Bremse53DiagRr {
-        let signal = self.raw.view_bits::<Lsb0>()[38..40].load_le::<u8>();
+        let signal = self.raw[4] >> 6;
         match signal {
             2 => Bremse53DiagRr::SignalError,
             1 => Bremse53DiagRr::LineError,
@@ -5249,12 +5293,12 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn diag_rr_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[38..40].load_le::<u8>()
+        self.raw[4] >> 6
     }
     /// Sets the raw value of `Diag_RR`.
     #[inline(always)]
     pub fn set_diag_rr_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[38..40].store_le(value);
+        self.raw[4] = (self.raw[4] & 0x3f) | ((value << 6) & 0xc0);
     }
     /// Sets the value of `Diag_RR`.
     #[inline(always)]
@@ -5265,7 +5309,7 @@ impl Bremse53 {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[38..40].store_le(value);
+        self.raw[4] = (self.raw[4] & 0x3f) | ((value << 6) & 0xc0);
         Ok(())
     }
     /// Returns the value of `Diag_ABSUnit`.
@@ -5290,18 +5334,18 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn diag_abs_unit_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[40..41].load_le::<u8>()
+        self.raw[5] & 0x01
     }
     /// Sets the raw value of `Diag_ABSUnit`.
     #[inline(always)]
     pub fn set_diag_abs_unit_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[40..41].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `Diag_ABSUnit`.
     #[inline(always)]
     pub fn set_diag_abs_unit(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[40..41].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `Diag_FuseValve`.
@@ -5326,18 +5370,18 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn diag_fuse_valve_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[41..42].load_le::<u8>()
+        (self.raw[5] >> 1) & 0x01
     }
     /// Sets the raw value of `Diag_FuseValve`.
     #[inline(always)]
     pub fn set_diag_fuse_valve_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[41..42].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xfd) | ((value << 1) & 0x02);
     }
     /// Sets the value of `Diag_FuseValve`.
     #[inline(always)]
     pub fn set_diag_fuse_valve(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[41..42].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
     }
     /// Returns the value of `Diag_FusePump`.
@@ -5362,18 +5406,18 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn diag_fuse_pump_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[42..43].load_le::<u8>()
+        (self.raw[5] >> 2) & 0x01
     }
     /// Sets the raw value of `Diag_FusePump`.
     #[inline(always)]
     pub fn set_diag_fuse_pump_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[42..43].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xfb) | ((value << 2) & 0x04);
     }
     /// Sets the value of `Diag_FusePump`.
     #[inline(always)]
     pub fn set_diag_fuse_pump(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[42..43].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
     /// Returns the value of `Diag_P_FA`.
@@ -5398,18 +5442,18 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn diag_p_fa_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[43..44].load_le::<u8>()
+        (self.raw[5] >> 3) & 0x01
     }
     /// Sets the raw value of `Diag_P_FA`.
     #[inline(always)]
     pub fn set_diag_p_fa_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[43..44].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xf7) | ((value << 3) & 0x08);
     }
     /// Sets the value of `Diag_P_FA`.
     #[inline(always)]
     pub fn set_diag_p_fa(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[43..44].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xf7) | ((value << 3) & 0x08);
         Ok(())
     }
     /// Returns the value of `Diag_P_RA`.
@@ -5434,18 +5478,18 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn diag_p_ra_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[44..45].load_le::<u8>()
+        (self.raw[5] >> 4) & 0x01
     }
     /// Sets the raw value of `Diag_P_RA`.
     #[inline(always)]
     pub fn set_diag_p_ra_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[44..45].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xef) | ((value << 4) & 0x10);
     }
     /// Sets the value of `Diag_P_RA`.
     #[inline(always)]
     pub fn set_diag_p_ra(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[44..45].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xef) | ((value << 4) & 0x10);
         Ok(())
     }
     /// Returns the value of `Diag_YRS`.
@@ -5470,18 +5514,18 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn diag_yrs_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[45..46].load_le::<u8>()
+        (self.raw[5] >> 5) & 0x01
     }
     /// Sets the raw value of `Diag_YRS`.
     #[inline(always)]
     pub fn set_diag_yrs_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[45..46].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xdf) | ((value << 5) & 0x20);
     }
     /// Sets the value of `Diag_YRS`.
     #[inline(always)]
     pub fn set_diag_yrs(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[45..46].store_le(value);
+        self.raw[5] = (self.raw[5] & 0xdf) | ((value << 5) & 0x20);
         Ok(())
     }
     /// Returns the value of `ABS_fault_info`.
@@ -5494,7 +5538,7 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn abs_fault_info(&self) -> Bremse53AbsFaultInfo {
-        let signal = self.raw.view_bits::<Lsb0>()[46..48].load_le::<u8>();
+        let signal = self.raw[5] >> 6;
         match signal {
             2 => Bremse53AbsFaultInfo::ActiveFaultsStored,
             1 => Bremse53AbsFaultInfo::InactiveFaultsStored,
@@ -5514,12 +5558,12 @@ impl Bremse53 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn abs_fault_info_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[46..48].load_le::<u8>()
+        self.raw[5] >> 6
     }
     /// Sets the raw value of `ABS_fault_info`.
     #[inline(always)]
     pub fn set_abs_fault_info_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[46..48].store_le(value);
+        self.raw[5] = (self.raw[5] & 0x3f) | ((value << 6) & 0xc0);
     }
     /// Sets the value of `ABS_fault_info`.
     #[inline(always)]
@@ -5533,7 +5577,7 @@ impl Bremse53 {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[46..48].store_le(value);
+        self.raw[5] = (self.raw[5] & 0x3f) | ((value << 6) & 0xc0);
         Ok(())
     }
     /// Returns the value of `P_RA`.
@@ -5548,7 +5592,8 @@ impl Bremse53 {
     /// - Offset: 0
     #[inline(always)]
     pub fn p_ra(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>();
+        let signal = (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8))
+            .cast_signed();
         let factor = 0.01526_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -5561,13 +5606,14 @@ impl Bremse53 {
     /// - Value type: Signed
     #[inline(always)]
     pub fn p_ra_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[48..64].load_le::<i16>()
+        (u16::from(self.raw[6]) | (u16::from(self.raw[7]) << 8)).cast_signed()
     }
     /// Sets the raw value of `P_RA`.
     #[inline(always)]
     pub fn set_p_ra_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `P_RA`.
     #[inline(always)]
@@ -5581,7 +5627,8 @@ impl Bremse53 {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[48..64].store_le(value);
+        self.raw[6] = value.to_le_bytes()[0];
+        self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }

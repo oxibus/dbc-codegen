@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "socialledge";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -111,7 +107,7 @@ impl DriverHeartbeat {
     /// - Receivers: SENSOR, MOTOR
     #[inline(always)]
     pub fn driver_heartbeat_cmd(&self) -> DriverHeartbeatDriverHeartbeatCmd {
-        let signal = self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>();
+        let signal = self.raw[0];
         match signal {
             2 => DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdReboot,
             1 => DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdSync,
@@ -135,12 +131,12 @@ impl DriverHeartbeat {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn driver_heartbeat_cmd_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `DRIVER_HEARTBEAT_cmd`.
     #[inline(always)]
     pub fn set_driver_heartbeat_cmd_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `DRIVER_HEARTBEAT_cmd`.
     #[inline(always)]
@@ -154,7 +150,7 @@ impl DriverHeartbeat {
                 message_id: DriverHeartbeat::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
 }
@@ -293,12 +289,12 @@ impl IoDebug {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn io_debug_test_unsigned_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `IO_DEBUG_test_unsigned`.
     #[inline(always)]
     pub fn set_io_debug_test_unsigned_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `IO_DEBUG_test_unsigned`.
     #[inline(always)]
@@ -308,7 +304,7 @@ impl IoDebug {
                 message_id: IoDebug::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `IO_DEBUG_test_enum`.
@@ -319,7 +315,7 @@ impl IoDebug {
     /// - Receivers: DBG
     #[inline(always)]
     pub fn io_debug_test_enum(&self) -> IoDebugIoDebugTestEnum {
-        let signal = self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>();
+        let signal = self.raw[1];
         match signal {
             2 => IoDebugIoDebugTestEnum::IoDebugTest2EnumTwo,
             1 => IoDebugIoDebugTestEnum::IoDebugTest2EnumOne,
@@ -338,12 +334,12 @@ impl IoDebug {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn io_debug_test_enum_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `IO_DEBUG_test_enum`.
     #[inline(always)]
     pub fn set_io_debug_test_enum_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `IO_DEBUG_test_enum`.
     #[inline(always)]
@@ -357,7 +353,7 @@ impl IoDebug {
                 message_id: IoDebug::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `IO_DEBUG_test_signed`.
@@ -380,13 +376,13 @@ impl IoDebug {
     /// - Value type: Signed
     #[inline(always)]
     pub fn io_debug_test_signed_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<i8>()
+        self.raw[2].cast_signed()
     }
     /// Sets the raw value of `IO_DEBUG_test_signed`.
     #[inline(always)]
     pub fn set_io_debug_test_signed_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `IO_DEBUG_test_signed`.
     #[inline(always)]
@@ -397,7 +393,7 @@ impl IoDebug {
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `IO_DEBUG_test_float`.
@@ -410,7 +406,7 @@ impl IoDebug {
     /// - Offset: 0
     #[inline(always)]
     pub fn io_debug_test_float(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>();
+        let signal = self.raw[3];
         let factor = 0.5_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -423,12 +419,12 @@ impl IoDebug {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn io_debug_test_float_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[24..32].load_le::<u8>()
+        self.raw[3]
     }
     /// Sets the raw value of `IO_DEBUG_test_float`.
     #[inline(always)]
     pub fn set_io_debug_test_float_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
     }
     /// Sets the value of `IO_DEBUG_test_float`.
     #[inline(always)]
@@ -441,7 +437,7 @@ impl IoDebug {
         let factor = 0.5_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u8;
-        self.raw.view_bits_mut::<Lsb0>()[24..32].store_le(value);
+        self.raw[3] = value;
         Ok(())
     }
 }
@@ -557,7 +553,7 @@ impl MotorCmd {
     /// - Offset: -5
     #[inline(always)]
     pub fn motor_cmd_steer(&self) -> i8 {
-        let signal = self.raw.view_bits::<Lsb0>()[0..4].load_le::<i8>();
+        let signal = ((self.raw[0] & 0x0f).cast_signed() << 4) >> 4;
         let factor = 1;
         let signal = signal as i8;
         i8::from(signal).saturating_mul(factor).saturating_sub(5)
@@ -570,13 +566,13 @@ impl MotorCmd {
     /// - Value type: Signed
     #[inline(always)]
     pub fn motor_cmd_steer_raw_val(&self) -> i8 {
-        self.raw.view_bits::<Lsb0>()[0..4].load_le::<i8>()
+        ((self.raw[0] & 0x0f).cast_signed() << 4) >> 4
     }
     /// Sets the raw value of `MOTOR_CMD_steer`.
     #[inline(always)]
     pub fn set_motor_cmd_steer_raw_val(&mut self, value: i8) {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
     }
     /// Sets the value of `MOTOR_CMD_steer`.
     #[inline(always)]
@@ -595,7 +591,7 @@ impl MotorCmd {
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
     /// Returns the value of `MOTOR_CMD_drive`.
@@ -618,12 +614,12 @@ impl MotorCmd {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn motor_cmd_drive_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[4..8].load_le::<u8>()
+        self.raw[0] >> 4
     }
     /// Sets the raw value of `MOTOR_CMD_drive`.
     #[inline(always)]
     pub fn set_motor_cmd_drive_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[4..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
     }
     /// Sets the value of `MOTOR_CMD_drive`.
     #[inline(always)]
@@ -633,7 +629,7 @@ impl MotorCmd {
                 message_id: MotorCmd::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[4..8].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
         Ok(())
     }
 }
@@ -735,18 +731,18 @@ impl MotorStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn motor_status_wheel_error_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..1].load_le::<u8>()
+        self.raw[0] & 0x01
     }
     /// Sets the raw value of `MOTOR_STATUS_wheel_error`.
     #[inline(always)]
     pub fn set_motor_status_wheel_error_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Sets the value of `MOTOR_STATUS_wheel_error`.
     #[inline(always)]
     pub fn set_motor_status_wheel_error(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[0..1].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
     /// Returns the value of `MOTOR_STATUS_speed_kph`.
@@ -759,7 +755,7 @@ impl MotorStatus {
     /// - Offset: 0
     #[inline(always)]
     pub fn motor_status_speed_kph(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[8..24].load_le::<u16>();
+        let signal = u16::from(self.raw[1]) | (u16::from(self.raw[2]) << 8);
         let factor = 0.001_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -772,12 +768,13 @@ impl MotorStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn motor_status_speed_kph_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[8..24].load_le::<u16>()
+        u16::from(self.raw[1]) | (u16::from(self.raw[2]) << 8)
     }
     /// Sets the raw value of `MOTOR_STATUS_speed_kph`.
     #[inline(always)]
     pub fn set_motor_status_speed_kph_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[8..24].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `MOTOR_STATUS_speed_kph`.
     #[inline(always)]
@@ -790,7 +787,8 @@ impl MotorStatus {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[8..24].store_le(value);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -898,13 +896,13 @@ impl SensorSonars {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sensor_sonars_mux_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..4].load_le::<u8>()
+        self.raw[0] & 0x0f
     }
     /// Sets the raw value of `SENSOR_SONARS_mux`.
     #[allow(dead_code)]
     #[inline(always)]
     fn set_sensor_sonars_mux_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
     }
     /// Selects the active multiplexed sub-message for `SENSOR_SONARS_mux`.
     pub fn sensor_sonars_mux_multiplexed(
@@ -941,7 +939,7 @@ impl SensorSonars {
                 message_id: SensorSonars::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
     /// Sets the value of `SENSOR_SONARS_mux`.
@@ -950,9 +948,9 @@ impl SensorSonars {
         &mut self,
         value: SensorSonarsSensorSonarsMuxM0,
     ) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_sensor_sonars_mux(0)?;
         Ok(())
     }
@@ -962,9 +960,9 @@ impl SensorSonars {
         &mut self,
         value: SensorSonarsSensorSonarsMuxM1,
     ) -> Result<(), CanError> {
-        let b0 = BitArray::<_, LocalBits>::new(self.raw);
-        let b1 = BitArray::<_, LocalBits>::new(value.raw);
-        self.raw = b0.bitor(b1).into_inner();
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
         self.set_sensor_sonars_mux(1)?;
         Ok(())
     }
@@ -988,12 +986,13 @@ impl SensorSonars {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sensor_sonars_err_count_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[4..16].load_le::<u16>()
+        u16::from(self.raw[0] >> 4) | (u16::from(self.raw[1]) << 4)
     }
     /// Sets the raw value of `SENSOR_SONARS_err_count`.
     #[inline(always)]
     pub fn set_sensor_sonars_err_count_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[4..16].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[1] = (value >> 4).to_le_bytes()[0];
     }
     /// Sets the value of `SENSOR_SONARS_err_count`.
     #[inline(always)]
@@ -1003,7 +1002,8 @@ impl SensorSonars {
                 message_id: SensorSonars::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[4..16].store_le(value);
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[1] = (value >> 4).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1095,7 +1095,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// - Offset: 0
     #[inline(always)]
     pub fn sensor_sonars_left(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..28].load_le::<u16>();
+        let signal = u16::from(self.raw[2]) | (u16::from(self.raw[3] & 0x0f) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1108,12 +1108,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sensor_sonars_left_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[16..28].load_le::<u16>()
+        u16::from(self.raw[2]) | (u16::from(self.raw[3] & 0x0f) << 8)
     }
     /// Sets the raw value of `SENSOR_SONARS_left`.
     #[inline(always)]
     pub fn set_sensor_sonars_left_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[16..28].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
     }
     /// Sets the value of `SENSOR_SONARS_left`.
     #[inline(always)]
@@ -1126,7 +1127,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[16..28].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())
     }
     /// Returns the value of `SENSOR_SONARS_middle`.
@@ -1139,7 +1141,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// - Offset: 0
     #[inline(always)]
     pub fn sensor_sonars_middle(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[28..40].load_le::<u16>();
+        let signal = u16::from(self.raw[3] >> 4) | (u16::from(self.raw[4]) << 4);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1152,12 +1154,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sensor_sonars_middle_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[28..40].load_le::<u16>()
+        u16::from(self.raw[3] >> 4) | (u16::from(self.raw[4]) << 4)
     }
     /// Sets the raw value of `SENSOR_SONARS_middle`.
     #[inline(always)]
     pub fn set_sensor_sonars_middle_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[28..40].store_le(value);
+        self.raw[3] = (self.raw[3] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[4] = (value >> 4).to_le_bytes()[0];
     }
     /// Sets the value of `SENSOR_SONARS_middle`.
     #[inline(always)]
@@ -1170,7 +1173,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[28..40].store_le(value);
+        self.raw[3] = (self.raw[3] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[4] = (value >> 4).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `SENSOR_SONARS_right`.
@@ -1183,7 +1187,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// - Offset: 0
     #[inline(always)]
     pub fn sensor_sonars_right(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..52].load_le::<u16>();
+        let signal = u16::from(self.raw[5]) | (u16::from(self.raw[6] & 0x0f) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1196,12 +1200,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sensor_sonars_right_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[40..52].load_le::<u16>()
+        u16::from(self.raw[5]) | (u16::from(self.raw[6] & 0x0f) << 8)
     }
     /// Sets the raw value of `SENSOR_SONARS_right`.
     #[inline(always)]
     pub fn set_sensor_sonars_right_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[40..52].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (self.raw[6] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
     }
     /// Sets the value of `SENSOR_SONARS_right`.
     #[inline(always)]
@@ -1214,7 +1219,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[40..52].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (self.raw[6] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())
     }
     /// Returns the value of `SENSOR_SONARS_rear`.
@@ -1227,7 +1233,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// - Offset: 0
     #[inline(always)]
     pub fn sensor_sonars_rear(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[52..64].load_le::<u16>();
+        let signal = u16::from(self.raw[6] >> 4) | (u16::from(self.raw[7]) << 4);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1240,12 +1246,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sensor_sonars_rear_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[52..64].load_le::<u16>()
+        u16::from(self.raw[6] >> 4) | (u16::from(self.raw[7]) << 4)
     }
     /// Sets the raw value of `SENSOR_SONARS_rear`.
     #[inline(always)]
     pub fn set_sensor_sonars_rear_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[52..64].store_le(value);
+        self.raw[6] = (self.raw[6] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[7] = (value >> 4).to_le_bytes()[0];
     }
     /// Sets the value of `SENSOR_SONARS_rear`.
     #[inline(always)]
@@ -1258,7 +1265,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[52..64].store_le(value);
+        self.raw[6] = (self.raw[6] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[7] = (value >> 4).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -1298,7 +1306,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn sensor_sonars_no_filt_left(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..28].load_le::<u16>();
+        let signal = u16::from(self.raw[2]) | (u16::from(self.raw[3] & 0x0f) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1311,12 +1319,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sensor_sonars_no_filt_left_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[16..28].load_le::<u16>()
+        u16::from(self.raw[2]) | (u16::from(self.raw[3] & 0x0f) << 8)
     }
     /// Sets the raw value of `SENSOR_SONARS_no_filt_left`.
     #[inline(always)]
     pub fn set_sensor_sonars_no_filt_left_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[16..28].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
     }
     /// Sets the value of `SENSOR_SONARS_no_filt_left`.
     #[inline(always)]
@@ -1332,7 +1341,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[16..28].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_middle`.
@@ -1345,7 +1355,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn sensor_sonars_no_filt_middle(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[28..40].load_le::<u16>();
+        let signal = u16::from(self.raw[3] >> 4) | (u16::from(self.raw[4]) << 4);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1358,12 +1368,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sensor_sonars_no_filt_middle_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[28..40].load_le::<u16>()
+        u16::from(self.raw[3] >> 4) | (u16::from(self.raw[4]) << 4)
     }
     /// Sets the raw value of `SENSOR_SONARS_no_filt_middle`.
     #[inline(always)]
     pub fn set_sensor_sonars_no_filt_middle_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[28..40].store_le(value);
+        self.raw[3] = (self.raw[3] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[4] = (value >> 4).to_le_bytes()[0];
     }
     /// Sets the value of `SENSOR_SONARS_no_filt_middle`.
     #[inline(always)]
@@ -1379,7 +1390,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[28..40].store_le(value);
+        self.raw[3] = (self.raw[3] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[4] = (value >> 4).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_right`.
@@ -1392,7 +1404,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn sensor_sonars_no_filt_right(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..52].load_le::<u16>();
+        let signal = u16::from(self.raw[5]) | (u16::from(self.raw[6] & 0x0f) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1405,12 +1417,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sensor_sonars_no_filt_right_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[40..52].load_le::<u16>()
+        u16::from(self.raw[5]) | (u16::from(self.raw[6] & 0x0f) << 8)
     }
     /// Sets the raw value of `SENSOR_SONARS_no_filt_right`.
     #[inline(always)]
     pub fn set_sensor_sonars_no_filt_right_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[40..52].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (self.raw[6] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
     }
     /// Sets the value of `SENSOR_SONARS_no_filt_right`.
     #[inline(always)]
@@ -1426,7 +1439,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[40..52].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (self.raw[6] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_rear`.
@@ -1439,7 +1453,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
     /// - Offset: 0
     #[inline(always)]
     pub fn sensor_sonars_no_filt_rear(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[52..64].load_le::<u16>();
+        let signal = u16::from(self.raw[6] >> 4) | (u16::from(self.raw[7]) << 4);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1452,12 +1466,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn sensor_sonars_no_filt_rear_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[52..64].load_le::<u16>()
+        u16::from(self.raw[6] >> 4) | (u16::from(self.raw[7]) << 4)
     }
     /// Sets the raw value of `SENSOR_SONARS_no_filt_rear`.
     #[inline(always)]
     pub fn set_sensor_sonars_no_filt_rear_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[52..64].store_le(value);
+        self.raw[6] = (self.raw[6] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[7] = (value >> 4).to_le_bytes()[0];
     }
     /// Sets the value of `SENSOR_SONARS_no_filt_rear`.
     #[inline(always)]
@@ -1473,7 +1488,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[52..64].store_le(value);
+        self.raw[6] = (self.raw[6] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[7] = (value >> 4).to_le_bytes()[0];
         Ok(())
     }
 }

@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "open_actuator";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -146,12 +142,12 @@ impl ControlCmd {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn crc8_cmd1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `CRC8_CMD1`.
     #[inline(always)]
     pub fn set_crc8_cmd1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `CRC8_CMD1`.
     #[inline(always)]
@@ -161,7 +157,7 @@ impl ControlCmd {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `Counter_CMD1`.
@@ -184,12 +180,12 @@ impl ControlCmd {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn counter_cmd1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[48..52].load_le::<u8>()
+        self.raw[6] & 0x0f
     }
     /// Sets the raw value of `Counter_CMD1`.
     #[inline(always)]
     pub fn set_counter_cmd1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[48..52].store_le(value);
+        self.raw[6] = (self.raw[6] & 0xf0) | (value & 0x0f);
     }
     /// Sets the value of `Counter_CMD1`.
     #[inline(always)]
@@ -199,7 +195,7 @@ impl ControlCmd {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[48..52].store_le(value);
+        self.raw[6] = (self.raw[6] & 0xf0) | (value & 0x0f);
         Ok(())
     }
     /// Returns the value of `TargetMotorID_CMD1`.
@@ -222,12 +218,12 @@ impl ControlCmd {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn target_motor_id_cmd1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[12..14].load_le::<u8>()
+        (self.raw[1] >> 4) & 0x03
     }
     /// Sets the raw value of `TargetMotorID_CMD1`.
     #[inline(always)]
     pub fn set_target_motor_id_cmd1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[12..14].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xcf) | ((value << 4) & 0x30);
     }
     /// Sets the value of `TargetMotorID_CMD1`.
     #[inline(always)]
@@ -237,7 +233,7 @@ impl ControlCmd {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[12..14].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xcf) | ((value << 4) & 0x30);
         Ok(())
     }
     /// Returns the value of `TargetMode`.
@@ -248,7 +244,7 @@ impl ControlCmd {
     /// - Receivers: Actuator
     #[inline(always)]
     pub fn target_mode(&self) -> ControlCmdTargetMode {
-        let signal = self.raw.view_bits::<Lsb0>()[8..11].load_le::<u8>();
+        let signal = self.raw[1] & 0x07;
         match signal {
             0 => ControlCmdTargetMode::Off,
             1 => ControlCmdTargetMode::Assist,
@@ -270,12 +266,12 @@ impl ControlCmd {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn target_mode_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..11].load_le::<u8>()
+        self.raw[1] & 0x07
     }
     /// Sets the raw value of `TargetMode`.
     #[inline(always)]
     pub fn set_target_mode_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..11].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xf8) | (value & 0x07);
     }
     /// Sets the value of `TargetMode`.
     #[inline(always)]
@@ -289,7 +285,7 @@ impl ControlCmd {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..11].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xf8) | (value & 0x07);
         Ok(())
     }
     /// Returns the value of `PositionCmd_64`.
@@ -306,7 +302,8 @@ impl ControlCmd {
     /// - Offset: 0
     #[inline(always)]
     pub fn position_cmd_64(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>();
+        let signal = (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8))
+            .cast_signed();
         let factor = 0.0154286_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -319,13 +316,14 @@ impl ControlCmd {
     /// - Value type: Signed
     #[inline(always)]
     pub fn position_cmd_64_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<i16>()
+        (u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)).cast_signed()
     }
     /// Sets the raw value of `PositionCmd_64`.
     #[inline(always)]
     pub fn set_position_cmd_64_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `PositionCmd_64`.
     #[inline(always)]
@@ -339,7 +337,8 @@ impl ControlCmd {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `TorqueCommand_8`.
@@ -355,7 +354,8 @@ impl ControlCmd {
     /// - Offset: 0
     #[inline(always)]
     pub fn torque_command_8(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..42].load_le::<i16>();
+        let signal = ((u16::from(self.raw[4]) | (u16::from(self.raw[5] & 0x03) << 8))
+            .cast_signed() << 6) >> 6;
         let factor = 0.0166667_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -368,13 +368,15 @@ impl ControlCmd {
     /// - Value type: Signed
     #[inline(always)]
     pub fn torque_command_8_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[32..42].load_le::<i16>()
+        ((u16::from(self.raw[4]) | (u16::from(self.raw[5] & 0x03) << 8)).cast_signed()
+            << 6) >> 6
     }
     /// Sets the raw value of `TorqueCommand_8`.
     #[inline(always)]
     pub fn set_torque_command_8_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..42].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (self.raw[5] & 0xfc) | ((value >> 8).to_le_bytes()[0] & 0x03);
     }
     /// Sets the value of `TorqueCommand_8`.
     #[inline(always)]
@@ -388,7 +390,8 @@ impl ControlCmd {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[32..42].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (self.raw[5] & 0xfc) | ((value >> 8).to_le_bytes()[0] & 0x03);
         Ok(())
     }
     /// Returns the value of `TorqueCloseLoopMax_32`.
@@ -408,7 +411,7 @@ impl ControlCmd {
     /// - Offset: 0
     #[inline(always)]
     pub fn torque_close_loop_max_32(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[42..48].load_le::<u8>();
+        let signal = self.raw[5] >> 2;
         let factor = 0.186666_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -421,12 +424,12 @@ impl ControlCmd {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn torque_close_loop_max_32_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[42..48].load_le::<u8>()
+        self.raw[5] >> 2
     }
     /// Sets the raw value of `TorqueCloseLoopMax_32`.
     #[inline(always)]
     pub fn set_torque_close_loop_max_32_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[42..48].store_le(value);
+        self.raw[5] = (self.raw[5] & 0x03) | ((value << 2) & 0xfc);
     }
     /// Sets the value of `TorqueCloseLoopMax_32`.
     #[inline(always)]
@@ -439,7 +442,7 @@ impl ControlCmd {
         let factor = 0.186666_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u8;
-        self.raw.view_bits_mut::<Lsb0>()[42..48].store_le(value);
+        self.raw[5] = (self.raw[5] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
 }
@@ -581,12 +584,12 @@ impl LimitsCmd {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn crc8_cmd2_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `CRC8_CMD2`.
     #[inline(always)]
     pub fn set_crc8_cmd2_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `CRC8_CMD2`.
     #[inline(always)]
@@ -596,7 +599,7 @@ impl LimitsCmd {
                 message_id: LimitsCmd::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `Counter_CMD2`.
@@ -619,12 +622,12 @@ impl LimitsCmd {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn counter_cmd2_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[12..16].load_le::<u8>()
+        self.raw[1] >> 4
     }
     /// Sets the raw value of `Counter_CMD2`.
     #[inline(always)]
     pub fn set_counter_cmd2_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[12..16].store_le(value);
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
     }
     /// Sets the value of `Counter_CMD2`.
     #[inline(always)]
@@ -634,7 +637,7 @@ impl LimitsCmd {
                 message_id: LimitsCmd::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[12..16].store_le(value);
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
         Ok(())
     }
     /// Returns the value of `VelocityLimit`.
@@ -657,12 +660,13 @@ impl LimitsCmd {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn velocity_limit_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>()
+        u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)
     }
     /// Sets the raw value of `VelocityLimit`.
     #[inline(always)]
     pub fn set_velocity_limit_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `VelocityLimit`.
     #[inline(always)]
@@ -672,7 +676,8 @@ impl LimitsCmd {
                 message_id: LimitsCmd::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `AccelLimit`.
@@ -695,12 +700,13 @@ impl LimitsCmd {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn accel_limit_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>()
+        u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)
     }
     /// Sets the raw value of `AccelLimit`.
     #[inline(always)]
     pub fn set_accel_limit_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `AccelLimit`.
     #[inline(always)]
@@ -710,7 +716,8 @@ impl LimitsCmd {
                 message_id: LimitsCmd::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
 }
@@ -821,12 +828,12 @@ impl ControlStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn crc8_stat1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `CRC8_STAT1`.
     #[inline(always)]
     pub fn set_crc8_stat1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `CRC8_STAT1`.
     #[inline(always)]
@@ -836,7 +843,7 @@ impl ControlStatus {
                 message_id: ControlStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `Counter_STAT1`.
@@ -859,12 +866,12 @@ impl ControlStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn counter_stat1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[12..16].load_le::<u8>()
+        self.raw[1] >> 4
     }
     /// Sets the raw value of `Counter_STAT1`.
     #[inline(always)]
     pub fn set_counter_stat1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[12..16].store_le(value);
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
     }
     /// Sets the value of `Counter_STAT1`.
     #[inline(always)]
@@ -874,7 +881,7 @@ impl ControlStatus {
                 message_id: ControlStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[12..16].store_le(value);
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
         Ok(())
     }
     /// Returns the value of `TorqueActual`.
@@ -887,7 +894,8 @@ impl ControlStatus {
     /// - Offset: 0
     #[inline(always)]
     pub fn torque_actual(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..26].load_le::<i16>();
+        let signal = ((u16::from(self.raw[2]) | (u16::from(self.raw[3] & 0x03) << 8))
+            .cast_signed() << 6) >> 6;
         let factor = 0.015625_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -900,13 +908,15 @@ impl ControlStatus {
     /// - Value type: Signed
     #[inline(always)]
     pub fn torque_actual_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[16..26].load_le::<i16>()
+        ((u16::from(self.raw[2]) | (u16::from(self.raw[3] & 0x03) << 8)).cast_signed()
+            << 6) >> 6
     }
     /// Sets the raw value of `TorqueActual`.
     #[inline(always)]
     pub fn set_torque_actual_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..26].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (self.raw[3] & 0xfc) | ((value >> 8).to_le_bytes()[0] & 0x03);
     }
     /// Sets the value of `TorqueActual`.
     #[inline(always)]
@@ -920,7 +930,8 @@ impl ControlStatus {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[16..26].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (self.raw[3] & 0xfc) | ((value >> 8).to_le_bytes()[0] & 0x03);
         Ok(())
     }
     /// Returns the value of `TorqueCloseLoopActual`.
@@ -933,7 +944,7 @@ impl ControlStatus {
     /// - Offset: 0
     #[inline(always)]
     pub fn torque_close_loop_actual(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[26..32].load_le::<u8>();
+        let signal = self.raw[3] >> 2;
         let factor = 0.125_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -946,12 +957,12 @@ impl ControlStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn torque_close_loop_actual_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[26..32].load_le::<u8>()
+        self.raw[3] >> 2
     }
     /// Sets the raw value of `TorqueCloseLoopActual`.
     #[inline(always)]
     pub fn set_torque_close_loop_actual_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[26..32].store_le(value);
+        self.raw[3] = (self.raw[3] & 0x03) | ((value << 2) & 0xfc);
     }
     /// Sets the value of `TorqueCloseLoopActual`.
     #[inline(always)]
@@ -964,7 +975,7 @@ impl ControlStatus {
         let factor = 0.125_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u8;
-        self.raw.view_bits_mut::<Lsb0>()[26..32].store_le(value);
+        self.raw[3] = (self.raw[3] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
 }
@@ -1071,12 +1082,12 @@ impl SystemStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn crc8_stat2_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `CRC8_STAT2`.
     #[inline(always)]
     pub fn set_crc8_stat2_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `CRC8_STAT2`.
     #[inline(always)]
@@ -1086,7 +1097,7 @@ impl SystemStatus {
                 message_id: SystemStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `Counter_STAT2`.
@@ -1109,12 +1120,12 @@ impl SystemStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn counter_stat2_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[12..16].load_le::<u8>()
+        self.raw[1] >> 4
     }
     /// Sets the raw value of `Counter_STAT2`.
     #[inline(always)]
     pub fn set_counter_stat2_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[12..16].store_le(value);
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
     }
     /// Sets the value of `Counter_STAT2`.
     #[inline(always)]
@@ -1124,7 +1135,7 @@ impl SystemStatus {
                 message_id: SystemStatus::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[12..16].store_le(value);
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
         Ok(())
     }
     /// Returns the value of `ChipTemp`.
@@ -1137,7 +1148,7 @@ impl SystemStatus {
     /// - Offset: -60
     #[inline(always)]
     pub fn chip_temp(&self) -> i16 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>();
+        let signal = self.raw[2];
         let factor = 1;
         i16::from(signal).saturating_mul(factor).saturating_sub(60)
     }
@@ -1149,12 +1160,12 @@ impl SystemStatus {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn chip_temp_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[16..24].load_le::<u8>()
+        self.raw[2]
     }
     /// Sets the raw value of `ChipTemp`.
     #[inline(always)]
     pub fn set_chip_temp_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
     }
     /// Sets the value of `ChipTemp`.
     #[inline(always)]
@@ -1172,7 +1183,7 @@ impl SystemStatus {
                 message_id: SystemStatus::MESSAGE_ID,
             })?;
         let value = value as u8;
-        self.raw.view_bits_mut::<Lsb0>()[16..24].store_le(value);
+        self.raw[2] = value;
         Ok(())
     }
 }
@@ -1279,12 +1290,12 @@ impl TorqueSensorData {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn crc8_data1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..8].load_le::<u8>()
+        self.raw[0]
     }
     /// Sets the raw value of `CRC8_DATA1`.
     #[inline(always)]
     pub fn set_crc8_data1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
     }
     /// Sets the value of `CRC8_DATA1`.
     #[inline(always)]
@@ -1294,7 +1305,7 @@ impl TorqueSensorData {
                 message_id: TorqueSensorData::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..8].store_le(value);
+        self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `Counter_DATA1`.
@@ -1317,12 +1328,12 @@ impl TorqueSensorData {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn counter_data1_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..12].load_le::<u8>()
+        self.raw[1] & 0x0f
     }
     /// Sets the raw value of `Counter_DATA1`.
     #[inline(always)]
     pub fn set_counter_data1_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..12].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xf0) | (value & 0x0f);
     }
     /// Sets the value of `Counter_DATA1`.
     #[inline(always)]
@@ -1332,7 +1343,7 @@ impl TorqueSensorData {
                 message_id: TorqueSensorData::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..12].store_le(value);
+        self.raw[1] = (self.raw[1] & 0xf0) | (value & 0x0f);
         Ok(())
     }
     /// Returns the value of `TorqueSense`.
@@ -1347,7 +1358,8 @@ impl TorqueSensorData {
     /// - Offset: 0
     #[inline(always)]
     pub fn torque_sense(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[12..24].load_le::<i16>();
+        let signal = ((u16::from(self.raw[1] >> 4) | (u16::from(self.raw[2]) << 4))
+            .cast_signed() << 4) >> 4;
         let factor = 0.01_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -1360,13 +1372,15 @@ impl TorqueSensorData {
     /// - Value type: Signed
     #[inline(always)]
     pub fn torque_sense_raw_val(&self) -> i16 {
-        self.raw.view_bits::<Lsb0>()[12..24].load_le::<i16>()
+        ((u16::from(self.raw[1] >> 4) | (u16::from(self.raw[2]) << 4)).cast_signed()
+            << 4) >> 4
     }
     /// Sets the raw value of `TorqueSense`.
     #[inline(always)]
     pub fn set_torque_sense_raw_val(&mut self, value: i16) {
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[12..24].store_le(value);
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[2] = (value >> 4).to_le_bytes()[0];
     }
     /// Sets the value of `TorqueSense`.
     #[inline(always)]
@@ -1380,7 +1394,8 @@ impl TorqueSensorData {
         let offset = 0_f32;
         let value = ((value - offset) / factor) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
-        self.raw.view_bits_mut::<Lsb0>()[12..24].store_le(value);
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[2] = (value >> 4).to_le_bytes()[0];
         Ok(())
     }
 }

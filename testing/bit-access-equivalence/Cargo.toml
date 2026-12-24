@@ -1,0 +1,17 @@
+[package]
+name = "bit-access-equivalence"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Check that the generated signal accessors match the `bitvec`-based reference behavior"
+
+[dependencies]
+embedded-can = "0.4.1"
+
+[build-dependencies]
+anyhow = "1.0.101"
+dbc-codegen = { path = "../.." }
+
+[dev-dependencies]
+# Reference implementation only: the generated code does not depend on bitvec.
+bitvec = { version = "1.0", default-features = false }

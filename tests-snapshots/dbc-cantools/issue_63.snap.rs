@@ -5,10 +5,6 @@ pub const DBC_FILE_NAME: &str = "issue_63";
 #[allow(dead_code)]
 pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
-use core::ops::BitOr;
-#[allow(unused_imports)]
-use bitvec::prelude::*;
-#[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
 #[allow(
@@ -111,7 +107,7 @@ impl Aft1psi2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn htr_res(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[40..56].load_le::<u16>();
+        let signal = u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8);
         let factor = 0.1_f32;
         let offset = 0_f32;
         (signal as f32) * factor + offset
@@ -124,12 +120,13 @@ impl Aft1psi2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn htr_res_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[40..56].load_le::<u16>()
+        u16::from(self.raw[5]) | (u16::from(self.raw[6]) << 8)
     }
     /// Sets the raw value of `HtrRes`.
     #[inline(always)]
     pub fn set_htr_res_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `HtrRes`.
     #[inline(always)]
@@ -142,7 +139,8 @@ impl Aft1psi2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[40..56].store_le(value);
+        self.raw[5] = value.to_le_bytes()[0];
+        self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MaxRes`.
@@ -155,7 +153,7 @@ impl Aft1psi2 {
     /// - Offset: 0
     #[inline(always)]
     pub fn max_res(&self) -> u32 {
-        let signal = self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>();
+        let signal = u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8);
         let factor = 250;
         u32::from(signal).saturating_mul(factor).saturating_add(0)
     }
@@ -167,12 +165,13 @@ impl Aft1psi2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn max_res_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[32..48].load_le::<u16>()
+        u16::from(self.raw[4]) | (u16::from(self.raw[5]) << 8)
     }
     /// Sets the raw value of `MaxRes`.
     #[inline(always)]
     pub fn set_max_res_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `MaxRes`.
     #[inline(always)]
@@ -190,7 +189,8 @@ impl Aft1psi2 {
                 message_id: Aft1psi2::MESSAGE_ID,
             })?;
         let value = value as u16;
-        self.raw.view_bits_mut::<Lsb0>()[32..48].store_le(value);
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `Temp`.
@@ -203,7 +203,7 @@ impl Aft1psi2 {
     /// - Offset: -273
     #[inline(always)]
     pub fn temp(&self) -> f32 {
-        let signal = self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>();
+        let signal = u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8);
         let factor = 0.03125_f32;
         let offset = -273_f32;
         (signal as f32) * factor + offset
@@ -216,12 +216,13 @@ impl Aft1psi2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn temp_raw_val(&self) -> u16 {
-        self.raw.view_bits::<Lsb0>()[16..32].load_le::<u16>()
+        u16::from(self.raw[2]) | (u16::from(self.raw[3]) << 8)
     }
     /// Sets the raw value of `Temp`.
     #[inline(always)]
     pub fn set_temp_raw_val(&mut self, value: u16) {
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
     }
     /// Sets the value of `Temp`.
     #[inline(always)]
@@ -234,7 +235,8 @@ impl Aft1psi2 {
         let factor = 0.03125_f32;
         let offset = -273_f32;
         let value = ((value - offset) / factor) as u16;
-        self.raw.view_bits_mut::<Lsb0>()[16..32].store_le(value);
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `RegenFailedCount`.
@@ -257,12 +259,12 @@ impl Aft1psi2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn regen_failed_count_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[8..16].load_le::<u8>()
+        self.raw[1]
     }
     /// Sets the raw value of `RegenFailedCount`.
     #[inline(always)]
     pub fn set_regen_failed_count_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
     }
     /// Sets the value of `RegenFailedCount`.
     #[inline(always)]
@@ -272,7 +274,7 @@ impl Aft1psi2 {
                 message_id: Aft1psi2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[8..16].store_le(value);
+        self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `PwrSupply`.
@@ -295,12 +297,12 @@ impl Aft1psi2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn pwr_supply_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[4..6].load_le::<u8>()
+        (self.raw[0] >> 4) & 0x03
     }
     /// Sets the raw value of `PwrSupply`.
     #[inline(always)]
     pub fn set_pwr_supply_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[4..6].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xcf) | ((value << 4) & 0x30);
     }
     /// Sets the value of `PwrSupply`.
     #[inline(always)]
@@ -310,7 +312,7 @@ impl Aft1psi2 {
                 message_id: Aft1psi2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[4..6].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xcf) | ((value << 4) & 0x30);
         Ok(())
     }
     /// Returns the value of `DetectionStatus`.
@@ -333,12 +335,12 @@ impl Aft1psi2 {
     /// - Value type: Unsigned
     #[inline(always)]
     pub fn detection_status_raw_val(&self) -> u8 {
-        self.raw.view_bits::<Lsb0>()[0..4].load_le::<u8>()
+        self.raw[0] & 0x0f
     }
     /// Sets the raw value of `DetectionStatus`.
     #[inline(always)]
     pub fn set_detection_status_raw_val(&mut self, value: u8) {
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
     }
     /// Sets the value of `DetectionStatus`.
     #[inline(always)]
@@ -348,7 +350,7 @@ impl Aft1psi2 {
                 message_id: Aft1psi2::MESSAGE_ID,
             });
         }
-        self.raw.view_bits_mut::<Lsb0>()[0..4].store_le(value);
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
 }
