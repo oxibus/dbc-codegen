@@ -6,6 +6,10 @@ exclude: |
     | (.*/)?tests-snapshots.*/.*
   )$
 
+ci:
+  # pre-commit.ci cannot download the version pinned in rust-toolchain.toml; `just ci-test` checks formatting
+  skip: [ cargo-fmt ]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -38,8 +42,6 @@ repos:
         description: "Automatically format Rust code with cargo fmt"
         entry: sh -c "cargo fmt --all"
         language: rust
-        # pre-commit.ci cannot download the version pinned in rust-toolchain.toml at run time
-        language_version: stable
         pass_filenames: false
 
   - repo: https://github.com/editorconfig-checker/editorconfig-checker.python
