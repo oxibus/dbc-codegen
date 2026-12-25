@@ -2,11 +2,13 @@ error[E0425]: cannot find type `ExtMuxCascadedMuxAIndex` in this scope
    --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:185:51
     |
 185 |     pub fn mux_a_multiplexed(&mut self) -> Result<ExtMuxCascadedMuxAIndex, CanError> {
-    |                                                   ^^^^^^^^^^^^^^^^^^^^^^^
-...
-288 | pub enum ExtMuxCascadedMuxedA2MuxBIndex {
-    | --------------------------------------- similarly named enum `ExtMuxCascadedMuxedA2MuxBIndex` defined here
+    |                                                   ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
+note: similarly named enum `ExtMuxCascadedMuxedA2MuxBIndex` defined here
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:288:1
+    |
+288 | pub enum ExtMuxCascadedMuxedA2MuxBIndex {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
     |
 185 -     pub fn mux_a_multiplexed(&mut self) -> Result<ExtMuxCascadedMuxAIndex, CanError> {
@@ -20,12 +22,14 @@ help: you might be missing a type parameter
 error[E0422]: cannot find struct, variant or union type `ExtMuxCascadedMuxAM0` in this scope
    --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:189:49
     |
- 51 | pub struct ExtMuxCascaded {
-    | ------------------------- similarly named struct `ExtMuxCascaded` defined here
-...
 189 |                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascadedMuxAM0 {
-    |                                                 ^^^^^^^^^^^^^^^^^^^^
+    |                                                 ^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
+note: similarly named struct `ExtMuxCascaded` defined here
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:51:1
+    |
+ 51 | pub struct ExtMuxCascaded {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
 189 -                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascadedMuxAM0 {
@@ -35,12 +39,14 @@ help: a struct with a similar name exists
 error[E0422]: cannot find struct, variant or union type `ExtMuxCascadedMuxAM1` in this scope
    --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:196:49
     |
- 51 | pub struct ExtMuxCascaded {
-    | ------------------------- similarly named struct `ExtMuxCascaded` defined here
-...
 196 |                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascadedMuxAM1 {
-    |                                                 ^^^^^^^^^^^^^^^^^^^^
+    |                                                 ^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
+note: similarly named struct `ExtMuxCascaded` defined here
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:51:1
+    |
+ 51 | pub struct ExtMuxCascaded {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
 196 -                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascadedMuxAM1 {
@@ -50,12 +56,14 @@ help: a struct with a similar name exists
 error[E0425]: cannot find type `ExtMuxCascadedMuxAM0` in this scope
    --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:223:37
     |
- 51 | pub struct ExtMuxCascaded {
-    | ------------------------- similarly named struct `ExtMuxCascaded` defined here
-...
 223 |     pub fn set_m0(&mut self, value: ExtMuxCascadedMuxAM0) -> Result<(), CanError> {
-    |                                     ^^^^^^^^^^^^^^^^^^^^
+    |                                     ^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
+note: similarly named struct `ExtMuxCascaded` defined here
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:51:1
+    |
+ 51 | pub struct ExtMuxCascaded {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
 223 -     pub fn set_m0(&mut self, value: ExtMuxCascadedMuxAM0) -> Result<(), CanError> {
@@ -65,12 +73,14 @@ help: a struct with a similar name exists
 error[E0425]: cannot find type `ExtMuxCascadedMuxAM1` in this scope
    --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:232:37
     |
- 51 | pub struct ExtMuxCascaded {
-    | ------------------------- similarly named struct `ExtMuxCascaded` defined here
-...
 232 |     pub fn set_m1(&mut self, value: ExtMuxCascadedMuxAM1) -> Result<(), CanError> {
-    |                                     ^^^^^^^^^^^^^^^^^^^^
+    |                                     ^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
+note: similarly named struct `ExtMuxCascaded` defined here
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:51:1
+    |
+ 51 | pub struct ExtMuxCascaded {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
 232 -     pub fn set_m1(&mut self, value: ExtMuxCascadedMuxAM1) -> Result<(), CanError> {

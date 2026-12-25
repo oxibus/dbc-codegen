@@ -11,9 +11,9 @@ publish = false
 # Expose C bindings for fuzzing (compare dbc-codegen output with cantools C library).
 fuzz = []
 
-[dependencies]
-can-messages = { path = "../can-messages" }
-
 [build-dependencies]
 bindgen = "0.73.2"
 cc = "1.2"
+
+[dev-dependencies]
+can-messages = { path = "../can-messages" }

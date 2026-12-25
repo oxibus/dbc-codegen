@@ -172,7 +172,6 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "arbitrary",
- "can-messages",
  "dbc-codegen",
  "defmt",
  "embedded-can",
