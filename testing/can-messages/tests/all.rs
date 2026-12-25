@@ -1,10 +1,10 @@
 #![expect(clippy::excessive_precision, clippy::unreadable_literal)]
 
 use can_messages::{
-    Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargeFactor, LargeOffsets,
-    LargerIntsWithOffsets, MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex,
-    MultiplexTestMultiplexorM0, NarrowPhysicalTypes, NegativeFactorTest, RangesWiderThanSignals,
-    RoundedLimits, ScaledSignals, ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal,
+    Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargeOffsets, LargerIntsWithOffsets,
+    MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
+    NarrowPhysicalTypes, NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals,
+    ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal,
 };
 use embedded_can::{ExtendedId, Id, StandardId};
 
@@ -320,18 +320,6 @@ fn large_offsets() {
         let wide = u128::try_from(wide).unwrap();
         m.set_wide_negated(wide).unwrap();
         assert_eq!((m.wide_negated(), m.wide_negated_raw_val()), (wide, raw));
-    }
-}
-
-/// The physical values need all bits of `u128`.
-#[test]
-fn large_factor() {
-    assert_eq!(LargeFactor::STEEP_MAX, u128::MAX);
-    let mut m = LargeFactor::new(0).unwrap();
-    for raw in [0, 1, u64::MAX / 2, u64::MAX] {
-        let steep = u128::from(raw) << 64;
-        m.set_steep(steep).unwrap();
-        assert_eq!((m.steep(), m.steep_raw_val()), (steep, raw));
     }
 }
 

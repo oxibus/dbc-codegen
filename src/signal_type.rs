@@ -114,23 +114,24 @@ pub(crate) fn get_signal_raw_range(signal: &Signal) -> Option<(i128, i128)> {
     })
 }
 
-/// Using the signal's parameters, find the range of values that it spans.
+/// Using the signal's parameters, find the range of values that it spans,
+/// or `None` if converting between raw and physical values can overflow `i128`.
 fn get_signal_value_range(signal: &Signal) -> Option<(i128, i128)> {
     let (low, high) = get_signal_raw_range(signal)?;
-    let (factor, offset) = get_int_scaling(signal);
-    let range1 = apply_factor_and_offset(low, factor, offset);
-    let range2 = apply_factor_and_offset(high, factor, offset);
+    let (factor, offset) = get_int_scaling(signal)?;
+    let range1 = apply_factor_and_offset(low, factor, offset)?;
+    let range2 = apply_factor_and_offset(high, factor, offset)?;
     Some((min(range1, range2), max(range1, range2)))
 }
 
-/// The factor and offset of a signal with an integer physical type.
-pub(crate) fn get_int_scaling(signal: &Signal) -> (i128, i128) {
-    (signal.factor as i128, signal.offset as i128)
+/// The factor and offset of a signal with an integer physical type, or `None` if they do not fit into `i128`.
+pub(crate) fn get_int_scaling(signal: &Signal) -> Option<(i128, i128)> {
+    let to_int = |v: f64| (v.abs() < i128::MAX as f64).then_some(v as i128);
+    Some((to_int(signal.factor)?, to_int(signal.offset)?))
 }
 
-/// Saturates, because this is only used to choose a type, and there is none wider than 128 bits.
-fn apply_factor_and_offset(input: i128, factor: i128, offset: i128) -> i128 {
-    input.saturating_mul(factor).saturating_add(offset)
+fn apply_factor_and_offset(input: i128, factor: i128, offset: i128) -> Option<i128> {
+    input.checked_mul(factor)?.checked_add(offset)
 }
 
 impl ValType {
@@ -196,21 +197,8 @@ pub(crate) fn get_int_limits(signal: &Signal, typ: ValType) -> Option<(i128, i12
 }
 
 /// The minimum and maximum of a signal, as numbers that are valid literals of its physical type.
-#[expect(clippy::cast_sign_loss, reason = "negative values saturate to 0")]
 pub(crate) fn get_signal_limits(signal: &Signal) -> (String, String) {
-    let typ = ValType::from_signal(signal);
-    if typ == UnsignedInt(Size128) {
-        // The limits can be more than `i128::MAX`
-        let to_uint = |value, round: fn(f64) -> f64| match value {
-            NumericValue::Uint(v) => u128::from(v),
-            NumericValue::Int(v) => u128::try_from(v).unwrap_or_default(),
-            NumericValue::Double(v) => round(v) as u128,
-        };
-        let min = to_uint(signal.min, f64::ceil);
-        let max = to_uint(signal.max, f64::floor);
-        return (min.to_string(), max.to_string());
-    }
-    match get_int_limits(signal, typ) {
+    match get_int_limits(signal, ValType::from_signal(signal)) {
         Some((min, max)) => (min.to_string(), max.to_string()),
         None => (signal.min.to_string(), signal.max.to_string()),
     }
@@ -221,12 +209,12 @@ pub(crate) fn get_signal_limits(signal: &Signal) -> (String, String) {
 pub(crate) fn get_scaling_type(signal: &Signal) -> Option<ValType> {
     let (low, high) = get_signal_raw_range(signal)?;
     let (typ_low, typ_high) = ValType::from_signal(signal).int_range()?;
-    let (factor, offset) = get_int_scaling(signal);
+    let (factor, offset) = get_int_scaling(signal)?;
     let values = [
         low,
         high,
-        apply_factor_and_offset(low, factor, 0),
-        apply_factor_and_offset(high, factor, 0),
+        apply_factor_and_offset(low, factor, 0)?,
+        apply_factor_and_offset(high, factor, 0)?,
         // The generated code adds or subtracts the absolute value
         offset.checked_abs()?,
         typ_low,
@@ -243,22 +231,27 @@ fn is_float_signal(signal: &Signal) -> bool {
 }
 
 impl ValType {
-    /// Get the Rust type for a signal
-    pub(crate) fn from_signal(signal: &Signal) -> Self {
+    /// Get the Rust type for a signal, or `None` if its values cannot be represented.
+    pub(crate) fn try_from_signal(signal: &Signal) -> Option<Self> {
         if signal.size == 1 {
-            Bool
+            Some(Bool)
         } else if is_float_signal(signal) {
             // If there is any scaling needed, go for float
-            F32
+            Some(F32)
         } else {
-            // FIXME: don't panic here
-            Self::from_signal_range(signal).unwrap_or_else(|| {
-                panic!(
-                    "Signal {} could not be represented as a Rust integer",
-                    signal.name,
-                );
-            })
+            Self::from_signal_range(signal)
         }
+    }
+
+    /// Get the Rust type for a signal
+    pub(crate) fn from_signal(signal: &Signal) -> Self {
+        // FIXME: don't panic here
+        Self::try_from_signal(signal).unwrap_or_else(|| {
+            panic!(
+                "Signal {} could not be represented as a Rust integer",
+                signal.name,
+            );
+        })
     }
 }
 
@@ -345,23 +338,6 @@ mod tests {
         assert_eq!(
             limits(64, "-9.22337203685478E+018", "9.22337203685478E+018"),
             "-9223372036854775808..=9223372036854775807"
-        );
-        // `u128` limits can be more than `i128::MAX`
-        let limits = |min: &str, max: &str| {
-            let (min, max) = (min.parse().unwrap(), max.parse().unwrap());
-            get_signal_limits(&Signal {
-                min,
-                max,
-                factor: 2f64.powi(64),
-                ..signal(Unsigned, 64, 1, 0)
-            })
-        };
-        let (min, max) = limits("-1", "255211775190703847597530955573826158592");
-        assert_eq!((min.as_str(), max.parse()), ("0", Ok(3u128 << 126)));
-        let (min, max) = limits("255211775190703847597530955573826158592", "3.5E+038");
-        assert_eq!(
-            (min.parse(), max.parse()),
-            (Ok(3u128 << 126), Ok(u128::MAX))
         );
     }
 

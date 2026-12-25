@@ -263,6 +263,12 @@ impl Config<'_> {
                     msg.name,
                     signal.size,
                 );
+                ensure!(
+                    ValType::try_from_signal(signal).is_some(),
+                    "scaling signal `{}` of message `{}` overflows a 128-bit integer",
+                    signal.name,
+                    msg.name,
+                );
             }
         }
         self.render_root_enum(w, dbc)?;
@@ -1296,7 +1302,7 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
         }
         _ => {
             let calc = get_scaling_type(signal).context("scaling type")?;
-            let (factor, offset) = get_int_scaling(signal);
+            let (factor, offset) = get_int_scaling(signal).context("integer scaling")?;
             writeln!(w, "let factor = {factor};")?;
             if Some(calc) == ValType::from_signal_uint(signal).unsigned_to_signed() {
                 // Can't do iNN::from(uNN) if they both fit in the same integer type,
@@ -1390,7 +1396,7 @@ fn signal_to_payload(
         }
         _ => {
             let calc = get_scaling_type(signal).context("scaling type")?;
-            let (factor, offset) = get_int_scaling(signal);
+            let (factor, offset) = get_int_scaling(signal).context("integer scaling")?;
             if calc == typ {
                 // No conversion is needed
             } else if Some(calc) == typ.unsigned_to_signed() {
