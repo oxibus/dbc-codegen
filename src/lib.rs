@@ -46,10 +46,13 @@ use crate::utils::{
 };
 
 static ALLOW_DEADCODE: &str = "#[allow(dead_code)]";
+/// For generated items that do not need all of [`ALLOW_LINTS`].
+static ALLOW_PEDANTIC: &str = "#[allow(clippy::pedantic)]";
 static ALLOW_LINTS: &str = r"#[allow(
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -363,6 +366,7 @@ impl Config<'_> {
                 writeln!(w, "/// {line}")?;
             }
         }
+        writeln!(w, "{ALLOW_PEDANTIC}")?;
         writeln!(w, "#[derive(Clone, Copy)]")?;
         self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
         self.impl_serde.fmt_attr(w, "derive(Deserialize)")?;
@@ -481,6 +485,7 @@ impl Config<'_> {
         writeln!(w)?;
 
         let typ = msg.type_name();
+        writeln!(w, "{ALLOW_PEDANTIC}")?;
         writeln!(w, "impl core::convert::TryFrom<&[u8]> for {typ} {{")?;
         {
             let mut w = PadAdapter::wrap(w);
@@ -1125,6 +1130,7 @@ impl Config<'_> {
         writeln!(w, "}}")?;
         writeln!(w)?;
 
+        writeln!(w, "{ALLOW_PEDANTIC}")?;
         writeln!(w, "impl From<{type_name}> for {signal_ty} {{")?;
         {
             let match_on_raw_type = match ValType::from_signal(signal) {
@@ -1547,6 +1553,7 @@ fn generate_variant_info(variants: &[ValDescription], signal_ty: ValType) -> Vec
 impl Config<'_> {
     fn render_embedded_can_frame(&self, w: &mut impl Write, msg: &Message) -> Result<()> {
         self.impl_embedded_can_frame.fmt_cfg(w, |w| {
+            writeln!(w, "{ALLOW_PEDANTIC}")?;
             writeln!(
                 w,
                 "\
@@ -1594,6 +1601,7 @@ impl embedded_can::Frame for {0} {{
 
 fn render_debug_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
     let typ = msg.type_name();
+    writeln!(w, "{ALLOW_PEDANTIC}")?;
     writeln!(w, r"impl core::fmt::Debug for {typ} {{")?;
     {
         let mut w = PadAdapter::wrap(w);
@@ -1633,6 +1641,7 @@ fn render_debug_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
 
 fn render_defmt_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
     let typ = msg.type_name();
+    writeln!(w, "{ALLOW_PEDANTIC}")?;
     writeln!(w, r"impl defmt::Format for {typ} {{")?;
     {
         let mut w = PadAdapter::wrap(w);
@@ -1858,6 +1867,7 @@ impl core::fmt::Display for CanError {
         })?;
 
         self.impl_arbitrary.fmt_cfg(w, |w| {
+            writeln!(w, "{ALLOW_PEDANTIC}")?;
             writeln!(w, "impl UnstructuredFloatExt for arbitrary::Unstructured<'_> {{")?;
             writeln!(w, "    fn float_in_range(&mut self, range: core::ops::RangeInclusive<f32>) -> arbitrary::Result<f32> {{")?;
             writeln!(w, "        let min = range.start();")?;

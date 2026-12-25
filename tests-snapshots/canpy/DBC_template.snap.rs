@@ -11,6 +11,7 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -27,6 +28,7 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -55,6 +57,7 @@ impl Messages {
 /// - Transmitter: Node0
 ///
 /// Multiplexed CAN-Message
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct CanMultiplexed {
     raw: [u8; 2],
@@ -63,6 +66,7 @@ pub struct CanMultiplexed {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -168,6 +172,7 @@ impl CanMultiplexed {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for CanMultiplexed {
     type Error = CanError;
     #[inline(always)]
@@ -180,6 +185,7 @@ impl core::convert::TryFrom<&[u8]> for CanMultiplexed {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for CanMultiplexed {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -211,6 +217,7 @@ impl embedded_can::Frame for CanMultiplexed {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -224,6 +231,7 @@ pub enum CanMultiplexedValue1 {
     Zero,
     _Other(u8),
 }
+#[allow(clippy::pedantic)]
 impl From<CanMultiplexedValue1> for u8 {
     fn from(val: CanMultiplexedValue1) -> u8 {
         match val {
@@ -240,6 +248,7 @@ impl From<CanMultiplexedValue1> for u8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -252,6 +261,7 @@ pub enum CanMultiplexedValue0 {
     Value0,
     _Other(u8),
 }
+#[allow(clippy::pedantic)]
 impl From<CanMultiplexedValue0> for u8 {
     fn from(val: CanMultiplexedValue0) -> u8 {
         match val {
@@ -267,6 +277,7 @@ impl From<CanMultiplexedValue0> for u8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -280,6 +291,7 @@ pub enum CanMultiplexedMultiplexerIndex {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -293,6 +305,7 @@ pub struct CanMultiplexedMultiplexerM0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -354,6 +367,7 @@ impl CanMultiplexedMultiplexerM0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -367,6 +381,7 @@ pub struct CanMultiplexedMultiplexerM1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -430,6 +445,7 @@ impl CanMultiplexedMultiplexerM1 {
 /// - Standard ID: 1234 (0x4d2)
 /// - Size: 8 bytes
 /// - Transmitter: Node0
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct CanMessage {
     raw: [u8; 8],
@@ -438,6 +454,7 @@ pub struct CanMessage {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -571,6 +588,7 @@ impl CanMessage {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for CanMessage {
     type Error = CanError;
     #[inline(always)]
@@ -583,6 +601,7 @@ impl core::convert::TryFrom<&[u8]> for CanMessage {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for CanMessage {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }

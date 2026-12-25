@@ -11,6 +11,7 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -31,6 +32,7 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -56,6 +58,7 @@ impl Messages {
 ///
 /// - Extended ID: 201522942 (0xc02fefe)
 /// - Size: 8 bytes
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Shared {
     raw: [u8; 8],
@@ -64,6 +67,7 @@ pub struct Shared {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -151,6 +155,7 @@ impl Shared {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Shared {
     type Error = CanError;
     #[inline(always)]
@@ -163,6 +168,7 @@ impl core::convert::TryFrom<&[u8]> for Shared {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Shared {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -194,6 +200,7 @@ impl embedded_can::Frame for Shared {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -207,6 +214,7 @@ pub enum SharedS0Index {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -220,6 +228,7 @@ pub struct SharedS0M1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -274,6 +283,7 @@ impl SharedS0M1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -287,6 +297,7 @@ pub struct SharedS0M2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -341,6 +352,7 @@ impl SharedS0M2 {
 ///
 /// - Extended ID: 201457406 (0xc01fefe)
 /// - Size: 8 bytes
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Normal {
     raw: [u8; 8],
@@ -349,6 +361,7 @@ pub struct Normal {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -436,6 +449,7 @@ impl Normal {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Normal {
     type Error = CanError;
     #[inline(always)]
@@ -448,6 +462,7 @@ impl core::convert::TryFrom<&[u8]> for Normal {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Normal {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -479,6 +494,7 @@ impl embedded_can::Frame for Normal {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -492,6 +508,7 @@ pub enum NormalS0Index {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -505,6 +522,7 @@ pub struct NormalS0M0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -559,6 +577,7 @@ impl NormalS0M0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -572,6 +591,7 @@ pub struct NormalS0M1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -626,6 +646,7 @@ impl NormalS0M1 {
 ///
 /// - Extended ID: 201391870 (0xc00fefe)
 /// - Size: 8 bytes
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Extended {
     raw: [u8; 8],
@@ -634,6 +655,7 @@ pub struct Extended {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -814,6 +836,7 @@ impl Extended {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Extended {
     type Error = CanError;
     #[inline(always)]
@@ -826,6 +849,7 @@ impl core::convert::TryFrom<&[u8]> for Extended {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Extended {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -857,6 +881,7 @@ impl embedded_can::Frame for Extended {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -871,6 +896,7 @@ pub enum ExtendedS6Index {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -884,6 +910,7 @@ pub struct ExtendedS6M0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -980,6 +1007,7 @@ impl ExtendedS6M0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -993,6 +1021,7 @@ pub struct ExtendedS6M1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1101,6 +1130,7 @@ impl ExtendedS6M1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1114,6 +1144,7 @@ pub struct ExtendedS6M2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1214,6 +1245,7 @@ impl ExtendedS6M2 {
 ///
 /// - Extended ID: 201588478 (0xc03fefe)
 /// - Size: 8 bytes
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct ExtendedTypes {
     raw: [u8; 8],
@@ -1222,6 +1254,7 @@ pub struct ExtendedTypes {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1321,6 +1354,7 @@ impl ExtendedTypes {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for ExtendedTypes {
     type Error = CanError;
     #[inline(always)]
@@ -1333,6 +1367,7 @@ impl core::convert::TryFrom<&[u8]> for ExtendedTypes {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for ExtendedTypes {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1364,6 +1399,7 @@ impl embedded_can::Frame for ExtendedTypes {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1377,6 +1413,7 @@ pub enum ExtendedTypesS11Index {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1390,6 +1427,7 @@ pub struct ExtendedTypesS11M0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1452,6 +1490,7 @@ impl ExtendedTypesS11M0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1465,6 +1504,7 @@ pub struct ExtendedTypesS11M5 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,

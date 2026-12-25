@@ -11,6 +11,7 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -29,6 +30,7 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -51,6 +53,7 @@ impl Messages {
 ///
 /// - Extended ID: 1193046 (0x123456)
 /// - Size: 8 bytes
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Message1 {
     raw: [u8; 8],
@@ -59,6 +62,7 @@ pub struct Message1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -154,6 +158,7 @@ impl Message1 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Message1 {
     type Error = CanError;
     #[inline(always)]
@@ -166,6 +171,7 @@ impl core::convert::TryFrom<&[u8]> for Message1 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Message1 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -197,6 +203,7 @@ impl embedded_can::Frame for Message1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -208,6 +215,7 @@ pub enum Message1BitL {
     On,
     _Other(bool),
 }
+#[allow(clippy::pedantic)]
 impl From<Message1BitL> for bool {
     fn from(val: Message1BitL) -> bool {
         match val {
@@ -222,6 +230,7 @@ impl From<Message1BitL> for bool {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -234,6 +243,7 @@ pub enum Message1Multiplexor {
     Multiplexor24,
     _Other(u8),
 }
+#[allow(clippy::pedantic)]
 impl From<Message1Multiplexor> for u8 {
     fn from(val: Message1Multiplexor) -> u8 {
         match val {
@@ -249,6 +259,7 @@ impl From<Message1Multiplexor> for u8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -262,6 +273,7 @@ pub enum Message1MultiplexorIndex {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -275,6 +287,7 @@ pub struct Message1MultiplexorM8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -433,6 +446,7 @@ impl Message1MultiplexorM8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -446,6 +460,7 @@ pub struct Message1MultiplexorM24 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -698,6 +713,7 @@ impl Message1MultiplexorM24 {
 ///
 /// - Extended ID: 1193047 (0x123457)
 /// - Size: 8 bytes
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Message2 {
     raw: [u8; 8],
@@ -706,6 +722,7 @@ pub struct Message2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -801,6 +818,7 @@ impl Message2 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Message2 {
     type Error = CanError;
     #[inline(always)]
@@ -813,6 +831,7 @@ impl core::convert::TryFrom<&[u8]> for Message2 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Message2 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -844,6 +863,7 @@ impl embedded_can::Frame for Message2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -857,6 +877,7 @@ pub enum Message2Multiplexor {
     Multiplexor24,
     _Other(u8),
 }
+#[allow(clippy::pedantic)]
 impl From<Message2Multiplexor> for u8 {
     fn from(val: Message2Multiplexor) -> u8 {
         match val {
@@ -873,6 +894,7 @@ impl From<Message2Multiplexor> for u8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -886,6 +908,7 @@ pub enum Message2MultiplexorIndex {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -899,6 +922,7 @@ pub struct Message2MultiplexorM8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1049,6 +1073,7 @@ impl Message2MultiplexorM8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1062,6 +1087,7 @@ pub struct Message2MultiplexorM24 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1314,6 +1340,7 @@ impl Message2MultiplexorM24 {
 ///
 /// - Extended ID: 1193048 (0x123458)
 /// - Size: 8 bytes
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Message3 {
     raw: [u8; 8],
@@ -1322,6 +1349,7 @@ pub struct Message3 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1401,6 +1429,7 @@ impl Message3 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Message3 {
     type Error = CanError;
     #[inline(always)]
@@ -1413,6 +1442,7 @@ impl core::convert::TryFrom<&[u8]> for Message3 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Message3 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1444,6 +1474,7 @@ impl embedded_can::Frame for Message3 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1456,6 +1487,7 @@ pub enum Message3MultiplexorIndex {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1469,6 +1501,7 @@ pub struct Message3MultiplexorM8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,

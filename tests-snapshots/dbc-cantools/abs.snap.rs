@@ -11,6 +11,7 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -59,6 +60,7 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -97,6 +99,7 @@ impl Messages {
 /// - Standard ID: 835 (0x343)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse33 {
     raw: [u8; 8],
@@ -105,6 +108,7 @@ pub struct Bremse33 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -358,6 +362,7 @@ impl Bremse33 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse33 {
     type Error = CanError;
     #[inline(always)]
@@ -370,6 +375,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse33 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse33 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -401,6 +407,7 @@ impl embedded_can::Frame for Bremse33 {
 /// - Standard ID: 320 (0x140)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse10 {
     raw: [u8; 8],
@@ -409,6 +416,7 @@ pub struct Bremse10 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -429,6 +437,7 @@ impl Bremse10 {
         &self.raw
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse10 {
     type Error = CanError;
     #[inline(always)]
@@ -441,6 +450,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse10 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse10 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -472,6 +482,7 @@ impl embedded_can::Frame for Bremse10 {
 /// - Standard ID: 321 (0x141)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse11 {
     raw: [u8; 8],
@@ -480,6 +491,7 @@ pub struct Bremse11 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -500,6 +512,7 @@ impl Bremse11 {
         &self.raw
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse11 {
     type Error = CanError;
     #[inline(always)]
@@ -512,6 +525,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse11 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse11 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -543,6 +557,7 @@ impl embedded_can::Frame for Bremse11 {
 /// - Standard ID: 322 (0x142)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse12 {
     raw: [u8; 8],
@@ -551,6 +566,7 @@ pub struct Bremse12 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -571,6 +587,7 @@ impl Bremse12 {
         &self.raw
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse12 {
     type Error = CanError;
     #[inline(always)]
@@ -583,6 +600,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse12 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse12 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -614,6 +632,7 @@ impl embedded_can::Frame for Bremse12 {
 /// - Standard ID: 323 (0x143)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse13 {
     raw: [u8; 8],
@@ -622,6 +641,7 @@ pub struct Bremse13 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -642,6 +662,7 @@ impl Bremse13 {
         &self.raw
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse13 {
     type Error = CanError;
     #[inline(always)]
@@ -654,6 +675,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse13 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse13 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -685,6 +707,7 @@ impl embedded_can::Frame for Bremse13 {
 /// - Standard ID: 117 (0x75)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct DrsRxId0 {
     raw: [u8; 8],
@@ -693,6 +716,7 @@ pub struct DrsRxId0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -713,6 +737,7 @@ impl DrsRxId0 {
         &self.raw
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for DrsRxId0 {
     type Error = CanError;
     #[inline(always)]
@@ -725,6 +750,7 @@ impl core::convert::TryFrom<&[u8]> for DrsRxId0 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for DrsRxId0 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -756,6 +782,7 @@ impl embedded_can::Frame for DrsRxId0 {
 /// - Standard ID: 112 (0x70)
 /// - Size: 8 bytes
 /// - Transmitter: DRS_MM5_10
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Mm510Tx1 {
     raw: [u8; 8],
@@ -764,6 +791,7 @@ pub struct Mm510Tx1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -898,6 +926,7 @@ impl Mm510Tx1 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Mm510Tx1 {
     type Error = CanError;
     #[inline(always)]
@@ -910,6 +939,7 @@ impl core::convert::TryFrom<&[u8]> for Mm510Tx1 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Mm510Tx1 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -941,6 +971,7 @@ impl embedded_can::Frame for Mm510Tx1 {
 /// - Standard ID: 128 (0x80)
 /// - Size: 8 bytes
 /// - Transmitter: DRS_MM5_10
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Mm510Tx2 {
     raw: [u8; 8],
@@ -949,6 +980,7 @@ pub struct Mm510Tx2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1083,6 +1115,7 @@ impl Mm510Tx2 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Mm510Tx2 {
     type Error = CanError;
     #[inline(always)]
@@ -1095,6 +1128,7 @@ impl core::convert::TryFrom<&[u8]> for Mm510Tx2 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Mm510Tx2 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1126,6 +1160,7 @@ impl embedded_can::Frame for Mm510Tx2 {
 /// - Standard ID: 1398 (0x576)
 /// - Size: 8 bytes
 /// - Transmitter: DRS_MM5_10
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Mm510Tx3 {
     raw: [u8; 8],
@@ -1134,6 +1169,7 @@ pub struct Mm510Tx3 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1211,6 +1247,7 @@ impl Mm510Tx3 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Mm510Tx3 {
     type Error = CanError;
     #[inline(always)]
@@ -1223,6 +1260,7 @@ impl core::convert::TryFrom<&[u8]> for Mm510Tx3 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Mm510Tx3 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1254,6 +1292,7 @@ impl embedded_can::Frame for Mm510Tx3 {
 /// - Standard ID: 586 (0x24a)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse2 {
     raw: [u8; 8],
@@ -1262,6 +1301,7 @@ pub struct Bremse2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1515,6 +1555,7 @@ impl Bremse2 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse2 {
     type Error = CanError;
     #[inline(always)]
@@ -1527,6 +1568,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse2 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse2 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1557,6 +1599,7 @@ impl embedded_can::Frame for Bremse2 {
 ///
 /// - Standard ID: 588 (0x24c)
 /// - Size: 8 bytes
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct AbsSwitch {
     raw: [u8; 8],
@@ -1565,6 +1608,7 @@ pub struct AbsSwitch {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1628,6 +1672,7 @@ impl AbsSwitch {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for AbsSwitch {
     type Error = CanError;
     #[inline(always)]
@@ -1640,6 +1685,7 @@ impl core::convert::TryFrom<&[u8]> for AbsSwitch {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for AbsSwitch {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1671,6 +1717,7 @@ impl embedded_can::Frame for AbsSwitch {
 /// - Standard ID: 832 (0x340)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse30 {
     raw: [u8; 8],
@@ -1679,6 +1726,7 @@ pub struct Bremse30 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1699,6 +1747,7 @@ impl Bremse30 {
         &self.raw
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse30 {
     type Error = CanError;
     #[inline(always)]
@@ -1711,6 +1760,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse30 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse30 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1742,6 +1792,7 @@ impl embedded_can::Frame for Bremse30 {
 /// - Standard ID: 833 (0x341)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse31 {
     raw: [u8; 8],
@@ -1750,6 +1801,7 @@ pub struct Bremse31 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1813,6 +1865,7 @@ impl Bremse31 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse31 {
     type Error = CanError;
     #[inline(always)]
@@ -1825,6 +1878,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse31 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse31 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1856,6 +1910,7 @@ impl embedded_can::Frame for Bremse31 {
 /// - Standard ID: 834 (0x342)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse32 {
     raw: [u8; 8],
@@ -1864,6 +1919,7 @@ pub struct Bremse32 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -2205,6 +2261,7 @@ impl Bremse32 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse32 {
     type Error = CanError;
     #[inline(always)]
@@ -2217,6 +2274,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse32 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse32 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -2248,6 +2306,7 @@ impl embedded_can::Frame for Bremse32 {
 /// - Standard ID: 1345 (0x541)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse51 {
     raw: [u8; 8],
@@ -2256,6 +2315,7 @@ pub struct Bremse51 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -2527,6 +2587,7 @@ impl Bremse51 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse51 {
     type Error = CanError;
     #[inline(always)]
@@ -2539,6 +2600,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse51 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse51 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -2570,6 +2632,7 @@ impl embedded_can::Frame for Bremse51 {
 /// - Standard ID: 1346 (0x542)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse52 {
     raw: [u8; 8],
@@ -2578,6 +2641,7 @@ pub struct Bremse52 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -2829,6 +2893,7 @@ impl Bremse52 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse52 {
     type Error = CanError;
     #[inline(always)]
@@ -2841,6 +2906,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse52 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse52 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -2872,6 +2938,7 @@ impl embedded_can::Frame for Bremse52 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -2890,6 +2957,7 @@ pub enum Bremse52MplxSwInfoIndex {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -2903,6 +2971,7 @@ pub struct Bremse52MplxSwInfoM1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -3157,6 +3226,7 @@ impl Bremse52MplxSwInfoM1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -3170,6 +3240,7 @@ pub struct Bremse52MplxSwInfoM2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -3450,6 +3521,7 @@ impl Bremse52MplxSwInfoM2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -3463,6 +3535,7 @@ pub struct Bremse52MplxSwInfoM3 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -3743,6 +3816,7 @@ impl Bremse52MplxSwInfoM3 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -3756,6 +3830,7 @@ pub struct Bremse52MplxSwInfoM4 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -4036,6 +4111,7 @@ impl Bremse52MplxSwInfoM4 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -4049,6 +4125,7 @@ pub struct Bremse52MplxSwInfoM5 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -4303,6 +4380,7 @@ impl Bremse52MplxSwInfoM5 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -4316,6 +4394,7 @@ pub struct Bremse52MplxSwInfoM6 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -4368,6 +4447,7 @@ impl Bremse52MplxSwInfoM6 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -4381,6 +4461,7 @@ pub struct Bremse52MplxSwInfoM7 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -4555,6 +4636,7 @@ impl Bremse52MplxSwInfoM7 {
 /// - Standard ID: 1376 (0x560)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse50 {
     raw: [u8; 8],
@@ -4563,6 +4645,7 @@ pub struct Bremse50 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -4788,6 +4871,7 @@ impl Bremse50 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse50 {
     type Error = CanError;
     #[inline(always)]
@@ -4800,6 +4884,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse50 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse50 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -4831,6 +4916,7 @@ impl embedded_can::Frame for Bremse50 {
 /// - Standard ID: 1472 (0x5c0)
 /// - Size: 8 bytes
 /// - Transmitter: ABS
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Bremse53 {
     raw: [u8; 8],
@@ -4839,6 +4925,7 @@ pub struct Bremse53 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -5758,6 +5845,7 @@ impl Bremse53 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Bremse53 {
     type Error = CanError;
     #[inline(always)]
@@ -5770,6 +5858,7 @@ impl core::convert::TryFrom<&[u8]> for Bremse53 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Bremse53 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -5801,6 +5890,7 @@ impl embedded_can::Frame for Bremse53 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -5813,6 +5903,7 @@ pub enum Bremse53DiagFl {
     SignalOk,
     _Other(u8),
 }
+#[allow(clippy::pedantic)]
 impl From<Bremse53DiagFl> for u8 {
     fn from(val: Bremse53DiagFl) -> u8 {
         match val {
@@ -5828,6 +5919,7 @@ impl From<Bremse53DiagFl> for u8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -5840,6 +5932,7 @@ pub enum Bremse53DiagFr {
     SignalOk,
     _Other(u8),
 }
+#[allow(clippy::pedantic)]
 impl From<Bremse53DiagFr> for u8 {
     fn from(val: Bremse53DiagFr) -> u8 {
         match val {
@@ -5855,6 +5948,7 @@ impl From<Bremse53DiagFr> for u8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -5867,6 +5961,7 @@ pub enum Bremse53DiagRl {
     SignalOk,
     _Other(u8),
 }
+#[allow(clippy::pedantic)]
 impl From<Bremse53DiagRl> for u8 {
     fn from(val: Bremse53DiagRl) -> u8 {
         match val {
@@ -5882,6 +5977,7 @@ impl From<Bremse53DiagRl> for u8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -5894,6 +5990,7 @@ pub enum Bremse53DiagRr {
     SignalOk,
     _Other(u8),
 }
+#[allow(clippy::pedantic)]
 impl From<Bremse53DiagRr> for u8 {
     fn from(val: Bremse53DiagRr) -> u8 {
         match val {
@@ -5909,6 +6006,7 @@ impl From<Bremse53DiagRr> for u8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -5921,6 +6019,7 @@ pub enum Bremse53AbsFaultInfo {
     NoFaultsStored,
     _Other(u8),
 }
+#[allow(clippy::pedantic)]
 impl From<Bremse53AbsFaultInfo> for u8 {
     fn from(val: Bremse53AbsFaultInfo) -> u8 {
         match val {

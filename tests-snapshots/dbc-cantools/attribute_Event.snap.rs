@@ -11,6 +11,7 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -25,6 +26,7 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -48,6 +50,7 @@ impl Messages {
 /// - Standard ID: 1234 (0x4d2)
 /// - Size: 8 bytes
 /// - Transmitter: Inv2
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Inv2EventMsg1 {
     raw: [u8; 8],
@@ -56,6 +59,7 @@ pub struct Inv2EventMsg1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -120,6 +124,7 @@ impl Inv2EventMsg1 {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Inv2EventMsg1 {
     type Error = CanError;
     #[inline(always)]
@@ -132,6 +137,7 @@ impl core::convert::TryFrom<&[u8]> for Inv2EventMsg1 {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Inv2EventMsg1 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }

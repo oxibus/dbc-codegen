@@ -11,6 +11,7 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -25,6 +26,7 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -50,6 +52,7 @@ impl Messages {
 /// - Transmitter: PCM1
 ///
 /// Example message
+#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct ExampleMessage {
     raw: [u8; 2],
@@ -58,6 +61,7 @@ pub struct ExampleMessage {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -144,6 +148,7 @@ impl ExampleMessage {
         Ok(())
     }
 }
+#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for ExampleMessage {
     type Error = CanError;
     #[inline(always)]
@@ -156,6 +161,7 @@ impl core::convert::TryFrom<&[u8]> for ExampleMessage {
         Ok(Self { raw })
     }
 }
+#[allow(clippy::pedantic)]
 impl embedded_can::Frame for ExampleMessage {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -187,6 +193,7 @@ impl embedded_can::Frame for ExampleMessage {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
+    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -198,6 +205,7 @@ pub enum ExampleMessageTemperature {
     Init,
     _Other(f32),
 }
+#[allow(clippy::pedantic)]
 impl From<ExampleMessageTemperature> for f32 {
     fn from(val: ExampleMessageTemperature) -> f32 {
         match val {
