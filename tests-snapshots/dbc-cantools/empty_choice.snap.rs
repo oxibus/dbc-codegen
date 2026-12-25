@@ -7,29 +7,11 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// example_message
     ExampleMessage(ExampleMessage),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -52,15 +34,6 @@ impl Messages {
 pub struct ExampleMessage {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ExampleMessage {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0xa).unwrap());
     pub const MESSAGE_SIZE: usize = 3;
@@ -117,7 +90,7 @@ impl ExampleMessage {
     /// Sets the value of `no_choice`.
     #[inline(always)]
     pub fn set_no_choice(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
             });
@@ -166,7 +139,7 @@ impl ExampleMessage {
         value: ExampleMessageEmptyChoice,
     ) -> Result<(), CanError> {
         let value = i8::from(value);
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
             });
@@ -217,7 +190,7 @@ impl ExampleMessage {
         value: ExampleMessageNonEmptyChoice,
     ) -> Result<(), CanError> {
         let value = i8::from(value);
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
             });
@@ -266,15 +239,6 @@ impl embedded_can::Frame for ExampleMessage {
     }
 }
 /// Defined values for empty_choice
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum ExampleMessageEmptyChoice {
     _Other(i8),
@@ -287,15 +251,6 @@ impl From<ExampleMessageEmptyChoice> for i8 {
     }
 }
 /// Defined values for non_empty_choice
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum ExampleMessageNonEmptyChoice {
     NotAvailable,

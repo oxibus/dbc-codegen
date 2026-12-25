@@ -1,518 +1,502 @@
 error[E0425]: cannot find type `ExtendedS1Index` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:765:48
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:630:48
     |
-765 |     pub fn s1_multiplexed(&mut self) -> Result<ExtendedS1Index, CanError> {
+630 |     pub fn s1_multiplexed(&mut self) -> Result<ExtendedS1Index, CanError> {
     |                                                ^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named enum `ExtendedS6Index` defined here
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:936:1
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:792:1
     |
-936 | pub enum ExtendedS6Index {
+792 | pub enum ExtendedS6Index {
     | ^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
     |
-765 -     pub fn s1_multiplexed(&mut self) -> Result<ExtendedS1Index, CanError> {
-765 +     pub fn s1_multiplexed(&mut self) -> Result<ExtendedS6Index, CanError> {
+630 -     pub fn s1_multiplexed(&mut self) -> Result<ExtendedS1Index, CanError> {
+630 +     pub fn s1_multiplexed(&mut self) -> Result<ExtendedS6Index, CanError> {
     |
 help: you might be missing a type parameter
     |
-642 | impl<ExtendedS1Index> Extended {
+507 | impl<ExtendedS1Index> Extended {
     |     +++++++++++++++++
 
 error[E0422]: cannot find struct, variant or union type `ExtendedS1M0` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:767:41
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:632:41
     |
-767 |             0 => Ok(ExtendedS1Index::M0(ExtendedS1M0 { raw: self.raw })),
+632 |             0 => Ok(ExtendedS1Index::M0(ExtendedS1M0 { raw: self.raw })),
     |                                         ^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtendedS6M0` defined here
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:951:1
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:798:1
     |
-951 | pub struct ExtendedS6M0 {
+798 | pub struct ExtendedS6M0 {
     | ^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-767 -             0 => Ok(ExtendedS1Index::M0(ExtendedS1M0 { raw: self.raw })),
-767 +             0 => Ok(ExtendedS1Index::M0(ExtendedS6M0 { raw: self.raw })),
+632 -             0 => Ok(ExtendedS1Index::M0(ExtendedS1M0 { raw: self.raw })),
+632 +             0 => Ok(ExtendedS1Index::M0(ExtendedS6M0 { raw: self.raw })),
     |
 
 error[E0422]: cannot find struct, variant or union type `ExtendedS1M1` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:768:41
-     |
- 768 |             1 => Ok(ExtendedS1Index::M1(ExtendedS1M1 { raw: self.raw })),
-     |                                         ^^^^^^^^^^^^ not found in this scope
-     |
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:633:41
+    |
+633 |             1 => Ok(ExtendedS1Index::M1(ExtendedS1M1 { raw: self.raw })),
+    |                                         ^^^^^^^^^^^^ not found in this scope
+    |
 note: similarly named struct `ExtendedS6M1` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1060:1
-     |
-1060 | pub struct ExtendedS6M1 {
-     | ^^^^^^^^^^^^^^^^^^^^^^^
-help: a struct with a similar name exists
-     |
- 768 -             1 => Ok(ExtendedS1Index::M1(ExtendedS1M1 { raw: self.raw })),
- 768 +             1 => Ok(ExtendedS1Index::M1(ExtendedS6M1 { raw: self.raw })),
-     |
-
-error[E0422]: cannot find struct, variant or union type `ExtendedS1M2` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:769:41
-     |
- 769 |             2 => Ok(ExtendedS1Index::M2(ExtendedS1M2 { raw: self.raw })),
-     |                                         ^^^^^^^^^^^^ not found in this scope
-     |
-note: similarly named struct `ExtendedS6M2` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1181:1
-     |
-1181 | pub struct ExtendedS6M2 {
-     | ^^^^^^^^^^^^^^^^^^^^^^^
-help: a struct with a similar name exists
-     |
- 769 -             2 => Ok(ExtendedS1Index::M2(ExtendedS1M2 { raw: self.raw })),
- 769 +             2 => Ok(ExtendedS1Index::M2(ExtendedS6M2 { raw: self.raw })),
-     |
-
-error[E0425]: cannot find type `ExtendedS1M0` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:792:37
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:889:1
     |
-792 |     pub fn set_m0(&mut self, value: ExtendedS1M0) -> Result<(), CanError> {
-    |                                     ^^^^^^^^^^^^ not found in this scope
-    |
-note: similarly named struct `ExtendedS6M0` defined here
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:951:1
-    |
-951 | pub struct ExtendedS6M0 {
+889 | pub struct ExtendedS6M1 {
     | ^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-792 -     pub fn set_m0(&mut self, value: ExtendedS1M0) -> Result<(), CanError> {
-792 +     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
+633 -             1 => Ok(ExtendedS1Index::M1(ExtendedS1M1 { raw: self.raw })),
+633 +             1 => Ok(ExtendedS1Index::M1(ExtendedS6M1 { raw: self.raw })),
+    |
+
+error[E0422]: cannot find struct, variant or union type `ExtendedS1M2` in this scope
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:634:41
+    |
+634 |             2 => Ok(ExtendedS1Index::M2(ExtendedS1M2 { raw: self.raw })),
+    |                                         ^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named struct `ExtendedS6M2` defined here
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:992:1
+    |
+992 | pub struct ExtendedS6M2 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+634 -             2 => Ok(ExtendedS1Index::M2(ExtendedS1M2 { raw: self.raw })),
+634 +             2 => Ok(ExtendedS1Index::M2(ExtendedS6M2 { raw: self.raw })),
+    |
+
+error[E0425]: cannot find type `ExtendedS1M0` in this scope
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:657:37
+    |
+657 |     pub fn set_m0(&mut self, value: ExtendedS1M0) -> Result<(), CanError> {
+    |                                     ^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named struct `ExtendedS6M0` defined here
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:798:1
+    |
+798 | pub struct ExtendedS6M0 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+657 -     pub fn set_m0(&mut self, value: ExtendedS1M0) -> Result<(), CanError> {
+657 +     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
     |
 
 error[E0425]: cannot find type `ExtendedS1M1` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:801:37
-     |
- 801 |     pub fn set_m1(&mut self, value: ExtendedS1M1) -> Result<(), CanError> {
-     |                                     ^^^^^^^^^^^^ not found in this scope
-     |
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:666:37
+    |
+666 |     pub fn set_m1(&mut self, value: ExtendedS1M1) -> Result<(), CanError> {
+    |                                     ^^^^^^^^^^^^ not found in this scope
+    |
 note: similarly named struct `ExtendedS6M1` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1060:1
-     |
-1060 | pub struct ExtendedS6M1 {
-     | ^^^^^^^^^^^^^^^^^^^^^^^
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:889:1
+    |
+889 | pub struct ExtendedS6M1 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
-     |
- 801 -     pub fn set_m1(&mut self, value: ExtendedS1M1) -> Result<(), CanError> {
- 801 +     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
-     |
+    |
+666 -     pub fn set_m1(&mut self, value: ExtendedS1M1) -> Result<(), CanError> {
+666 +     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
+    |
 
 error[E0425]: cannot find type `ExtendedS1M2` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:810:37
-     |
- 810 |     pub fn set_m2(&mut self, value: ExtendedS1M2) -> Result<(), CanError> {
-     |                                     ^^^^^^^^^^^^ not found in this scope
-     |
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:675:37
+    |
+675 |     pub fn set_m2(&mut self, value: ExtendedS1M2) -> Result<(), CanError> {
+    |                                     ^^^^^^^^^^^^ not found in this scope
+    |
 note: similarly named struct `ExtendedS6M2` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1181:1
-     |
-1181 | pub struct ExtendedS6M2 {
-     | ^^^^^^^^^^^^^^^^^^^^^^^
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:992:1
+    |
+992 | pub struct ExtendedS6M2 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
-     |
- 810 -     pub fn set_m2(&mut self, value: ExtendedS1M2) -> Result<(), CanError> {
- 810 +     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
-     |
+    |
+675 -     pub fn set_m2(&mut self, value: ExtendedS1M2) -> Result<(), CanError> {
+675 +     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
+    |
 
 error[E0425]: cannot find type `ExtendedS0Index` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:835:48
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:700:48
     |
-835 |     pub fn s0_multiplexed(&mut self) -> Result<ExtendedS0Index, CanError> {
+700 |     pub fn s0_multiplexed(&mut self) -> Result<ExtendedS0Index, CanError> {
     |                                                ^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named enum `ExtendedS6Index` defined here
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:936:1
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:792:1
     |
-936 | pub enum ExtendedS6Index {
+792 | pub enum ExtendedS6Index {
     | ^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
     |
-835 -     pub fn s0_multiplexed(&mut self) -> Result<ExtendedS0Index, CanError> {
-835 +     pub fn s0_multiplexed(&mut self) -> Result<ExtendedS6Index, CanError> {
+700 -     pub fn s0_multiplexed(&mut self) -> Result<ExtendedS0Index, CanError> {
+700 +     pub fn s0_multiplexed(&mut self) -> Result<ExtendedS6Index, CanError> {
     |
 help: you might be missing a type parameter
     |
-642 | impl<ExtendedS0Index> Extended {
+507 | impl<ExtendedS0Index> Extended {
     |     +++++++++++++++++
 
 error[E0422]: cannot find struct, variant or union type `ExtendedS0M0` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:837:41
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:702:41
     |
-837 |             0 => Ok(ExtendedS0Index::M0(ExtendedS0M0 { raw: self.raw })),
+702 |             0 => Ok(ExtendedS0Index::M0(ExtendedS0M0 { raw: self.raw })),
     |                                         ^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtendedS6M0` defined here
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:951:1
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:798:1
     |
-951 | pub struct ExtendedS6M0 {
+798 | pub struct ExtendedS6M0 {
     | ^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-837 -             0 => Ok(ExtendedS0Index::M0(ExtendedS0M0 { raw: self.raw })),
-837 +             0 => Ok(ExtendedS0Index::M0(ExtendedS6M0 { raw: self.raw })),
+702 -             0 => Ok(ExtendedS0Index::M0(ExtendedS0M0 { raw: self.raw })),
+702 +             0 => Ok(ExtendedS0Index::M0(ExtendedS6M0 { raw: self.raw })),
     |
 
 error[E0422]: cannot find struct, variant or union type `ExtendedS0M1` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:838:41
-     |
- 838 |             1 => Ok(ExtendedS0Index::M1(ExtendedS0M1 { raw: self.raw })),
-     |                                         ^^^^^^^^^^^^ not found in this scope
-     |
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:703:41
+    |
+703 |             1 => Ok(ExtendedS0Index::M1(ExtendedS0M1 { raw: self.raw })),
+    |                                         ^^^^^^^^^^^^ not found in this scope
+    |
 note: similarly named struct `ExtendedS6M1` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1060:1
-     |
-1060 | pub struct ExtendedS6M1 {
-     | ^^^^^^^^^^^^^^^^^^^^^^^
-help: a struct with a similar name exists
-     |
- 838 -             1 => Ok(ExtendedS0Index::M1(ExtendedS0M1 { raw: self.raw })),
- 838 +             1 => Ok(ExtendedS0Index::M1(ExtendedS6M1 { raw: self.raw })),
-     |
-
-error[E0422]: cannot find struct, variant or union type `ExtendedS0M2` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:839:41
-     |
- 839 |             2 => Ok(ExtendedS0Index::M2(ExtendedS0M2 { raw: self.raw })),
-     |                                         ^^^^^^^^^^^^ not found in this scope
-     |
-note: similarly named struct `ExtendedS6M2` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1181:1
-     |
-1181 | pub struct ExtendedS6M2 {
-     | ^^^^^^^^^^^^^^^^^^^^^^^
-help: a struct with a similar name exists
-     |
- 839 -             2 => Ok(ExtendedS0Index::M2(ExtendedS0M2 { raw: self.raw })),
- 839 +             2 => Ok(ExtendedS0Index::M2(ExtendedS6M2 { raw: self.raw })),
-     |
-
-error[E0425]: cannot find type `ExtendedS0M0` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:862:37
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:889:1
     |
-862 |     pub fn set_m0(&mut self, value: ExtendedS0M0) -> Result<(), CanError> {
-    |                                     ^^^^^^^^^^^^ not found in this scope
-    |
-note: similarly named struct `ExtendedS6M0` defined here
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:951:1
-    |
-951 | pub struct ExtendedS6M0 {
+889 | pub struct ExtendedS6M1 {
     | ^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-862 -     pub fn set_m0(&mut self, value: ExtendedS0M0) -> Result<(), CanError> {
-862 +     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
+703 -             1 => Ok(ExtendedS0Index::M1(ExtendedS0M1 { raw: self.raw })),
+703 +             1 => Ok(ExtendedS0Index::M1(ExtendedS6M1 { raw: self.raw })),
+    |
+
+error[E0422]: cannot find struct, variant or union type `ExtendedS0M2` in this scope
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:704:41
+    |
+704 |             2 => Ok(ExtendedS0Index::M2(ExtendedS0M2 { raw: self.raw })),
+    |                                         ^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named struct `ExtendedS6M2` defined here
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:992:1
+    |
+992 | pub struct ExtendedS6M2 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+704 -             2 => Ok(ExtendedS0Index::M2(ExtendedS0M2 { raw: self.raw })),
+704 +             2 => Ok(ExtendedS0Index::M2(ExtendedS6M2 { raw: self.raw })),
+    |
+
+error[E0425]: cannot find type `ExtendedS0M0` in this scope
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:727:37
+    |
+727 |     pub fn set_m0(&mut self, value: ExtendedS0M0) -> Result<(), CanError> {
+    |                                     ^^^^^^^^^^^^ not found in this scope
+    |
+note: similarly named struct `ExtendedS6M0` defined here
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:798:1
+    |
+798 | pub struct ExtendedS6M0 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+help: a struct with a similar name exists
+    |
+727 -     pub fn set_m0(&mut self, value: ExtendedS0M0) -> Result<(), CanError> {
+727 +     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
     |
 
 error[E0425]: cannot find type `ExtendedS0M1` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:871:37
-     |
- 871 |     pub fn set_m1(&mut self, value: ExtendedS0M1) -> Result<(), CanError> {
-     |                                     ^^^^^^^^^^^^ not found in this scope
-     |
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:736:37
+    |
+736 |     pub fn set_m1(&mut self, value: ExtendedS0M1) -> Result<(), CanError> {
+    |                                     ^^^^^^^^^^^^ not found in this scope
+    |
 note: similarly named struct `ExtendedS6M1` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1060:1
-     |
-1060 | pub struct ExtendedS6M1 {
-     | ^^^^^^^^^^^^^^^^^^^^^^^
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:889:1
+    |
+889 | pub struct ExtendedS6M1 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
-     |
- 871 -     pub fn set_m1(&mut self, value: ExtendedS0M1) -> Result<(), CanError> {
- 871 +     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
-     |
+    |
+736 -     pub fn set_m1(&mut self, value: ExtendedS0M1) -> Result<(), CanError> {
+736 +     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
+    |
 
 error[E0425]: cannot find type `ExtendedS0M2` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:880:37
-     |
- 880 |     pub fn set_m2(&mut self, value: ExtendedS0M2) -> Result<(), CanError> {
-     |                                     ^^^^^^^^^^^^ not found in this scope
-     |
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:745:37
+    |
+745 |     pub fn set_m2(&mut self, value: ExtendedS0M2) -> Result<(), CanError> {
+    |                                     ^^^^^^^^^^^^ not found in this scope
+    |
 note: similarly named struct `ExtendedS6M2` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1181:1
-     |
-1181 | pub struct ExtendedS6M2 {
-     | ^^^^^^^^^^^^^^^^^^^^^^^
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:992:1
+    |
+992 | pub struct ExtendedS6M2 {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
-     |
- 880 -     pub fn set_m2(&mut self, value: ExtendedS0M2) -> Result<(), CanError> {
- 880 +     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
-     |
+    |
+745 -     pub fn set_m2(&mut self, value: ExtendedS0M2) -> Result<(), CanError> {
+745 +     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
+    |
 
 error[E0425]: cannot find type `ExtendedTypesS11Index` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1402:49
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1195:49
      |
-1402 |     pub fn s11_multiplexed(&mut self) -> Result<ExtendedTypesS11Index, CanError> {
+1195 |     pub fn s11_multiplexed(&mut self) -> Result<ExtendedTypesS11Index, CanError> {
      |                                                 ^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named enum `ExtendedTypesS0Index` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1504:1
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1288:1
      |
-1504 | pub enum ExtendedTypesS0Index {
+1288 | pub enum ExtendedTypesS0Index {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
-1402 -     pub fn s11_multiplexed(&mut self) -> Result<ExtendedTypesS11Index, CanError> {
-1402 +     pub fn s11_multiplexed(&mut self) -> Result<ExtendedTypesS0Index, CanError> {
+1195 -     pub fn s11_multiplexed(&mut self) -> Result<ExtendedTypesS11Index, CanError> {
+1195 +     pub fn s11_multiplexed(&mut self) -> Result<ExtendedTypesS0Index, CanError> {
      |
 help: you might be missing a type parameter
      |
-1301 | impl<ExtendedTypesS11Index> ExtendedTypes {
+1094 | impl<ExtendedTypesS11Index> ExtendedTypes {
      |     +++++++++++++++++++++++
 
 error[E0422]: cannot find struct, variant or union type `ExtendedTypesS11M0` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1406:47
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1199:47
      |
-1406 |                     ExtendedTypesS11Index::M0(ExtendedTypesS11M0 {
+1199 |                     ExtendedTypesS11Index::M0(ExtendedTypesS11M0 {
      |                                               ^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named struct `ExtendedTypesS0M0` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1518:1
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1293:1
      |
-1518 | pub struct ExtendedTypesS0M0 {
+1293 | pub struct ExtendedTypesS0M0 {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
      |
-1406 -                     ExtendedTypesS11Index::M0(ExtendedTypesS11M0 {
-1406 +                     ExtendedTypesS11Index::M0(ExtendedTypesS0M0 {
+1199 -                     ExtendedTypesS11Index::M0(ExtendedTypesS11M0 {
+1199 +                     ExtendedTypesS11Index::M0(ExtendedTypesS0M0 {
      |
 
 error[E0422]: cannot find struct, variant or union type `ExtendedTypesS11M5` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1413:47
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1206:47
      |
-1413 |                     ExtendedTypesS11Index::M5(ExtendedTypesS11M5 {
+1206 |                     ExtendedTypesS11Index::M5(ExtendedTypesS11M5 {
      |                                               ^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named struct `ExtendedTypesS0M5` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1595:1
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1350:1
      |
-1595 | pub struct ExtendedTypesS0M5 {
+1350 | pub struct ExtendedTypesS0M5 {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
      |
-1413 -                     ExtendedTypesS11Index::M5(ExtendedTypesS11M5 {
-1413 +                     ExtendedTypesS11Index::M5(ExtendedTypesS0M5 {
+1206 -                     ExtendedTypesS11Index::M5(ExtendedTypesS11M5 {
+1206 +                     ExtendedTypesS11Index::M5(ExtendedTypesS0M5 {
      |
 
 error[E0425]: cannot find type `ExtendedTypesS11M0` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1439:37
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1232:37
      |
-1439 |     pub fn set_m0(&mut self, value: ExtendedTypesS11M0) -> Result<(), CanError> {
+1232 |     pub fn set_m0(&mut self, value: ExtendedTypesS11M0) -> Result<(), CanError> {
      |                                     ^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named struct `ExtendedTypesS0M0` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1518:1
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1293:1
      |
-1518 | pub struct ExtendedTypesS0M0 {
+1293 | pub struct ExtendedTypesS0M0 {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
      |
-1439 -     pub fn set_m0(&mut self, value: ExtendedTypesS11M0) -> Result<(), CanError> {
-1439 +     pub fn set_m0(&mut self, value: ExtendedTypesS0M0) -> Result<(), CanError> {
+1232 -     pub fn set_m0(&mut self, value: ExtendedTypesS11M0) -> Result<(), CanError> {
+1232 +     pub fn set_m0(&mut self, value: ExtendedTypesS0M0) -> Result<(), CanError> {
      |
 
 error[E0425]: cannot find type `ExtendedTypesS11M5` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1448:37
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1241:37
      |
-1448 |     pub fn set_m5(&mut self, value: ExtendedTypesS11M5) -> Result<(), CanError> {
+1241 |     pub fn set_m5(&mut self, value: ExtendedTypesS11M5) -> Result<(), CanError> {
      |                                     ^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named struct `ExtendedTypesS0M5` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1595:1
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1350:1
      |
-1595 | pub struct ExtendedTypesS0M5 {
+1350 | pub struct ExtendedTypesS0M5 {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
      |
-1448 -     pub fn set_m5(&mut self, value: ExtendedTypesS11M5) -> Result<(), CanError> {
-1448 +     pub fn set_m5(&mut self, value: ExtendedTypesS0M5) -> Result<(), CanError> {
+1241 -     pub fn set_m5(&mut self, value: ExtendedTypesS11M5) -> Result<(), CanError> {
+1241 +     pub fn set_m5(&mut self, value: ExtendedTypesS0M5) -> Result<(), CanError> {
      |
-
-error: invalid suffix `i32` for float literal
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1306:30
-     |
-1306 |     pub const S9_MIN: i32 = -1.34_i32;
-     |                              ^^^^^^^^ invalid suffix `i32`
-     |
-     = help: valid suffixes are `f32` and `f64`
-
-error: invalid suffix `i32` for float literal
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1647:21
-     |
-1647 |         if value < -1.34_i32 || 1235_i32 < value {
-     |                     ^^^^^^^^ invalid suffix `i32`
-     |
-     = help: valid suffixes are `f32` and `f64`
 
 error[E0592]: duplicate definitions with name `set_m0`
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:792:5
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:657:5
     |
-722 |     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
+587 |     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
     |     --------------------------------------------------------------------- other definition for `set_m0`
 ...
-792 |     pub fn set_m0(&mut self, value: ExtendedS1M0) -> Result<(), CanError> {
+657 |     pub fn set_m0(&mut self, value: ExtendedS1M0) -> Result<(), CanError> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `set_m0`
 
 error[E0592]: duplicate definitions with name `set_m1`
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:801:5
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:666:5
     |
-731 |     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
+596 |     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
     |     --------------------------------------------------------------------- other definition for `set_m1`
 ...
-801 |     pub fn set_m1(&mut self, value: ExtendedS1M1) -> Result<(), CanError> {
+666 |     pub fn set_m1(&mut self, value: ExtendedS1M1) -> Result<(), CanError> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `set_m1`
 
 error[E0592]: duplicate definitions with name `set_m2`
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:810:5
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:675:5
     |
-740 |     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
+605 |     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
     |     --------------------------------------------------------------------- other definition for `set_m2`
 ...
-810 |     pub fn set_m2(&mut self, value: ExtendedS1M2) -> Result<(), CanError> {
+675 |     pub fn set_m2(&mut self, value: ExtendedS1M2) -> Result<(), CanError> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `set_m2`
 
 error[E0592]: duplicate definitions with name `set_m0`
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:862:5
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:727:5
     |
-722 |     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
+587 |     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
     |     --------------------------------------------------------------------- other definition for `set_m0`
 ...
-862 |     pub fn set_m0(&mut self, value: ExtendedS0M0) -> Result<(), CanError> {
+727 |     pub fn set_m0(&mut self, value: ExtendedS0M0) -> Result<(), CanError> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `set_m0`
 
 error[E0592]: duplicate definitions with name `set_m1`
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:871:5
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:736:5
     |
-731 |     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
+596 |     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
     |     --------------------------------------------------------------------- other definition for `set_m1`
 ...
-871 |     pub fn set_m1(&mut self, value: ExtendedS0M1) -> Result<(), CanError> {
+736 |     pub fn set_m1(&mut self, value: ExtendedS0M1) -> Result<(), CanError> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `set_m1`
 
 error[E0592]: duplicate definitions with name `set_m2`
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:880:5
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:745:5
     |
-740 |     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
+605 |     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
     |     --------------------------------------------------------------------- other definition for `set_m2`
 ...
-880 |     pub fn set_m2(&mut self, value: ExtendedS0M2) -> Result<(), CanError> {
+745 |     pub fn set_m2(&mut self, value: ExtendedS0M2) -> Result<(), CanError> {
     |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `set_m2`
 
 error[E0592]: duplicate definitions with name `set_m0`
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1439:5
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1232:5
      |
-1369 |     pub fn set_m0(&mut self, value: ExtendedTypesS0M0) -> Result<(), CanError> {
+1162 |     pub fn set_m0(&mut self, value: ExtendedTypesS0M0) -> Result<(), CanError> {
      |     -------------------------------------------------------------------------- other definition for `set_m0`
 ...
-1439 |     pub fn set_m0(&mut self, value: ExtendedTypesS11M0) -> Result<(), CanError> {
+1232 |     pub fn set_m0(&mut self, value: ExtendedTypesS11M0) -> Result<(), CanError> {
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `set_m0`
 
 error[E0592]: duplicate definitions with name `set_m5`
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1448:5
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1241:5
      |
-1378 |     pub fn set_m5(&mut self, value: ExtendedTypesS0M5) -> Result<(), CanError> {
+1171 |     pub fn set_m5(&mut self, value: ExtendedTypesS0M5) -> Result<(), CanError> {
      |     -------------------------------------------------------------------------- other definition for `set_m5`
 ...
-1448 |     pub fn set_m5(&mut self, value: ExtendedTypesS11M5) -> Result<(), CanError> {
+1241 |     pub fn set_m5(&mut self, value: ExtendedTypesS11M5) -> Result<(), CanError> {
      |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `set_m5`
 
 error[E0433]: cannot find type `ExtendedS1Index` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:767:21
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:632:21
     |
-767 |             0 => Ok(ExtendedS1Index::M0(ExtendedS1M0 { raw: self.raw })),
+632 |             0 => Ok(ExtendedS1Index::M0(ExtendedS1M0 { raw: self.raw })),
     |                     ^^^^^^^^^^^^^^^ use of undeclared type `ExtendedS1Index`
     |
 help: an enum with a similar name exists
     |
-767 -             0 => Ok(ExtendedS1Index::M0(ExtendedS1M0 { raw: self.raw })),
-767 +             0 => Ok(ExtendedS6Index::M0(ExtendedS1M0 { raw: self.raw })),
+632 -             0 => Ok(ExtendedS1Index::M0(ExtendedS1M0 { raw: self.raw })),
+632 +             0 => Ok(ExtendedS6Index::M0(ExtendedS1M0 { raw: self.raw })),
     |
 
 error[E0433]: cannot find type `ExtendedS1Index` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:768:21
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:633:21
     |
-768 |             1 => Ok(ExtendedS1Index::M1(ExtendedS1M1 { raw: self.raw })),
+633 |             1 => Ok(ExtendedS1Index::M1(ExtendedS1M1 { raw: self.raw })),
     |                     ^^^^^^^^^^^^^^^ use of undeclared type `ExtendedS1Index`
     |
 help: an enum with a similar name exists
     |
-768 -             1 => Ok(ExtendedS1Index::M1(ExtendedS1M1 { raw: self.raw })),
-768 +             1 => Ok(ExtendedS6Index::M1(ExtendedS1M1 { raw: self.raw })),
+633 -             1 => Ok(ExtendedS1Index::M1(ExtendedS1M1 { raw: self.raw })),
+633 +             1 => Ok(ExtendedS6Index::M1(ExtendedS1M1 { raw: self.raw })),
     |
 
 error[E0433]: cannot find type `ExtendedS1Index` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:769:21
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:634:21
     |
-769 |             2 => Ok(ExtendedS1Index::M2(ExtendedS1M2 { raw: self.raw })),
+634 |             2 => Ok(ExtendedS1Index::M2(ExtendedS1M2 { raw: self.raw })),
     |                     ^^^^^^^^^^^^^^^ use of undeclared type `ExtendedS1Index`
     |
 help: an enum with a similar name exists
     |
-769 -             2 => Ok(ExtendedS1Index::M2(ExtendedS1M2 { raw: self.raw })),
-769 +             2 => Ok(ExtendedS6Index::M2(ExtendedS1M2 { raw: self.raw })),
+634 -             2 => Ok(ExtendedS1Index::M2(ExtendedS1M2 { raw: self.raw })),
+634 +             2 => Ok(ExtendedS6Index::M2(ExtendedS1M2 { raw: self.raw })),
     |
 
 error[E0433]: cannot find type `ExtendedS0Index` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:837:21
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:702:21
     |
-837 |             0 => Ok(ExtendedS0Index::M0(ExtendedS0M0 { raw: self.raw })),
+702 |             0 => Ok(ExtendedS0Index::M0(ExtendedS0M0 { raw: self.raw })),
     |                     ^^^^^^^^^^^^^^^ use of undeclared type `ExtendedS0Index`
     |
 help: an enum with a similar name exists
     |
-837 -             0 => Ok(ExtendedS0Index::M0(ExtendedS0M0 { raw: self.raw })),
-837 +             0 => Ok(ExtendedS6Index::M0(ExtendedS0M0 { raw: self.raw })),
+702 -             0 => Ok(ExtendedS0Index::M0(ExtendedS0M0 { raw: self.raw })),
+702 +             0 => Ok(ExtendedS6Index::M0(ExtendedS0M0 { raw: self.raw })),
     |
 
 error[E0433]: cannot find type `ExtendedS0Index` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:838:21
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:703:21
     |
-838 |             1 => Ok(ExtendedS0Index::M1(ExtendedS0M1 { raw: self.raw })),
+703 |             1 => Ok(ExtendedS0Index::M1(ExtendedS0M1 { raw: self.raw })),
     |                     ^^^^^^^^^^^^^^^ use of undeclared type `ExtendedS0Index`
     |
 help: an enum with a similar name exists
     |
-838 -             1 => Ok(ExtendedS0Index::M1(ExtendedS0M1 { raw: self.raw })),
-838 +             1 => Ok(ExtendedS6Index::M1(ExtendedS0M1 { raw: self.raw })),
+703 -             1 => Ok(ExtendedS0Index::M1(ExtendedS0M1 { raw: self.raw })),
+703 +             1 => Ok(ExtendedS6Index::M1(ExtendedS0M1 { raw: self.raw })),
     |
 
 error[E0433]: cannot find type `ExtendedS0Index` in this scope
-   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:839:21
+   --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:704:21
     |
-839 |             2 => Ok(ExtendedS0Index::M2(ExtendedS0M2 { raw: self.raw })),
+704 |             2 => Ok(ExtendedS0Index::M2(ExtendedS0M2 { raw: self.raw })),
     |                     ^^^^^^^^^^^^^^^ use of undeclared type `ExtendedS0Index`
     |
 help: an enum with a similar name exists
     |
-839 -             2 => Ok(ExtendedS0Index::M2(ExtendedS0M2 { raw: self.raw })),
-839 +             2 => Ok(ExtendedS6Index::M2(ExtendedS0M2 { raw: self.raw })),
+704 -             2 => Ok(ExtendedS0Index::M2(ExtendedS0M2 { raw: self.raw })),
+704 +             2 => Ok(ExtendedS6Index::M2(ExtendedS0M2 { raw: self.raw })),
     |
 
 error[E0433]: cannot find type `ExtendedTypesS11Index` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1406:21
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1199:21
      |
-1406 |                     ExtendedTypesS11Index::M0(ExtendedTypesS11M0 {
+1199 |                     ExtendedTypesS11Index::M0(ExtendedTypesS11M0 {
      |                     ^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `ExtendedTypesS11Index`
      |
 help: an enum with a similar name exists
      |
-1406 -                     ExtendedTypesS11Index::M0(ExtendedTypesS11M0 {
-1406 +                     ExtendedTypesS0Index::M0(ExtendedTypesS11M0 {
+1199 -                     ExtendedTypesS11Index::M0(ExtendedTypesS11M0 {
+1199 +                     ExtendedTypesS0Index::M0(ExtendedTypesS11M0 {
      |
 
 error[E0433]: cannot find type `ExtendedTypesS11Index` in this scope
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1413:21
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1206:21
      |
-1413 |                     ExtendedTypesS11Index::M5(ExtendedTypesS11M5 {
+1206 |                     ExtendedTypesS11Index::M5(ExtendedTypesS11M5 {
      |                     ^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `ExtendedTypesS11Index`
      |
 help: an enum with a similar name exists
      |
-1413 -                     ExtendedTypesS11Index::M5(ExtendedTypesS11M5 {
-1413 +                     ExtendedTypesS0Index::M5(ExtendedTypesS11M5 {
+1206 -                     ExtendedTypesS11Index::M5(ExtendedTypesS11M5 {
+1206 +                     ExtendedTypesS0Index::M5(ExtendedTypesS11M5 {
      |

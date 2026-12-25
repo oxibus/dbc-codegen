@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// ControlCmd
@@ -29,15 +20,6 @@ pub enum Messages {
     /// TorqueSensorData
     TorqueSensorData(TorqueSensorData),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -70,15 +52,6 @@ impl Messages {
 pub struct ControlCmd {
     raw: [u8; 7],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ControlCmd {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0xfa).unwrap(),
@@ -152,7 +125,7 @@ impl ControlCmd {
     /// Sets the value of `CRC8_CMD1`.
     #[inline(always)]
     pub fn set_crc8_cmd1(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
             });
@@ -190,7 +163,7 @@ impl ControlCmd {
     /// Sets the value of `Counter_CMD1`.
     #[inline(always)]
     pub fn set_counter_cmd1(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 15_u8 < value {
+        if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
             });
@@ -228,7 +201,7 @@ impl ControlCmd {
     /// Sets the value of `TargetMotorID_CMD1`.
     #[inline(always)]
     pub fn set_target_motor_id_cmd1(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 3_u8 < value {
+        if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
             });
@@ -280,7 +253,7 @@ impl ControlCmd {
         value: ControlCmdTargetMode,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 3_u8 < value {
+        if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
             });
@@ -328,14 +301,20 @@ impl ControlCmd {
     /// Sets the value of `PositionCmd_64`.
     #[inline(always)]
     pub fn set_position_cmd_64(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -450_f32 || 450_f32 < value {
+        if !(-450_f32..=450_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
         let factor = 0.0154286_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ControlCmd::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -381,14 +360,20 @@ impl ControlCmd {
     /// Sets the value of `TorqueCommand_8`.
     #[inline(always)]
     pub fn set_torque_command_8(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -8_f32 || 8_f32 < value {
+        if !(-8_f32..=8_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
         let factor = 0.0166667_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -513_f32 && value < 512_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ControlCmd::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (self.raw[5] & 0xfc) | ((value >> 8).to_le_bytes()[0] & 0x03);
@@ -434,14 +419,20 @@ impl ControlCmd {
     /// Sets the value of `TorqueCloseLoopMax_32`.
     #[inline(always)]
     pub fn set_torque_close_loop_max_32(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 8_f32 < value {
+        if !(0_f32..=8_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
         let factor = 0.186666_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 64_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ControlCmd::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw[5] = (self.raw[5] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
@@ -485,15 +476,6 @@ impl embedded_can::Frame for ControlCmd {
     }
 }
 /// Defined values for TargetMode
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum ControlCmdTargetMode {
     Off,
@@ -524,15 +506,6 @@ impl From<ControlCmdTargetMode> for u8 {
 pub struct LimitsCmd {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl LimitsCmd {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0xfb).unwrap(),
@@ -594,7 +567,7 @@ impl LimitsCmd {
     /// Sets the value of `CRC8_CMD2`.
     #[inline(always)]
     pub fn set_crc8_cmd2(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LimitsCmd::MESSAGE_ID,
             });
@@ -632,7 +605,7 @@ impl LimitsCmd {
     /// Sets the value of `Counter_CMD2`.
     #[inline(always)]
     pub fn set_counter_cmd2(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 15_u8 < value {
+        if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LimitsCmd::MESSAGE_ID,
             });
@@ -671,7 +644,7 @@ impl LimitsCmd {
     /// Sets the value of `VelocityLimit`.
     #[inline(always)]
     pub fn set_velocity_limit(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LimitsCmd::MESSAGE_ID,
             });
@@ -711,7 +684,7 @@ impl LimitsCmd {
     /// Sets the value of `AccelLimit`.
     #[inline(always)]
     pub fn set_accel_limit(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LimitsCmd::MESSAGE_ID,
             });
@@ -768,15 +741,6 @@ impl embedded_can::Frame for LimitsCmd {
 pub struct ControlStatus {
     raw: [u8; 4],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ControlStatus {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0xfc).unwrap(),
@@ -838,7 +802,7 @@ impl ControlStatus {
     /// Sets the value of `CRC8_STAT1`.
     #[inline(always)]
     pub fn set_crc8_stat1(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
             });
@@ -876,7 +840,7 @@ impl ControlStatus {
     /// Sets the value of `Counter_STAT1`.
     #[inline(always)]
     pub fn set_counter_stat1(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 15_u8 < value {
+        if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
             });
@@ -921,14 +885,20 @@ impl ControlStatus {
     /// Sets the value of `TorqueActual`.
     #[inline(always)]
     pub fn set_torque_actual(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -8_f32 || 8_f32 < value {
+        if !(-8_f32..=8_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
             });
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -513_f32 && value < 512_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ControlStatus::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (self.raw[3] & 0xfc) | ((value >> 8).to_le_bytes()[0] & 0x03);
@@ -967,14 +937,20 @@ impl ControlStatus {
     /// Sets the value of `TorqueCloseLoopActual`.
     #[inline(always)]
     pub fn set_torque_close_loop_actual(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 8_f32 < value {
+        if !(0_f32..=8_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
             });
         }
         let factor = 0.125_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 64_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ControlStatus::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw[3] = (self.raw[3] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
@@ -1026,15 +1002,6 @@ impl embedded_can::Frame for ControlStatus {
 pub struct SystemStatus {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl SystemStatus {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0xfd).unwrap(),
@@ -1092,7 +1059,7 @@ impl SystemStatus {
     /// Sets the value of `CRC8_STAT2`.
     #[inline(always)]
     pub fn set_crc8_stat2(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SystemStatus::MESSAGE_ID,
             });
@@ -1130,7 +1097,7 @@ impl SystemStatus {
     /// Sets the value of `Counter_STAT2`.
     #[inline(always)]
     pub fn set_counter_stat2(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 15_u8 < value {
+        if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SystemStatus::MESSAGE_ID,
             });
@@ -1170,7 +1137,7 @@ impl SystemStatus {
     /// Sets the value of `ChipTemp`.
     #[inline(always)]
     pub fn set_chip_temp(&mut self, value: i16) -> Result<(), CanError> {
-        if value < -60_i16 || 195_i16 < value {
+        if !(-60_i16..=195_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SystemStatus::MESSAGE_ID,
             });
@@ -1179,6 +1146,7 @@ impl SystemStatus {
         let value = value
             .checked_add(60)
             .and_then(|v| v.checked_div(factor))
+            .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: SystemStatus::MESSAGE_ID,
             })?;
@@ -1234,15 +1202,6 @@ impl embedded_can::Frame for SystemStatus {
 pub struct TorqueSensorData {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TorqueSensorData {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x71).unwrap(),
@@ -1300,7 +1259,7 @@ impl TorqueSensorData {
     /// Sets the value of `CRC8_DATA1`.
     #[inline(always)]
     pub fn set_crc8_data1(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TorqueSensorData::MESSAGE_ID,
             });
@@ -1338,7 +1297,7 @@ impl TorqueSensorData {
     /// Sets the value of `Counter_DATA1`.
     #[inline(always)]
     pub fn set_counter_data1(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 15_u8 < value {
+        if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TorqueSensorData::MESSAGE_ID,
             });
@@ -1385,14 +1344,20 @@ impl TorqueSensorData {
     /// Sets the value of `TorqueSense`.
     #[inline(always)]
     pub fn set_torque_sense(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -20_f32 || 20_f32 < value {
+        if !(-20_f32..=20_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TorqueSensorData::MESSAGE_ID,
             });
         }
         let factor = 0.01_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -2049_f32 && value < 2048_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: TorqueSensorData::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[2] = (value >> 4).to_le_bytes()[0];

@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// SomeFrame
@@ -23,15 +14,6 @@ pub enum Messages {
     /// SomeExtFrame
     SomeExtFrame(SomeExtFrame),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -54,15 +36,6 @@ impl Messages {
 pub struct SomeFrame {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl SomeFrame {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x100).unwrap(),
@@ -111,7 +84,7 @@ impl SomeFrame {
     /// Sets the value of `SomeDifferentSig`.
     #[inline(always)]
     pub fn set_some_different_sig(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SomeFrame::MESSAGE_ID,
             });
@@ -167,15 +140,6 @@ impl embedded_can::Frame for SomeFrame {
 pub struct SomeExtFrame {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl SomeExtFrame {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x1c2a2a2a).unwrap(),
@@ -224,7 +188,7 @@ impl SomeExtFrame {
     /// Sets the value of `SomeSig`.
     #[inline(always)]
     pub fn set_some_sig(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SomeExtFrame::MESSAGE_ID,
             });

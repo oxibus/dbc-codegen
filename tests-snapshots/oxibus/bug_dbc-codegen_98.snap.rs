@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// Test_input
@@ -23,15 +14,6 @@ pub enum Messages {
     /// Test_output
     TestOutput(TestOutput),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -54,15 +36,6 @@ impl Messages {
 pub struct TestInput {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestInput {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -135,10 +108,10 @@ impl TestInput {
                     }),
                 )
             }
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: TestInput::MESSAGE_ID,
-                    multiplexor: multiplexor.into(),
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -146,7 +119,7 @@ impl TestInput {
     /// Sets the value of `Test_input_Mux`.
     #[inline(always)]
     fn set_test_input_mux(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
             });
@@ -230,15 +203,6 @@ impl embedded_can::Frame for TestInput {
     }
 }
 /// Defined values for Test_input_Mux
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum TestInputTestInputMux {
     Multiplexer1,
@@ -259,43 +223,16 @@ impl From<TestInputTestInputMux> for u8 {
     }
 }
 /// Defined values for multiplexed signal Test_input
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum TestInputTestInputMuxIndex {
     M0(TestInputTestInputMuxM0),
     M1(TestInputTestInputMuxM1),
     M2(TestInputTestInputMuxM2),
     M3(TestInputTestInputMuxM3),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct TestInputTestInputMuxM0 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestInputTestInputMuxM0 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -331,7 +268,7 @@ impl TestInputTestInputMuxM0 {
     /// Sets the value of `Var1`.
     #[inline(always)]
     pub fn set_var1(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 65535_u16 < value {
+        if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
             });
@@ -341,28 +278,10 @@ impl TestInputTestInputMuxM0 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct TestInputTestInputMuxM1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestInputTestInputMuxM1 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -398,7 +317,7 @@ impl TestInputTestInputMuxM1 {
     /// Sets the value of `Var2`.
     #[inline(always)]
     pub fn set_var2(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 65535_u16 < value {
+        if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
             });
@@ -408,28 +327,10 @@ impl TestInputTestInputMuxM1 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct TestInputTestInputMuxM2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestInputTestInputMuxM2 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -465,7 +366,7 @@ impl TestInputTestInputMuxM2 {
     /// Sets the value of `Var3`.
     #[inline(always)]
     pub fn set_var3(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 65535_u16 < value {
+        if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
             });
@@ -475,28 +376,10 @@ impl TestInputTestInputMuxM2 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct TestInputTestInputMuxM3 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestInputTestInputMuxM3 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -532,7 +415,7 @@ impl TestInputTestInputMuxM3 {
     /// Sets the value of `Var4`.
     #[inline(always)]
     pub fn set_var4(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 65535_u16 < value {
+        if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
             });
@@ -550,15 +433,6 @@ impl TestInputTestInputMuxM3 {
 pub struct TestOutput {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestOutput {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -631,10 +505,10 @@ impl TestOutput {
                     }),
                 )
             }
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: TestOutput::MESSAGE_ID,
-                    multiplexor: multiplexor.into(),
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -642,7 +516,7 @@ impl TestOutput {
     /// Sets the value of `Test_output_Mux`.
     #[inline(always)]
     fn set_test_output_mux(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
             });
@@ -726,15 +600,6 @@ impl embedded_can::Frame for TestOutput {
     }
 }
 /// Defined values for Test_output_Mux
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum TestOutputTestOutputMux {
     Multiplexer1Out,
@@ -755,43 +620,16 @@ impl From<TestOutputTestOutputMux> for u8 {
     }
 }
 /// Defined values for multiplexed signal Test_output
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum TestOutputTestOutputMuxIndex {
     M0(TestOutputTestOutputMuxM0),
     M1(TestOutputTestOutputMuxM1),
     M2(TestOutputTestOutputMuxM2),
     M3(TestOutputTestOutputMuxM3),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct TestOutputTestOutputMuxM0 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestOutputTestOutputMuxM0 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -827,7 +665,7 @@ impl TestOutputTestOutputMuxM0 {
     /// Sets the value of `Var5`.
     #[inline(always)]
     pub fn set_var5(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 65535_u16 < value {
+        if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
             });
@@ -837,28 +675,10 @@ impl TestOutputTestOutputMuxM0 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct TestOutputTestOutputMuxM1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestOutputTestOutputMuxM1 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -894,7 +714,7 @@ impl TestOutputTestOutputMuxM1 {
     /// Sets the value of `Var6`.
     #[inline(always)]
     pub fn set_var6(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 65535_u16 < value {
+        if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
             });
@@ -904,28 +724,10 @@ impl TestOutputTestOutputMuxM1 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct TestOutputTestOutputMuxM2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestOutputTestOutputMuxM2 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -961,7 +763,7 @@ impl TestOutputTestOutputMuxM2 {
     /// Sets the value of `Var7`.
     #[inline(always)]
     pub fn set_var7(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 65535_u16 < value {
+        if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
             });
@@ -971,28 +773,10 @@ impl TestOutputTestOutputMuxM2 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct TestOutputTestOutputMuxM3 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestOutputTestOutputMuxM3 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -1028,7 +812,7 @@ impl TestOutputTestOutputMuxM3 {
     /// Sets the value of `Var8`.
     #[inline(always)]
     pub fn set_var8(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 65535_u16 < value {
+        if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
             });

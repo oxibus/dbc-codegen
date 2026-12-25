@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// BREMSE_33
@@ -55,15 +46,6 @@ pub enum Messages {
     /// BREMSE_53
     Bremse53(Bremse53),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -101,15 +83,6 @@ impl Messages {
 pub struct Bremse33 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse33 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x343).unwrap(),
@@ -177,14 +150,20 @@ impl Bremse33 {
     /// Sets the value of `whlspeed_FL`.
     #[inline(always)]
     pub fn set_whlspeed_fl(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse33::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -225,14 +204,20 @@ impl Bremse33 {
     /// Sets the value of `whlspeed_FR`.
     #[inline(always)]
     pub fn set_whlspeed_fr(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse33::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -273,14 +258,20 @@ impl Bremse33 {
     /// Sets the value of `whlspeed_RL`.
     #[inline(always)]
     pub fn set_whlspeed_rl(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse33::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -321,14 +312,20 @@ impl Bremse33 {
     /// Sets the value of `whlspeed_RR`.
     #[inline(always)]
     pub fn set_whlspeed_rr(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse33::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -381,15 +378,6 @@ impl embedded_can::Frame for Bremse33 {
 pub struct Bremse10 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse10 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x140).unwrap(),
@@ -452,15 +440,6 @@ impl embedded_can::Frame for Bremse10 {
 pub struct Bremse11 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse11 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x141).unwrap(),
@@ -523,15 +502,6 @@ impl embedded_can::Frame for Bremse11 {
 pub struct Bremse12 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse12 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x142).unwrap(),
@@ -594,15 +564,6 @@ impl embedded_can::Frame for Bremse12 {
 pub struct Bremse13 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse13 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x143).unwrap(),
@@ -665,15 +626,6 @@ impl embedded_can::Frame for Bremse13 {
 pub struct DrsRxId0 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl DrsRxId0 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x75).unwrap(),
@@ -736,15 +688,6 @@ impl embedded_can::Frame for DrsRxId0 {
 pub struct Mm510Tx1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Mm510Tx1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x70).unwrap(),
@@ -801,14 +744,20 @@ impl Mm510Tx1 {
     /// Sets the value of `Yaw_Rate`.
     #[inline(always)]
     pub fn set_yaw_rate(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -163.84_f32 || 163.83_f32 < value {
+        if !(-163.84_f32..=163.83_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx1::MESSAGE_ID,
             });
         }
         let factor = 0.005_f32;
         let offset = -163.84_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Mm510Tx1::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -849,14 +798,20 @@ impl Mm510Tx1 {
     /// Sets the value of `AY1`.
     #[inline(always)]
     pub fn set_ay1(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -4.1768_f32 || 4.1765_f32 < value {
+        if !(-4.1768_f32..=4.1765_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx1::MESSAGE_ID,
             });
         }
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Mm510Tx1::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -909,15 +864,6 @@ impl embedded_can::Frame for Mm510Tx1 {
 pub struct Mm510Tx2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Mm510Tx2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x80).unwrap(),
@@ -974,14 +920,20 @@ impl Mm510Tx2 {
     /// Sets the value of `Roll_Rate`.
     #[inline(always)]
     pub fn set_roll_rate(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -163.84_f32 || 163.835_f32 < value {
+        if !(-163.84_f32..=163.835_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx2::MESSAGE_ID,
             });
         }
         let factor = 0.005_f32;
         let offset = -163.84_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Mm510Tx2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1022,14 +974,20 @@ impl Mm510Tx2 {
     /// Sets the value of `AX1`.
     #[inline(always)]
     pub fn set_ax1(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -4.1768_f32 || 4.1765_f32 < value {
+        if !(-4.1768_f32..=4.1765_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx2::MESSAGE_ID,
             });
         }
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Mm510Tx2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1082,15 +1040,6 @@ impl embedded_can::Frame for Mm510Tx2 {
 pub struct Mm510Tx3 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Mm510Tx3 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x576).unwrap(),
@@ -1144,14 +1093,20 @@ impl Mm510Tx3 {
     /// Sets the value of `AZ`.
     #[inline(always)]
     pub fn set_az(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -4.1768_f32 || 4.1765_f32 < value {
+        if !(-4.1768_f32..=4.1765_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx3::MESSAGE_ID,
             });
         }
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Mm510Tx3::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1204,15 +1159,6 @@ impl embedded_can::Frame for Mm510Tx3 {
 pub struct Bremse2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x24a).unwrap(),
@@ -1280,14 +1226,20 @@ impl Bremse2 {
     /// Sets the value of `whlspeed_FL_Bremse2`.
     #[inline(always)]
     pub fn set_whlspeed_fl_bremse2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1328,14 +1280,20 @@ impl Bremse2 {
     /// Sets the value of `whlspeed_FR_Bremse2`.
     #[inline(always)]
     pub fn set_whlspeed_fr_bremse2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1376,14 +1334,20 @@ impl Bremse2 {
     /// Sets the value of `whlspeed_RL_Bremse2`.
     #[inline(always)]
     pub fn set_whlspeed_rl_bremse2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1424,14 +1388,20 @@ impl Bremse2 {
     /// Sets the value of `whlspeed_RR_Bremse2`.
     #[inline(always)]
     pub fn set_whlspeed_rr_bremse2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1483,15 +1453,6 @@ impl embedded_can::Frame for Bremse2 {
 pub struct AbsSwitch {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl AbsSwitch {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x24c).unwrap(),
@@ -1541,7 +1502,7 @@ impl AbsSwitch {
     /// Sets the value of `ABS_Switchposition`.
     #[inline(always)]
     pub fn set_abs_switchposition(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 11_u8 < value {
+        if !(0_u8..=11_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: AbsSwitch::MESSAGE_ID,
             });
@@ -1597,15 +1558,6 @@ impl embedded_can::Frame for AbsSwitch {
 pub struct Bremse30 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse30 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x340).unwrap(),
@@ -1668,15 +1620,6 @@ impl embedded_can::Frame for Bremse30 {
 pub struct Bremse31 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse31 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x341).unwrap(),
@@ -1725,7 +1668,7 @@ impl Bremse31 {
     /// Sets the value of `Idle_Time`.
     #[inline(always)]
     pub fn set_idle_time(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse31::MESSAGE_ID,
             });
@@ -1782,15 +1725,6 @@ impl embedded_can::Frame for Bremse31 {
 pub struct Bremse32 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse32 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x342).unwrap(),
@@ -1865,14 +1799,20 @@ impl Bremse32 {
     /// Sets the value of `acc_FA`.
     #[inline(always)]
     pub fn set_acc_fa(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 10_f32 < value {
+        if !(0_f32..=10_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
             });
         }
         let factor = 0.05_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 256_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse32::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw[0] = value;
         Ok(())
     }
@@ -1911,14 +1851,20 @@ impl Bremse32 {
     /// Sets the value of `acc_RA`.
     #[inline(always)]
     pub fn set_acc_ra(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 10_f32 < value {
+        if !(0_f32..=10_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
             });
         }
         let factor = 0.05_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 256_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse32::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw[1] = value;
         Ok(())
     }
@@ -1962,7 +1908,7 @@ impl Bremse32 {
     /// Sets the value of `WheelQuality_FL`.
     #[inline(always)]
     pub fn set_wheel_quality_fl(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 32_u8 < value {
+        if !(0_u8..=32_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
             });
@@ -2010,7 +1956,7 @@ impl Bremse32 {
     /// Sets the value of `WheelQuality_FR`.
     #[inline(always)]
     pub fn set_wheel_quality_fr(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 32_u8 < value {
+        if !(0_u8..=32_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
             });
@@ -2058,7 +2004,7 @@ impl Bremse32 {
     /// Sets the value of `WheelQuality_RL`.
     #[inline(always)]
     pub fn set_wheel_quality_rl(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 32_u8 < value {
+        if !(0_u8..=32_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
             });
@@ -2106,7 +2052,7 @@ impl Bremse32 {
     /// Sets the value of `WheelQuality_RR`.
     #[inline(always)]
     pub fn set_wheel_quality_rr(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 32_u8 < value {
+        if !(0_u8..=32_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
             });
@@ -2162,22 +2108,13 @@ impl embedded_can::Frame for Bremse32 {
 pub struct Bremse51 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse51 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x541).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const AX1_ABS_INT_MIN: f32 = -4.1768_f32;
-    pub const AX1_ABS_INT_MAX: f32 = 4.1736697_f32;
+    pub const AX1_ABS_INT_MAX: f32 = 4.17367_f32;
     pub const AY1_ABS_INT_MIN: f32 = -4.1768_f32;
     pub const AY1_ABS_INT_MAX: f32 = 4.1765_f32;
     pub const IF_VARIANT_MIN: u8 = 0_u8;
@@ -2242,14 +2179,20 @@ impl Bremse51 {
     /// Sets the value of `AX1_ABS_int`.
     #[inline(always)]
     pub fn set_ax1_abs_int(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -4.1768_f32 || 4.1736697_f32 < value {
+        if !(-4.1768_f32..=4.17367_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
             });
         }
         let factor = 0.00012742_f32;
         let offset = -4.1768_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse51::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2290,14 +2233,20 @@ impl Bremse51 {
     /// Sets the value of `AY1_ABS_int`.
     #[inline(always)]
     pub fn set_ay1_abs_int(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -4.1768_f32 || 4.1765_f32 < value {
+        if !(-4.1768_f32..=4.1765_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
             });
         }
         let factor = 0.00012742_f32;
         let offset = -4.1768_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse51::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2334,7 +2283,7 @@ impl Bremse51 {
     /// Sets the value of `IF_variant`.
     #[inline(always)]
     pub fn set_if_variant(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 63_u8 < value {
+        if !(0_u8..=63_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
             });
@@ -2375,7 +2324,7 @@ impl Bremse51 {
     /// Sets the value of `IF_revision`.
     #[inline(always)]
     pub fn set_if_revision(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 63_u8 < value {
+        if !(0_u8..=63_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
             });
@@ -2416,7 +2365,7 @@ impl Bremse51 {
     /// Sets the value of `IF_chksum`.
     #[inline(always)]
     pub fn set_if_chksum(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 15_u8 < value {
+        if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
             });
@@ -2472,15 +2421,6 @@ impl embedded_can::Frame for Bremse51 {
 pub struct Bremse52 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse52 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x542).unwrap(),
@@ -2644,10 +2584,10 @@ impl Bremse52 {
                     }),
                 )
             }
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: Bremse52::MESSAGE_ID,
-                    multiplexor: multiplexor.into(),
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -2655,7 +2595,7 @@ impl Bremse52 {
     /// Sets the value of `Mplx_SW_Info`.
     #[inline(always)]
     fn set_mplx_sw_info(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -2766,15 +2706,6 @@ impl embedded_can::Frame for Bremse52 {
     }
 }
 /// Defined values for multiplexed signal BREMSE_52
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum Bremse52MplxSwInfoIndex {
     M1(Bremse52MplxSwInfoM1),
     M2(Bremse52MplxSwInfoM2),
@@ -2784,28 +2715,10 @@ pub enum Bremse52MplxSwInfoIndex {
     M6(Bremse52MplxSwInfoM6),
     M7(Bremse52MplxSwInfoM7),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct Bremse52MplxSwInfoM1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse52MplxSwInfoM1 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -2842,7 +2755,7 @@ impl Bremse52MplxSwInfoM1 {
     /// Sets the value of `SW_version_High_upper`.
     #[inline(always)]
     pub fn set_sw_version_high_upper(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -2882,7 +2795,7 @@ impl Bremse52MplxSwInfoM1 {
     /// Sets the value of `SW_version_High_lower`.
     #[inline(always)]
     pub fn set_sw_version_high_lower(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -2922,7 +2835,7 @@ impl Bremse52MplxSwInfoM1 {
     /// Sets the value of `SW_version_Mid_upper`.
     #[inline(always)]
     pub fn set_sw_version_mid_upper(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -2962,7 +2875,7 @@ impl Bremse52MplxSwInfoM1 {
     /// Sets the value of `SW_version_Mid_lower`.
     #[inline(always)]
     pub fn set_sw_version_mid_lower(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3002,7 +2915,7 @@ impl Bremse52MplxSwInfoM1 {
     /// Sets the value of `SW_version_Low_upper`.
     #[inline(always)]
     pub fn set_sw_version_low_upper(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3042,7 +2955,7 @@ impl Bremse52MplxSwInfoM1 {
     /// Sets the value of `SW_version_Low_lower`.
     #[inline(always)]
     pub fn set_sw_version_low_lower(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3051,28 +2964,10 @@ impl Bremse52MplxSwInfoM1 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct Bremse52MplxSwInfoM2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse52MplxSwInfoM2 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -3107,7 +3002,7 @@ impl Bremse52MplxSwInfoM2 {
     /// Sets the value of `BB_dig1`.
     #[inline(always)]
     pub fn set_bb_dig1(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3145,7 +3040,7 @@ impl Bremse52MplxSwInfoM2 {
     /// Sets the value of `BB_dig2`.
     #[inline(always)]
     pub fn set_bb_dig2(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3183,7 +3078,7 @@ impl Bremse52MplxSwInfoM2 {
     /// Sets the value of `BB_dig3`.
     #[inline(always)]
     pub fn set_bb_dig3(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3221,7 +3116,7 @@ impl Bremse52MplxSwInfoM2 {
     /// Sets the value of `BB_dig4`.
     #[inline(always)]
     pub fn set_bb_dig4(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3259,7 +3154,7 @@ impl Bremse52MplxSwInfoM2 {
     /// Sets the value of `BB_dig5`.
     #[inline(always)]
     pub fn set_bb_dig5(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3297,7 +3192,7 @@ impl Bremse52MplxSwInfoM2 {
     /// Sets the value of `BB_dig6`.
     #[inline(always)]
     pub fn set_bb_dig6(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3335,7 +3230,7 @@ impl Bremse52MplxSwInfoM2 {
     /// Sets the value of `BB_dig7`.
     #[inline(always)]
     pub fn set_bb_dig7(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3344,28 +3239,10 @@ impl Bremse52MplxSwInfoM2 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct Bremse52MplxSwInfoM3 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse52MplxSwInfoM3 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -3400,7 +3277,7 @@ impl Bremse52MplxSwInfoM3 {
     /// Sets the value of `Appl_Id_01`.
     #[inline(always)]
     pub fn set_appl_id_01(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3438,7 +3315,7 @@ impl Bremse52MplxSwInfoM3 {
     /// Sets the value of `Appl_Id_02`.
     #[inline(always)]
     pub fn set_appl_id_02(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3476,7 +3353,7 @@ impl Bremse52MplxSwInfoM3 {
     /// Sets the value of `Appl_Id_03`.
     #[inline(always)]
     pub fn set_appl_id_03(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3514,7 +3391,7 @@ impl Bremse52MplxSwInfoM3 {
     /// Sets the value of `Appl_Id_04`.
     #[inline(always)]
     pub fn set_appl_id_04(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3552,7 +3429,7 @@ impl Bremse52MplxSwInfoM3 {
     /// Sets the value of `Appl_Id_05`.
     #[inline(always)]
     pub fn set_appl_id_05(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3590,7 +3467,7 @@ impl Bremse52MplxSwInfoM3 {
     /// Sets the value of `Appl_Id_06`.
     #[inline(always)]
     pub fn set_appl_id_06(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3628,7 +3505,7 @@ impl Bremse52MplxSwInfoM3 {
     /// Sets the value of `Appl_Id_07`.
     #[inline(always)]
     pub fn set_appl_id_07(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3637,28 +3514,10 @@ impl Bremse52MplxSwInfoM3 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct Bremse52MplxSwInfoM4 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse52MplxSwInfoM4 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -3693,7 +3552,7 @@ impl Bremse52MplxSwInfoM4 {
     /// Sets the value of `Appl_Id_08`.
     #[inline(always)]
     pub fn set_appl_id_08(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3731,7 +3590,7 @@ impl Bremse52MplxSwInfoM4 {
     /// Sets the value of `Appl_Id_09`.
     #[inline(always)]
     pub fn set_appl_id_09(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3769,7 +3628,7 @@ impl Bremse52MplxSwInfoM4 {
     /// Sets the value of `Appl_Id_10`.
     #[inline(always)]
     pub fn set_appl_id_10(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3807,7 +3666,7 @@ impl Bremse52MplxSwInfoM4 {
     /// Sets the value of `Appl_Id_11`.
     #[inline(always)]
     pub fn set_appl_id_11(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3845,7 +3704,7 @@ impl Bremse52MplxSwInfoM4 {
     /// Sets the value of `Appl_Id_12`.
     #[inline(always)]
     pub fn set_appl_id_12(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3883,7 +3742,7 @@ impl Bremse52MplxSwInfoM4 {
     /// Sets the value of `Appl_Id_13`.
     #[inline(always)]
     pub fn set_appl_id_13(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3921,7 +3780,7 @@ impl Bremse52MplxSwInfoM4 {
     /// Sets the value of `Appl_Id_14`.
     #[inline(always)]
     pub fn set_appl_id_14(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -3930,28 +3789,10 @@ impl Bremse52MplxSwInfoM4 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct Bremse52MplxSwInfoM5 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse52MplxSwInfoM5 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -3988,7 +3829,7 @@ impl Bremse52MplxSwInfoM5 {
     /// Sets the value of `Appl_date_01`.
     #[inline(always)]
     pub fn set_appl_date_01(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 99_u8 < value {
+        if !(0_u8..=99_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -4028,7 +3869,7 @@ impl Bremse52MplxSwInfoM5 {
     /// Sets the value of `Appl_date_02`.
     #[inline(always)]
     pub fn set_appl_date_02(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 1_u8 || 12_u8 < value {
+        if !(1_u8..=12_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -4068,7 +3909,7 @@ impl Bremse52MplxSwInfoM5 {
     /// Sets the value of `Appl_date_03`.
     #[inline(always)]
     pub fn set_appl_date_03(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 1_u8 || 31_u8 < value {
+        if !(1_u8..=31_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -4108,7 +3949,7 @@ impl Bremse52MplxSwInfoM5 {
     /// Sets the value of `Appl_date_04`.
     #[inline(always)]
     pub fn set_appl_date_04(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 24_u8 < value {
+        if !(0_u8..=24_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -4148,7 +3989,7 @@ impl Bremse52MplxSwInfoM5 {
     /// Sets the value of `Appl_date_05`.
     #[inline(always)]
     pub fn set_appl_date_05(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 59_u8 < value {
+        if !(0_u8..=59_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -4188,7 +4029,7 @@ impl Bremse52MplxSwInfoM5 {
     /// Sets the value of `Appl_date_06`.
     #[inline(always)]
     pub fn set_appl_date_06(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 59_u8 < value {
+        if !(0_u8..=59_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -4197,28 +4038,10 @@ impl Bremse52MplxSwInfoM5 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct Bremse52MplxSwInfoM6 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse52MplxSwInfoM6 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -4253,7 +4076,7 @@ impl Bremse52MplxSwInfoM6 {
     /// Sets the value of `SW_CAN_ident`.
     #[inline(always)]
     pub fn set_sw_can_ident(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -4262,28 +4085,10 @@ impl Bremse52MplxSwInfoM6 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct Bremse52MplxSwInfoM7 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse52MplxSwInfoM7 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -4318,7 +4123,7 @@ impl Bremse52MplxSwInfoM7 {
     /// Sets the value of `HU_date_year`.
     #[inline(always)]
     pub fn set_hu_date_year(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 99_u8 < value {
+        if !(0_u8..=99_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -4356,7 +4161,7 @@ impl Bremse52MplxSwInfoM7 {
     /// Sets the value of `HU_date_month`.
     #[inline(always)]
     pub fn set_hu_date_month(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 1_u8 || 12_u8 < value {
+        if !(1_u8..=12_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -4394,7 +4199,7 @@ impl Bremse52MplxSwInfoM7 {
     /// Sets the value of `HU_date_day`.
     #[inline(always)]
     pub fn set_hu_date_day(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 1_u8 || 31_u8 < value {
+        if !(1_u8..=31_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -4436,7 +4241,7 @@ impl Bremse52MplxSwInfoM7 {
     /// Sets the value of `Ecu_serial`.
     #[inline(always)]
     pub fn set_ecu_serial(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 99999_u32 < value {
+        if !(0_u32..=99999_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
             });
@@ -4457,15 +4262,6 @@ impl Bremse52MplxSwInfoM7 {
 pub struct Bremse50 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse50 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x560).unwrap(),
@@ -4533,14 +4329,20 @@ impl Bremse50 {
     /// Sets the value of `Brake_bal_at50`.
     #[inline(always)]
     pub fn set_brake_bal_at50(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
             });
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse50::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4577,7 +4379,7 @@ impl Bremse50 {
     /// Sets the value of `Brake_bal_at50_advice`.
     #[inline(always)]
     pub fn set_brake_bal_at50_advice(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 100_u8 < value {
+        if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
             });
@@ -4621,14 +4423,20 @@ impl Bremse50 {
     /// Sets the value of `Brake_bal_pct`.
     #[inline(always)]
     pub fn set_brake_bal_pct(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
             });
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse50::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4665,7 +4473,7 @@ impl Bremse50 {
     /// Sets the value of `Brake_bal_pct_advice`.
     #[inline(always)]
     pub fn set_brake_bal_pct_advice(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 100_u8 < value {
+        if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
             });
@@ -4721,15 +4529,6 @@ impl embedded_can::Frame for Bremse50 {
 pub struct Bremse53 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bremse53 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x5c0).unwrap(),
@@ -4835,7 +4634,7 @@ impl Bremse53 {
     /// Sets the value of `SwitchPosition`.
     #[inline(always)]
     pub fn set_switch_position(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 1_u8 || 12_u8 < value {
+        if !(1_u8..=12_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
             });
@@ -4881,14 +4680,20 @@ impl Bremse53 {
     /// Sets the value of `P_FA`.
     #[inline(always)]
     pub fn set_p_fa(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -42.5_f32 || 425_f32 < value {
+        if !(-42.5_f32..=425_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
         let factor = 0.01526_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse53::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
@@ -4960,7 +4765,7 @@ impl Bremse53 {
     /// Sets the value of `Bremse_53_cnt`.
     #[inline(always)]
     pub fn set_bremse_53_cnt(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 3_u8 < value {
+        if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
             });
@@ -5154,7 +4959,7 @@ impl Bremse53 {
     #[inline(always)]
     pub fn set_diag_fl(&mut self, value: Bremse53DiagFl) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 3_u8 < value {
+        if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
             });
@@ -5204,7 +5009,7 @@ impl Bremse53 {
     #[inline(always)]
     pub fn set_diag_fr(&mut self, value: Bremse53DiagFr) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 3_u8 < value {
+        if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
             });
@@ -5254,7 +5059,7 @@ impl Bremse53 {
     #[inline(always)]
     pub fn set_diag_rl(&mut self, value: Bremse53DiagRl) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 3_u8 < value {
+        if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
             });
@@ -5304,7 +5109,7 @@ impl Bremse53 {
     #[inline(always)]
     pub fn set_diag_rr(&mut self, value: Bremse53DiagRr) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 3_u8 < value {
+        if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
             });
@@ -5572,7 +5377,7 @@ impl Bremse53 {
         value: Bremse53AbsFaultInfo,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 3_u8 < value {
+        if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
             });
@@ -5618,14 +5423,20 @@ impl Bremse53 {
     /// Sets the value of `P_RA`.
     #[inline(always)]
     pub fn set_p_ra(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -42.5_f32 || 425_f32 < value {
+        if !(-42.5_f32..=425_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
         let factor = 0.01526_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse53::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -5671,15 +5482,6 @@ impl embedded_can::Frame for Bremse53 {
     }
 }
 /// Defined values for Diag_FL
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum Bremse53DiagFl {
     SignalError,
@@ -5698,15 +5500,6 @@ impl From<Bremse53DiagFl> for u8 {
     }
 }
 /// Defined values for Diag_FR
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum Bremse53DiagFr {
     SignalError,
@@ -5725,15 +5518,6 @@ impl From<Bremse53DiagFr> for u8 {
     }
 }
 /// Defined values for Diag_RL
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum Bremse53DiagRl {
     SignalError,
@@ -5752,15 +5536,6 @@ impl From<Bremse53DiagRl> for u8 {
     }
 }
 /// Defined values for Diag_RR
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum Bremse53DiagRr {
     SignalError,
@@ -5779,15 +5554,6 @@ impl From<Bremse53DiagRr> for u8 {
     }
 }
 /// Defined values for ABS_fault_info
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum Bremse53AbsFaultInfo {
     ActiveFaultsStored,

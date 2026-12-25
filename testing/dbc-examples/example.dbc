@@ -55,6 +55,27 @@ BO_ 1345 ScaledSignals: 2 Sit
  SG_ State : 0|8@1- (0.5,0) [-64|63.5] "" Vector__XXX
  SG_ Negated : 8|8@1+ (-1,0) [-32768|0] "" Vector__XXX
 
+BO_ 1346 RangesWiderThanSignals: 16 Sit
+ SG_ Plain : 0|12@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ Negated : 12|8@1+ (-1,0) [-32768|0] "" Vector__XXX
+ SG_ Half : 20|12@1- (0.5,0) [-10000|10000] "" Vector__XXX
+ SG_ Tenth : 32|28@1+ (0.1,0) [0|26843545.5] "" Vector__XXX
+ SG_ Mirrored : 64|8@1+ (-1,127) [-128|127] "" Vector__XXX
+
+BO_ 1347 NarrowPhysicalTypes: 3 Sit
+ SG_ Mirrored : 0|8@1+ (-1,127) [-128|127] "" Vector__XXX
+ SG_ Centered : 8|8@1+ (1,-128) [-128|127] "" Vector__XXX
+ SG_ Steep : 16|8@1+ (200,-30000) [-30000|21000] "" Vector__XXX
+
+BO_ 1348 RoundedLimits: 16 Sit
+ SG_ Wide : 0|64@1+ (1,0) [0|1.84467440737096E+019] "" Vector__XXX
+ SG_ WideSigned : 64|64@1- (1,0) [-9.22337203685478E+018|9.22337203685478E+018] "" Vector__XXX
+
+BO_ 1349 LargeOffsets: 6 Sit
+ SG_ Half : 0|8@1+ (0.5,16777216) [16777216|16777344] "" Vector__XXX
+ SG_ Wide : 8|8@1+ (1,18446744073709551616) [0|36893488147419103232] "" Vector__XXX
+ SG_ WideNegated : 16|32@1- (-4294967297,9223372036854775808) [0|36893488147419103232] "" Vector__XXX
+
 BO_ 1338 LargerIntsWithOffsets: 8 Sit
  SG_ Twelve : 0|12@1+ (1,-1000) [-1000|3000] "" XXX
  SG_ Sixteen : 12|16@1+ (1,-1000) [-1000|64535] "" XXX

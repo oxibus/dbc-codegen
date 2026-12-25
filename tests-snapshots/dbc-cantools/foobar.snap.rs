@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "2.0";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// Foo
@@ -29,15 +20,6 @@ pub enum Messages {
     /// FOOBAR
     Foobar(Foobar),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -64,15 +46,6 @@ impl Messages {
 pub struct Foo {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Foo {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x12330).unwrap(),
@@ -133,14 +106,20 @@ impl Foo {
     /// Sets the value of `Foo`.
     #[inline(always)]
     pub fn set_foo(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 229.53_f32 || 270.47_f32 < value {
+        if !(229.53_f32..=270.47_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
             });
         }
         let factor = 0.01_f32;
         let offset = 250_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -2049_f32 && value < 2048_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Foo::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
         self.raw[1] = (value >> 3).to_le_bytes()[0];
@@ -193,14 +172,20 @@ impl Foo {
     /// Sets the value of `Bar`.
     #[inline(always)]
     pub fn set_bar(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 5_f32 < value {
+        if !(0_f32..=5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
             });
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i32;
+        let value = (value - offset) / factor;
+        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Foo::MESSAGE_ID,
+            });
+        }
+        let value = (value as i32).clamp(-2147483648, 2147483647);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[3] = (self.raw[3] & 0xfe) | ((value >> 31).to_le_bytes()[0] & 0x01);
         self.raw[4] = (value >> 23).to_le_bytes()[0];
@@ -257,15 +242,6 @@ impl embedded_can::Frame for Foo {
 pub struct Fum {
     raw: [u8; 5],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Fum {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x12331).unwrap(),
@@ -320,7 +296,7 @@ impl Fum {
     /// Sets the value of `Fum`.
     #[inline(always)]
     pub fn set_fum(&mut self, value: i16) -> Result<(), CanError> {
-        if value < 0_i16 || 10_i16 < value {
+        if !(0_i16..=10_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Fum::MESSAGE_ID,
             });
@@ -371,7 +347,7 @@ impl Fum {
     #[inline(always)]
     pub fn set_fam(&mut self, value: FumFam) -> Result<(), CanError> {
         let value = i16::from(value);
-        if value < 0_i16 || 8_i16 < value {
+        if !(0_i16..=8_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Fum::MESSAGE_ID,
             });
@@ -421,15 +397,6 @@ impl embedded_can::Frame for Fum {
     }
 }
 /// Defined values for Fam
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum FumFam {
     Enabled,
@@ -454,15 +421,6 @@ impl From<FumFam> for i16 {
 pub struct Bar {
     raw: [u8; 4],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Bar {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x12332).unwrap(),
@@ -516,7 +474,7 @@ impl Bar {
     /// Sets the value of `Binary32`.
     #[inline(always)]
     pub fn set_binary32(&mut self, value: i32) -> Result<(), CanError> {
-        if value < 0_i32 || 0_i32 < value {
+        if !(0_i32..=0_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
             });
@@ -576,15 +534,6 @@ impl embedded_can::Frame for Bar {
 pub struct CanFd {
     raw: [u8; 64],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl CanFd {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x12333).unwrap(),
@@ -645,7 +594,7 @@ impl CanFd {
     /// Sets the value of `Fie`.
     #[inline(always)]
     pub fn set_fie(&mut self, value: u64) -> Result<(), CanError> {
-        if value < 0_u64 || 0_u64 < value {
+        if !(0_u64..=0_u64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanFd::MESSAGE_ID,
             });
@@ -700,7 +649,7 @@ impl CanFd {
     /// Sets the value of `Fas`.
     #[inline(always)]
     pub fn set_fas(&mut self, value: u64) -> Result<(), CanError> {
-        if value < 0_u64 || 0_u64 < value {
+        if !(0_u64..=0_u64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanFd::MESSAGE_ID,
             });
@@ -763,15 +712,6 @@ impl embedded_can::Frame for CanFd {
 pub struct Foobar {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Foobar {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x30c).unwrap(),
@@ -822,7 +762,7 @@ impl Foobar {
     /// Sets the value of `ACC_02_CRC`.
     #[inline(always)]
     pub fn set_acc_02_crc(&mut self, value: i16) -> Result<(), CanError> {
-        if value < 0_i16 || 1_i16 < value {
+        if !(0_i16..=1_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foobar::MESSAGE_ID,
             });

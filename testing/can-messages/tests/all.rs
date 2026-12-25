@@ -1,9 +1,12 @@
 #![expect(clippy::excessive_precision, clippy::unreadable_literal)]
 
+#[cfg(feature = "arb")]
+use arbitrary::{Arbitrary as _, Unstructured};
 use can_messages::{
-    Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargerIntsWithOffsets, MsgExtendedId,
-    MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, NegativeFactorTest,
-    ScaledSignals, ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal,
+    Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargeOffsets, LargerIntsWithOffsets,
+    MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
+    NarrowPhysicalTypes, NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals,
+    ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal,
 };
 use embedded_can::{ExtendedId, Id, StandardId};
 
@@ -249,6 +252,96 @@ fn negative_factor_setter_overflow_is_an_error() {
         })
     );
     assert_eq!(m.negated(), -255);
+}
+
+#[test]
+fn setters_reject_values_not_fitting_the_signal() {
+    let err = Err(CanError::ParameterOutOfRange {
+        message_id: RangesWiderThanSignals::MESSAGE_ID,
+    });
+    let mut m = RangesWiderThanSignals::try_from([0; 16].as_slice()).unwrap();
+
+    m.set_plain(4095).unwrap();
+    assert_eq!(m.set_plain(4096), err);
+    assert_eq!(m.plain(), 4095);
+
+    m.set_negated(-255).unwrap();
+    assert_eq!(m.set_negated(-256), err);
+    assert_eq!(m.negated(), -255);
+
+    m.set_half(-1024.0).unwrap();
+    assert_eq!(m.half(), -1024.0);
+    // Rounded towards zero
+    m.set_half(1023.9).unwrap();
+    assert_eq!(m.set_half(1024.0), err);
+    assert_eq!(m.set_half(-1024.5), err);
+    assert_eq!(m.set_half(f32::NAN), err);
+    assert_eq!(m.half(), 1023.5);
+
+    // The maximum is not exactly representable as `f32`, and must not wrap around
+    m.set_tenth(RangesWiderThanSignals::TENTH_MAX).unwrap();
+    assert_eq!(m.tenth_raw_val(), (1 << 28) - 1);
+
+    // The raw maximum of 255 does not fit into the `i8` physical type
+    m.set_mirrored(0).unwrap();
+    assert_eq!(m.mirrored_raw_val(), 127);
+}
+
+/// The physical types `i8` and `i16` cannot hold all raw or scaled values without the offset.
+#[test]
+fn scaling_does_not_overflow_the_physical_type() {
+    let mut m = NarrowPhysicalTypes::try_from([0; 3].as_slice()).unwrap();
+    for raw in 0..=u8::MAX {
+        let (mirrored, centered) = (127 - i16::from(raw), i16::from(raw) - 128);
+        let steep = i32::from(raw) * 200 - 30000;
+        m.set_mirrored(mirrored.try_into().unwrap()).unwrap();
+        m.set_centered(centered.try_into().unwrap()).unwrap();
+        m.set_steep(steep.try_into().unwrap()).unwrap();
+        assert_eq!(m.raw(), &[raw; 3]);
+        assert_eq!(i16::from(m.mirrored()), mirrored);
+        assert_eq!(i16::from(m.centered()), centered);
+        assert_eq!(i32::from(m.steep()), steep);
+    }
+}
+
+#[test]
+fn large_offsets() {
+    let mut m = LargeOffsets::try_from([0; 6].as_slice()).unwrap();
+    for raw in 0..=u8::MAX {
+        // `f32` cannot represent all values, but the setter must accept what the getter returns
+        m.set_half_raw_val(raw);
+        m.set_half(m.half()).unwrap();
+        assert!(m.half_raw_val().abs_diff(raw) <= 2);
+
+        let wide = (1 << 64) + u128::from(raw);
+        m.set_wide(wide).unwrap();
+        assert_eq!((m.wide(), m.wide_raw_val()), (wide, raw));
+    }
+    for raw in [i32::MIN, -1, 0, 1, i32::MAX] {
+        let wide = (1 << 63) - 4_294_967_297 * i128::from(raw);
+        let wide = u128::try_from(wide).unwrap();
+        m.set_wide_negated(wide).unwrap();
+        assert_eq!((m.wide_negated(), m.wide_negated_raw_val()), (wide, raw));
+    }
+}
+
+/// Only values that fit into the signals are generated, even if the DBC ranges are wider.
+#[test]
+#[cfg(feature = "arb")]
+fn arbitrary_values_fit_into_signals() {
+    for byte in 0..=u8::MAX {
+        let bytes = [byte; 64];
+        RangesWiderThanSignals::arbitrary(&mut Unstructured::new(&bytes)).unwrap();
+    }
+}
+
+/// The limits in the DBC file are rounded to values that are out of range for the type.
+#[test]
+fn rounded_limits_are_clamped_to_the_type() {
+    assert_eq!(RoundedLimits::WIDE_MAX, u64::MAX);
+    assert_eq!(RoundedLimits::WIDE_SIGNED_MIN, i64::MIN);
+    let m = RoundedLimits::new(u64::MAX, i64::MIN).unwrap();
+    assert_eq!((m.wide(), m.wide_signed()), (u64::MAX, i64::MIN));
 }
 
 #[test]

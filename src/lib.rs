@@ -35,7 +35,10 @@ use typed_builder::TypedBuilder;
 
 pub use crate::feature_config::FeatureConfig;
 use crate::pad::PadAdapter;
-use crate::signal_type::{IntSize, ValType};
+use crate::signal_type::{
+    IntSize, ValType, get_int_limits, get_int_scaling, get_scaling_type, get_settable_limits,
+    get_signal_limits, get_signal_raw_range, to_f32,
+};
 use crate::utils::{
     MessageExt as _, SignalExt as _, enum_name, enum_variant_name, is_screaming_snake_case,
     is_valid_ident, is_valid_type_path, multiplex_enum_name, multiplexed_enum_variant_name,
@@ -43,15 +46,6 @@ use crate::utils::{
 };
 
 static ALLOW_DEADCODE: &str = "#[allow(dead_code)]";
-static ALLOW_LINTS: &str = r"#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]";
 
 /// Code generator configuration. See module-level docs for an example.
 #[derive(TypedBuilder)]
@@ -231,9 +225,11 @@ impl Config<'_> {
         writeln!(w, "#[allow(unused_imports)]")?;
         writeln!(w, "use embedded_can::{{Id, StandardId, ExtendedId}};")?;
 
-        self.impl_arbitrary.fmt_cfg(&mut w, |w| {
-            writeln!(w, "use arbitrary::{{Arbitrary, Unstructured}};")
-        })?;
+        if get_relevant_messages(&dbc).next().is_some() {
+            self.impl_arbitrary.fmt_cfg(&mut w, |w| {
+                writeln!(w, "use arbitrary::{{Arbitrary, Unstructured}};")
+            })?;
+        }
 
         self.impl_serde.fmt_cfg(&mut w, |w| {
             writeln!(w, "use serde::{{Serialize, Deserialize}};")
@@ -243,7 +239,9 @@ impl Config<'_> {
         self.render_dbc(&mut w, &dbc)?;
         writeln!(w)?;
         self.render_error(&mut w)?;
-        self.render_arbitrary_helpers(&mut w)?;
+        if has_f32_arbitrary(&dbc) {
+            self.render_arbitrary_helpers(&mut w)?;
+        }
         writeln!(w)?;
 
         Ok(())
@@ -260,6 +258,12 @@ impl Config<'_> {
                     msg.name,
                     signal.size,
                 );
+                ensure!(
+                    ValType::try_from_signal(signal).is_some(),
+                    "scaling signal `{}` of message `{}` overflows a 128-bit integer",
+                    signal.name,
+                    msg.name,
+                );
             }
         }
         self.render_root_enum(w, dbc)?;
@@ -275,7 +279,6 @@ impl Config<'_> {
 
     fn render_root_enum(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
         writeln!(w, "/// All messages")?;
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
         writeln!(w, "#[derive(Clone)]")?;
         self.impl_debug.fmt_attr(w, "derive(Debug)")?;
@@ -293,21 +296,25 @@ impl Config<'_> {
         writeln!(w, "}}")?;
         writeln!(w)?;
 
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
         writeln!(w, "impl Messages {{")?;
         {
             let mut w = PadAdapter::wrap(w);
             writeln!(w, "/// Read message from CAN frame")?;
             writeln!(w, "#[inline(never)]")?;
+            let messages: Vec<_> = get_relevant_messages(dbc).collect();
+            let payload = if messages.is_empty() {
+                "_payload"
+            } else {
+                "payload"
+            };
             writeln!(
                 w,
-                "pub fn from_can_message(id: Id, payload: &[u8]) -> Result<Self, CanError> {{",
+                "pub fn from_can_message(id: Id, {payload}: &[u8]) -> Result<Self, CanError> {{",
             )?;
 
             {
                 let mut w = PadAdapter::wrap(&mut w);
-                let messages: Vec<_> = get_relevant_messages(dbc).collect();
                 if messages.is_empty() {
                     writeln!(w, "Err(CanError::UnknownMessageId(id))")?;
                 } else {
@@ -367,7 +374,6 @@ impl Config<'_> {
         writeln!(w, "}}")?;
         writeln!(w)?;
 
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
         writeln!(w, "impl {} {{", msg.type_name())?;
         {
@@ -394,8 +400,7 @@ impl Config<'_> {
                 let typ = ValType::from_signal(signal);
                 if typ != ValType::Bool {
                     let sig = signal.field_name().to_uppercase();
-                    let min = signal.min;
-                    let max = signal.max;
+                    let (min, max) = get_signal_limits(signal);
                     writeln!(w, "pub const {sig}_MIN: {typ} = {min}_{typ};")?;
                     writeln!(w, "pub const {sig}_MAX: {typ} = {max}_{typ};")?;
                 }
@@ -485,10 +490,14 @@ impl Config<'_> {
             )?;
             {
                 let mut w = PadAdapter::wrap(&mut w);
+                let wrong_size = if msg.size == 0 {
+                    "!payload.is_empty()".to_string()
+                } else {
+                    format!("payload.len() != {}", msg.size)
+                };
                 writeln!(
                     w,
-                    r"if payload.len() != {} {{ return Err(CanError::InvalidPayloadSize); }}",
-                    msg.size,
+                    "if {wrong_size} {{ return Err(CanError::InvalidPayloadSize); }}"
                 )?;
                 writeln!(w, "let mut raw = [0u8; {}];", msg.size)?;
                 writeln!(w, "raw.copy_from_slice(&payload[..{}]);", msg.size)?;
@@ -981,9 +990,8 @@ impl Config<'_> {
 
             if let FeatureConfig::Gated(..) | FeatureConfig::Always = self.check_ranges {
                 let typ = ValType::from_signal(signal);
-                let min = signal.min;
-                let max = signal.max;
-                writeln!(w, r"if value < {min}_{typ} || {max}_{typ} < value {{")?;
+                let (min, max) = get_signal_limits(signal);
+                writeln!(w, "if !({min}_{typ}..={max}_{typ}).contains(&value) {{")?;
 
                 {
                     let mut w = PadAdapter::wrap(&mut *w);
@@ -997,7 +1005,8 @@ impl Config<'_> {
                 writeln!(w, r"}}")?;
             }
         }
-        signal_to_payload(&mut *w, signal, msg).context("signal to payload")?;
+        let range_checked = matches!(self.check_ranges, FeatureConfig::Always);
+        signal_to_payload(&mut *w, signal, msg, range_checked).context("signal to payload")?;
 
         Ok(())
     }
@@ -1054,13 +1063,13 @@ impl Config<'_> {
                     )?;
                 }
                 let to_u16 = match signal_typ {
-                    ValType::UnsignedInt(IntSize::Size8) => "multiplexor.into()",
-                    ValType::UnsignedInt(IntSize::Size16) => "multiplexor",
-                    _ => "u16::try_from(multiplexor).unwrap_or(u16::MAX)",
+                    ValType::UnsignedInt(IntSize::Size8) => "index.into()",
+                    ValType::UnsignedInt(IntSize::Size16) => "index",
+                    _ => "u16::try_from(index).unwrap_or(u16::MAX)",
                 };
                 writeln!(
                     w,
-                    "multiplexor => Err(CanError::InvalidMultiplexor {{ message_id: {}::MESSAGE_ID, multiplexor: {to_u16} }}),",
+                    "index => Err(CanError::InvalidMultiplexor {{ message_id: {}::MESSAGE_ID, multiplexor: {to_u16} }}),",
                     msg.type_name(),
                 )?;
             }
@@ -1092,7 +1101,6 @@ impl Config<'_> {
         let variant_infos = generate_variant_info(variants, signal_ty);
 
         writeln!(w, "/// Defined values for {}", signal.name)?;
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
         writeln!(w, "#[derive(Clone, Copy, PartialEq)]")?;
         self.impl_debug.fmt_attr(w, "derive(Debug)")?;
@@ -1288,30 +1296,34 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
         }
         ValType::F32 => {
             // Scaling is always done on floats
-            writeln!(w, "let factor = {}_f32;", signal.factor)?;
-            writeln!(w, "let offset = {}_f32;", signal.offset)?;
+            writeln!(w, "let factor = {}_f32;", to_f32(signal.factor))?;
+            writeln!(w, "let offset = {}_f32;", to_f32(signal.offset))?;
             writeln!(w, "(signal as f32) * factor + offset")?;
         }
         _ => {
-            writeln!(w, "let factor = {};", signal.factor)?;
-            if Some(typ) == ValType::from_signal_uint(signal).unsigned_to_signed() {
-                // Can't do iNN::from(uNN) if they both fit in the same integer type,
-                // so cast first
-                writeln!(w, "let signal = signal as {typ};")?;
-            }
-
-            if signal.offset >= 0.0 {
-                writeln!(
-                    w,
-                    "{typ}::from(signal).saturating_mul(factor).saturating_add({})",
-                    signal.offset,
-                )?;
+            let calc = get_scaling_type(signal).context("scaling type")?;
+            let (factor, offset) = get_int_scaling(signal).context("integer scaling")?;
+            writeln!(w, "let factor = {factor};")?;
+            let raw_typ = ValType::from_signal_int(signal);
+            let raw = if calc == raw_typ {
+                "signal".to_string()
+            } else if Some(calc) == raw_typ.unsigned_to_signed() {
+                // There is no iNN::from(uNN), but all raw values fit
+                "signal.cast_signed()".to_string()
             } else {
-                writeln!(
-                    w,
-                    "{typ}::from(signal).saturating_mul(factor).saturating_sub({})",
-                    signal.offset.abs(),
-                )?;
+                format!("{calc}::from(signal)")
+            };
+
+            let op = if offset >= 0 { "add" } else { "sub" };
+            let value = format!(
+                "{raw}.saturating_mul(factor).saturating_{op}({})",
+                offset.unsigned_abs(),
+            );
+            if calc == typ {
+                writeln!(w, "{value}")?;
+            } else {
+                // All scaled values fit into the physical type
+                writeln!(w, "({value}) as {typ}")?;
             }
         }
     }
@@ -1325,40 +1337,95 @@ fn read_fn(signal: &Signal, msg: &Message, signed: bool) -> Result<String> {
     bit_access::read_expr(signal.byte_order, start, end, size, signed)
 }
 
-fn signal_to_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
+/// Raw values up to this size, including the offset, are scaled as `f32` with an error of less than
+/// one raw unit.
+const F32_EXACT_BITS: f64 = 22.0;
+
+/// Keeps the raw limits finite as `f32`, even if the factor is zero.
+const MAX_EXTRA_BITS: f64 = 100.0;
+
+/// Convert the physical `value` to the raw one, returning an error if it does not fit into the signal.
+/// `range_checked` tells if `value` was already checked against the DBC minimum and maximum.
+fn signal_to_payload(
+    w: &mut impl Write,
+    signal: &Signal,
+    msg: &Message,
+    range_checked: bool,
+) -> Result<()> {
+    let (low, high) =
+        get_signal_raw_range(signal).context("only signals of 1 to 64 bits are supported")?;
     let typ = ValType::from_signal(signal);
+    let raw_typ = ValType::from_signal_int(signal);
+    let err = format!(
+        "CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}",
+        msg.type_name(),
+    );
     match typ {
         ValType::Bool => {
             // Map boolean to byte so we can pack it
             writeln!(w, "let value = value as u8;")?;
         }
         ValType::F32 => {
-            // Massage value into an int
-            writeln!(w, "let factor = {}_f32;", signal.factor)?;
-            writeln!(w, "let offset = {}_f32;", signal.offset)?;
-            let typ = ValType::from_signal_int(signal);
-            writeln!(w, "let value = ((value - offset) / factor) as {typ};")?;
+            // Fractions are dropped, so values less than 1 out of range still fit. If `f32` cannot
+            // represent all raw values together with the offset, rounding needs a bigger margin and a clamp.
+            let raw_span = high.checked_sub(low).context("raw range")? as f64;
+            let span = raw_span + (signal.offset / signal.factor).abs();
+            let extra_bits = (span.log2().ceil() - F32_EXACT_BITS).clamp(0.0, MAX_EXTRA_BITS);
+            let margin = extra_bits.exp2();
+            let above = (low as f64 - margin) as f32;
+            let below = (high as f64 + margin) as f32;
+            writeln!(w, "let factor = {}_f32;", to_f32(signal.factor))?;
+            writeln!(w, "let offset = {}_f32;", to_f32(signal.offset))?;
+            writeln!(w, "let value = (value - offset) / factor;")?;
+            // Negated to also reject NaN
+            writeln!(w, "if !(value > {above}_f32 && value < {below}_f32) {{")?;
+            writeln!(w, "    return Err({err});")?;
+            writeln!(w, "}}")?;
+            if extra_bits > 0.0 {
+                writeln!(w, "let value = (value as {raw_typ}).clamp({low}, {high});")?;
+            } else {
+                writeln!(w, "let value = value as {raw_typ};")?;
+            }
             writeln!(w)?;
         }
         _ if is_unscaled(signal) => {
-            // `value` is already the raw type.
+            // `value` is already the raw type, but it can have more bits than the signal.
+            let (min, max) = get_int_limits(signal, typ).context("signal limits")?;
+            let known_to_fit = range_checked && low <= min && max <= high;
+            if !known_to_fit && !matches!(signal.size, 8 | 16 | 32 | 64) {
+                writeln!(w, "if !({low}..={high}).contains(&value) {{")?;
+                writeln!(w, "    return Err({err});")?;
+                writeln!(w, "}}")?;
+            }
         }
         _ => {
-            writeln!(w, "let factor = {};", signal.factor)?;
-            if signal.offset >= 0.0 {
-                writeln!(w, "let value = value.checked_sub({})", signal.offset)?;
+            let calc = get_scaling_type(signal).context("scaling type")?;
+            let (factor, offset) = get_int_scaling(signal).context("integer scaling")?;
+            if calc == typ {
+                // No conversion is needed
+            } else if Some(calc) == typ.unsigned_to_signed() {
+                // Only `u128` to `i128`, because there is no wider type
+                writeln!(
+                    w,
+                    "let value = {calc}::try_from(value).map_err(|_| {err})?;"
+                )?;
             } else {
-                writeln!(w, "let value = value.checked_add({})", signal.offset.abs())?;
+                writeln!(w, "let value = {calc}::from(value);")?;
             }
-            // Dividing the minimum value by -1 overflows
-            writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
+            writeln!(w, "let factor = {factor};")?;
+            let op = if offset >= 0 { "sub" } else { "add" };
             writeln!(
                 w,
-                "    .ok_or(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }})?;",
-                msg.type_name(),
+                "let value = value.checked_{op}({})",
+                offset.unsigned_abs()
             )?;
-            let typ = ValType::from_signal_int(signal);
-            writeln!(w, "let value = value as {typ};")?;
+            // Dividing the minimum value by -1 overflows
+            writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
+            writeln!(w, "    .filter(|v| ({low}..={high}).contains(v))")?;
+            writeln!(w, "    .ok_or({err})?;")?;
+            if calc != raw_typ {
+                writeln!(w, "let value = value as {raw_typ};")?;
+            }
             writeln!(w)?;
         }
     }
@@ -1631,7 +1698,6 @@ impl Config<'_> {
         }
 
         writeln!(w, "/// Defined values for multiplexed signal {}", msg.name)?;
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
 
         self.impl_debug.fmt_attr(w, "derive(Debug)")?;
@@ -1661,7 +1727,6 @@ impl Config<'_> {
             let struct_name =
                 multiplexed_enum_variant_name(msg, multiplexor_signal, *switch_index)?;
 
-            writeln!(w, "{ALLOW_LINTS}")?;
             self.write_allow_dead_code(w)?;
             self.impl_debug.fmt_attr(w, "derive(Debug)")?;
             self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
@@ -1671,7 +1736,6 @@ impl Config<'_> {
             writeln!(w, "pub struct {struct_name} {{ raw: [u8; {}] }}", msg.size)?;
             writeln!(w)?;
 
-            writeln!(w, "{ALLOW_LINTS}")?;
             self.write_allow_dead_code(w)?;
             writeln!(w, "impl {struct_name} {{")?;
 
@@ -1693,7 +1757,6 @@ impl Config<'_> {
     }
 
     fn render_arbitrary(&self, w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
         let typ = msg.type_name();
         writeln!(w, "impl<'a> Arbitrary<'a> for {typ} {{")?;
@@ -1717,7 +1780,7 @@ impl Config<'_> {
                         w,
                         "let {field_name} = {arbitrary_value};",
                         field_name = signal.field_name(),
-                        arbitrary_value = signal_to_arbitrary(signal),
+                        arbitrary_value = signal_to_arbitrary(signal)?,
                     )?;
                 }
 
@@ -1814,21 +1877,27 @@ impl core::fmt::Display for CanError {
     }
 }
 
-fn signal_to_arbitrary(signal: &Signal) -> String {
+/// Whether `Arbitrary` implementations need to generate `f32` values.
+fn has_f32_arbitrary(dbc: &Dbc) -> bool {
+    get_relevant_messages(dbc)
+        .flat_map(|msg| &msg.signals)
+        .any(|signal| {
+            matches!(signal.multiplexer_indicator, Plain | Multiplexor)
+                && ValType::from_signal(signal) == ValType::F32
+        })
+}
+
+fn signal_to_arbitrary(signal: &Signal) -> Result<String> {
     let typ = ValType::from_signal(signal);
-    match typ {
-        ValType::Bool => "u.int_in_range(0..=1)? == 1".to_string(),
-        ValType::F32 => {
-            let min = signal.min;
-            let max = signal.max;
-            format!("u.float_in_range({min}_f32..={max}_f32)?")
-        }
-        _ => {
-            let min = signal.min;
-            let max = signal.max;
-            format!("u.int_in_range({min}..={max})?")
-        }
+    if typ == ValType::Bool {
+        return Ok("u.int_in_range(0..=1)? == 1".to_string());
     }
+    let (min, max) = get_settable_limits(signal).context("signal limits")?;
+    Ok(if typ == ValType::F32 {
+        format!("u.float_in_range({min}_f32..={max}_f32)?")
+    } else {
+        format!("u.int_in_range({min}..={max})?")
+    })
 }
 
 fn get_relevant_messages(dbc: &Dbc) -> impl Iterator<Item = &Message> {

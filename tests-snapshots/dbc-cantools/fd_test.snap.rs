@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// TestMsg_Ex
@@ -27,15 +18,6 @@ pub enum Messages {
     /// TestMsg_FDEx
     TestMsgFdEx(TestMsgFdEx),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -64,15 +46,6 @@ impl Messages {
 pub struct TestMsgEx {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestMsgEx {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(ExtendedId::new(0x3).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -119,7 +92,7 @@ impl TestMsgEx {
     /// Sets the value of `TestSig_Copy_1`.
     #[inline(always)]
     pub fn set_test_sig_copy_1(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMsgEx::MESSAGE_ID,
             });
@@ -175,15 +148,6 @@ impl embedded_can::Frame for TestMsgEx {
 pub struct TestMsgStd {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestMsgStd {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x2).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -230,7 +194,7 @@ impl TestMsgStd {
     /// Sets the value of `TestSig_Copy_3`.
     #[inline(always)]
     pub fn set_test_sig_copy_3(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMsgStd::MESSAGE_ID,
             });
@@ -286,15 +250,6 @@ impl embedded_can::Frame for TestMsgStd {
 pub struct TestMsgFdStd {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestMsgFdStd {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -341,7 +296,7 @@ impl TestMsgFdStd {
     /// Sets the value of `TestSig_Copy_2`.
     #[inline(always)]
     pub fn set_test_sig_copy_2(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMsgFdStd::MESSAGE_ID,
             });
@@ -397,15 +352,6 @@ impl embedded_can::Frame for TestMsgFdStd {
 pub struct TestMsgFdEx {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestMsgFdEx {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(ExtendedId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -452,7 +398,7 @@ impl TestMsgFdEx {
     /// Sets the value of `TestSig`.
     #[inline(always)]
     pub fn set_test_sig(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMsgFdEx::MESSAGE_ID,
             });
