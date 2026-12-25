@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// Shared
@@ -27,15 +18,6 @@ pub enum Messages {
     /// ExtendedTypes
     ExtendedTypes(ExtendedTypes),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -60,15 +42,6 @@ impl Messages {
 pub struct Shared {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Shared {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0xc02fefe).unwrap(),
@@ -112,10 +85,10 @@ impl Shared {
         match self.s0_raw_val() {
             1 => Ok(SharedS0Index::M1(SharedS0M1 { raw: self.raw })),
             2 => Ok(SharedS0Index::M2(SharedS0M2 { raw: self.raw })),
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: Shared::MESSAGE_ID,
-                    multiplexor: u16::try_from(multiplexor).unwrap_or(u16::MAX),
+                    multiplexor: u16::try_from(index).unwrap_or(u16::MAX),
                 })
             }
         }
@@ -123,7 +96,7 @@ impl Shared {
     /// Sets the value of `S0`.
     #[inline(always)]
     fn set_s0(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Shared::MESSAGE_ID,
             });
@@ -190,41 +163,14 @@ impl embedded_can::Frame for Shared {
     }
 }
 /// Defined values for multiplexed signal Shared
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum SharedS0Index {
     M1(SharedS0M1),
     M2(SharedS0M2),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct SharedS0M1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl SharedS0M1 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -260,7 +206,7 @@ impl SharedS0M1 {
     /// Sets the value of `S1`.
     #[inline(always)]
     pub fn set_s1(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Shared::MESSAGE_ID,
             });
@@ -270,28 +216,10 @@ impl SharedS0M1 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct SharedS0M2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl SharedS0M2 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -327,7 +255,7 @@ impl SharedS0M2 {
     /// Sets the value of `S2`.
     #[inline(always)]
     pub fn set_s2(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Shared::MESSAGE_ID,
             });
@@ -345,15 +273,6 @@ impl SharedS0M2 {
 pub struct Normal {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Normal {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0xc01fefe).unwrap(),
@@ -397,10 +316,10 @@ impl Normal {
         match self.s0_raw_val() {
             0 => Ok(NormalS0Index::M0(NormalS0M0 { raw: self.raw })),
             1 => Ok(NormalS0Index::M1(NormalS0M1 { raw: self.raw })),
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: Normal::MESSAGE_ID,
-                    multiplexor: u16::try_from(multiplexor).unwrap_or(u16::MAX),
+                    multiplexor: u16::try_from(index).unwrap_or(u16::MAX),
                 })
             }
         }
@@ -408,7 +327,7 @@ impl Normal {
     /// Sets the value of `S0`.
     #[inline(always)]
     fn set_s0(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Normal::MESSAGE_ID,
             });
@@ -475,41 +394,14 @@ impl embedded_can::Frame for Normal {
     }
 }
 /// Defined values for multiplexed signal Normal
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum NormalS0Index {
     M0(NormalS0M0),
     M1(NormalS0M1),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct NormalS0M0 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl NormalS0M0 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -545,7 +437,7 @@ impl NormalS0M0 {
     /// Sets the value of `S1`.
     #[inline(always)]
     pub fn set_s1(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Normal::MESSAGE_ID,
             });
@@ -555,28 +447,10 @@ impl NormalS0M0 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct NormalS0M1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl NormalS0M1 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -612,7 +486,7 @@ impl NormalS0M1 {
     /// Sets the value of `S2`.
     #[inline(always)]
     pub fn set_s2(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Normal::MESSAGE_ID,
             });
@@ -630,15 +504,6 @@ impl NormalS0M1 {
 pub struct Extended {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Extended {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0xc00fefe).unwrap(),
@@ -696,10 +561,10 @@ impl Extended {
             0 => Ok(ExtendedS6Index::M0(ExtendedS6M0 { raw: self.raw })),
             1 => Ok(ExtendedS6Index::M1(ExtendedS6M1 { raw: self.raw })),
             2 => Ok(ExtendedS6Index::M2(ExtendedS6M2 { raw: self.raw })),
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: Extended::MESSAGE_ID,
-                    multiplexor: u16::try_from(multiplexor).unwrap_or(u16::MAX),
+                    multiplexor: u16::try_from(index).unwrap_or(u16::MAX),
                 })
             }
         }
@@ -707,7 +572,7 @@ impl Extended {
     /// Sets the value of `S6`.
     #[inline(always)]
     fn set_s6(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -766,10 +631,10 @@ impl Extended {
             0 => Ok(ExtendedS0Index::M0(ExtendedS0M0 { raw: self.raw })),
             1 => Ok(ExtendedS0Index::M1(ExtendedS0M1 { raw: self.raw })),
             2 => Ok(ExtendedS0Index::M2(ExtendedS0M2 { raw: self.raw })),
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: Extended::MESSAGE_ID,
-                    multiplexor: u16::try_from(multiplexor).unwrap_or(u16::MAX),
+                    multiplexor: u16::try_from(index).unwrap_or(u16::MAX),
                 })
             }
         }
@@ -777,7 +642,7 @@ impl Extended {
     /// Sets the value of `S0`.
     #[inline(always)]
     fn set_s0(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -853,42 +718,15 @@ impl embedded_can::Frame for Extended {
     }
 }
 /// Defined values for multiplexed signal Extended
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum ExtendedS6Index {
     M0(ExtendedS6M0),
     M1(ExtendedS6M1),
     M2(ExtendedS6M2),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct ExtendedS6M0 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ExtendedS6M0 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -925,7 +763,7 @@ impl ExtendedS6M0 {
     /// Sets the value of `S3`.
     #[inline(always)]
     pub fn set_s3(&mut self, value: i16) -> Result<(), CanError> {
-        if value < 0_i16 || 0_i16 < value {
+        if !(0_i16..=0_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -966,7 +804,7 @@ impl ExtendedS6M0 {
     /// Sets the value of `S2`.
     #[inline(always)]
     pub fn set_s2(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -976,28 +814,10 @@ impl ExtendedS6M0 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct ExtendedS6M1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ExtendedS6M1 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -1037,7 +857,7 @@ impl ExtendedS6M1 {
     /// Sets the value of `S7`.
     #[inline(always)]
     pub fn set_s7(&mut self, value: i32) -> Result<(), CanError> {
-        if value < 0_i32 || 0_i32 < value {
+        if !(0_i32..=0_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -1084,7 +904,7 @@ impl ExtendedS6M1 {
     /// Sets the value of `S5`.
     #[inline(always)]
     pub fn set_s5(&mut self, value: i32) -> Result<(), CanError> {
-        if value < 0_i32 || 0_i32 < value {
+        if !(0_i32..=0_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -1097,28 +917,10 @@ impl ExtendedS6M1 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct ExtendedS6M2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ExtendedS6M2 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -1154,7 +956,7 @@ impl ExtendedS6M2 {
     /// Sets the value of `S8`.
     #[inline(always)]
     pub fn set_s8(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -1198,7 +1000,7 @@ impl ExtendedS6M2 {
     /// Sets the value of `S4`.
     #[inline(always)]
     pub fn set_s4(&mut self, value: i32) -> Result<(), CanError> {
-        if value < 0_i32 || 0_i32 < value {
+        if !(0_i32..=0_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -1218,15 +1020,6 @@ impl ExtendedS6M2 {
 pub struct ExtendedTypes {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ExtendedTypes {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0xc03fefe).unwrap(),
@@ -1283,10 +1076,10 @@ impl ExtendedTypes {
                     }),
                 )
             }
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: ExtendedTypes::MESSAGE_ID,
-                    multiplexor: multiplexor.into(),
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -1294,7 +1087,7 @@ impl ExtendedTypes {
     /// Sets the value of `S11`.
     #[inline(always)]
     fn set_s11(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 2_u8 || 6_u8 < value {
+        if !(2_u8..=6_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtendedTypes::MESSAGE_ID,
             });
@@ -1360,41 +1153,14 @@ impl embedded_can::Frame for ExtendedTypes {
     }
 }
 /// Defined values for multiplexed signal ExtendedTypes
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum ExtendedTypesS11Index {
     M0(ExtendedTypesS11M0),
     M5(ExtendedTypesS11M5),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct ExtendedTypesS11M0 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ExtendedTypesS11M0 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -1435,7 +1201,7 @@ impl ExtendedTypesS11M0 {
     /// Sets the value of `S10`.
     #[inline(always)]
     pub fn set_s10(&mut self, value: i32) -> Result<(), CanError> {
-        if value < -2147483648_i32 || 2147483647_i32 < value {
+        if !(-2147483648_i32..=2147483647_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtendedTypes::MESSAGE_ID,
             });
@@ -1448,28 +1214,10 @@ impl ExtendedTypesS11M0 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct ExtendedTypesS11M5 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ExtendedTypesS11M5 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -1510,7 +1258,7 @@ impl ExtendedTypesS11M5 {
     /// Sets the value of `S9`.
     #[inline(always)]
     pub fn set_s9(&mut self, value: i32) -> Result<(), CanError> {
-        if value < -1_i32 || 1235_i32 < value {
+        if !(-1_i32..=1235_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtendedTypes::MESSAGE_ID,
             });

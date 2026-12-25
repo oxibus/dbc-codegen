@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// SS123456789012345678901234587890
@@ -39,15 +30,6 @@ pub enum Messages {
     /// MM123456789012345678901234567890
     Mm123456789012345678901234567890(Mm123456789012345678901234567890),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -116,15 +98,6 @@ impl Messages {
 pub struct Ss123456789012345678901234587890 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Ss123456789012345678901234587890 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x9).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -184,15 +157,6 @@ impl embedded_can::Frame for Ss123456789012345678901234587890 {
 pub struct Ss12345678901234567890123450000 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Ss12345678901234567890123450000 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x8).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -252,15 +216,6 @@ impl embedded_can::Frame for Ss12345678901234567890123450000 {
 pub struct Ss12345678901234567890123450001 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Ss12345678901234567890123450001 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x7).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -320,15 +275,6 @@ impl embedded_can::Frame for Ss12345678901234567890123450001 {
 pub struct Ss123456789012345678901234577890 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Ss123456789012345678901234577890 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x6).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -388,15 +334,6 @@ impl embedded_can::Frame for Ss123456789012345678901234577890 {
 pub struct Ss123456789012345678901234567890 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Ss123456789012345678901234567890 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x5).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -456,15 +393,6 @@ impl embedded_can::Frame for Ss123456789012345678901234567890 {
 pub struct S1234567890123456789012345678901 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl S1234567890123456789012345678901 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x4).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -514,7 +442,7 @@ impl S1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: S1234567890123456789012345678901::MESSAGE_ID,
             });
@@ -570,15 +498,6 @@ impl embedded_can::Frame for S1234567890123456789012345678901 {
 pub struct M123456789012345678901234560000 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl M123456789012345678901234560000 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -628,7 +547,7 @@ impl M123456789012345678901234560000 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: M123456789012345678901234560000::MESSAGE_ID,
             });
@@ -685,15 +604,6 @@ impl embedded_can::Frame for M123456789012345678901234560000 {
 pub struct M1234567890123456789012345678901 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl M1234567890123456789012345678901 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -761,7 +671,7 @@ impl M1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: M1234567890123456789012345678901::MESSAGE_ID,
             });
@@ -804,7 +714,7 @@ impl M1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: M1234567890123456789012345678901::MESSAGE_ID,
             });
@@ -847,7 +757,7 @@ impl M1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: M1234567890123456789012345678901::MESSAGE_ID,
             });
@@ -890,7 +800,7 @@ impl M1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: M1234567890123456789012345678901::MESSAGE_ID,
             });
@@ -933,7 +843,7 @@ impl M1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: M1234567890123456789012345678901::MESSAGE_ID,
             });
@@ -990,15 +900,6 @@ impl embedded_can::Frame for M1234567890123456789012345678901 {
 pub struct M123456789012345678901234560001 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl M123456789012345678901234560001 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x2).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -1062,7 +963,7 @@ impl M123456789012345678901234560001 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: M123456789012345678901234560001::MESSAGE_ID,
             });
@@ -1105,7 +1006,7 @@ impl M123456789012345678901234560001 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: M123456789012345678901234560001::MESSAGE_ID,
             });
@@ -1148,7 +1049,7 @@ impl M123456789012345678901234560001 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: M123456789012345678901234560001::MESSAGE_ID,
             });
@@ -1191,7 +1092,7 @@ impl M123456789012345678901234560001 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: M123456789012345678901234560001::MESSAGE_ID,
             });
@@ -1247,15 +1148,6 @@ impl embedded_can::Frame for M123456789012345678901234560001 {
 pub struct Mm123456789012345678901234567890 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Mm123456789012345678901234567890 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x3).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -1311,7 +1203,7 @@ impl Mm123456789012345678901234567890 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm123456789012345678901234567890::MESSAGE_ID,
             });
@@ -1354,7 +1246,7 @@ impl Mm123456789012345678901234567890 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm123456789012345678901234567890::MESSAGE_ID,
             });

@@ -195,11 +195,13 @@ pub(crate) fn get_int_limits(signal: &Signal, typ: ValType) -> Option<(i128, i12
 }
 
 /// The DBC limits of a signal with a float physical type.
-fn get_float_limits(signal: &Signal) -> (f64, f64) {
-    let to_float = |value| match value {
-        NumericValue::Uint(v) => v as f64,
-        NumericValue::Int(v) => v as f64,
-        NumericValue::Double(v) => v,
+fn get_float_limits(signal: &Signal) -> (f32, f32) {
+    let to_float = |value| {
+        to_f32(match value {
+            NumericValue::Uint(v) => v as f64,
+            NumericValue::Int(v) => v as f64,
+            NumericValue::Double(v) => v,
+        })
     };
     sorted(to_float(signal.min), to_float(signal.max))
 }
@@ -219,6 +221,11 @@ pub(crate) fn get_signal_limits(signal: &Signal) -> (String, String) {
     }
 }
 
+/// The closest finite `f32`. Its literals never have more digits than `f32` can represent.
+pub(crate) fn to_f32(value: f64) -> f32 {
+    (value as f32).clamp(f32::MIN, f32::MAX)
+}
+
 /// Like [`get_signal_limits`], but without the values that do not fit into the bits of the signal.
 /// The result is never an empty range, even if none of the values fit.
 pub(crate) fn get_settable_limits(signal: &Signal) -> Option<(String, String)> {
@@ -230,7 +237,7 @@ pub(crate) fn get_settable_limits(signal: &Signal) -> Option<(String, String)> {
             (min.to_string(), max.min(high).max(min).to_string())
         } else {
             let (min, max) = get_float_limits(signal);
-            let scale = |raw: i128| raw as f64 * signal.factor + signal.offset;
+            let scale = |raw: i128| to_f32(raw as f64 * signal.factor + signal.offset);
             let (low, high) = sorted(scale(low), scale(high));
             let min = min.max(low);
             (min.to_string(), max.min(high).max(min).to_string())

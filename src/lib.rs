@@ -37,7 +37,7 @@ pub use crate::feature_config::FeatureConfig;
 use crate::pad::PadAdapter;
 use crate::signal_type::{
     IntSize, ValType, get_int_limits, get_int_scaling, get_scaling_type, get_settable_limits,
-    get_signal_limits, get_signal_raw_range,
+    get_signal_limits, get_signal_raw_range, to_f32,
 };
 use crate::utils::{
     MessageExt as _, SignalExt as _, enum_name, enum_variant_name, is_screaming_snake_case,
@@ -46,15 +46,6 @@ use crate::utils::{
 };
 
 static ALLOW_DEADCODE: &str = "#[allow(dead_code)]";
-static ALLOW_LINTS: &str = r"#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]";
 
 /// Code generator configuration. See module-level docs for an example.
 #[derive(TypedBuilder)]
@@ -234,9 +225,11 @@ impl Config<'_> {
         writeln!(w, "#[allow(unused_imports)]")?;
         writeln!(w, "use embedded_can::{{Id, StandardId, ExtendedId}};")?;
 
-        self.impl_arbitrary.fmt_cfg(&mut w, |w| {
-            writeln!(w, "use arbitrary::{{Arbitrary, Unstructured}};")
-        })?;
+        if get_relevant_messages(&dbc).next().is_some() {
+            self.impl_arbitrary.fmt_cfg(&mut w, |w| {
+                writeln!(w, "use arbitrary::{{Arbitrary, Unstructured}};")
+            })?;
+        }
 
         self.impl_serde.fmt_cfg(&mut w, |w| {
             writeln!(w, "use serde::{{Serialize, Deserialize}};")
@@ -246,7 +239,9 @@ impl Config<'_> {
         self.render_dbc(&mut w, &dbc)?;
         writeln!(w)?;
         self.render_error(&mut w)?;
-        self.render_arbitrary_helpers(&mut w)?;
+        if has_f32_arbitrary(&dbc) {
+            self.render_arbitrary_helpers(&mut w)?;
+        }
         writeln!(w)?;
 
         Ok(())
@@ -284,7 +279,6 @@ impl Config<'_> {
 
     fn render_root_enum(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
         writeln!(w, "/// All messages")?;
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
         writeln!(w, "#[derive(Clone)]")?;
         self.impl_debug.fmt_attr(w, "derive(Debug)")?;
@@ -302,21 +296,25 @@ impl Config<'_> {
         writeln!(w, "}}")?;
         writeln!(w)?;
 
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
         writeln!(w, "impl Messages {{")?;
         {
             let mut w = PadAdapter::wrap(w);
             writeln!(w, "/// Read message from CAN frame")?;
             writeln!(w, "#[inline(never)]")?;
+            let messages: Vec<_> = get_relevant_messages(dbc).collect();
+            let payload = if messages.is_empty() {
+                "_payload"
+            } else {
+                "payload"
+            };
             writeln!(
                 w,
-                "pub fn from_can_message(id: Id, payload: &[u8]) -> Result<Self, CanError> {{",
+                "pub fn from_can_message(id: Id, {payload}: &[u8]) -> Result<Self, CanError> {{",
             )?;
 
             {
                 let mut w = PadAdapter::wrap(&mut w);
-                let messages: Vec<_> = get_relevant_messages(dbc).collect();
                 if messages.is_empty() {
                     writeln!(w, "Err(CanError::UnknownMessageId(id))")?;
                 } else {
@@ -376,7 +374,6 @@ impl Config<'_> {
         writeln!(w, "}}")?;
         writeln!(w)?;
 
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
         writeln!(w, "impl {} {{", msg.type_name())?;
         {
@@ -493,10 +490,14 @@ impl Config<'_> {
             )?;
             {
                 let mut w = PadAdapter::wrap(&mut w);
+                let wrong_size = if msg.size == 0 {
+                    "!payload.is_empty()".to_string()
+                } else {
+                    format!("payload.len() != {}", msg.size)
+                };
                 writeln!(
                     w,
-                    r"if payload.len() != {} {{ return Err(CanError::InvalidPayloadSize); }}",
-                    msg.size,
+                    "if {wrong_size} {{ return Err(CanError::InvalidPayloadSize); }}"
                 )?;
                 writeln!(w, "let mut raw = [0u8; {}];", msg.size)?;
                 writeln!(w, "raw.copy_from_slice(&payload[..{}]);", msg.size)?;
@@ -990,7 +991,7 @@ impl Config<'_> {
             if let FeatureConfig::Gated(..) | FeatureConfig::Always = self.check_ranges {
                 let typ = ValType::from_signal(signal);
                 let (min, max) = get_signal_limits(signal);
-                writeln!(w, r"if value < {min}_{typ} || {max}_{typ} < value {{")?;
+                writeln!(w, "if !({min}_{typ}..={max}_{typ}).contains(&value) {{")?;
 
                 {
                     let mut w = PadAdapter::wrap(&mut *w);
@@ -1062,13 +1063,13 @@ impl Config<'_> {
                     )?;
                 }
                 let to_u16 = match signal_typ {
-                    ValType::UnsignedInt(IntSize::Size8) => "multiplexor.into()",
-                    ValType::UnsignedInt(IntSize::Size16) => "multiplexor",
-                    _ => "u16::try_from(multiplexor).unwrap_or(u16::MAX)",
+                    ValType::UnsignedInt(IntSize::Size8) => "index.into()",
+                    ValType::UnsignedInt(IntSize::Size16) => "index",
+                    _ => "u16::try_from(index).unwrap_or(u16::MAX)",
                 };
                 writeln!(
                     w,
-                    "multiplexor => Err(CanError::InvalidMultiplexor {{ message_id: {}::MESSAGE_ID, multiplexor: {to_u16} }}),",
+                    "index => Err(CanError::InvalidMultiplexor {{ message_id: {}::MESSAGE_ID, multiplexor: {to_u16} }}),",
                     msg.type_name(),
                 )?;
             }
@@ -1100,7 +1101,6 @@ impl Config<'_> {
         let variant_infos = generate_variant_info(variants, signal_ty);
 
         writeln!(w, "/// Defined values for {}", signal.name)?;
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
         writeln!(w, "#[derive(Clone, Copy, PartialEq)]")?;
         self.impl_debug.fmt_attr(w, "derive(Debug)")?;
@@ -1296,23 +1296,27 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
         }
         ValType::F32 => {
             // Scaling is always done on floats
-            writeln!(w, "let factor = {}_f32;", signal.factor)?;
-            writeln!(w, "let offset = {}_f32;", signal.offset)?;
+            writeln!(w, "let factor = {}_f32;", to_f32(signal.factor))?;
+            writeln!(w, "let offset = {}_f32;", to_f32(signal.offset))?;
             writeln!(w, "(signal as f32) * factor + offset")?;
         }
         _ => {
             let calc = get_scaling_type(signal).context("scaling type")?;
             let (factor, offset) = get_int_scaling(signal).context("integer scaling")?;
             writeln!(w, "let factor = {factor};")?;
-            if Some(calc) == ValType::from_signal_uint(signal).unsigned_to_signed() {
-                // Can't do iNN::from(uNN) if they both fit in the same integer type,
-                // so cast first
-                writeln!(w, "let signal = signal as {calc};")?;
-            }
+            let raw_typ = ValType::from_signal_int(signal);
+            let raw = if calc == raw_typ {
+                "signal".to_string()
+            } else if Some(calc) == raw_typ.unsigned_to_signed() {
+                // There is no iNN::from(uNN), but all raw values fit
+                "signal.cast_signed()".to_string()
+            } else {
+                format!("{calc}::from(signal)")
+            };
 
             let op = if offset >= 0 { "add" } else { "sub" };
             let value = format!(
-                "{calc}::from(signal).saturating_mul(factor).saturating_{op}({})",
+                "{raw}.saturating_mul(factor).saturating_{op}({})",
                 offset.unsigned_abs(),
             );
             if calc == typ {
@@ -1370,8 +1374,8 @@ fn signal_to_payload(
             let margin = extra_bits.exp2();
             let above = (low as f64 - margin) as f32;
             let below = (high as f64 + margin) as f32;
-            writeln!(w, "let factor = {}_f32;", signal.factor)?;
-            writeln!(w, "let offset = {}_f32;", signal.offset)?;
+            writeln!(w, "let factor = {}_f32;", to_f32(signal.factor))?;
+            writeln!(w, "let offset = {}_f32;", to_f32(signal.offset))?;
             writeln!(w, "let value = (value - offset) / factor;")?;
             // Negated to also reject NaN
             writeln!(w, "if !(value > {above}_f32 && value < {below}_f32) {{")?;
@@ -1419,7 +1423,9 @@ fn signal_to_payload(
             writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
             writeln!(w, "    .filter(|v| ({low}..={high}).contains(v))")?;
             writeln!(w, "    .ok_or({err})?;")?;
-            writeln!(w, "let value = value as {raw_typ};")?;
+            if calc != raw_typ {
+                writeln!(w, "let value = value as {raw_typ};")?;
+            }
             writeln!(w)?;
         }
     }
@@ -1692,7 +1698,6 @@ impl Config<'_> {
         }
 
         writeln!(w, "/// Defined values for multiplexed signal {}", msg.name)?;
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
 
         self.impl_debug.fmt_attr(w, "derive(Debug)")?;
@@ -1722,7 +1727,6 @@ impl Config<'_> {
             let struct_name =
                 multiplexed_enum_variant_name(msg, multiplexor_signal, *switch_index)?;
 
-            writeln!(w, "{ALLOW_LINTS}")?;
             self.write_allow_dead_code(w)?;
             self.impl_debug.fmt_attr(w, "derive(Debug)")?;
             self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
@@ -1732,7 +1736,6 @@ impl Config<'_> {
             writeln!(w, "pub struct {struct_name} {{ raw: [u8; {}] }}", msg.size)?;
             writeln!(w)?;
 
-            writeln!(w, "{ALLOW_LINTS}")?;
             self.write_allow_dead_code(w)?;
             writeln!(w, "impl {struct_name} {{")?;
 
@@ -1754,7 +1757,6 @@ impl Config<'_> {
     }
 
     fn render_arbitrary(&self, w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
-        writeln!(w, "{ALLOW_LINTS}")?;
         self.write_allow_dead_code(w)?;
         let typ = msg.type_name();
         writeln!(w, "impl<'a> Arbitrary<'a> for {typ} {{")?;
@@ -1873,6 +1875,16 @@ impl core::fmt::Display for CanError {
             Ok::<_, Error>(())
         })
     }
+}
+
+/// Whether `Arbitrary` implementations need to generate `f32` values.
+fn has_f32_arbitrary(dbc: &Dbc) -> bool {
+    get_relevant_messages(dbc)
+        .flat_map(|msg| &msg.signals)
+        .any(|signal| {
+            matches!(signal.multiplexer_indicator, Plain | Multiplexor)
+                && ValType::from_signal(signal) == ValType::F32
+        })
 }
 
 fn signal_to_arbitrary(signal: &Signal) -> Result<String> {

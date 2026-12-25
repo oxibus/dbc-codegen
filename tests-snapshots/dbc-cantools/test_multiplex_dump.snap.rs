@@ -7,29 +7,11 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// MuxedFrame
     MuxedFrame(MuxedFrame),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -51,15 +33,6 @@ impl Messages {
 pub struct MuxedFrame {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl MuxedFrame {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x100).unwrap(),
@@ -113,7 +86,7 @@ impl MuxedFrame {
     /// Sets the value of `UnmultiplexedSig`.
     #[inline(always)]
     pub fn set_unmultiplexed_sig(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MuxedFrame::MESSAGE_ID,
             });
@@ -150,10 +123,10 @@ impl MuxedFrame {
                     }),
                 )
             }
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: MuxedFrame::MESSAGE_ID,
-                    multiplexor: multiplexor.into(),
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -161,7 +134,7 @@ impl MuxedFrame {
     /// Sets the value of `MultiplexorSig`.
     #[inline(always)]
     fn set_multiplexor_sig(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MuxedFrame::MESSAGE_ID,
             });
@@ -221,40 +194,13 @@ impl embedded_can::Frame for MuxedFrame {
     }
 }
 /// Defined values for multiplexed signal MuxedFrame
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum MuxedFrameMultiplexorSigIndex {
     M42(MuxedFrameMultiplexorSigM42),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct MuxedFrameMultiplexorSigM42 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl MuxedFrameMultiplexorSigM42 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -290,7 +236,7 @@ impl MuxedFrameMultiplexorSigM42 {
     /// Sets the value of `MultiplexedSig`.
     #[inline(always)]
     pub fn set_multiplexed_sig(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MuxedFrame::MESSAGE_ID,
             });

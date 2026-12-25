@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// DriverDoorStatus
@@ -41,15 +32,6 @@ pub enum Messages {
     /// CruiseButtons2
     CruiseButtons2(CruiseButtons2),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -100,15 +82,6 @@ impl Messages {
 pub struct DriverDoorStatus {
     raw: [u8; 1],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl DriverDoorStatus {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 1;
@@ -213,15 +186,6 @@ impl embedded_can::Frame for DriverDoorStatus {
     }
 }
 /// Defined values for DriverDoorOpened
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum DriverDoorStatusDriverDoorOpened {
     Opened,
@@ -246,15 +210,6 @@ impl From<DriverDoorStatusDriverDoorOpened> for bool {
 pub struct Chime {
     raw: [u8; 5],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Chime {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 5;
@@ -318,7 +273,7 @@ impl Chime {
     /// Sets the value of `ChimeType`.
     #[inline(always)]
     pub fn set_chime_type(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Chime::MESSAGE_ID,
             });
@@ -356,7 +311,7 @@ impl Chime {
     /// Sets the value of `ChimeRepeat`.
     #[inline(always)]
     pub fn set_chime_repeat(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Chime::MESSAGE_ID,
             });
@@ -394,7 +349,7 @@ impl Chime {
     /// Sets the value of `ChimeDuration`.
     #[inline(always)]
     pub fn set_chime_duration(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Chime::MESSAGE_ID,
             });
@@ -432,7 +387,7 @@ impl Chime {
     /// Sets the value of `ChimeByte5`.
     #[inline(always)]
     pub fn set_chime_byte5(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Chime::MESSAGE_ID,
             });
@@ -470,7 +425,7 @@ impl Chime {
     /// Sets the value of `ChimeByte4`.
     #[inline(always)]
     pub fn set_chime_byte4(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Chime::MESSAGE_ID,
             });
@@ -518,15 +473,6 @@ impl embedded_can::Frame for Chime {
     }
 }
 /// Defined values for DriverDoorOpened
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum ChimeDriverDoorOpened {
     Opened,
@@ -551,15 +497,6 @@ impl From<ChimeDriverDoorOpened> for bool {
 pub struct BlinkerStatus {
     raw: [u8; 5],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BlinkerStatus {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0xc000).unwrap(),
@@ -756,15 +693,6 @@ impl embedded_can::Frame for BlinkerStatus {
     }
 }
 /// Defined values for RightBlinker
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum BlinkerStatusRightBlinker {
     Active,
@@ -781,15 +709,6 @@ impl From<BlinkerStatusRightBlinker> for bool {
     }
 }
 /// Defined values for LeftBlinker
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum BlinkerStatusLeftBlinker {
     Active,
@@ -806,15 +725,6 @@ impl From<BlinkerStatusLeftBlinker> for bool {
     }
 }
 /// Defined values for BlinkerLight
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum BlinkerStatusBlinkerLight {
     Active,
@@ -839,15 +749,6 @@ impl From<BlinkerStatusBlinkerLight> for bool {
 pub struct SteeringWheelAngle {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl SteeringWheelAngle {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -899,7 +800,7 @@ impl SteeringWheelAngle {
     /// Sets the value of `SteeringWheelAngle`.
     #[inline(always)]
     pub fn set_steering_wheel_angle(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -540_f32 || 540_f32 < value {
+        if !(-540_f32..=540_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SteeringWheelAngle::MESSAGE_ID,
             });
@@ -958,15 +859,6 @@ impl embedded_can::Frame for SteeringWheelAngle {
     }
 }
 /// Defined values for DriverDoorOpened
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum SteeringWheelAngleDriverDoorOpened {
     Opened,
@@ -991,15 +883,6 @@ impl From<SteeringWheelAngleDriverDoorOpened> for bool {
 pub struct GearShifter {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl GearShifter {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0xc000).unwrap(),
@@ -1058,7 +941,7 @@ impl GearShifter {
         value: GearShifterGearShifter,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 3_u8 < value {
+        if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: GearShifter::MESSAGE_ID,
             });
@@ -1106,15 +989,6 @@ impl embedded_can::Frame for GearShifter {
     }
 }
 /// Defined values for RightBlinker
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum GearShifterRightBlinker {
     Active,
@@ -1131,15 +1005,6 @@ impl From<GearShifterRightBlinker> for bool {
     }
 }
 /// Defined values for LeftBlinker
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum GearShifterLeftBlinker {
     Active,
@@ -1156,15 +1021,6 @@ impl From<GearShifterLeftBlinker> for bool {
     }
 }
 /// Defined values for BlinkerLight
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum GearShifterBlinkerLight {
     Active,
@@ -1189,15 +1045,6 @@ impl From<GearShifterBlinkerLight> for bool {
 pub struct GasPedalRegenCruise {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl GasPedalRegenCruise {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0xa000).unwrap(),
@@ -1338,7 +1185,7 @@ impl GasPedalRegenCruise {
     /// Sets the value of `GasPedal`.
     #[inline(always)]
     pub fn set_gas_pedal(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 254_u8 < value {
+        if !(0_u8..=254_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: GasPedalRegenCruise::MESSAGE_ID,
             });
@@ -1376,7 +1223,7 @@ impl GasPedalRegenCruise {
     /// Sets the value of `GearShifter2NotUsed`.
     #[inline(always)]
     pub fn set_gear_shifter2_not_used(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: GasPedalRegenCruise::MESSAGE_ID,
             });
@@ -1424,15 +1271,6 @@ impl embedded_can::Frame for GasPedalRegenCruise {
     }
 }
 /// Defined values for CruiseControlActive
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum GasPedalRegenCruiseCruiseControlActive {
     Active,
@@ -1457,15 +1295,6 @@ impl From<GasPedalRegenCruiseCruiseControlActive> for bool {
 pub struct BrakePedal {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BrakePedal {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 2;
@@ -1514,7 +1343,7 @@ impl BrakePedal {
     /// Sets the value of `BrakeLevel`.
     #[inline(always)]
     pub fn set_brake_level(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 3_u8 < value {
+        if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BrakePedal::MESSAGE_ID,
             });
@@ -1552,7 +1381,7 @@ impl BrakePedal {
     /// Sets the value of `BrakeSensor`.
     #[inline(always)]
     pub fn set_brake_sensor(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BrakePedal::MESSAGE_ID,
             });
@@ -1600,15 +1429,6 @@ impl embedded_can::Frame for BrakePedal {
     }
 }
 /// Defined values for DriverDoorOpened
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum BrakePedalDriverDoorOpened {
     Opened,
@@ -1633,15 +1453,6 @@ impl From<BrakePedalDriverDoorOpened> for bool {
 pub struct WheelSpeed {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl WheelSpeed {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x8000).unwrap(),
@@ -1707,7 +1518,7 @@ impl WheelSpeed {
     /// Sets the value of `WheelSpeedFL`.
     #[inline(always)]
     pub fn set_wheel_speed_fl(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 70_f32 < value {
+        if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
@@ -1759,7 +1570,7 @@ impl WheelSpeed {
     /// Sets the value of `WheelSpeedFR`.
     #[inline(always)]
     pub fn set_wheel_speed_fr(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 70_f32 < value {
+        if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
@@ -1811,7 +1622,7 @@ impl WheelSpeed {
     /// Sets the value of `WheelSpeedRL`.
     #[inline(always)]
     pub fn set_wheel_speed_rl(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 70_f32 < value {
+        if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
@@ -1863,7 +1674,7 @@ impl WheelSpeed {
     /// Sets the value of `WheelSpeedRR`.
     #[inline(always)]
     pub fn set_wheel_speed_rr(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 70_f32 < value {
+        if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
@@ -1929,15 +1740,6 @@ impl embedded_can::Frame for WheelSpeed {
 pub struct VehicleSpeed {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl VehicleSpeed {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -1990,7 +1792,7 @@ impl VehicleSpeed {
     /// Sets the value of `VehicleSpeed1`.
     #[inline(always)]
     pub fn set_vehicle_speed1(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
             });
@@ -2042,7 +1844,7 @@ impl VehicleSpeed {
     /// Sets the value of `VehicleSpeed2`.
     #[inline(always)]
     pub fn set_vehicle_speed2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 100_f32 < value {
+        if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
             });
@@ -2100,15 +1902,6 @@ impl embedded_can::Frame for VehicleSpeed {
     }
 }
 /// Defined values for DriverDoorOpened
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum VehicleSpeedDriverDoorOpened {
     Opened,
@@ -2133,15 +1926,6 @@ impl From<VehicleSpeedDriverDoorOpened> for bool {
 pub struct CruiseButtons {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl CruiseButtons {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x8000).unwrap(),
@@ -2203,7 +1987,7 @@ impl CruiseButtons {
         value: CruiseButtonsCruiseButtons,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 12_u8 < value {
+        if !(0_u8..=12_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CruiseButtons::MESSAGE_ID,
             });
@@ -2264,15 +2048,6 @@ impl embedded_can::Frame for CruiseButtons {
 pub struct CruiseButtons2 {
     raw: [u8; 1],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl CruiseButtons2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x6000).unwrap(),
@@ -2332,7 +2107,7 @@ impl CruiseButtons2 {
         value: CruiseButtons2LkaGapButton,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 2_u8 < value {
+        if !(0_u8..=2_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CruiseButtons2::MESSAGE_ID,
             });
@@ -2380,15 +2155,6 @@ impl embedded_can::Frame for CruiseButtons2 {
     }
 }
 /// Defined values for LKAGapButton
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum CruiseButtons2LkaGapButton {
     X(u8),
