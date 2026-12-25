@@ -11,7 +11,6 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -26,7 +25,6 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -52,7 +50,6 @@ impl Messages {
 /// - Transmitter: PCM1
 ///
 /// Example message used as template in MotoHawk models.
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct ExampleMessage {
     raw: [u8; 8],
@@ -61,7 +58,6 @@ pub struct ExampleMessage {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -251,7 +247,6 @@ impl ExampleMessage {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for ExampleMessage {
     type Error = CanError;
     #[inline(always)]
@@ -264,7 +259,6 @@ impl core::convert::TryFrom<&[u8]> for ExampleMessage {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for ExampleMessage {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -296,7 +290,6 @@ impl embedded_can::Frame for ExampleMessage {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -308,7 +301,6 @@ pub enum ExampleMessageEnable {
     Enabled,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<ExampleMessageEnable> for bool {
     fn from(val: ExampleMessageEnable) -> bool {
         match val {

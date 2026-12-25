@@ -11,7 +11,6 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -28,7 +27,6 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -52,7 +50,6 @@ impl Messages {
 ///
 /// - Standard ID: 0 (0x0)
 /// - Size: 8 bytes
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct TestInput {
     raw: [u8; 8],
@@ -61,7 +58,6 @@ pub struct TestInput {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -195,7 +191,6 @@ impl TestInput {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for TestInput {
     type Error = CanError;
     #[inline(always)]
@@ -208,7 +203,6 @@ impl core::convert::TryFrom<&[u8]> for TestInput {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for TestInput {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -240,7 +234,6 @@ impl embedded_can::Frame for TestInput {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -254,7 +247,6 @@ pub enum TestInputTestInputMux {
     Multiplexer4,
     _Other(u8),
 }
-#[allow(clippy::pedantic)]
 impl From<TestInputTestInputMux> for u8 {
     fn from(val: TestInputTestInputMux) -> u8 {
         match val {
@@ -271,7 +263,6 @@ impl From<TestInputTestInputMux> for u8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -287,7 +278,6 @@ pub enum TestInputTestInputMuxIndex {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -301,7 +291,6 @@ pub struct TestInputTestInputMuxM0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -356,7 +345,6 @@ impl TestInputTestInputMuxM0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -370,7 +358,6 @@ pub struct TestInputTestInputMuxM1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -425,7 +412,6 @@ impl TestInputTestInputMuxM1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -439,7 +425,6 @@ pub struct TestInputTestInputMuxM2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -494,7 +479,6 @@ impl TestInputTestInputMuxM2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -508,7 +492,6 @@ pub struct TestInputTestInputMuxM3 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -563,7 +546,6 @@ impl TestInputTestInputMuxM3 {
 ///
 /// - Standard ID: 1 (0x1)
 /// - Size: 8 bytes
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct TestOutput {
     raw: [u8; 8],
@@ -572,7 +554,6 @@ pub struct TestOutput {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -706,7 +687,6 @@ impl TestOutput {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for TestOutput {
     type Error = CanError;
     #[inline(always)]
@@ -719,7 +699,6 @@ impl core::convert::TryFrom<&[u8]> for TestOutput {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for TestOutput {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -751,7 +730,6 @@ impl embedded_can::Frame for TestOutput {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -765,7 +743,6 @@ pub enum TestOutputTestOutputMux {
     Multiplexer4Out,
     _Other(u8),
 }
-#[allow(clippy::pedantic)]
 impl From<TestOutputTestOutputMux> for u8 {
     fn from(val: TestOutputTestOutputMux) -> u8 {
         match val {
@@ -782,7 +759,6 @@ impl From<TestOutputTestOutputMux> for u8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -798,7 +774,6 @@ pub enum TestOutputTestOutputMuxIndex {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -812,7 +787,6 @@ pub struct TestOutputTestOutputMuxM0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -867,7 +841,6 @@ impl TestOutputTestOutputMuxM0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -881,7 +854,6 @@ pub struct TestOutputTestOutputMuxM1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -936,7 +908,6 @@ impl TestOutputTestOutputMuxM1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -950,7 +921,6 @@ pub struct TestOutputTestOutputMuxM2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1005,7 +975,6 @@ impl TestOutputTestOutputMuxM2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1019,7 +988,6 @@ pub struct TestOutputTestOutputMuxM3 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,

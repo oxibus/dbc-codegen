@@ -11,7 +11,6 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -46,7 +45,6 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -98,7 +96,6 @@ impl Messages {
 /// - Standard ID: 0 (0x0)
 /// - Size: 1 bytes
 /// - Transmitter: GMLAN
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct DriverDoorStatus {
     raw: [u8; 1],
@@ -107,7 +104,6 @@ pub struct DriverDoorStatus {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -178,7 +174,6 @@ impl DriverDoorStatus {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for DriverDoorStatus {
     type Error = CanError;
     #[inline(always)]
@@ -191,7 +186,6 @@ impl core::convert::TryFrom<&[u8]> for DriverDoorStatus {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for DriverDoorStatus {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -223,7 +217,6 @@ impl embedded_can::Frame for DriverDoorStatus {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -235,7 +228,6 @@ pub enum DriverDoorStatusDriverDoorOpened {
     Closed,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<DriverDoorStatusDriverDoorOpened> for bool {
     fn from(val: DriverDoorStatusDriverDoorOpened) -> bool {
         match val {
@@ -250,7 +242,6 @@ impl From<DriverDoorStatusDriverDoorOpened> for bool {
 /// - Standard ID: 0 (0x0)
 /// - Size: 5 bytes
 /// - Transmitter: NEO
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Chime {
     raw: [u8; 5],
@@ -259,7 +250,6 @@ pub struct Chime {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -489,7 +479,6 @@ impl Chime {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Chime {
     type Error = CanError;
     #[inline(always)]
@@ -502,7 +491,6 @@ impl core::convert::TryFrom<&[u8]> for Chime {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Chime {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -534,7 +522,6 @@ impl embedded_can::Frame for Chime {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -546,7 +533,6 @@ pub enum ChimeDriverDoorOpened {
     Closed,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<ChimeDriverDoorOpened> for bool {
     fn from(val: ChimeDriverDoorOpened) -> bool {
         match val {
@@ -561,7 +547,6 @@ impl From<ChimeDriverDoorOpened> for bool {
 /// - Standard ID: 49152 (0xc000)
 /// - Size: 5 bytes
 /// - Transmitter: GMLAN
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct BlinkerStatus {
     raw: [u8; 5],
@@ -570,7 +555,6 @@ pub struct BlinkerStatus {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -733,7 +717,6 @@ impl BlinkerStatus {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for BlinkerStatus {
     type Error = CanError;
     #[inline(always)]
@@ -746,7 +729,6 @@ impl core::convert::TryFrom<&[u8]> for BlinkerStatus {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for BlinkerStatus {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -778,7 +760,6 @@ impl embedded_can::Frame for BlinkerStatus {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -790,7 +771,6 @@ pub enum BlinkerStatusRightBlinker {
     Inactive,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<BlinkerStatusRightBlinker> for bool {
     fn from(val: BlinkerStatusRightBlinker) -> bool {
         match val {
@@ -805,7 +785,6 @@ impl From<BlinkerStatusRightBlinker> for bool {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -817,7 +796,6 @@ pub enum BlinkerStatusLeftBlinker {
     Inactive,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<BlinkerStatusLeftBlinker> for bool {
     fn from(val: BlinkerStatusLeftBlinker) -> bool {
         match val {
@@ -832,7 +810,6 @@ impl From<BlinkerStatusLeftBlinker> for bool {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -844,7 +821,6 @@ pub enum BlinkerStatusBlinkerLight {
     Inactive,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<BlinkerStatusBlinkerLight> for bool {
     fn from(val: BlinkerStatusBlinkerLight) -> bool {
         match val {
@@ -859,7 +835,6 @@ impl From<BlinkerStatusBlinkerLight> for bool {
 /// - Standard ID: 0 (0x0)
 /// - Size: 8 bytes
 /// - Transmitter: GMLAN
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct SteeringWheelAngle {
     raw: [u8; 8],
@@ -868,7 +843,6 @@ pub struct SteeringWheelAngle {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -945,7 +919,6 @@ impl SteeringWheelAngle {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for SteeringWheelAngle {
     type Error = CanError;
     #[inline(always)]
@@ -958,7 +931,6 @@ impl core::convert::TryFrom<&[u8]> for SteeringWheelAngle {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for SteeringWheelAngle {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -990,7 +962,6 @@ impl embedded_can::Frame for SteeringWheelAngle {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1002,7 +973,6 @@ pub enum SteeringWheelAngleDriverDoorOpened {
     Closed,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<SteeringWheelAngleDriverDoorOpened> for bool {
     fn from(val: SteeringWheelAngleDriverDoorOpened) -> bool {
         match val {
@@ -1017,7 +987,6 @@ impl From<SteeringWheelAngleDriverDoorOpened> for bool {
 /// - Standard ID: 49152 (0xc000)
 /// - Size: 8 bytes
 /// - Transmitter: GMLAN
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct GearShifter {
     raw: [u8; 8],
@@ -1026,7 +995,6 @@ pub struct GearShifter {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1099,7 +1067,6 @@ impl GearShifter {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for GearShifter {
     type Error = CanError;
     #[inline(always)]
@@ -1112,7 +1079,6 @@ impl core::convert::TryFrom<&[u8]> for GearShifter {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for GearShifter {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1144,7 +1110,6 @@ impl embedded_can::Frame for GearShifter {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1156,7 +1121,6 @@ pub enum GearShifterRightBlinker {
     Inactive,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<GearShifterRightBlinker> for bool {
     fn from(val: GearShifterRightBlinker) -> bool {
         match val {
@@ -1171,7 +1135,6 @@ impl From<GearShifterRightBlinker> for bool {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1183,7 +1146,6 @@ pub enum GearShifterLeftBlinker {
     Inactive,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<GearShifterLeftBlinker> for bool {
     fn from(val: GearShifterLeftBlinker) -> bool {
         match val {
@@ -1198,7 +1160,6 @@ impl From<GearShifterLeftBlinker> for bool {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1210,7 +1171,6 @@ pub enum GearShifterBlinkerLight {
     Inactive,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<GearShifterBlinkerLight> for bool {
     fn from(val: GearShifterBlinkerLight) -> bool {
         match val {
@@ -1225,7 +1185,6 @@ impl From<GearShifterBlinkerLight> for bool {
 /// - Standard ID: 40960 (0xa000)
 /// - Size: 8 bytes
 /// - Transmitter: GMLAN
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct GasPedalRegenCruise {
     raw: [u8; 8],
@@ -1234,7 +1193,6 @@ pub struct GasPedalRegenCruise {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1427,7 +1385,6 @@ impl GasPedalRegenCruise {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for GasPedalRegenCruise {
     type Error = CanError;
     #[inline(always)]
@@ -1440,7 +1397,6 @@ impl core::convert::TryFrom<&[u8]> for GasPedalRegenCruise {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for GasPedalRegenCruise {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1472,7 +1428,6 @@ impl embedded_can::Frame for GasPedalRegenCruise {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1484,7 +1439,6 @@ pub enum GasPedalRegenCruiseCruiseControlActive {
     Inactive,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<GasPedalRegenCruiseCruiseControlActive> for bool {
     fn from(val: GasPedalRegenCruiseCruiseControlActive) -> bool {
         match val {
@@ -1499,7 +1453,6 @@ impl From<GasPedalRegenCruiseCruiseControlActive> for bool {
 /// - Standard ID: 0 (0x0)
 /// - Size: 2 bytes
 /// - Transmitter: GMLAN
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct BrakePedal {
     raw: [u8; 2],
@@ -1508,7 +1461,6 @@ pub struct BrakePedal {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1609,7 +1561,6 @@ impl BrakePedal {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for BrakePedal {
     type Error = CanError;
     #[inline(always)]
@@ -1622,7 +1573,6 @@ impl core::convert::TryFrom<&[u8]> for BrakePedal {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for BrakePedal {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1654,7 +1604,6 @@ impl embedded_can::Frame for BrakePedal {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1666,7 +1615,6 @@ pub enum BrakePedalDriverDoorOpened {
     Closed,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<BrakePedalDriverDoorOpened> for bool {
     fn from(val: BrakePedalDriverDoorOpened) -> bool {
         match val {
@@ -1681,7 +1629,6 @@ impl From<BrakePedalDriverDoorOpened> for bool {
 /// - Standard ID: 32768 (0x8000)
 /// - Size: 8 bytes
 /// - Transmitter: GMLAN
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct WheelSpeed {
     raw: [u8; 8],
@@ -1690,7 +1637,6 @@ pub struct WheelSpeed {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1936,7 +1882,6 @@ impl WheelSpeed {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for WheelSpeed {
     type Error = CanError;
     #[inline(always)]
@@ -1949,7 +1894,6 @@ impl core::convert::TryFrom<&[u8]> for WheelSpeed {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for WheelSpeed {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1981,7 +1925,6 @@ impl embedded_can::Frame for WheelSpeed {
 /// - Standard ID: 0 (0x0)
 /// - Size: 8 bytes
 /// - Transmitter: GMLAN
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct VehicleSpeed {
     raw: [u8; 8],
@@ -1990,7 +1933,6 @@ pub struct VehicleSpeed {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -2119,7 +2061,6 @@ impl VehicleSpeed {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for VehicleSpeed {
     type Error = CanError;
     #[inline(always)]
@@ -2132,7 +2073,6 @@ impl core::convert::TryFrom<&[u8]> for VehicleSpeed {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for VehicleSpeed {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -2164,7 +2104,6 @@ impl embedded_can::Frame for VehicleSpeed {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -2176,7 +2115,6 @@ pub enum VehicleSpeedDriverDoorOpened {
     Closed,
     _Other(bool),
 }
-#[allow(clippy::pedantic)]
 impl From<VehicleSpeedDriverDoorOpened> for bool {
     fn from(val: VehicleSpeedDriverDoorOpened) -> bool {
         match val {
@@ -2191,7 +2129,6 @@ impl From<VehicleSpeedDriverDoorOpened> for bool {
 /// - Standard ID: 32768 (0x8000)
 /// - Size: 3 bytes
 /// - Transmitter: GMLAN
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct CruiseButtons {
     raw: [u8; 3],
@@ -2200,7 +2137,6 @@ pub struct CruiseButtons {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -2281,7 +2217,6 @@ impl CruiseButtons {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for CruiseButtons {
     type Error = CanError;
     #[inline(always)]
@@ -2294,7 +2229,6 @@ impl core::convert::TryFrom<&[u8]> for CruiseButtons {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for CruiseButtons {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -2326,7 +2260,6 @@ impl embedded_can::Frame for CruiseButtons {
 /// - Standard ID: 24576 (0x6000)
 /// - Size: 1 bytes
 /// - Transmitter: GMLAN
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct CruiseButtons2 {
     raw: [u8; 1],
@@ -2335,7 +2268,6 @@ pub struct CruiseButtons2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -2409,7 +2341,6 @@ impl CruiseButtons2 {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for CruiseButtons2 {
     type Error = CanError;
     #[inline(always)]
@@ -2422,7 +2353,6 @@ impl core::convert::TryFrom<&[u8]> for CruiseButtons2 {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for CruiseButtons2 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -2454,7 +2384,6 @@ impl embedded_can::Frame for CruiseButtons2 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -2466,7 +2395,6 @@ pub enum CruiseButtons2LkaGapButton {
     None,
     _Other(u8),
 }
-#[allow(clippy::pedantic)]
 impl From<CruiseButtons2LkaGapButton> for u8 {
     fn from(val: CruiseButtons2LkaGapButton) -> u8 {
         match val {

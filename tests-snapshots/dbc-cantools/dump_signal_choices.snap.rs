@@ -11,7 +11,6 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -26,7 +25,6 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -48,7 +46,6 @@ impl Messages {
 /// - Standard ID: 1024 (0x400)
 /// - Size: 8 bytes
 /// - Transmitter: Node0
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct Message0 {
     raw: [u8; 8],
@@ -57,7 +54,6 @@ pub struct Message0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -187,7 +183,6 @@ impl Message0 {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for Message0 {
     type Error = CanError;
     #[inline(always)]
@@ -200,7 +195,6 @@ impl core::convert::TryFrom<&[u8]> for Message0 {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for Message0 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -232,7 +226,6 @@ impl embedded_can::Frame for Message0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -246,7 +239,6 @@ pub enum Message0FooSignal {
     FooD,
     _Other(u8),
 }
-#[allow(clippy::pedantic)]
 impl From<Message0FooSignal> for u8 {
     fn from(val: Message0FooSignal) -> u8 {
         match val {
@@ -263,7 +255,6 @@ impl From<Message0FooSignal> for u8 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -281,7 +272,6 @@ pub enum Message0BarSignal {
     BarH,
     _Other(u8),
 }
-#[allow(clippy::pedantic)]
 impl From<Message0BarSignal> for u8 {
     fn from(val: Message0BarSignal) -> u8 {
         match val {

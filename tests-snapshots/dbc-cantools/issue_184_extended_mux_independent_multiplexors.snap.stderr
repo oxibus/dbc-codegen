@@ -1,203 +1,203 @@
 error[E0425]: cannot find type `ExtMuxIndepMultiplexorsMuxAIndex` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:214:17
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:210:17
     |
-214 |     ) -> Result<ExtMuxIndepMultiplexorsMuxAIndex, CanError> {
+210 |     ) -> Result<ExtMuxIndepMultiplexorsMuxAIndex, CanError> {
     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named enum `ExtMuxIndepMultiplexorsMuxBIndex` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:345:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:338:1
     |
-345 | pub enum ExtMuxIndepMultiplexorsMuxBIndex {
+338 | pub enum ExtMuxIndepMultiplexorsMuxBIndex {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
     |
-214 -     ) -> Result<ExtMuxIndepMultiplexorsMuxAIndex, CanError> {
-214 +     ) -> Result<ExtMuxIndepMultiplexorsMuxBIndex, CanError> {
+210 -     ) -> Result<ExtMuxIndepMultiplexorsMuxAIndex, CanError> {
+210 +     ) -> Result<ExtMuxIndepMultiplexorsMuxBIndex, CanError> {
     |
 help: you might be missing a type parameter
     |
- 69 | impl<ExtMuxIndepMultiplexorsMuxAIndex> ExtMuxIndepMultiplexors {
+ 65 | impl<ExtMuxIndepMultiplexorsMuxAIndex> ExtMuxIndepMultiplexors {
     |     ++++++++++++++++++++++++++++++++++
 
 error[E0422]: cannot find struct, variant or union type `ExtMuxIndepMultiplexorsMuxAM0` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:218:58
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:214:58
     |
-218 |                     ExtMuxIndepMultiplexorsMuxAIndex::M0(ExtMuxIndepMultiplexorsMuxAM0 {
+214 |                     ExtMuxIndepMultiplexorsMuxAIndex::M0(ExtMuxIndepMultiplexorsMuxAM0 {
     |                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxIndepMultiplexorsMuxBM0` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:361:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:353:1
     |
-361 | pub struct ExtMuxIndepMultiplexorsMuxBM0 {
+353 | pub struct ExtMuxIndepMultiplexorsMuxBM0 {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-218 -                     ExtMuxIndepMultiplexorsMuxAIndex::M0(ExtMuxIndepMultiplexorsMuxAM0 {
-218 +                     ExtMuxIndepMultiplexorsMuxAIndex::M0(ExtMuxIndepMultiplexorsMuxBM0 {
+214 -                     ExtMuxIndepMultiplexorsMuxAIndex::M0(ExtMuxIndepMultiplexorsMuxAM0 {
+214 +                     ExtMuxIndepMultiplexorsMuxAIndex::M0(ExtMuxIndepMultiplexorsMuxBM0 {
     |
 
 error[E0422]: cannot find struct, variant or union type `ExtMuxIndepMultiplexorsMuxAM1` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:225:58
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:221:58
     |
-225 |                     ExtMuxIndepMultiplexorsMuxAIndex::M1(ExtMuxIndepMultiplexorsMuxAM1 {
+221 |                     ExtMuxIndepMultiplexorsMuxAIndex::M1(ExtMuxIndepMultiplexorsMuxAM1 {
     |                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxIndepMultiplexorsMuxBM1` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:430:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:420:1
     |
-430 | pub struct ExtMuxIndepMultiplexorsMuxBM1 {
+420 | pub struct ExtMuxIndepMultiplexorsMuxBM1 {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-225 -                     ExtMuxIndepMultiplexorsMuxAIndex::M1(ExtMuxIndepMultiplexorsMuxAM1 {
-225 +                     ExtMuxIndepMultiplexorsMuxAIndex::M1(ExtMuxIndepMultiplexorsMuxBM1 {
+221 -                     ExtMuxIndepMultiplexorsMuxAIndex::M1(ExtMuxIndepMultiplexorsMuxAM1 {
+221 +                     ExtMuxIndepMultiplexorsMuxAIndex::M1(ExtMuxIndepMultiplexorsMuxBM1 {
     |
 
 error[E0422]: cannot find struct, variant or union type `ExtMuxIndepMultiplexorsMuxAM2` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:232:58
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:228:58
     |
-232 |                     ExtMuxIndepMultiplexorsMuxAIndex::M2(ExtMuxIndepMultiplexorsMuxAM2 {
+228 |                     ExtMuxIndepMultiplexorsMuxAIndex::M2(ExtMuxIndepMultiplexorsMuxAM2 {
     |                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxIndepMultiplexorsMuxBM2` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:539:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:527:1
     |
-539 | pub struct ExtMuxIndepMultiplexorsMuxBM2 {
+527 | pub struct ExtMuxIndepMultiplexorsMuxBM2 {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-232 -                     ExtMuxIndepMultiplexorsMuxAIndex::M2(ExtMuxIndepMultiplexorsMuxAM2 {
-232 +                     ExtMuxIndepMultiplexorsMuxAIndex::M2(ExtMuxIndepMultiplexorsMuxBM2 {
+228 -                     ExtMuxIndepMultiplexorsMuxAIndex::M2(ExtMuxIndepMultiplexorsMuxAM2 {
+228 +                     ExtMuxIndepMultiplexorsMuxAIndex::M2(ExtMuxIndepMultiplexorsMuxBM2 {
     |
 
 error[E0425]: cannot find type `ExtMuxIndepMultiplexorsMuxAM0` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:261:16
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:257:16
     |
-261 |         value: ExtMuxIndepMultiplexorsMuxAM0,
+257 |         value: ExtMuxIndepMultiplexorsMuxAM0,
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxIndepMultiplexorsMuxBM0` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:361:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:353:1
     |
-361 | pub struct ExtMuxIndepMultiplexorsMuxBM0 {
+353 | pub struct ExtMuxIndepMultiplexorsMuxBM0 {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-261 -         value: ExtMuxIndepMultiplexorsMuxAM0,
-261 +         value: ExtMuxIndepMultiplexorsMuxBM0,
+257 -         value: ExtMuxIndepMultiplexorsMuxAM0,
+257 +         value: ExtMuxIndepMultiplexorsMuxBM0,
     |
 
 error[E0425]: cannot find type `ExtMuxIndepMultiplexorsMuxAM1` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:273:16
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:269:16
     |
-273 |         value: ExtMuxIndepMultiplexorsMuxAM1,
+269 |         value: ExtMuxIndepMultiplexorsMuxAM1,
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxIndepMultiplexorsMuxBM1` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:430:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:420:1
     |
-430 | pub struct ExtMuxIndepMultiplexorsMuxBM1 {
+420 | pub struct ExtMuxIndepMultiplexorsMuxBM1 {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-273 -         value: ExtMuxIndepMultiplexorsMuxAM1,
-273 +         value: ExtMuxIndepMultiplexorsMuxBM1,
+269 -         value: ExtMuxIndepMultiplexorsMuxAM1,
+269 +         value: ExtMuxIndepMultiplexorsMuxBM1,
     |
 
 error[E0425]: cannot find type `ExtMuxIndepMultiplexorsMuxAM2` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:285:16
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:281:16
     |
-285 |         value: ExtMuxIndepMultiplexorsMuxAM2,
+281 |         value: ExtMuxIndepMultiplexorsMuxAM2,
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxIndepMultiplexorsMuxBM2` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:539:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:527:1
     |
-539 | pub struct ExtMuxIndepMultiplexorsMuxBM2 {
+527 | pub struct ExtMuxIndepMultiplexorsMuxBM2 {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-285 -         value: ExtMuxIndepMultiplexorsMuxAM2,
-285 +         value: ExtMuxIndepMultiplexorsMuxBM2,
+281 -         value: ExtMuxIndepMultiplexorsMuxAM2,
+281 +         value: ExtMuxIndepMultiplexorsMuxBM2,
     |
 
 error[E0592]: duplicate definitions with name `set_m0`
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:259:5
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:255:5
     |
-160 | /     pub fn set_m0(
-161 | |         &mut self,
-162 | |         value: ExtMuxIndepMultiplexorsMuxBM0,
-163 | |     ) -> Result<(), CanError> {
+156 | /     pub fn set_m0(
+157 | |         &mut self,
+158 | |         value: ExtMuxIndepMultiplexorsMuxBM0,
+159 | |     ) -> Result<(), CanError> {
     | |_____________________________- other definition for `set_m0`
 ...
-259 | /     pub fn set_m0(
-260 | |         &mut self,
-261 | |         value: ExtMuxIndepMultiplexorsMuxAM0,
-262 | |     ) -> Result<(), CanError> {
+255 | /     pub fn set_m0(
+256 | |         &mut self,
+257 | |         value: ExtMuxIndepMultiplexorsMuxAM0,
+258 | |     ) -> Result<(), CanError> {
     | |_____________________________^ duplicate definitions for `set_m0`
 
 error[E0592]: duplicate definitions with name `set_m1`
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:271:5
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:267:5
     |
-172 | /     pub fn set_m1(
-173 | |         &mut self,
-174 | |         value: ExtMuxIndepMultiplexorsMuxBM1,
-175 | |     ) -> Result<(), CanError> {
+168 | /     pub fn set_m1(
+169 | |         &mut self,
+170 | |         value: ExtMuxIndepMultiplexorsMuxBM1,
+171 | |     ) -> Result<(), CanError> {
     | |_____________________________- other definition for `set_m1`
 ...
-271 | /     pub fn set_m1(
-272 | |         &mut self,
-273 | |         value: ExtMuxIndepMultiplexorsMuxAM1,
-274 | |     ) -> Result<(), CanError> {
+267 | /     pub fn set_m1(
+268 | |         &mut self,
+269 | |         value: ExtMuxIndepMultiplexorsMuxAM1,
+270 | |     ) -> Result<(), CanError> {
     | |_____________________________^ duplicate definitions for `set_m1`
 
 error[E0592]: duplicate definitions with name `set_m2`
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:283:5
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:279:5
     |
-184 | /     pub fn set_m2(
-185 | |         &mut self,
-186 | |         value: ExtMuxIndepMultiplexorsMuxBM2,
-187 | |     ) -> Result<(), CanError> {
+180 | /     pub fn set_m2(
+181 | |         &mut self,
+182 | |         value: ExtMuxIndepMultiplexorsMuxBM2,
+183 | |     ) -> Result<(), CanError> {
     | |_____________________________- other definition for `set_m2`
 ...
-283 | /     pub fn set_m2(
-284 | |         &mut self,
-285 | |         value: ExtMuxIndepMultiplexorsMuxAM2,
-286 | |     ) -> Result<(), CanError> {
+279 | /     pub fn set_m2(
+280 | |         &mut self,
+281 | |         value: ExtMuxIndepMultiplexorsMuxAM2,
+282 | |     ) -> Result<(), CanError> {
     | |_____________________________^ duplicate definitions for `set_m2`
 
 error[E0433]: cannot find type `ExtMuxIndepMultiplexorsMuxAIndex` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:218:21
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:214:21
     |
-218 |                     ExtMuxIndepMultiplexorsMuxAIndex::M0(ExtMuxIndepMultiplexorsMuxAM0 {
+214 |                     ExtMuxIndepMultiplexorsMuxAIndex::M0(ExtMuxIndepMultiplexorsMuxAM0 {
     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `ExtMuxIndepMultiplexorsMuxAIndex`
     |
 help: an enum with a similar name exists
     |
-218 -                     ExtMuxIndepMultiplexorsMuxAIndex::M0(ExtMuxIndepMultiplexorsMuxAM0 {
-218 +                     ExtMuxIndepMultiplexorsMuxBIndex::M0(ExtMuxIndepMultiplexorsMuxAM0 {
+214 -                     ExtMuxIndepMultiplexorsMuxAIndex::M0(ExtMuxIndepMultiplexorsMuxAM0 {
+214 +                     ExtMuxIndepMultiplexorsMuxBIndex::M0(ExtMuxIndepMultiplexorsMuxAM0 {
     |
 
 error[E0433]: cannot find type `ExtMuxIndepMultiplexorsMuxAIndex` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:225:21
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:221:21
     |
-225 |                     ExtMuxIndepMultiplexorsMuxAIndex::M1(ExtMuxIndepMultiplexorsMuxAM1 {
+221 |                     ExtMuxIndepMultiplexorsMuxAIndex::M1(ExtMuxIndepMultiplexorsMuxAM1 {
     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `ExtMuxIndepMultiplexorsMuxAIndex`
     |
 help: an enum with a similar name exists
     |
-225 -                     ExtMuxIndepMultiplexorsMuxAIndex::M1(ExtMuxIndepMultiplexorsMuxAM1 {
-225 +                     ExtMuxIndepMultiplexorsMuxBIndex::M1(ExtMuxIndepMultiplexorsMuxAM1 {
+221 -                     ExtMuxIndepMultiplexorsMuxAIndex::M1(ExtMuxIndepMultiplexorsMuxAM1 {
+221 +                     ExtMuxIndepMultiplexorsMuxBIndex::M1(ExtMuxIndepMultiplexorsMuxAM1 {
     |
 
 error[E0433]: cannot find type `ExtMuxIndepMultiplexorsMuxAIndex` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:232:21
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors.snap.rs:228:21
     |
-232 |                     ExtMuxIndepMultiplexorsMuxAIndex::M2(ExtMuxIndepMultiplexorsMuxAM2 {
+228 |                     ExtMuxIndepMultiplexorsMuxAIndex::M2(ExtMuxIndepMultiplexorsMuxAM2 {
     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `ExtMuxIndepMultiplexorsMuxAIndex`
     |
 help: an enum with a similar name exists
     |
-232 -                     ExtMuxIndepMultiplexorsMuxAIndex::M2(ExtMuxIndepMultiplexorsMuxAM2 {
-232 +                     ExtMuxIndepMultiplexorsMuxBIndex::M2(ExtMuxIndepMultiplexorsMuxAM2 {
+228 -                     ExtMuxIndepMultiplexorsMuxAIndex::M2(ExtMuxIndepMultiplexorsMuxAM2 {
+228 +                     ExtMuxIndepMultiplexorsMuxBIndex::M2(ExtMuxIndepMultiplexorsMuxAM2 {
     |

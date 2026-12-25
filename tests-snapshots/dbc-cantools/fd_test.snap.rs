@@ -11,7 +11,6 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -32,7 +31,6 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -62,7 +60,6 @@ impl Messages {
 ///
 /// - Extended ID: 3 (0x3)
 /// - Size: 8 bytes
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct TestMsgEx {
     raw: [u8; 8],
@@ -71,7 +68,6 @@ pub struct TestMsgEx {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -133,7 +129,6 @@ impl TestMsgEx {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for TestMsgEx {
     type Error = CanError;
     #[inline(always)]
@@ -146,7 +141,6 @@ impl core::convert::TryFrom<&[u8]> for TestMsgEx {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for TestMsgEx {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -177,7 +171,6 @@ impl embedded_can::Frame for TestMsgEx {
 ///
 /// - Standard ID: 2 (0x2)
 /// - Size: 8 bytes
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct TestMsgStd {
     raw: [u8; 8],
@@ -186,7 +179,6 @@ pub struct TestMsgStd {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -248,7 +240,6 @@ impl TestMsgStd {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for TestMsgStd {
     type Error = CanError;
     #[inline(always)]
@@ -261,7 +252,6 @@ impl core::convert::TryFrom<&[u8]> for TestMsgStd {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for TestMsgStd {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -292,7 +282,6 @@ impl embedded_can::Frame for TestMsgStd {
 ///
 /// - Standard ID: 1 (0x1)
 /// - Size: 8 bytes
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct TestMsgFdStd {
     raw: [u8; 8],
@@ -301,7 +290,6 @@ pub struct TestMsgFdStd {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -363,7 +351,6 @@ impl TestMsgFdStd {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for TestMsgFdStd {
     type Error = CanError;
     #[inline(always)]
@@ -376,7 +363,6 @@ impl core::convert::TryFrom<&[u8]> for TestMsgFdStd {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for TestMsgFdStd {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -407,7 +393,6 @@ impl embedded_can::Frame for TestMsgFdStd {
 ///
 /// - Extended ID: 0 (0x0)
 /// - Size: 8 bytes
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct TestMsgFdEx {
     raw: [u8; 8],
@@ -416,7 +401,6 @@ pub struct TestMsgFdEx {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -478,7 +462,6 @@ impl TestMsgFdEx {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for TestMsgFdEx {
     type Error = CanError;
     #[inline(always)]
@@ -491,7 +474,6 @@ impl core::convert::TryFrom<&[u8]> for TestMsgFdEx {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for TestMsgFdEx {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }

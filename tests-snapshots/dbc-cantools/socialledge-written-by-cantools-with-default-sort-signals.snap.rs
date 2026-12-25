@@ -11,7 +11,6 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -34,7 +33,6 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -68,7 +66,6 @@ impl Messages {
 /// - Transmitter: DRIVER
 ///
 /// Sync message used to synchronize the controllers
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct DriverHeartbeat {
     raw: [u8; 1],
@@ -77,7 +74,6 @@ pub struct DriverHeartbeat {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -158,7 +154,6 @@ impl DriverHeartbeat {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for DriverHeartbeat {
     type Error = CanError;
     #[inline(always)]
@@ -171,7 +166,6 @@ impl core::convert::TryFrom<&[u8]> for DriverHeartbeat {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for DriverHeartbeat {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -203,7 +197,6 @@ impl embedded_can::Frame for DriverHeartbeat {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -216,7 +209,6 @@ pub enum DriverHeartbeatDriverHeartbeatCmd {
     DriverHeartbeatCmdNoop,
     _Other(u8),
 }
-#[allow(clippy::pedantic)]
 impl From<DriverHeartbeatDriverHeartbeatCmd> for u8 {
     fn from(val: DriverHeartbeatDriverHeartbeatCmd) -> u8 {
         match val {
@@ -232,7 +224,6 @@ impl From<DriverHeartbeatDriverHeartbeatCmd> for u8 {
 /// - Standard ID: 500 (0x1f4)
 /// - Size: 4 bytes
 /// - Transmitter: IO
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct IoDebug {
     raw: [u8; 4],
@@ -241,7 +232,6 @@ pub struct IoDebug {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -457,7 +447,6 @@ impl IoDebug {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for IoDebug {
     type Error = CanError;
     #[inline(always)]
@@ -470,7 +459,6 @@ impl core::convert::TryFrom<&[u8]> for IoDebug {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for IoDebug {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -502,7 +490,6 @@ impl embedded_can::Frame for IoDebug {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -514,7 +501,6 @@ pub enum IoDebugIoDebugTestEnum {
     IoDebugTest2EnumOne,
     _Other(u8),
 }
-#[allow(clippy::pedantic)]
 impl From<IoDebugIoDebugTestEnum> for u8 {
     fn from(val: IoDebugIoDebugTestEnum) -> u8 {
         match val {
@@ -529,7 +515,6 @@ impl From<IoDebugIoDebugTestEnum> for u8 {
 /// - Standard ID: 101 (0x65)
 /// - Size: 1 bytes
 /// - Transmitter: DRIVER
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct MotorCmd {
     raw: [u8; 1],
@@ -538,7 +523,6 @@ pub struct MotorCmd {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -656,7 +640,6 @@ impl MotorCmd {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for MotorCmd {
     type Error = CanError;
     #[inline(always)]
@@ -669,7 +652,6 @@ impl core::convert::TryFrom<&[u8]> for MotorCmd {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for MotorCmd {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -701,7 +683,6 @@ impl embedded_can::Frame for MotorCmd {
 /// - Standard ID: 400 (0x190)
 /// - Size: 3 bytes
 /// - Transmitter: MOTOR
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct MotorStatus {
     raw: [u8; 3],
@@ -710,7 +691,6 @@ pub struct MotorStatus {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -825,7 +805,6 @@ impl MotorStatus {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for MotorStatus {
     type Error = CanError;
     #[inline(always)]
@@ -838,7 +817,6 @@ impl core::convert::TryFrom<&[u8]> for MotorStatus {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for MotorStatus {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -870,7 +848,6 @@ impl embedded_can::Frame for MotorStatus {
 /// - Standard ID: 200 (0xc8)
 /// - Size: 8 bytes
 /// - Transmitter: SENSOR
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct SensorSonars {
     raw: [u8; 8],
@@ -879,7 +856,6 @@ pub struct SensorSonars {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1044,7 +1020,6 @@ impl SensorSonars {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for SensorSonars {
     type Error = CanError;
     #[inline(always)]
@@ -1057,7 +1032,6 @@ impl core::convert::TryFrom<&[u8]> for SensorSonars {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for SensorSonars {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1089,7 +1063,6 @@ impl embedded_can::Frame for SensorSonars {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1103,7 +1076,6 @@ pub enum SensorSonarsSensorSonarsMuxIndex {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1117,7 +1089,6 @@ pub struct SensorSonarsSensorSonarsMuxM0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1340,7 +1311,6 @@ impl SensorSonarsSensorSonarsMuxM0 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1354,7 +1324,6 @@ pub struct SensorSonarsSensorSonarsMuxM1 {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,

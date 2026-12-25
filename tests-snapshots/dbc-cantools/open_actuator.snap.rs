@@ -11,7 +11,6 @@ use embedded_can::{Id, StandardId, ExtendedId};
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -34,7 +33,6 @@ pub enum Messages {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -68,7 +66,6 @@ impl Messages {
 /// - Standard ID: 250 (0xfa)
 /// - Size: 7 bytes
 /// - Transmitter: Driver
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct ControlCmd {
     raw: [u8; 7],
@@ -77,7 +74,6 @@ pub struct ControlCmd {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -468,7 +464,6 @@ impl ControlCmd {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for ControlCmd {
     type Error = CanError;
     #[inline(always)]
@@ -481,7 +476,6 @@ impl core::convert::TryFrom<&[u8]> for ControlCmd {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for ControlCmd {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -513,7 +507,6 @@ impl embedded_can::Frame for ControlCmd {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -528,7 +521,6 @@ pub enum ControlCmdTargetMode {
     PositionAbsolute,
     _Other(u8),
 }
-#[allow(clippy::pedantic)]
 impl From<ControlCmdTargetMode> for u8 {
     fn from(val: ControlCmdTargetMode) -> u8 {
         match val {
@@ -546,7 +538,6 @@ impl From<ControlCmdTargetMode> for u8 {
 /// - Standard ID: 251 (0xfb)
 /// - Size: 6 bytes
 /// - Transmitter: Driver
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct LimitsCmd {
     raw: [u8; 6],
@@ -555,7 +546,6 @@ pub struct LimitsCmd {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -749,7 +739,6 @@ impl LimitsCmd {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for LimitsCmd {
     type Error = CanError;
     #[inline(always)]
@@ -762,7 +751,6 @@ impl core::convert::TryFrom<&[u8]> for LimitsCmd {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for LimitsCmd {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -794,7 +782,6 @@ impl embedded_can::Frame for LimitsCmd {
 /// - Standard ID: 252 (0xfc)
 /// - Size: 4 bytes
 /// - Transmitter: Actuator
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct ControlStatus {
     raw: [u8; 4],
@@ -803,7 +790,6 @@ pub struct ControlStatus {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1023,7 +1009,6 @@ impl ControlStatus {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for ControlStatus {
     type Error = CanError;
     #[inline(always)]
@@ -1036,7 +1021,6 @@ impl core::convert::TryFrom<&[u8]> for ControlStatus {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for ControlStatus {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1068,7 +1052,6 @@ impl embedded_can::Frame for ControlStatus {
 /// - Standard ID: 253 (0xfd)
 /// - Size: 3 bytes
 /// - Transmitter: Actuator
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct SystemStatus {
     raw: [u8; 3],
@@ -1077,7 +1060,6 @@ pub struct SystemStatus {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1236,7 +1218,6 @@ impl SystemStatus {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for SystemStatus {
     type Error = CanError;
     #[inline(always)]
@@ -1249,7 +1230,6 @@ impl core::convert::TryFrom<&[u8]> for SystemStatus {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for SystemStatus {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
@@ -1281,7 +1261,6 @@ impl embedded_can::Frame for SystemStatus {
 /// - Standard ID: 113 (0x71)
 /// - Size: 3 bytes
 /// - Transmitter: Sensor
-#[allow(clippy::pedantic)]
 #[derive(Clone, Copy)]
 pub struct TorqueSensorData {
     raw: [u8; 3],
@@ -1290,7 +1269,6 @@ pub struct TorqueSensorData {
     clippy::absurd_extreme_comparisons,
     clippy::excessive_precision,
     clippy::manual_range_contains,
-    clippy::pedantic,
     clippy::unnecessary_cast,
     clippy::useless_conversion,
     unused_comparisons,
@@ -1458,7 +1436,6 @@ impl TorqueSensorData {
         Ok(())
     }
 }
-#[allow(clippy::pedantic)]
 impl core::convert::TryFrom<&[u8]> for TorqueSensorData {
     type Error = CanError;
     #[inline(always)]
@@ -1471,7 +1448,6 @@ impl core::convert::TryFrom<&[u8]> for TorqueSensorData {
         Ok(Self { raw })
     }
 }
-#[allow(clippy::pedantic)]
 impl embedded_can::Frame for TorqueSensorData {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
