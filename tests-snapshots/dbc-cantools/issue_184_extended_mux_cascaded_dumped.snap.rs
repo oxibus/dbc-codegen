@@ -7,29 +7,11 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// ext_MUX_cascaded
     ExtMuxCascaded(ExtMuxCascaded),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -51,15 +33,6 @@ impl Messages {
 pub struct ExtMuxCascaded {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ExtMuxCascaded {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(ExtendedId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -120,10 +93,10 @@ impl ExtMuxCascaded {
                     }),
                 )
             }
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: ExtMuxCascaded::MESSAGE_ID,
-                    multiplexor: u16::try_from(multiplexor).unwrap_or(u16::MAX),
+                    multiplexor: u16::try_from(index).unwrap_or(u16::MAX),
                 })
             }
         }
@@ -131,7 +104,7 @@ impl ExtMuxCascaded {
     /// Sets the value of `muxed_A_2_MUX_B`.
     #[inline(always)]
     fn set_muxed_a_2_mux_b(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtMuxCascaded::MESSAGE_ID,
             });
@@ -198,10 +171,10 @@ impl ExtMuxCascaded {
                     }),
                 )
             }
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: ExtMuxCascaded::MESSAGE_ID,
-                    multiplexor: u16::try_from(multiplexor).unwrap_or(u16::MAX),
+                    multiplexor: u16::try_from(index).unwrap_or(u16::MAX),
                 })
             }
         }
@@ -209,7 +182,7 @@ impl ExtMuxCascaded {
     /// Sets the value of `MUX_A`.
     #[inline(always)]
     fn set_mux_a(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtMuxCascaded::MESSAGE_ID,
             });
@@ -276,41 +249,14 @@ impl embedded_can::Frame for ExtMuxCascaded {
     }
 }
 /// Defined values for multiplexed signal ext_MUX_cascaded
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum ExtMuxCascadedMuxedA2MuxBIndex {
     M0(ExtMuxCascadedMuxedA2MuxBM0),
     M1(ExtMuxCascadedMuxedA2MuxBM1),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct ExtMuxCascadedMuxedA2MuxBM0 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ExtMuxCascadedMuxedA2MuxBM0 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -346,7 +292,7 @@ impl ExtMuxCascadedMuxedA2MuxBM0 {
     /// Sets the value of `muxed_B_0`.
     #[inline(always)]
     pub fn set_muxed_b_0(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtMuxCascaded::MESSAGE_ID,
             });
@@ -356,28 +302,10 @@ impl ExtMuxCascadedMuxedA2MuxBM0 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct ExtMuxCascadedMuxedA2MuxBM1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ExtMuxCascadedMuxedA2MuxBM1 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -413,7 +341,7 @@ impl ExtMuxCascadedMuxedA2MuxBM1 {
     /// Sets the value of `muxed_B_1`.
     #[inline(always)]
     pub fn set_muxed_b_1(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtMuxCascaded::MESSAGE_ID,
             });
@@ -453,7 +381,7 @@ impl ExtMuxCascadedMuxedA2MuxBM1 {
     /// Sets the value of `muxed_A_1`.
     #[inline(always)]
     pub fn set_muxed_a_1(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtMuxCascaded::MESSAGE_ID,
             });

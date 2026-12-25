@@ -7,29 +7,11 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// AFT1PSI2
     Aft1psi2(Aft1psi2),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -49,15 +31,6 @@ impl Messages {
 pub struct Aft1psi2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Aft1psi2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x18fc8bfe).unwrap(),
@@ -68,7 +41,7 @@ impl Aft1psi2 {
     pub const MAX_RES_MIN: u32 = 0_u32;
     pub const MAX_RES_MAX: u32 = 62500_u32;
     pub const TEMP_MIN: f32 = -273_f32;
-    pub const TEMP_MAX: f32 = 1734.96875_f32;
+    pub const TEMP_MAX: f32 = 1734.9688_f32;
     pub const REGEN_FAILED_COUNT_MIN: u8 = 0_u8;
     pub const REGEN_FAILED_COUNT_MAX: u8 = 250_u8;
     pub const PWR_SUPPLY_MIN: u8 = 0_u8;
@@ -131,7 +104,7 @@ impl Aft1psi2 {
     /// Sets the value of `HtrRes`.
     #[inline(always)]
     pub fn set_htr_res(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 6425.5_f32 < value {
+        if !(0_f32..=6425.5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
             });
@@ -182,7 +155,7 @@ impl Aft1psi2 {
     /// Sets the value of `MaxRes`.
     #[inline(always)]
     pub fn set_max_res(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 62500_u32 < value {
+        if !(0_u32..=62500_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
             });
@@ -234,7 +207,7 @@ impl Aft1psi2 {
     /// Sets the value of `Temp`.
     #[inline(always)]
     pub fn set_temp(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -273_f32 || 1734.96875_f32 < value {
+        if !(-273_f32..=1734.9688_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
             });
@@ -282,7 +255,7 @@ impl Aft1psi2 {
     /// Sets the value of `RegenFailedCount`.
     #[inline(always)]
     pub fn set_regen_failed_count(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 250_u8 < value {
+        if !(0_u8..=250_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
             });
@@ -320,7 +293,7 @@ impl Aft1psi2 {
     /// Sets the value of `PwrSupply`.
     #[inline(always)]
     pub fn set_pwr_supply(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 3_u8 < value {
+        if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
             });
@@ -358,7 +331,7 @@ impl Aft1psi2 {
     /// Sets the value of `DetectionStatus`.
     #[inline(always)]
     pub fn set_detection_status(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 15_u8 < value {
+        if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
             });

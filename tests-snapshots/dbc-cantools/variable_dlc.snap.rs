@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// TestMessage1
@@ -23,15 +14,6 @@ pub enum Messages {
     /// TestMessage2
     TestMessage2(TestMessage2),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -57,15 +39,6 @@ impl Messages {
 pub struct TestMessage1 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestMessage1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0xff0100).unwrap(),
@@ -119,7 +92,7 @@ impl TestMessage1 {
     /// Sets the value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage1::MESSAGE_ID,
             });
@@ -157,7 +130,7 @@ impl TestMessage1 {
     /// Sets the value of `Signal2`.
     #[inline(always)]
     pub fn set_signal2(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage1::MESSAGE_ID,
             });
@@ -195,7 +168,7 @@ impl TestMessage1 {
     /// Sets the value of `Signal3`.
     #[inline(always)]
     pub fn set_signal3(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage1::MESSAGE_ID,
             });
@@ -251,15 +224,6 @@ impl embedded_can::Frame for TestMessage1 {
 pub struct TestMessage2 {
     raw: [u8; 10],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TestMessage2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0xff0200).unwrap(),
@@ -326,7 +290,7 @@ impl TestMessage2 {
     /// Sets the value of `Signal4`.
     #[inline(always)]
     pub fn set_signal4(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
             });
@@ -368,7 +332,7 @@ impl TestMessage2 {
     /// Sets the value of `Signal5`.
     #[inline(always)]
     pub fn set_signal5(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
             });
@@ -411,7 +375,7 @@ impl TestMessage2 {
     /// Sets the value of `Signal6`.
     #[inline(always)]
     pub fn set_signal6(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
             });
@@ -454,7 +418,7 @@ impl TestMessage2 {
     /// Sets the value of `Signal7`.
     #[inline(always)]
     pub fn set_signal7(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
             });
@@ -497,7 +461,7 @@ impl TestMessage2 {
     /// Sets the value of `Signal8`.
     #[inline(always)]
     pub fn set_signal8(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
             });

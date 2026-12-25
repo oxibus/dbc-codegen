@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// Msg_Long_Name_56789_123456789_12
@@ -35,15 +26,6 @@ pub enum Messages {
     /// Msg_Long_Name_56789_1234567_0001
     MsgLongName5678912345670001(MsgLongName5678912345670001),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -90,15 +72,6 @@ impl Messages {
 pub struct MsgLongName5678912345678912 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl MsgLongName5678912345678912 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x55).unwrap(),
@@ -160,7 +133,7 @@ impl MsgLongName5678912345678912 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345678912::MESSAGE_ID,
             });
@@ -204,7 +177,7 @@ impl MsgLongName5678912345678912 {
     /// Sets the value of `rx_twice_short`.
     #[inline(always)]
     pub fn set_rx_twice_short(&mut self, value: i32) -> Result<(), CanError> {
-        if value < 0_i32 || 0_i32 < value {
+        if !(0_i32..=0_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345678912::MESSAGE_ID,
             });
@@ -249,7 +222,7 @@ impl MsgLongName5678912345678912 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345678912::MESSAGE_ID,
             });
@@ -306,15 +279,6 @@ impl embedded_can::Frame for MsgLongName5678912345678912 {
 pub struct TxTwice {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl TxTwice {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x6).unwrap());
     pub const MESSAGE_SIZE: usize = 2;
@@ -370,7 +334,7 @@ impl TxTwice {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TxTwice::MESSAGE_ID,
             });
@@ -410,7 +374,7 @@ impl TxTwice {
     /// Sets the value of `rx_twice_short`.
     #[inline(always)]
     pub fn set_rx_twice_short(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TxTwice::MESSAGE_ID,
             });
@@ -467,15 +431,6 @@ impl embedded_can::Frame for TxTwice {
 pub struct RxTx1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RxTx1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x5).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -527,7 +482,7 @@ impl RxTx1 {
         &mut self,
         value: i16,
     ) -> Result<(), CanError> {
-        if value < 0_i16 || 0_i16 < value {
+        if !(0_i16..=0_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RxTx1::MESSAGE_ID,
             });
@@ -584,15 +539,6 @@ impl embedded_can::Frame for RxTx1 {
 pub struct MsgCaseTest {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl MsgCaseTest {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x4).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -652,15 +598,6 @@ impl embedded_can::Frame for MsgCaseTest {
 pub struct MsgCaseTest {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl MsgCaseTest {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x3).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -720,15 +657,6 @@ impl embedded_can::Frame for MsgCaseTest {
 pub struct MsgWithValueTableSigs {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl MsgWithValueTableSigs {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x2).unwrap());
     pub const MESSAGE_SIZE: usize = 3;
@@ -804,7 +732,7 @@ impl MsgWithValueTableSigs {
         value: MsgWithValueTableSigsSigWithShortValTable,
     ) -> Result<(), CanError> {
         let value = i8::from(value);
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgWithValueTableSigs::MESSAGE_ID,
             });
@@ -873,7 +801,7 @@ impl MsgWithValueTableSigs {
         value: MsgWithValueTableSigsSigWithLongValTable2,
     ) -> Result<(), CanError> {
         let value = i8::from(value);
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgWithValueTableSigs::MESSAGE_ID,
             });
@@ -932,7 +860,7 @@ impl MsgWithValueTableSigs {
         value: MsgWithValueTableSigsSigWithLongValTable1,
     ) -> Result<(), CanError> {
         let value = i8::from(value);
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgWithValueTableSigs::MESSAGE_ID,
             });
@@ -981,15 +909,6 @@ impl embedded_can::Frame for MsgWithValueTableSigs {
     }
 }
 /// Defined values for Sig_with_short_val_table
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum MsgWithValueTableSigsSigWithShortValTable {
     VeryLongLongLongDescriptionForTheValue0x1,
@@ -1010,15 +929,6 @@ impl From<MsgWithValueTableSigsSigWithShortValTable> for i8 {
     }
 }
 /// Defined values for Sig_with_long_val_table_2
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum MsgWithValueTableSigsSigWithLongValTable2 {
     Value0xD,
@@ -1059,15 +969,6 @@ impl From<MsgWithValueTableSigsSigWithLongValTable2> for i8 {
     }
 }
 /// Defined values for Sig_with_long_val_table_1
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum MsgWithValueTableSigsSigWithLongValTable1 {
     DescriptionForTheValue0x3,
@@ -1095,15 +996,6 @@ impl From<MsgWithValueTableSigsSigWithLongValTable1> for i8 {
 pub struct MsgLongName5678912345670000 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl MsgLongName5678912345670000 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -1159,7 +1051,7 @@ impl MsgLongName5678912345670000 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345670000::MESSAGE_ID,
             });
@@ -1202,7 +1094,7 @@ impl MsgLongName5678912345670000 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345670000::MESSAGE_ID,
             });
@@ -1258,15 +1150,6 @@ impl embedded_can::Frame for MsgLongName5678912345670000 {
 pub struct MsgLongName5678912345670001 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl MsgLongName5678912345670001 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
@@ -1319,7 +1202,7 @@ impl MsgLongName5678912345670001 {
     /// Sets the value of `rx_twice_short`.
     #[inline(always)]
     pub fn set_rx_twice_short(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345670001::MESSAGE_ID,
             });
@@ -1362,7 +1245,7 @@ impl MsgLongName5678912345670001 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345670001::MESSAGE_ID,
             });

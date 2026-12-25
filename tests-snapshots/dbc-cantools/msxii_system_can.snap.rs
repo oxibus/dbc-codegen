@@ -7,29 +7,11 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// BATTERY_VT
     BatteryVt(BatteryVt),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -50,15 +32,6 @@ impl Messages {
 pub struct BatteryVt {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVt {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x401).unwrap(),
@@ -494,10 +467,10 @@ impl BatteryVt {
                     }),
                 )
             }
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: BatteryVt::MESSAGE_ID,
-                    multiplexor: multiplexor,
+                    multiplexor: index,
                 })
             }
         }
@@ -505,7 +478,7 @@ impl BatteryVt {
     /// Sets the value of `BATTERY_VT_INDEX`.
     #[inline(always)]
     fn set_battery_vt_index(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -956,15 +929,6 @@ impl embedded_can::Frame for BatteryVt {
     }
 }
 /// Defined values for multiplexed signal BATTERY_VT
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum BatteryVtBatteryVtIndexIndex {
     M0(BatteryVtBatteryVtIndexM0),
     M1(BatteryVtBatteryVtIndexM1),
@@ -1003,28 +967,10 @@ pub enum BatteryVtBatteryVtIndexIndex {
     M34(BatteryVtBatteryVtIndexM34),
     M35(BatteryVtBatteryVtIndexM35),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM0 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM0 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -1060,7 +1006,7 @@ impl BatteryVtBatteryVtIndexM0 {
     /// Sets the value of `MODULE_TEMP_00`.
     #[inline(always)]
     pub fn set_module_temp_00(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1100,7 +1046,7 @@ impl BatteryVtBatteryVtIndexM0 {
     /// Sets the value of `MODULE_VOLTAGE_00`.
     #[inline(always)]
     pub fn set_module_voltage_00(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1110,28 +1056,10 @@ impl BatteryVtBatteryVtIndexM0 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM1 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM1 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -1167,7 +1095,7 @@ impl BatteryVtBatteryVtIndexM1 {
     /// Sets the value of `MODULE_TEMP_01`.
     #[inline(always)]
     pub fn set_module_temp_01(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1207,7 +1135,7 @@ impl BatteryVtBatteryVtIndexM1 {
     /// Sets the value of `MODULE_VOLTAGE_01`.
     #[inline(always)]
     pub fn set_module_voltage_01(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1217,28 +1145,10 @@ impl BatteryVtBatteryVtIndexM1 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM2 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM2 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -1274,7 +1184,7 @@ impl BatteryVtBatteryVtIndexM2 {
     /// Sets the value of `MODULE_TEMP_02`.
     #[inline(always)]
     pub fn set_module_temp_02(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1314,7 +1224,7 @@ impl BatteryVtBatteryVtIndexM2 {
     /// Sets the value of `MODULE_VOLTAGE_02`.
     #[inline(always)]
     pub fn set_module_voltage_02(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1324,28 +1234,10 @@ impl BatteryVtBatteryVtIndexM2 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM3 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM3 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -1381,7 +1273,7 @@ impl BatteryVtBatteryVtIndexM3 {
     /// Sets the value of `MODULE_TEMP_03`.
     #[inline(always)]
     pub fn set_module_temp_03(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1421,7 +1313,7 @@ impl BatteryVtBatteryVtIndexM3 {
     /// Sets the value of `MODULE_VOLTAGE_03`.
     #[inline(always)]
     pub fn set_module_voltage_03(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1431,28 +1323,10 @@ impl BatteryVtBatteryVtIndexM3 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM4 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM4 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -1488,7 +1362,7 @@ impl BatteryVtBatteryVtIndexM4 {
     /// Sets the value of `MODULE_TEMP_04`.
     #[inline(always)]
     pub fn set_module_temp_04(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1528,7 +1402,7 @@ impl BatteryVtBatteryVtIndexM4 {
     /// Sets the value of `MODULE_VOLTAGE_04`.
     #[inline(always)]
     pub fn set_module_voltage_04(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1538,28 +1412,10 @@ impl BatteryVtBatteryVtIndexM4 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM5 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM5 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -1595,7 +1451,7 @@ impl BatteryVtBatteryVtIndexM5 {
     /// Sets the value of `MODULE_TEMP_05`.
     #[inline(always)]
     pub fn set_module_temp_05(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1635,7 +1491,7 @@ impl BatteryVtBatteryVtIndexM5 {
     /// Sets the value of `MODULE_VOLTAGE_05`.
     #[inline(always)]
     pub fn set_module_voltage_05(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1645,28 +1501,10 @@ impl BatteryVtBatteryVtIndexM5 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM6 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM6 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -1702,7 +1540,7 @@ impl BatteryVtBatteryVtIndexM6 {
     /// Sets the value of `MODULE_TEMP_06`.
     #[inline(always)]
     pub fn set_module_temp_06(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1742,7 +1580,7 @@ impl BatteryVtBatteryVtIndexM6 {
     /// Sets the value of `MODULE_VOLTAGE_06`.
     #[inline(always)]
     pub fn set_module_voltage_06(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1752,28 +1590,10 @@ impl BatteryVtBatteryVtIndexM6 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM7 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM7 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -1809,7 +1629,7 @@ impl BatteryVtBatteryVtIndexM7 {
     /// Sets the value of `MODULE_TEMP_07`.
     #[inline(always)]
     pub fn set_module_temp_07(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1849,7 +1669,7 @@ impl BatteryVtBatteryVtIndexM7 {
     /// Sets the value of `MODULE_VOLTAGE_07`.
     #[inline(always)]
     pub fn set_module_voltage_07(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1859,28 +1679,10 @@ impl BatteryVtBatteryVtIndexM7 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM8 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM8 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -1916,7 +1718,7 @@ impl BatteryVtBatteryVtIndexM8 {
     /// Sets the value of `MODULE_TEMP_08`.
     #[inline(always)]
     pub fn set_module_temp_08(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1956,7 +1758,7 @@ impl BatteryVtBatteryVtIndexM8 {
     /// Sets the value of `MODULE_VOLTAGE_08`.
     #[inline(always)]
     pub fn set_module_voltage_08(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -1966,28 +1768,10 @@ impl BatteryVtBatteryVtIndexM8 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM9 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM9 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -2023,7 +1807,7 @@ impl BatteryVtBatteryVtIndexM9 {
     /// Sets the value of `MODULE_TEMP_09`.
     #[inline(always)]
     pub fn set_module_temp_09(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2063,7 +1847,7 @@ impl BatteryVtBatteryVtIndexM9 {
     /// Sets the value of `MODULE_VOLTAGE_09`.
     #[inline(always)]
     pub fn set_module_voltage_09(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2073,28 +1857,10 @@ impl BatteryVtBatteryVtIndexM9 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM10 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM10 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -2130,7 +1896,7 @@ impl BatteryVtBatteryVtIndexM10 {
     /// Sets the value of `MODULE_TEMP_10`.
     #[inline(always)]
     pub fn set_module_temp_10(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2170,7 +1936,7 @@ impl BatteryVtBatteryVtIndexM10 {
     /// Sets the value of `MODULE_VOLTAGE_10`.
     #[inline(always)]
     pub fn set_module_voltage_10(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2180,28 +1946,10 @@ impl BatteryVtBatteryVtIndexM10 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM11 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM11 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -2237,7 +1985,7 @@ impl BatteryVtBatteryVtIndexM11 {
     /// Sets the value of `MODULE_TEMP_11`.
     #[inline(always)]
     pub fn set_module_temp_11(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2277,7 +2025,7 @@ impl BatteryVtBatteryVtIndexM11 {
     /// Sets the value of `MODULE_VOLTAGE_11`.
     #[inline(always)]
     pub fn set_module_voltage_11(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2287,28 +2035,10 @@ impl BatteryVtBatteryVtIndexM11 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM12 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM12 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -2344,7 +2074,7 @@ impl BatteryVtBatteryVtIndexM12 {
     /// Sets the value of `MODULE_TEMP_12`.
     #[inline(always)]
     pub fn set_module_temp_12(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2384,7 +2114,7 @@ impl BatteryVtBatteryVtIndexM12 {
     /// Sets the value of `MODULE_VOLTAGE_12`.
     #[inline(always)]
     pub fn set_module_voltage_12(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2394,28 +2124,10 @@ impl BatteryVtBatteryVtIndexM12 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM13 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM13 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -2451,7 +2163,7 @@ impl BatteryVtBatteryVtIndexM13 {
     /// Sets the value of `MODULE_TEMP_13`.
     #[inline(always)]
     pub fn set_module_temp_13(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2491,7 +2203,7 @@ impl BatteryVtBatteryVtIndexM13 {
     /// Sets the value of `MODULE_VOLTAGE_13`.
     #[inline(always)]
     pub fn set_module_voltage_13(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2501,28 +2213,10 @@ impl BatteryVtBatteryVtIndexM13 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM14 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM14 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -2558,7 +2252,7 @@ impl BatteryVtBatteryVtIndexM14 {
     /// Sets the value of `MODULE_TEMP_14`.
     #[inline(always)]
     pub fn set_module_temp_14(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2598,7 +2292,7 @@ impl BatteryVtBatteryVtIndexM14 {
     /// Sets the value of `MODULE_VOLTAGE_14`.
     #[inline(always)]
     pub fn set_module_voltage_14(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2608,28 +2302,10 @@ impl BatteryVtBatteryVtIndexM14 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM15 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM15 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -2665,7 +2341,7 @@ impl BatteryVtBatteryVtIndexM15 {
     /// Sets the value of `MODULE_TEMP_15`.
     #[inline(always)]
     pub fn set_module_temp_15(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2705,7 +2381,7 @@ impl BatteryVtBatteryVtIndexM15 {
     /// Sets the value of `MODULE_VOLTAGE_15`.
     #[inline(always)]
     pub fn set_module_voltage_15(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2715,28 +2391,10 @@ impl BatteryVtBatteryVtIndexM15 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM16 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM16 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -2772,7 +2430,7 @@ impl BatteryVtBatteryVtIndexM16 {
     /// Sets the value of `MODULE_TEMP_16`.
     #[inline(always)]
     pub fn set_module_temp_16(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2812,7 +2470,7 @@ impl BatteryVtBatteryVtIndexM16 {
     /// Sets the value of `MODULE_VOLTAGE_16`.
     #[inline(always)]
     pub fn set_module_voltage_16(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2822,28 +2480,10 @@ impl BatteryVtBatteryVtIndexM16 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM17 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM17 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -2879,7 +2519,7 @@ impl BatteryVtBatteryVtIndexM17 {
     /// Sets the value of `MODULE_TEMP_17`.
     #[inline(always)]
     pub fn set_module_temp_17(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2919,7 +2559,7 @@ impl BatteryVtBatteryVtIndexM17 {
     /// Sets the value of `MODULE_VOLTAGE_17`.
     #[inline(always)]
     pub fn set_module_voltage_17(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -2929,28 +2569,10 @@ impl BatteryVtBatteryVtIndexM17 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM18 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM18 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -2986,7 +2608,7 @@ impl BatteryVtBatteryVtIndexM18 {
     /// Sets the value of `MODULE_TEMP_18`.
     #[inline(always)]
     pub fn set_module_temp_18(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3026,7 +2648,7 @@ impl BatteryVtBatteryVtIndexM18 {
     /// Sets the value of `MODULE_VOLTAGE_18`.
     #[inline(always)]
     pub fn set_module_voltage_18(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3036,28 +2658,10 @@ impl BatteryVtBatteryVtIndexM18 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM19 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM19 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -3093,7 +2697,7 @@ impl BatteryVtBatteryVtIndexM19 {
     /// Sets the value of `MODULE_TEMP_19`.
     #[inline(always)]
     pub fn set_module_temp_19(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3133,7 +2737,7 @@ impl BatteryVtBatteryVtIndexM19 {
     /// Sets the value of `MODULE_VOLTAGE_19`.
     #[inline(always)]
     pub fn set_module_voltage_19(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3143,28 +2747,10 @@ impl BatteryVtBatteryVtIndexM19 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM20 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM20 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -3200,7 +2786,7 @@ impl BatteryVtBatteryVtIndexM20 {
     /// Sets the value of `MODULE_TEMP_20`.
     #[inline(always)]
     pub fn set_module_temp_20(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3240,7 +2826,7 @@ impl BatteryVtBatteryVtIndexM20 {
     /// Sets the value of `MODULE_VOLTAGE_20`.
     #[inline(always)]
     pub fn set_module_voltage_20(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3250,28 +2836,10 @@ impl BatteryVtBatteryVtIndexM20 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM21 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM21 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -3307,7 +2875,7 @@ impl BatteryVtBatteryVtIndexM21 {
     /// Sets the value of `MODULE_TEMP_21`.
     #[inline(always)]
     pub fn set_module_temp_21(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3347,7 +2915,7 @@ impl BatteryVtBatteryVtIndexM21 {
     /// Sets the value of `MODULE_VOLTAGE_21`.
     #[inline(always)]
     pub fn set_module_voltage_21(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3357,28 +2925,10 @@ impl BatteryVtBatteryVtIndexM21 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM22 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM22 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -3414,7 +2964,7 @@ impl BatteryVtBatteryVtIndexM22 {
     /// Sets the value of `MODULE_TEMP_22`.
     #[inline(always)]
     pub fn set_module_temp_22(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3454,7 +3004,7 @@ impl BatteryVtBatteryVtIndexM22 {
     /// Sets the value of `MODULE_VOLTAGE_22`.
     #[inline(always)]
     pub fn set_module_voltage_22(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3464,28 +3014,10 @@ impl BatteryVtBatteryVtIndexM22 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM23 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM23 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -3521,7 +3053,7 @@ impl BatteryVtBatteryVtIndexM23 {
     /// Sets the value of `MODULE_TEMP_23`.
     #[inline(always)]
     pub fn set_module_temp_23(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3561,7 +3093,7 @@ impl BatteryVtBatteryVtIndexM23 {
     /// Sets the value of `MODULE_VOLTAGE_23`.
     #[inline(always)]
     pub fn set_module_voltage_23(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3571,28 +3103,10 @@ impl BatteryVtBatteryVtIndexM23 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM24 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM24 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -3628,7 +3142,7 @@ impl BatteryVtBatteryVtIndexM24 {
     /// Sets the value of `MODULE_TEMP_24`.
     #[inline(always)]
     pub fn set_module_temp_24(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3668,7 +3182,7 @@ impl BatteryVtBatteryVtIndexM24 {
     /// Sets the value of `MODULE_VOLTAGE_24`.
     #[inline(always)]
     pub fn set_module_voltage_24(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3678,28 +3192,10 @@ impl BatteryVtBatteryVtIndexM24 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM25 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM25 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -3735,7 +3231,7 @@ impl BatteryVtBatteryVtIndexM25 {
     /// Sets the value of `MODULE_TEMP_25`.
     #[inline(always)]
     pub fn set_module_temp_25(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3775,7 +3271,7 @@ impl BatteryVtBatteryVtIndexM25 {
     /// Sets the value of `MODULE_VOLTAGE_25`.
     #[inline(always)]
     pub fn set_module_voltage_25(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3785,28 +3281,10 @@ impl BatteryVtBatteryVtIndexM25 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM26 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM26 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -3842,7 +3320,7 @@ impl BatteryVtBatteryVtIndexM26 {
     /// Sets the value of `MODULE_TEMP_26`.
     #[inline(always)]
     pub fn set_module_temp_26(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3882,7 +3360,7 @@ impl BatteryVtBatteryVtIndexM26 {
     /// Sets the value of `MODULE_VOLTAGE_26`.
     #[inline(always)]
     pub fn set_module_voltage_26(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3892,28 +3370,10 @@ impl BatteryVtBatteryVtIndexM26 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM27 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM27 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -3949,7 +3409,7 @@ impl BatteryVtBatteryVtIndexM27 {
     /// Sets the value of `MODULE_TEMP_27`.
     #[inline(always)]
     pub fn set_module_temp_27(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3989,7 +3449,7 @@ impl BatteryVtBatteryVtIndexM27 {
     /// Sets the value of `MODULE_VOLTAGE_27`.
     #[inline(always)]
     pub fn set_module_voltage_27(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -3999,28 +3459,10 @@ impl BatteryVtBatteryVtIndexM27 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM28 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM28 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -4056,7 +3498,7 @@ impl BatteryVtBatteryVtIndexM28 {
     /// Sets the value of `MODULE_TEMP_28`.
     #[inline(always)]
     pub fn set_module_temp_28(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4096,7 +3538,7 @@ impl BatteryVtBatteryVtIndexM28 {
     /// Sets the value of `MODULE_VOLTAGE_28`.
     #[inline(always)]
     pub fn set_module_voltage_28(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4106,28 +3548,10 @@ impl BatteryVtBatteryVtIndexM28 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM29 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM29 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -4163,7 +3587,7 @@ impl BatteryVtBatteryVtIndexM29 {
     /// Sets the value of `MODULE_TEMP_29`.
     #[inline(always)]
     pub fn set_module_temp_29(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4203,7 +3627,7 @@ impl BatteryVtBatteryVtIndexM29 {
     /// Sets the value of `MODULE_VOLTAGE_29`.
     #[inline(always)]
     pub fn set_module_voltage_29(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4213,28 +3637,10 @@ impl BatteryVtBatteryVtIndexM29 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM30 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM30 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -4270,7 +3676,7 @@ impl BatteryVtBatteryVtIndexM30 {
     /// Sets the value of `MODULE_TEMP_30`.
     #[inline(always)]
     pub fn set_module_temp_30(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4310,7 +3716,7 @@ impl BatteryVtBatteryVtIndexM30 {
     /// Sets the value of `MODULE_VOLTAGE_30`.
     #[inline(always)]
     pub fn set_module_voltage_30(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4320,28 +3726,10 @@ impl BatteryVtBatteryVtIndexM30 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM31 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM31 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -4377,7 +3765,7 @@ impl BatteryVtBatteryVtIndexM31 {
     /// Sets the value of `MODULE_TEMP_31`.
     #[inline(always)]
     pub fn set_module_temp_31(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4417,7 +3805,7 @@ impl BatteryVtBatteryVtIndexM31 {
     /// Sets the value of `MODULE_VOLTAGE_31`.
     #[inline(always)]
     pub fn set_module_voltage_31(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4427,28 +3815,10 @@ impl BatteryVtBatteryVtIndexM31 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM32 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM32 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -4484,7 +3854,7 @@ impl BatteryVtBatteryVtIndexM32 {
     /// Sets the value of `MODULE_TEMP_32`.
     #[inline(always)]
     pub fn set_module_temp_32(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4524,7 +3894,7 @@ impl BatteryVtBatteryVtIndexM32 {
     /// Sets the value of `MODULE_VOLTAGE_32`.
     #[inline(always)]
     pub fn set_module_voltage_32(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4534,28 +3904,10 @@ impl BatteryVtBatteryVtIndexM32 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM33 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM33 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -4591,7 +3943,7 @@ impl BatteryVtBatteryVtIndexM33 {
     /// Sets the value of `MODULE_TEMP_33`.
     #[inline(always)]
     pub fn set_module_temp_33(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4631,7 +3983,7 @@ impl BatteryVtBatteryVtIndexM33 {
     /// Sets the value of `MODULE_VOLTAGE_33`.
     #[inline(always)]
     pub fn set_module_voltage_33(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4641,28 +3993,10 @@ impl BatteryVtBatteryVtIndexM33 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM34 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM34 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -4698,7 +4032,7 @@ impl BatteryVtBatteryVtIndexM34 {
     /// Sets the value of `MODULE_TEMP_34`.
     #[inline(always)]
     pub fn set_module_temp_34(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4738,7 +4072,7 @@ impl BatteryVtBatteryVtIndexM34 {
     /// Sets the value of `MODULE_VOLTAGE_34`.
     #[inline(always)]
     pub fn set_module_voltage_34(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4748,28 +4082,10 @@ impl BatteryVtBatteryVtIndexM34 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct BatteryVtBatteryVtIndexM35 {
     raw: [u8; 6],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl BatteryVtBatteryVtIndexM35 {
     pub fn new() -> Self {
         Self { raw: [0u8; 6] }
@@ -4805,7 +4121,7 @@ impl BatteryVtBatteryVtIndexM35 {
     /// Sets the value of `MODULE_TEMP_35`.
     #[inline(always)]
     pub fn set_module_temp_35(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
@@ -4845,7 +4161,7 @@ impl BatteryVtBatteryVtIndexM35 {
     /// Sets the value of `MODULE_VOLTAGE_35`.
     #[inline(always)]
     pub fn set_module_voltage_35(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BatteryVt::MESSAGE_ID,
             });
