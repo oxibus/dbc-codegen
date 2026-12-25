@@ -1,5 +1,7 @@
 #![expect(clippy::excessive_precision, clippy::unreadable_literal)]
 
+#[cfg(feature = "arb")]
+use arbitrary::{Arbitrary as _, Unstructured};
 use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargeOffsets, LargerIntsWithOffsets,
     MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
@@ -320,6 +322,16 @@ fn large_offsets() {
         let wide = u128::try_from(wide).unwrap();
         m.set_wide_negated(wide).unwrap();
         assert_eq!((m.wide_negated(), m.wide_negated_raw_val()), (wide, raw));
+    }
+}
+
+/// Only values that fit into the signals are generated, even if the DBC ranges are wider.
+#[test]
+#[cfg(feature = "arb")]
+fn arbitrary_values_fit_into_signals() {
+    for byte in 0..=u8::MAX {
+        let bytes = [byte; 64];
+        RangesWiderThanSignals::arbitrary(&mut Unstructured::new(&bytes)).unwrap();
     }
 }
 

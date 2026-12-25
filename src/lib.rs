@@ -36,8 +36,8 @@ use typed_builder::TypedBuilder;
 pub use crate::feature_config::FeatureConfig;
 use crate::pad::PadAdapter;
 use crate::signal_type::{
-    IntSize, ValType, get_int_limits, get_int_scaling, get_scaling_type, get_signal_limits,
-    get_signal_raw_range,
+    IntSize, ValType, get_int_limits, get_int_scaling, get_scaling_type, get_settable_limits,
+    get_signal_limits, get_signal_raw_range,
 };
 use crate::utils::{
     MessageExt as _, SignalExt as _, enum_name, enum_variant_name, is_screaming_snake_case,
@@ -1778,7 +1778,7 @@ impl Config<'_> {
                         w,
                         "let {field_name} = {arbitrary_value};",
                         field_name = signal.field_name(),
-                        arbitrary_value = signal_to_arbitrary(signal),
+                        arbitrary_value = signal_to_arbitrary(signal)?,
                     )?;
                 }
 
@@ -1875,19 +1875,17 @@ impl core::fmt::Display for CanError {
     }
 }
 
-fn signal_to_arbitrary(signal: &Signal) -> String {
+fn signal_to_arbitrary(signal: &Signal) -> Result<String> {
     let typ = ValType::from_signal(signal);
-    match typ {
-        ValType::Bool => "u.int_in_range(0..=1)? == 1".to_string(),
-        ValType::F32 => {
-            let (min, max) = get_signal_limits(signal);
-            format!("u.float_in_range({min}_f32..={max}_f32)?")
-        }
-        _ => {
-            let (min, max) = get_signal_limits(signal);
-            format!("u.int_in_range({min}..={max})?")
-        }
+    if typ == ValType::Bool {
+        return Ok("u.int_in_range(0..=1)? == 1".to_string());
     }
+    let (min, max) = get_settable_limits(signal).context("signal limits")?;
+    Ok(if typ == ValType::F32 {
+        format!("u.float_in_range({min}_f32..={max}_f32)?")
+    } else {
+        format!("u.int_in_range({min}..={max})?")
+    })
 }
 
 fn get_relevant_messages(dbc: &Dbc) -> impl Iterator<Item = &Message> {

@@ -1,4 +1,3 @@
-use std::cmp::{max, min};
 use std::fmt::Display;
 
 use IntSize::{Size8, Size16, Size32, Size64, Size128};
@@ -121,7 +120,7 @@ fn get_signal_value_range(signal: &Signal) -> Option<(i128, i128)> {
     let (factor, offset) = get_int_scaling(signal)?;
     let range1 = apply_factor_and_offset(low, factor, offset)?;
     let range2 = apply_factor_and_offset(high, factor, offset)?;
-    Some((min(range1, range2), max(range1, range2)))
+    Some(sorted(range1, range2))
 }
 
 /// The factor and offset of a signal with an integer physical type, or `None` if they do not fit into `i128`.
@@ -136,7 +135,6 @@ fn apply_factor_and_offset(input: i128, factor: i128, offset: i128) -> Option<i1
 
 impl ValType {
     /// Determine the smallest Rust integer type that can fit the range of values
-    /// Only values derived from 64-bit integers are supported, i.e. the range [-2^64-1, 2^64-1]
     fn from_range(low: i128, high: i128) -> Self {
         if low < 0 {
             let lower_bound = match low {
@@ -190,18 +188,54 @@ pub(crate) fn get_int_limits(signal: &Signal, typ: ValType) -> Option<(i128, i12
         NumericValue::Int(v) => i128::from(v),
         NumericValue::Double(v) => round(v) as i128,
     };
-    Some((
+    Some(sorted(
         to_int(signal.min, f64::ceil).clamp(low, high),
         to_int(signal.max, f64::floor).clamp(low, high),
     ))
 }
 
+/// The DBC limits of a signal with a float physical type.
+fn get_float_limits(signal: &Signal) -> (f64, f64) {
+    let to_float = |value| match value {
+        NumericValue::Uint(v) => v as f64,
+        NumericValue::Int(v) => v as f64,
+        NumericValue::Double(v) => v,
+    };
+    sorted(to_float(signal.min), to_float(signal.max))
+}
+
+/// Some files have the minimum and maximum swapped, which would reject all values.
+fn sorted<T: PartialOrd>(a: T, b: T) -> (T, T) {
+    if b < a { (b, a) } else { (a, b) }
+}
+
 /// The minimum and maximum of a signal, as numbers that are valid literals of its physical type.
 pub(crate) fn get_signal_limits(signal: &Signal) -> (String, String) {
-    match get_int_limits(signal, ValType::from_signal(signal)) {
-        Some((min, max)) => (min.to_string(), max.to_string()),
-        None => (signal.min.to_string(), signal.max.to_string()),
+    if let Some((min, max)) = get_int_limits(signal, ValType::from_signal(signal)) {
+        (min.to_string(), max.to_string())
+    } else {
+        let (min, max) = get_float_limits(signal);
+        (min.to_string(), max.to_string())
     }
+}
+
+/// Like [`get_signal_limits`], but without the values that do not fit into the bits of the signal.
+/// The result is never an empty range, even if none of the values fit.
+pub(crate) fn get_settable_limits(signal: &Signal) -> Option<(String, String)> {
+    let (low, high) = get_signal_raw_range(signal)?;
+    Some(
+        if let Some((min, max)) = get_int_limits(signal, ValType::from_signal(signal)) {
+            let (low, high) = get_signal_value_range(signal)?;
+            let min = min.max(low);
+            (min.to_string(), max.min(high).max(min).to_string())
+        } else {
+            let (min, max) = get_float_limits(signal);
+            let scale = |raw: i128| raw as f64 * signal.factor + signal.offset;
+            let (low, high) = sorted(scale(low), scale(high));
+            let min = min.max(low);
+            (min.to_string(), max.min(high).max(min).to_string())
+        },
+    )
 }
 
 /// The smallest integer type for converting between raw and physical values without overflow.
@@ -334,11 +368,19 @@ mod tests {
         assert_eq!(limits(8, "-5", "5"), "-5..=5");
         assert_eq!(limits(8, "-1000", "1000"), "-128..=127");
         assert_eq!(limits(8, "-2.5", "2.5"), "-2..=2");
+        assert_eq!(limits(8, "5", "-5"), "-5..=5");
         assert_eq!(limits(8, "-3.4E+038", "3.4E+038"), "-128..=127");
         assert_eq!(
             limits(64, "-9.22337203685478E+018", "9.22337203685478E+018"),
             "-9223372036854775808..=9223372036854775807"
         );
+        let swapped = Signal {
+            min: NumericValue::Double(0.5),
+            max: NumericValue::Double(-0.5),
+            factor: 0.5,
+            ..signal(Signed, 8, 1, 0)
+        };
+        assert_eq!(get_signal_limits(&swapped), ("-0.5".into(), "0.5".into()));
     }
 
     #[test]
