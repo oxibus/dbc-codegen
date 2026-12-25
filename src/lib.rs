@@ -35,7 +35,10 @@ use typed_builder::TypedBuilder;
 
 pub use crate::feature_config::FeatureConfig;
 use crate::pad::PadAdapter;
-use crate::signal_type::{IntSize, ValType};
+use crate::signal_type::{
+    IntSize, ValType, get_int_limits, get_int_scaling, get_scaling_type, get_signal_limits,
+    get_signal_raw_range,
+};
 use crate::utils::{
     MessageExt as _, SignalExt as _, enum_name, enum_variant_name, is_screaming_snake_case,
     is_valid_ident, is_valid_type_path, multiplex_enum_name, multiplexed_enum_variant_name,
@@ -394,8 +397,7 @@ impl Config<'_> {
                 let typ = ValType::from_signal(signal);
                 if typ != ValType::Bool {
                     let sig = signal.field_name().to_uppercase();
-                    let min = signal.min;
-                    let max = signal.max;
+                    let (min, max) = get_signal_limits(signal);
                     writeln!(w, "pub const {sig}_MIN: {typ} = {min}_{typ};")?;
                     writeln!(w, "pub const {sig}_MAX: {typ} = {max}_{typ};")?;
                 }
@@ -981,8 +983,7 @@ impl Config<'_> {
 
             if let FeatureConfig::Gated(..) | FeatureConfig::Always = self.check_ranges {
                 let typ = ValType::from_signal(signal);
-                let min = signal.min;
-                let max = signal.max;
+                let (min, max) = get_signal_limits(signal);
                 writeln!(w, r"if value < {min}_{typ} || {max}_{typ} < value {{")?;
 
                 {
@@ -997,7 +998,8 @@ impl Config<'_> {
                 writeln!(w, r"}}")?;
             }
         }
-        signal_to_payload(&mut *w, signal, msg).context("signal to payload")?;
+        let range_checked = matches!(self.check_ranges, FeatureConfig::Always);
+        signal_to_payload(&mut *w, signal, msg, range_checked).context("signal to payload")?;
 
         Ok(())
     }
@@ -1293,25 +1295,25 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
             writeln!(w, "(signal as f32) * factor + offset")?;
         }
         _ => {
-            writeln!(w, "let factor = {};", signal.factor)?;
-            if Some(typ) == ValType::from_signal_uint(signal).unsigned_to_signed() {
+            let calc = get_scaling_type(signal).context("scaling type")?;
+            let (factor, offset) = get_int_scaling(signal);
+            writeln!(w, "let factor = {factor};")?;
+            if Some(calc) == ValType::from_signal_uint(signal).unsigned_to_signed() {
                 // Can't do iNN::from(uNN) if they both fit in the same integer type,
                 // so cast first
-                writeln!(w, "let signal = signal as {typ};")?;
+                writeln!(w, "let signal = signal as {calc};")?;
             }
 
-            if signal.offset >= 0.0 {
-                writeln!(
-                    w,
-                    "{typ}::from(signal).saturating_mul(factor).saturating_add({})",
-                    signal.offset,
-                )?;
+            let op = if offset >= 0 { "add" } else { "sub" };
+            let value = format!(
+                "{calc}::from(signal).saturating_mul(factor).saturating_{op}({})",
+                offset.unsigned_abs(),
+            );
+            if calc == typ {
+                writeln!(w, "{value}")?;
             } else {
-                writeln!(
-                    w,
-                    "{typ}::from(signal).saturating_mul(factor).saturating_sub({})",
-                    signal.offset.abs(),
-                )?;
+                // All scaled values fit into the physical type
+                writeln!(w, "({value}) as {typ}")?;
             }
         }
     }
@@ -1325,40 +1327,93 @@ fn read_fn(signal: &Signal, msg: &Message, signed: bool) -> Result<String> {
     bit_access::read_expr(signal.byte_order, start, end, size, signed)
 }
 
-fn signal_to_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
+/// Raw values up to this size, including the offset, are scaled as `f32` with an error of less than
+/// one raw unit.
+const F32_EXACT_BITS: f64 = 22.0;
+
+/// Keeps the raw limits finite as `f32`, even if the factor is zero.
+const MAX_EXTRA_BITS: f64 = 100.0;
+
+/// Convert the physical `value` to the raw one, returning an error if it does not fit into the signal.
+/// `range_checked` tells if `value` was already checked against the DBC minimum and maximum.
+fn signal_to_payload(
+    w: &mut impl Write,
+    signal: &Signal,
+    msg: &Message,
+    range_checked: bool,
+) -> Result<()> {
+    let (low, high) =
+        get_signal_raw_range(signal).context("only signals of 1 to 64 bits are supported")?;
     let typ = ValType::from_signal(signal);
+    let raw_typ = ValType::from_signal_int(signal);
+    let err = format!(
+        "CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}",
+        msg.type_name(),
+    );
     match typ {
         ValType::Bool => {
             // Map boolean to byte so we can pack it
             writeln!(w, "let value = value as u8;")?;
         }
         ValType::F32 => {
-            // Massage value into an int
+            // Fractions are dropped, so values less than 1 out of range still fit. If `f32` cannot
+            // represent all raw values together with the offset, rounding needs a bigger margin and a clamp.
+            let raw_span = high.checked_sub(low).context("raw range")? as f64;
+            let span = raw_span + (signal.offset / signal.factor).abs();
+            let extra_bits = (span.log2().ceil() - F32_EXACT_BITS).clamp(0.0, MAX_EXTRA_BITS);
+            let margin = extra_bits.exp2();
+            let above = (low as f64 - margin) as f32;
+            let below = (high as f64 + margin) as f32;
             writeln!(w, "let factor = {}_f32;", signal.factor)?;
             writeln!(w, "let offset = {}_f32;", signal.offset)?;
-            let typ = ValType::from_signal_int(signal);
-            writeln!(w, "let value = ((value - offset) / factor) as {typ};")?;
+            writeln!(w, "let value = (value - offset) / factor;")?;
+            // Negated to also reject NaN
+            writeln!(w, "if !(value > {above}_f32 && value < {below}_f32) {{")?;
+            writeln!(w, "    return Err({err});")?;
+            writeln!(w, "}}")?;
+            if extra_bits > 0.0 {
+                writeln!(w, "let value = (value as {raw_typ}).clamp({low}, {high});")?;
+            } else {
+                writeln!(w, "let value = value as {raw_typ};")?;
+            }
             writeln!(w)?;
         }
         _ if is_unscaled(signal) => {
-            // `value` is already the raw type.
+            // `value` is already the raw type, but it can have more bits than the signal.
+            let (min, max) = get_int_limits(signal, typ).context("signal limits")?;
+            let known_to_fit = range_checked && low <= min && max <= high;
+            if !known_to_fit && !matches!(signal.size, 8 | 16 | 32 | 64) {
+                writeln!(w, "if !({low}..={high}).contains(&value) {{")?;
+                writeln!(w, "    return Err({err});")?;
+                writeln!(w, "}}")?;
+            }
         }
         _ => {
-            writeln!(w, "let factor = {};", signal.factor)?;
-            if signal.offset >= 0.0 {
-                writeln!(w, "let value = value.checked_sub({})", signal.offset)?;
+            let calc = get_scaling_type(signal).context("scaling type")?;
+            let (factor, offset) = get_int_scaling(signal);
+            if calc == typ {
+                // No conversion is needed
+            } else if Some(calc) == typ.unsigned_to_signed() {
+                // Only `u128` to `i128`, because there is no wider type
+                writeln!(
+                    w,
+                    "let value = {calc}::try_from(value).map_err(|_| {err})?;"
+                )?;
             } else {
-                writeln!(w, "let value = value.checked_add({})", signal.offset.abs())?;
+                writeln!(w, "let value = {calc}::from(value);")?;
             }
-            // Dividing the minimum value by -1 overflows
-            writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
+            writeln!(w, "let factor = {factor};")?;
+            let op = if offset >= 0 { "sub" } else { "add" };
             writeln!(
                 w,
-                "    .ok_or(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }})?;",
-                msg.type_name(),
+                "let value = value.checked_{op}({})",
+                offset.unsigned_abs()
             )?;
-            let typ = ValType::from_signal_int(signal);
-            writeln!(w, "let value = value as {typ};")?;
+            // Dividing the minimum value by -1 overflows
+            writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
+            writeln!(w, "    .filter(|v| ({low}..={high}).contains(v))")?;
+            writeln!(w, "    .ok_or({err})?;")?;
+            writeln!(w, "let value = value as {raw_typ};")?;
             writeln!(w)?;
         }
     }
@@ -1819,13 +1874,11 @@ fn signal_to_arbitrary(signal: &Signal) -> String {
     match typ {
         ValType::Bool => "u.int_in_range(0..=1)? == 1".to_string(),
         ValType::F32 => {
-            let min = signal.min;
-            let max = signal.max;
+            let (min, max) = get_signal_limits(signal);
             format!("u.float_in_range({min}_f32..={max}_f32)?")
         }
         _ => {
-            let min = signal.min;
-            let max = signal.max;
+            let (min, max) = get_signal_limits(signal);
             format!("u.int_in_range({min}..={max})?")
         }
     }

@@ -3,8 +3,8 @@ use std::fmt::Display;
 
 use IntSize::{Size8, Size16, Size32, Size64, Size128};
 use ValType::{Bool, F32, SignedInt, UnsignedInt};
-use can_dbc::Signal;
 use can_dbc::ValueType::{Signed, Unsigned};
+use can_dbc::{NumericValue, Signal};
 
 use crate::utils::is_integer;
 
@@ -75,52 +75,62 @@ impl ValType {
         }
     }
 
+    /// The values that an integer type can hold, limited to `i128`.
+    pub(crate) fn int_range(self) -> Option<(i128, i128)> {
+        match self {
+            SignedInt(size) => {
+                let unused = 128u32.checked_sub(size.bits().into())?;
+                Some((
+                    i128::MIN.checked_shr(unused)?,
+                    i128::MAX.checked_shr(unused)?,
+                ))
+            }
+            UnsignedInt(size) => {
+                let unused = 127u32.saturating_sub(size.bits().into());
+                Some((0, i128::MAX.checked_shr(unused)?))
+            }
+            Bool | F32 => None,
+        }
+    }
+
     /// Convert the relevant parameters of a [`Signal`] into a Rust type.
     fn from_signal_range(signal: &Signal) -> Option<Self> {
-        if signal.size > 64 {
-            return None;
-        }
         get_signal_value_range(signal).map(|(low, high)| Self::from_range(low, high))
     }
 }
 
-/// Using the signal's parameters, find the range of values that it spans.
-fn get_signal_value_range(signal: &Signal) -> Option<(i128, i128)> {
+/// Find the range of raw values that fit into the signal's bits, or `None` if it is not 1 to 64 bits.
+pub(crate) fn get_signal_raw_range(signal: &Signal) -> Option<(i128, i128)> {
     let signal_size: u32 = signal.size.try_into().ok()?;
-    if signal_size == 0 {
+    if !(1..=64).contains(&signal_size) {
         return None;
     }
-    let (low, high) = match signal.value_type {
-        Signed => (
-            1i128
-                .checked_shl(signal_size.saturating_sub(1))
-                .and_then(|n| n.checked_mul(-1)),
-            1i128
-                .checked_shl(signal_size.saturating_sub(1))
-                .and_then(|n| n.checked_sub(1)),
-        ),
-        Unsigned => (
-            Some(0),
-            1i128
-                .checked_shl(signal_size)
-                .and_then(|n| n.checked_sub(1)),
-        ),
-    };
-
-    let factor = signal.factor as i64;
-    let offset = signal.offset as i64;
-    let range1 = apply_factor_and_offset(low, factor, offset);
-    let range2 = apply_factor_and_offset(high, factor, offset);
-    match (range1, range2) {
-        (Some(a), Some(b)) => Some((min(a, b), max(a, b))),
-        _ => None,
-    }
+    Some(match signal.value_type {
+        Signed => {
+            let n = 1i128.checked_shl(signal_size.saturating_sub(1))?;
+            (n.checked_mul(-1)?, n.checked_sub(1)?)
+        }
+        Unsigned => (0, 1i128.checked_shl(signal_size)?.checked_sub(1)?),
+    })
 }
 
-fn apply_factor_and_offset(input: Option<i128>, factor: i64, offset: i64) -> Option<i128> {
-    input
-        .and_then(|n| n.checked_mul(factor.into()))
-        .and_then(|n| n.checked_add(offset.into()))
+/// Using the signal's parameters, find the range of values that it spans.
+fn get_signal_value_range(signal: &Signal) -> Option<(i128, i128)> {
+    let (low, high) = get_signal_raw_range(signal)?;
+    let (factor, offset) = get_int_scaling(signal);
+    let range1 = apply_factor_and_offset(low, factor, offset);
+    let range2 = apply_factor_and_offset(high, factor, offset);
+    Some((min(range1, range2), max(range1, range2)))
+}
+
+/// The factor and offset of a signal with an integer physical type.
+pub(crate) fn get_int_scaling(signal: &Signal) -> (i128, i128) {
+    (signal.factor as i128, signal.offset as i128)
+}
+
+/// Saturates, because this is only used to choose a type, and there is none wider than 128 bits.
+fn apply_factor_and_offset(input: i128, factor: i128, offset: i128) -> i128 {
+    input.saturating_mul(factor).saturating_add(offset)
 }
 
 impl ValType {
@@ -170,6 +180,64 @@ impl ValType {
     }
 }
 
+/// The DBC limits of a signal with an integer physical type, clamped to that type.
+/// Files often have a rounded 64-bit limit, e.g. `1.84467440737096E+019`, which is over `u64::MAX`.
+pub(crate) fn get_int_limits(signal: &Signal, typ: ValType) -> Option<(i128, i128)> {
+    let (low, high) = typ.int_range()?;
+    let to_int = |value, round: fn(f64) -> f64| match value {
+        NumericValue::Uint(v) => i128::from(v),
+        NumericValue::Int(v) => i128::from(v),
+        NumericValue::Double(v) => round(v) as i128,
+    };
+    Some((
+        to_int(signal.min, f64::ceil).clamp(low, high),
+        to_int(signal.max, f64::floor).clamp(low, high),
+    ))
+}
+
+/// The minimum and maximum of a signal, as numbers that are valid literals of its physical type.
+#[expect(clippy::cast_sign_loss, reason = "negative values saturate to 0")]
+pub(crate) fn get_signal_limits(signal: &Signal) -> (String, String) {
+    let typ = ValType::from_signal(signal);
+    if typ == UnsignedInt(Size128) {
+        // The limits can be more than `i128::MAX`
+        let to_uint = |value, round: fn(f64) -> f64| match value {
+            NumericValue::Uint(v) => u128::from(v),
+            NumericValue::Int(v) => u128::try_from(v).unwrap_or_default(),
+            NumericValue::Double(v) => round(v) as u128,
+        };
+        let min = to_uint(signal.min, f64::ceil);
+        let max = to_uint(signal.max, f64::floor);
+        return (min.to_string(), max.to_string());
+    }
+    match get_int_limits(signal, typ) {
+        Some((min, max)) => (min.to_string(), max.to_string()),
+        None => (signal.min.to_string(), signal.max.to_string()),
+    }
+}
+
+/// The smallest integer type for converting between raw and physical values without overflow.
+/// It holds the physical type, the raw values, the raw values times the factor, and the offset.
+pub(crate) fn get_scaling_type(signal: &Signal) -> Option<ValType> {
+    let (low, high) = get_signal_raw_range(signal)?;
+    let (typ_low, typ_high) = ValType::from_signal(signal).int_range()?;
+    let (factor, offset) = get_int_scaling(signal);
+    let values = [
+        low,
+        high,
+        apply_factor_and_offset(low, factor, 0),
+        apply_factor_and_offset(high, factor, 0),
+        // The generated code adds or subtracts the absolute value
+        offset.checked_abs()?,
+        typ_low,
+        typ_high,
+    ];
+    Some(ValType::from_range(
+        values.into_iter().min()?,
+        values.into_iter().max()?,
+    ))
+}
+
 fn is_float_signal(signal: &Signal) -> bool {
     !is_integer(signal.offset) || !is_integer(signal.factor)
 }
@@ -196,7 +264,7 @@ impl ValType {
 
 #[cfg(test)]
 mod tests {
-    use can_dbc::{ByteOrder, MultiplexIndicator, NumericValue, Signal, ValueType};
+    use can_dbc::{ByteOrder, MultiplexIndicator, ValueType};
 
     use super::*;
 
@@ -251,6 +319,53 @@ mod tests {
     }
 
     #[test]
+    fn test_int_range() {
+        let range = |typ: ValType| typ.int_range().unwrap();
+        assert_eq!(range(SignedInt(Size8)), (-128, 127));
+        assert_eq!(range(UnsignedInt(Size64)), (0, u64::MAX.into()));
+        assert_eq!(range(SignedInt(Size128)), (i128::MIN, i128::MAX));
+        assert_eq!(range(UnsignedInt(Size128)), (0, i128::MAX));
+    }
+
+    #[test]
+    fn test_get_signal_limits() {
+        let limits = |size, min: &str, max: &str| {
+            let (min, max) = (min.parse().unwrap(), max.parse().unwrap());
+            let (min, max) = get_signal_limits(&Signal {
+                min,
+                max,
+                ..signal(Signed, size, 1, 0)
+            });
+            format!("{min}..={max}")
+        };
+        assert_eq!(limits(8, "-5", "5"), "-5..=5");
+        assert_eq!(limits(8, "-1000", "1000"), "-128..=127");
+        assert_eq!(limits(8, "-2.5", "2.5"), "-2..=2");
+        assert_eq!(limits(8, "-3.4E+038", "3.4E+038"), "-128..=127");
+        assert_eq!(
+            limits(64, "-9.22337203685478E+018", "9.22337203685478E+018"),
+            "-9223372036854775808..=9223372036854775807"
+        );
+        // `u128` limits can be more than `i128::MAX`
+        let limits = |min: &str, max: &str| {
+            let (min, max) = (min.parse().unwrap(), max.parse().unwrap());
+            get_signal_limits(&Signal {
+                min,
+                max,
+                factor: 2f64.powi(64),
+                ..signal(Unsigned, 64, 1, 0)
+            })
+        };
+        let (min, max) = limits("-1", "255211775190703847597530955573826158592");
+        assert_eq!((min.as_str(), max.parse()), ("0", Ok(3u128 << 126)));
+        let (min, max) = limits("255211775190703847597530955573826158592", "3.5E+038");
+        assert_eq!(
+            (min.parse(), max.parse()),
+            (Ok(3u128 << 126), Ok(u128::MAX))
+        );
+    }
+
+    #[test]
     fn test_from_signal_range() {
         let typ = ValType::from_signal_range(&signal(Signed, 8, 1, 0));
         assert_eq!(typ, Some(SignedInt(Size8)));
@@ -260,6 +375,11 @@ mod tests {
         assert_eq!(typ, Some(SignedInt(Size64)));
         let typ = ValType::from_signal_range(&signal(Unsigned, 64, -1, 0));
         assert_eq!(typ, Some(SignedInt(Size128)));
+        let typ = ValType::from_signal_range(&Signal {
+            offset: 2f64.powi(64),
+            ..signal(Unsigned, 8, 1, 0)
+        });
+        assert_eq!(typ, Some(UnsignedInt(Size128)));
         let typ = ValType::from_signal_range(&signal(Unsigned, 65, 1, 0));
         assert_eq!(typ, None, "Not valid DBC, it's more than 64 bits");
     }
