@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0](https://github.com/oxibus/dbc-codegen/compare/v0.4.0...v0.5.0) - 2026-12-25
+
+### Added
+
+- [**breaking**] generate native shift/mask signal accessors instead of `bitvec` ([#218](https://github.com/oxibus/dbc-codegen/pull/218))
+
+### Fixed
+
+- generated code for scaled signed enums and negative factors ([#220](https://github.com/oxibus/dbc-codegen/pull/220))
+
+### Other
+
+- *(deps)* bump rust-toolchain from 1.97.0 to 1.101.0 ([#224](https://github.com/oxibus/dbc-codegen/pull/224))
+- pin the Rust version in rust-toolchain.toml ([#223](https://github.com/oxibus/dbc-codegen/pull/223))
+- *(deps)* bump the all-cargo-version-updates group across 1 directory with 3 updates ([#219](https://github.com/oxibus/dbc-codegen/pull/219))
+- *(deps)* bump approx from 0.5.1 to 0.7.0 in the all-cargo-version-updates group across 1 directory ([#214](https://github.com/oxibus/dbc-codegen/pull/214))
+- fix security audit on Dependabot pushes ([#215](https://github.com/oxibus/dbc-codegen/pull/215))
+- cargo update, fix serde_json advisories ([#213](https://github.com/oxibus/dbc-codegen/pull/213))
+
 ## [0.4.0](https://github.com/oxibus/dbc-codegen/compare/v0.3.0...v0.4.0) - 2026-09-22
 
 ### Added
