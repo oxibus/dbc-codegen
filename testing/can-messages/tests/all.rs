@@ -1,8 +1,4 @@
-#![expect(
-    clippy::float_cmp,
-    clippy::excessive_precision,
-    clippy::unreadable_literal
-)]
+#![expect(clippy::excessive_precision, clippy::unreadable_literal)]
 
 use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargerIntsWithOffsets, MsgExtendedId,

@@ -6,8 +6,6 @@ edition = "2024"
 publish = false
 
 [features]
-default = ["build-messages"]
-build-messages = ["dep:can-messages"]
 arb = ["dep:arbitrary"]
 std = []
 
@@ -15,10 +13,6 @@ std = []
 arbitrary = { version = "1.4", optional = true }
 defmt = "1.1.1"
 embedded-can = "0.4.1"
-
-# can-messages is optional and default so we can turn it off for the embedded target.
-# Then it doesn't pull in std.
-can-messages = { path = "../can-messages", optional = true }
 
 [build-dependencies]
 anyhow = "1.0.101"

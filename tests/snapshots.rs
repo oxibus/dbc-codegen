@@ -151,7 +151,9 @@ fn parse_one_file([path]: [&Path; 1]) {
             },
             {
                 match result {
-                    Ok(v) => assert_binary_snapshot!(&test.file_name(), v.as_bytes().to_vec()),
+                    Ok(v) => {
+                        assert_binary_snapshot!(&test.file_name(), v.as_bytes().to_vec());
+                    }
                     Err(e) => assert_debug_snapshot!(test.err_file_name(), e),
                 }
             }

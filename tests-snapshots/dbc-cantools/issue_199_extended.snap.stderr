@@ -2,11 +2,13 @@ error[E0425]: cannot find type `GearShifterGearShifter` in this scope
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:957:30
      |
  957 |     pub fn new(gear_shifter: GearShifterGearShifter) -> Result<Self, CanError> {
-     |                              ^^^^^^^^^^^^^^^^^^^^^^
-...
-1090 | pub enum GearShifterLeftBlinker {
-     | ------------------------------- similarly named enum `GearShifterLeftBlinker` defined here
+     |                              ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
+note: similarly named enum `GearShifterLeftBlinker` defined here
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1090:1
+     |
+1090 | pub enum GearShifterLeftBlinker {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
  957 -     pub fn new(gear_shifter: GearShifterGearShifter) -> Result<Self, CanError> {
@@ -17,11 +19,13 @@ error[E0425]: cannot find type `GearShifterGearShifter` in this scope
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:973:35
      |
  973 |     pub fn gear_shifter(&self) -> GearShifterGearShifter {
-     |                                   ^^^^^^^^^^^^^^^^^^^^^^
-...
-1090 | pub enum GearShifterLeftBlinker {
-     | ------------------------------- similarly named enum `GearShifterLeftBlinker` defined here
+     |                                   ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
+note: similarly named enum `GearShifterLeftBlinker` defined here
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1090:1
+     |
+1090 | pub enum GearShifterLeftBlinker {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
  973 -     pub fn gear_shifter(&self) -> GearShifterGearShifter {
@@ -32,11 +36,13 @@ error[E0425]: cannot find type `GearShifterGearShifter` in this scope
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1004:16
      |
 1004 |         value: GearShifterGearShifter,
-     |                ^^^^^^^^^^^^^^^^^^^^^^
-...
-1090 | pub enum GearShifterLeftBlinker {
-     | ------------------------------- similarly named enum `GearShifterLeftBlinker` defined here
+     |                ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
+note: similarly named enum `GearShifterLeftBlinker` defined here
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1090:1
+     |
+1090 | pub enum GearShifterLeftBlinker {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
 1004 -         value: GearShifterGearShifter,
@@ -47,11 +53,13 @@ error[E0425]: cannot find type `CruiseButtonsCruiseButtons` in this scope
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2013:32
      |
 2013 |     pub fn new(cruise_buttons: CruiseButtonsCruiseButtons) -> Result<Self, CanError> {
-     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
-...
-2248 | pub enum CruiseButtons2LkaGapButton {
-     | ----------------------------------- similarly named enum `CruiseButtons2LkaGapButton` defined here
+     |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
+note: similarly named enum `CruiseButtons2LkaGapButton` defined here
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2248:1
+     |
+2248 | pub enum CruiseButtons2LkaGapButton {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
 2013 -     pub fn new(cruise_buttons: CruiseButtonsCruiseButtons) -> Result<Self, CanError> {
@@ -62,11 +70,13 @@ error[E0425]: cannot find type `CruiseButtonsCruiseButtons` in this scope
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2029:37
      |
 2029 |     pub fn cruise_buttons(&self) -> CruiseButtonsCruiseButtons {
-     |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-...
-2248 | pub enum CruiseButtons2LkaGapButton {
-     | ----------------------------------- similarly named enum `CruiseButtons2LkaGapButton` defined here
+     |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
+note: similarly named enum `CruiseButtons2LkaGapButton` defined here
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2248:1
+     |
+2248 | pub enum CruiseButtons2LkaGapButton {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
 2029 -     pub fn cruise_buttons(&self) -> CruiseButtonsCruiseButtons {
@@ -77,11 +87,13 @@ error[E0425]: cannot find type `CruiseButtonsCruiseButtons` in this scope
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2063:16
      |
 2063 |         value: CruiseButtonsCruiseButtons,
-     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^
-...
-2248 | pub enum CruiseButtons2LkaGapButton {
-     | ----------------------------------- similarly named enum `CruiseButtons2LkaGapButton` defined here
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
+note: similarly named enum `CruiseButtons2LkaGapButton` defined here
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2248:1
+     |
+2248 | pub enum CruiseButtons2LkaGapButton {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
 2063 -         value: CruiseButtonsCruiseButtons,
@@ -199,36 +211,48 @@ help: an enum with a similar name exists
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:542:9
     |
+540 | impl BlinkerStatus {
+541 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
 542 |         StandardId::new(0xc000).unwrap(),
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `BlinkerStatus::MESSAGE_ID` failed here
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:951:9
     |
+949 | impl GearShifter {
+950 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
 951 |         StandardId::new(0xc000).unwrap(),
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `GearShifter::MESSAGE_ID` failed here
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1149:9
      |
+1147 | impl GasPedalRegenCruise {
+1148 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
 1149 |         StandardId::new(0xa000).unwrap(),
      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `GasPedalRegenCruise::MESSAGE_ID` failed here
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1568:9
      |
+1566 | impl WheelSpeed {
+1567 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
 1568 |         StandardId::new(0x8000).unwrap(),
      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `WheelSpeed::MESSAGE_ID` failed here
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2007:9
      |
+2005 | impl CruiseButtons {
+2006 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
 2007 |         StandardId::new(0x8000).unwrap(),
      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `CruiseButtons::MESSAGE_ID` failed here
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2133:9
      |
+2131 | impl CruiseButtons2 {
+2132 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
 2133 |         StandardId::new(0x6000).unwrap(),
      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `CruiseButtons2::MESSAGE_ID` failed here
 
