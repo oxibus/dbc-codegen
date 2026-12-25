@@ -184,7 +184,13 @@ impl Bremse33 {
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse33::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -232,7 +238,13 @@ impl Bremse33 {
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse33::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -280,7 +292,13 @@ impl Bremse33 {
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse33::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -328,7 +346,13 @@ impl Bremse33 {
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse33::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -808,7 +832,13 @@ impl Mm510Tx1 {
         }
         let factor = 0.005_f32;
         let offset = -163.84_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Mm510Tx1::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -856,7 +886,13 @@ impl Mm510Tx1 {
         }
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Mm510Tx1::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -981,7 +1017,13 @@ impl Mm510Tx2 {
         }
         let factor = 0.005_f32;
         let offset = -163.84_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Mm510Tx2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1029,7 +1071,13 @@ impl Mm510Tx2 {
         }
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Mm510Tx2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1151,7 +1199,13 @@ impl Mm510Tx3 {
         }
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Mm510Tx3::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1287,7 +1341,13 @@ impl Bremse2 {
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1335,7 +1395,13 @@ impl Bremse2 {
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1383,7 +1449,13 @@ impl Bremse2 {
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1431,7 +1503,13 @@ impl Bremse2 {
         }
         let factor = 0.015625_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse2::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1872,7 +1950,13 @@ impl Bremse32 {
         }
         let factor = 0.05_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 256_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse32::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw[0] = value;
         Ok(())
     }
@@ -1918,7 +2002,13 @@ impl Bremse32 {
         }
         let factor = 0.05_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 256_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse32::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw[1] = value;
         Ok(())
     }
@@ -2249,7 +2339,13 @@ impl Bremse51 {
         }
         let factor = 0.00012742_f32;
         let offset = -4.1768_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse51::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2297,7 +2393,13 @@ impl Bremse51 {
         }
         let factor = 0.00012742_f32;
         let offset = -4.1768_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse51::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4540,7 +4642,13 @@ impl Bremse50 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse50::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4628,7 +4736,13 @@ impl Bremse50 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse50::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4888,7 +5002,13 @@ impl Bremse53 {
         }
         let factor = 0.01526_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse53::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
@@ -5625,7 +5745,13 @@ impl Bremse53 {
         }
         let factor = 0.01526_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -32769_f32 && value < 32768_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Bremse53::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];

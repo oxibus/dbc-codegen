@@ -121,6 +121,7 @@ impl MyMsg {
         let value = value
             .checked_add(128)
             .and_then(|v| v.checked_div(factor))
+            .filter(|v| (-128..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
             })?;
@@ -171,6 +172,7 @@ impl MyMsg {
         let value = value
             .checked_add(128)
             .and_then(|v| v.checked_div(factor))
+            .filter(|v| (-128..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
             })?;
