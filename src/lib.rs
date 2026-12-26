@@ -1294,11 +1294,17 @@ fn is_unscaled(signal: &Signal) -> bool {
     signal.factor == 1.0 && signal.offset == 0.0
 }
 
-/// Whether the signal is a single bit with the opposite physical value: `1 - raw`.
+/// Whether the signal is a single bit with a physical value of 0 if it is set, and 1 if it is not.
 /// Any other scaling of a single bit is ignored, because its physical type is `bool`.
 #[allow(clippy::float_cmp)]
 fn is_inverted_bit(signal: &Signal) -> bool {
-    signal.size == 1 && signal.factor == -1.0 && signal.offset == 1.0
+    // The raw value of a set signed bit is -1
+    let factor = if signal.value_type == Signed {
+        1.0
+    } else {
+        -1.0
+    };
+    signal.size == 1 && signal.factor == factor && signal.offset == 1.0
 }
 
 fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {

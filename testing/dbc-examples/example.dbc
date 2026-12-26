@@ -81,6 +81,8 @@ BO_ 1363 SingleBits: 1 Sit
  SG_ InvertedEnum : 1|1@1+ (-1,1) [0|1] "" Vector__XXX
  SG_ SignedBit : 2|1@1- (1,0) [-1|0] "" Vector__XXX
  SG_ SignedEnum : 3|1@1- (1,0) [-1|0] "" Vector__XXX
+ SG_ SignedInverted : 4|1@1- (1,1) [0|1] "" Vector__XXX
+ SG_ SignedNegated : 5|1@1- (-1,1) [1|2] "" Vector__XXX
 
 BO_ 1338 LargerIntsWithOffsets: 8 Sit
  SG_ Twelve : 0|12@1+ (1,-1000) [-1000|3000] "" XXX
