@@ -104,7 +104,8 @@ impl Foo {
                 message_id: Foo::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = value.clamp(-2048, 2047);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
         self.raw[1] = (value >> 3).to_le_bytes()[0];
@@ -227,7 +228,8 @@ impl Bar {
                 message_id: Bar::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = value.clamp(-2048, 2047);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
         self.raw[1] = (value >> 3).to_le_bytes()[0];

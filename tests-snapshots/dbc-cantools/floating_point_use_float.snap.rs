@@ -367,7 +367,7 @@ impl Message3 {
                 message_id: Message3::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.5_f32) as u8;
         self.raw[0] = value;
         Ok(())
     }

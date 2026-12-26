@@ -163,7 +163,7 @@ impl Bremse33 {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -217,7 +217,7 @@ impl Bremse33 {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -271,7 +271,7 @@ impl Bremse33 {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -325,7 +325,7 @@ impl Bremse33 {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -757,7 +757,7 @@ impl Mm510Tx1 {
                 message_id: Mm510Tx1::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -811,7 +811,7 @@ impl Mm510Tx1 {
                 message_id: Mm510Tx1::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -933,7 +933,7 @@ impl Mm510Tx2 {
                 message_id: Mm510Tx2::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -987,7 +987,7 @@ impl Mm510Tx2 {
                 message_id: Mm510Tx2::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1106,7 +1106,7 @@ impl Mm510Tx3 {
                 message_id: Mm510Tx3::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1239,7 +1239,7 @@ impl Bremse2 {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1293,7 +1293,7 @@ impl Bremse2 {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1347,7 +1347,7 @@ impl Bremse2 {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1401,7 +1401,7 @@ impl Bremse2 {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1807,7 +1807,7 @@ impl Bremse32 {
                 message_id: Bremse32::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.5_f32) as u8;
         self.raw[0] = value;
         Ok(())
     }
@@ -1859,7 +1859,7 @@ impl Bremse32 {
                 message_id: Bremse32::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.5_f32) as u8;
         self.raw[1] = value;
         Ok(())
     }
@@ -2187,7 +2187,7 @@ impl Bremse51 {
                 message_id: Bremse51::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2241,7 +2241,7 @@ impl Bremse51 {
                 message_id: Bremse51::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4337,7 +4337,7 @@ impl Bremse50 {
                 message_id: Bremse50::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4431,7 +4431,7 @@ impl Bremse50 {
                 message_id: Bremse50::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4688,7 +4688,7 @@ impl Bremse53 {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.5_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
@@ -5431,7 +5431,7 @@ impl Bremse53 {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.5_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];

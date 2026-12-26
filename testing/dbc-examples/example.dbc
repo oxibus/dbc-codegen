@@ -83,6 +83,11 @@ BO_ 1360 UnspecifiedLimits: 8 Sit
  SG_ Half : 24|8@1- (0.5,0) [0.0|0.0] "" Vector__XXX
  SG_ Payload m1 : 32|8@1+ (1,0) [0|0] "" Vector__XXX
 
+BO_ 1361 InexactFactors: 8 Sit
+ SG_ Milli : 0|16@1+ (0.001,0) [0|65.535] "" Vector__XXX
+ SG_ Tenth : 16|20@1- (0.1,-3.7) [0|0] "" Vector__XXX
+ SG_ Degrees : 36|28@1- (1.0E-007,0) [0|0] "" Vector__XXX
+
 BO_ 1338 LargerIntsWithOffsets: 8 Sit
  SG_ Twelve : 0|12@1+ (1,-1000) [-1000|3000] "" XXX
  SG_ Sixteen : 12|16@1+ (1,-1000) [-1000|64535] "" XXX

@@ -260,7 +260,7 @@ impl IoDebug {
                 message_id: IoDebug::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.5_f32) as u8;
         self.raw[3] = value;
         Ok(())
     }
@@ -661,7 +661,7 @@ impl MotorStatus {
                 message_id: MotorStatus::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1000,7 +1000,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
                 message_id: SensorSonars::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
+        let value = value.clamp(0, 4095);
         self.raw[6] = (self.raw[6] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[7] = (value >> 4).to_le_bytes()[0];
         Ok(())
@@ -1047,7 +1048,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
                 message_id: SensorSonars::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
+        let value = value.clamp(0, 4095);
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (self.raw[6] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())
@@ -1094,7 +1096,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
                 message_id: SensorSonars::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
+        let value = value.clamp(0, 4095);
         self.raw[3] = (self.raw[3] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[4] = (value >> 4).to_le_bytes()[0];
         Ok(())
@@ -1141,7 +1144,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
                 message_id: SensorSonars::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
+        let value = value.clamp(0, 4095);
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())
@@ -1200,7 +1204,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
                 message_id: SensorSonars::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
+        let value = value.clamp(0, 4095);
         self.raw[6] = (self.raw[6] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[7] = (value >> 4).to_le_bytes()[0];
         Ok(())
@@ -1250,7 +1255,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
                 message_id: SensorSonars::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
+        let value = value.clamp(0, 4095);
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (self.raw[6] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())
@@ -1300,7 +1306,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
                 message_id: SensorSonars::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
+        let value = value.clamp(0, 4095);
         self.raw[3] = (self.raw[3] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[4] = (value >> 4).to_le_bytes()[0];
         Ok(())
@@ -1350,7 +1357,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
                 message_id: SensorSonars::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.5_f32) as u16;
+        let value = value.clamp(0, 4095);
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())
