@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// ext_MUX_cascaded
     ExtMuxCascaded(ExtMuxCascaded),
@@ -249,11 +249,12 @@ impl embedded_can::Frame for ExtMuxCascaded {
     }
 }
 /// Defined values for multiplexed signal ext_MUX_cascaded
+#[derive(Clone, Copy)]
 pub enum ExtMuxCascadedMuxedA2MuxBIndex {
     M0(ExtMuxCascadedMuxedA2MuxBM0),
     M1(ExtMuxCascadedMuxedA2MuxBM1),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxCascadedMuxedA2MuxBM0 {
     raw: [u8; 8],
 }
@@ -302,7 +303,7 @@ impl ExtMuxCascadedMuxedA2MuxBM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxCascadedMuxedA2MuxBM1 {
     raw: [u8; 8],
 }

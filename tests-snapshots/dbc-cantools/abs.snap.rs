@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// BREMSE_33
     Bremse33(Bremse33),
@@ -2706,6 +2706,7 @@ impl embedded_can::Frame for Bremse52 {
     }
 }
 /// Defined values for multiplexed signal BREMSE_52
+#[derive(Clone, Copy)]
 pub enum Bremse52MplxSwInfoIndex {
     M1(Bremse52MplxSwInfoM1),
     M2(Bremse52MplxSwInfoM2),
@@ -2715,7 +2716,7 @@ pub enum Bremse52MplxSwInfoIndex {
     M6(Bremse52MplxSwInfoM6),
     M7(Bremse52MplxSwInfoM7),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM1 {
     raw: [u8; 8],
 }
@@ -2964,7 +2965,7 @@ impl Bremse52MplxSwInfoM1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM2 {
     raw: [u8; 8],
 }
@@ -3239,7 +3240,7 @@ impl Bremse52MplxSwInfoM2 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM3 {
     raw: [u8; 8],
 }
@@ -3514,7 +3515,7 @@ impl Bremse52MplxSwInfoM3 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM4 {
     raw: [u8; 8],
 }
@@ -3789,7 +3790,7 @@ impl Bremse52MplxSwInfoM4 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM5 {
     raw: [u8; 8],
 }
@@ -4038,7 +4039,7 @@ impl Bremse52MplxSwInfoM5 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM6 {
     raw: [u8; 8],
 }
@@ -4085,7 +4086,7 @@ impl Bremse52MplxSwInfoM6 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM7 {
     raw: [u8; 8],
 }

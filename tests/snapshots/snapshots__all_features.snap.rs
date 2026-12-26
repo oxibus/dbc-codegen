@@ -11,7 +11,7 @@ use arbitrary::{Arbitrary, Unstructured};
 #[cfg(feature = "serde")]
 use serde::{Serialize, Deserialize};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 #[derive(Debug)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -57,6 +57,8 @@ pub enum Messages {
     ExtendedMultiplexor(ExtendedMultiplexor),
     /// ClashingNames
     ClashingNames(ClashingNames),
+    /// SingleBits
+    SingleBits(SingleBits),
     /// LargerIntsWithOffsets
     LargerIntsWithOffsets(LargerIntsWithOffsets),
     /// MsgWithoutSignals
@@ -126,6 +128,9 @@ impl Messages {
             }
             ClashingNames::MESSAGE_ID => {
                 Messages::ClashingNames(ClashingNames::try_from(payload)?)
+            }
+            SingleBits::MESSAGE_ID => {
+                Messages::SingleBits(SingleBits::try_from(payload)?)
             }
             LargerIntsWithOffsets::MESSAGE_ID => {
                 Messages::LargerIntsWithOffsets(
@@ -1701,6 +1706,7 @@ impl<'a> Arbitrary<'a> for MultiplexTest {
     }
 }
 /// Defined values for multiplexed signal MultiplexTest
+#[derive(Clone, Copy)]
 #[derive(Debug)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -1713,7 +1719,7 @@ pub enum MultiplexTestMultiplexorIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct MultiplexTestMultiplexorM0 {
     raw: [u8; 8],
 }
@@ -1832,7 +1838,7 @@ impl MultiplexTestMultiplexorM0 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct MultiplexTestMultiplexorM1 {
     raw: [u8; 8],
 }
@@ -4068,6 +4074,7 @@ impl<'a> Arbitrary<'a> for BoolMultiplexor {
     }
 }
 /// Defined values for multiplexed signal BoolMultiplexor
+#[derive(Clone, Copy)]
 #[derive(Debug)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -4080,7 +4087,7 @@ pub enum BoolMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BoolMultiplexorMuxM0 {
     raw: [u8; 2],
 }
@@ -4132,7 +4139,7 @@ impl BoolMultiplexorMuxM0 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BoolMultiplexorMuxM1 {
     raw: [u8; 2],
 }
@@ -4355,6 +4362,7 @@ impl<'a> Arbitrary<'a> for IntScaledMultiplexor {
     }
 }
 /// Defined values for multiplexed signal IntScaledMultiplexor
+#[derive(Clone, Copy)]
 #[derive(Debug)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -4367,7 +4375,7 @@ pub enum IntScaledMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct IntScaledMultiplexorMuxM0 {
     raw: [u8; 2],
 }
@@ -4419,7 +4427,7 @@ impl IntScaledMultiplexorMuxM0 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct IntScaledMultiplexorMuxM1 {
     raw: [u8; 2],
 }
@@ -4650,6 +4658,7 @@ impl<'a> Arbitrary<'a> for FloatScaledMultiplexor {
     }
 }
 /// Defined values for multiplexed signal FloatScaledMultiplexor
+#[derive(Clone, Copy)]
 #[derive(Debug)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -4662,7 +4671,7 @@ pub enum FloatScaledMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct FloatScaledMultiplexorMuxM0 {
     raw: [u8; 2],
 }
@@ -4714,7 +4723,7 @@ impl FloatScaledMultiplexorMuxM0 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct FloatScaledMultiplexorMuxM9 {
     raw: [u8; 2],
 }
@@ -4920,6 +4929,7 @@ impl<'a> Arbitrary<'a> for BigEndianMultiplexor {
     }
 }
 /// Defined values for multiplexed signal BigEndianMultiplexor
+#[derive(Clone, Copy)]
 #[derive(Debug)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -4931,7 +4941,7 @@ pub enum BigEndianMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BigEndianMultiplexorMuxM291 {
     raw: [u8; 3],
 }
@@ -5134,6 +5144,7 @@ impl<'a> Arbitrary<'a> for SignedMultiplexor {
     }
 }
 /// Defined values for multiplexed signal SignedMultiplexor
+#[derive(Clone, Copy)]
 #[derive(Debug)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -5145,7 +5156,7 @@ pub enum SignedMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct SignedMultiplexorMuxM7 {
     raw: [u8; 2],
 }
@@ -5350,6 +5361,7 @@ impl<'a> Arbitrary<'a> for ExtendedMultiplexor {
     }
 }
 /// Defined values for multiplexed signal ExtendedMultiplexor
+#[derive(Clone, Copy)]
 #[derive(Debug)]
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
@@ -5361,7 +5373,7 @@ pub enum ExtendedMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtendedMultiplexorMuxM0 {
     raw: [u8; 4],
 }
@@ -5631,6 +5643,399 @@ impl<'a> Arbitrary<'a> for ClashingNames {
                 u.int_in_range(0..=255)?,
             )
             .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// SingleBits
+///
+/// - Standard ID: 1363 (0x553)
+/// - Size: 1 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct SingleBits {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 1],
+}
+impl SingleBits {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x553).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 1;
+    /// Constructs a new `SingleBits` message from values.
+    pub fn new(
+        inverted: bool,
+        inverted_enum: SingleBitsInvertedEnum,
+        signed_bit: bool,
+        signed_enum: SingleBitsSignedEnum,
+        signed_inverted: bool,
+        signed_negated: bool,
+    ) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 1] };
+        res.set_inverted_phys_val(inverted)?;
+        res.set_inverted_enum(inverted_enum)?;
+        res.set_signed_bit(signed_bit)?;
+        res.set_signed_enum(signed_enum)?;
+        res.set_signed_inverted_phys_val(signed_inverted)?;
+        res.set_signed_negated(signed_negated)?;
+        Ok(res)
+    }
+    /// Returns the raw `SingleBits` message payload.
+    pub fn raw(&self) -> &[u8; 1] {
+        &self.raw
+    }
+    /// Returns the value of `Inverted`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: -1
+    /// - Offset: 1
+    #[inline(always)]
+    pub fn inverted_phys_val(&self) -> bool {
+        self.inverted_raw_val() == 0
+    }
+    /// Returns the raw value of `Inverted`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn inverted_raw_val(&self) -> u8 {
+        self.raw[0] & 0x01
+    }
+    /// Sets the raw value of `Inverted`.
+    #[inline(always)]
+    pub fn set_inverted_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `Inverted`.
+    #[inline(always)]
+    pub fn set_inverted_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+        let value = !value as u8;
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+    /// Returns the value of `InvertedEnum`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn inverted_enum(&self) -> SingleBitsInvertedEnum {
+        let signal = (self.raw[0] >> 1) & 0x01;
+        match signal {
+            0 => SingleBitsInvertedEnum::Active,
+            1 => SingleBitsInvertedEnum::Idle,
+            _ => SingleBitsInvertedEnum::_Other(self.inverted_enum_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn inverted_enum_phys_val(&self) -> bool {
+        self.inverted_enum_raw_val() == 0
+    }
+    /// Returns the raw value of `InvertedEnum`.
+    ///
+    /// - Start bit: 1
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn inverted_enum_raw_val(&self) -> u8 {
+        (self.raw[0] >> 1) & 0x01
+    }
+    /// Sets the raw value of `InvertedEnum`.
+    #[inline(always)]
+    pub fn set_inverted_enum_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
+    }
+    /// Sets the value of `InvertedEnum`.
+    #[inline(always)]
+    pub fn set_inverted_enum(
+        &mut self,
+        value: SingleBitsInvertedEnum,
+    ) -> Result<(), CanError> {
+        let value = bool::from(value);
+        let value = !value as u8;
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
+        Ok(())
+    }
+    /// Returns the value of `SignedBit`.
+    ///
+    /// - Min: -1
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn signed_bit(&self) -> bool {
+        self.signed_bit_raw_val() != 0
+    }
+    /// Returns the raw value of `SignedBit`.
+    ///
+    /// - Start bit: 2
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn signed_bit_raw_val(&self) -> i8 {
+        (((self.raw[0] >> 2) & 0x01).cast_signed() << 7) >> 7
+    }
+    /// Sets the raw value of `SignedBit`.
+    #[inline(always)]
+    pub fn set_signed_bit_raw_val(&mut self, value: i8) {
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
+    }
+    /// Sets the value of `SignedBit`.
+    #[inline(always)]
+    pub fn set_signed_bit(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
+        Ok(())
+    }
+    /// Returns the value of `SignedEnum`.
+    ///
+    /// - Min: -1
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn signed_enum(&self) -> SingleBitsSignedEnum {
+        let signal = (((self.raw[0] >> 3) & 0x01).cast_signed() << 7) >> 7;
+        match signal {
+            -1 => SingleBitsSignedEnum::On,
+            0 => SingleBitsSignedEnum::Off,
+            _ => SingleBitsSignedEnum::_Other(self.signed_enum_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn signed_enum_phys_val(&self) -> bool {
+        self.signed_enum_raw_val() != 0
+    }
+    /// Returns the raw value of `SignedEnum`.
+    ///
+    /// - Start bit: 3
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn signed_enum_raw_val(&self) -> i8 {
+        (((self.raw[0] >> 3) & 0x01).cast_signed() << 7) >> 7
+    }
+    /// Sets the raw value of `SignedEnum`.
+    #[inline(always)]
+    pub fn set_signed_enum_raw_val(&mut self, value: i8) {
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = (self.raw[0] & 0xf7) | ((value << 3) & 0x08);
+    }
+    /// Sets the value of `SignedEnum`.
+    #[inline(always)]
+    pub fn set_signed_enum(
+        &mut self,
+        value: SingleBitsSignedEnum,
+    ) -> Result<(), CanError> {
+        let value = bool::from(value);
+        let value = value as u8;
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = (self.raw[0] & 0xf7) | ((value << 3) & 0x08);
+        Ok(())
+    }
+    /// Returns the value of `SignedInverted`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 1
+    #[inline(always)]
+    pub fn signed_inverted_phys_val(&self) -> bool {
+        self.signed_inverted_raw_val() == 0
+    }
+    /// Returns the raw value of `SignedInverted`.
+    ///
+    /// - Start bit: 4
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn signed_inverted_raw_val(&self) -> i8 {
+        (((self.raw[0] >> 4) & 0x01).cast_signed() << 7) >> 7
+    }
+    /// Sets the raw value of `SignedInverted`.
+    #[inline(always)]
+    pub fn set_signed_inverted_raw_val(&mut self, value: i8) {
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = (self.raw[0] & 0xef) | ((value << 4) & 0x10);
+    }
+    /// Sets the value of `SignedInverted`.
+    #[inline(always)]
+    pub fn set_signed_inverted_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+        let value = !value as u8;
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = (self.raw[0] & 0xef) | ((value << 4) & 0x10);
+        Ok(())
+    }
+    /// Returns the value of `SignedNegated`.
+    ///
+    /// - Min: 1
+    /// - Max: 2
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: -1
+    /// - Offset: 1
+    #[inline(always)]
+    pub fn signed_negated(&self) -> bool {
+        self.signed_negated_raw_val() != 0
+    }
+    /// Returns the raw value of `SignedNegated`.
+    ///
+    /// - Start bit: 5
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn signed_negated_raw_val(&self) -> i8 {
+        (((self.raw[0] >> 5) & 0x01).cast_signed() << 7) >> 7
+    }
+    /// Sets the raw value of `SignedNegated`.
+    #[inline(always)]
+    pub fn set_signed_negated_raw_val(&mut self, value: i8) {
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = (self.raw[0] & 0xdf) | ((value << 5) & 0x20);
+    }
+    /// Sets the value of `SignedNegated`.
+    #[inline(always)]
+    pub fn set_signed_negated(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = (self.raw[0] & 0xdf) | ((value << 5) & 0x20);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for SingleBits {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 1 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 1];
+        raw.copy_from_slice(&payload[..1]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for SingleBits {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for SingleBits {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("SingleBits")
+                .field("inverted", &self.inverted_phys_val())
+                .field("inverted_enum", &self.inverted_enum())
+                .field("signed_bit", &self.signed_bit())
+                .field("signed_enum", &self.signed_enum())
+                .field("signed_inverted", &self.signed_inverted_phys_val())
+                .field("signed_negated", &self.signed_negated())
+                .finish()
+        } else {
+            f.debug_tuple("SingleBits").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for SingleBits {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f,
+            "SingleBits {{ Inverted={:?} InvertedEnum={:?} SignedBit={:?} SignedEnum={:?} SignedInverted={:?} SignedNegated={:?} }}",
+            self.inverted_phys_val(), self.inverted_enum(), self.signed_bit(), self
+            .signed_enum(), self.signed_inverted_phys_val(), self.signed_negated(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for SingleBits {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        SingleBits::new(
+                u.int_in_range(0..=1)? == 1,
+                SingleBitsInvertedEnum::_Other(u.int_in_range(0..=1)? == 1),
+                u.int_in_range(0..=1)? == 1,
+                SingleBitsSignedEnum::_Other(u.int_in_range(0..=1)? == 1),
+                u.int_in_range(0..=1)? == 1,
+                u.int_in_range(0..=1)? == 1,
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for InvertedEnum
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum SingleBitsInvertedEnum {
+    Active,
+    Idle,
+    _Other(bool),
+}
+impl From<SingleBitsInvertedEnum> for bool {
+    fn from(val: SingleBitsInvertedEnum) -> bool {
+        match val {
+            SingleBitsInvertedEnum::Active => true,
+            SingleBitsInvertedEnum::Idle => false,
+            SingleBitsInvertedEnum::_Other(x) => x,
+        }
+    }
+}
+/// Defined values for SignedEnum
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum SingleBitsSignedEnum {
+    On,
+    Off,
+    _Other(bool),
+}
+impl From<SingleBitsSignedEnum> for bool {
+    fn from(val: SingleBitsSignedEnum) -> bool {
+        match val {
+            SingleBitsSignedEnum::On => true,
+            SingleBitsSignedEnum::Off => false,
+            SingleBitsSignedEnum::_Other(x) => x,
+        }
     }
 }
 /// LargerIntsWithOffsets

@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Message1
     Message1(Message1),
@@ -200,11 +200,12 @@ impl From<Message1Multiplexor> for u8 {
     }
 }
 /// Defined values for multiplexed signal Message1
+#[derive(Clone, Copy)]
 pub enum Message1MultiplexorIndex {
     M8(Message1MultiplexorM8),
     M24(Message1MultiplexorM24),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Message1MultiplexorM8 {
     raw: [u8; 8],
 }
@@ -357,7 +358,7 @@ impl Message1MultiplexorM8 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Message1MultiplexorM24 {
     raw: [u8; 8],
 }
@@ -761,11 +762,12 @@ impl From<Message2Multiplexor> for u8 {
     }
 }
 /// Defined values for multiplexed signal Message2
+#[derive(Clone, Copy)]
 pub enum Message2MultiplexorIndex {
     M8(Message2MultiplexorM8),
     M24(Message2MultiplexorM24),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Message2MultiplexorM8 {
     raw: [u8; 8],
 }
@@ -910,7 +912,7 @@ impl Message2MultiplexorM8 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Message2MultiplexorM24 {
     raw: [u8; 8],
 }
@@ -1278,10 +1280,11 @@ impl embedded_can::Frame for Message3 {
     }
 }
 /// Defined values for multiplexed signal Message3
+#[derive(Clone, Copy)]
 pub enum Message3MultiplexorIndex {
     M8(Message3MultiplexorM8),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Message3MultiplexorM8 {
     raw: [u8; 8],
 }

@@ -7,10 +7,11 @@ use can_messages::{
     BoolMultiplexor, BoolMultiplexorMuxIndex, BoolMultiplexorMuxM1, CanError, ClashingNames,
     ExtendedMultiplexor, ExtendedMultiplexorMuxIndex, ExtendedMultiplexorMuxM0,
     FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, IntScaledMultiplexor,
-    IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, MsgExtendedId, MultiplexTest,
-    MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, NarrowPhysicalTypes,
+    IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, Messages, MsgExtendedId,
+    MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, NarrowPhysicalTypes,
     NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals, ScaledSignalsState,
-    SignedMultiplexor, SignedMultiplexorMuxM7, TruncatedBeSignal, TruncatedLeSignal,
+    SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits, SingleBitsInvertedEnum,
+    SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal, no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
@@ -109,6 +110,15 @@ fn pack_unpack_message_containing_multiplexed_signals() {
     } else {
         panic!("Invalid multiplexor value");
     }
+}
+
+#[test]
+fn messages_and_multiplexed_types_are_copy() {
+    fn assert_copy<T: Copy>() {}
+    assert_copy::<Messages>();
+    assert_copy::<MultiplexTest>();
+    assert_copy::<MultiplexTestMultiplexorIndex>();
+    assert_copy::<MultiplexTestMultiplexorM0>();
 }
 
 #[test]
@@ -328,6 +338,45 @@ fn scaled_signed_enum_matches_raw_values() {
 }
 
 #[test]
+fn single_bits() {
+    let mut m = SingleBits::new(
+        true,
+        SingleBitsInvertedEnum::Active,
+        true,
+        SingleBitsSignedEnum::On,
+        true,
+        true,
+    )
+    .unwrap();
+    assert_eq!(m.raw(), &[0b10_1100]);
+    assert!(m.signed_inverted_phys_val());
+    // The physical value is 1 or 2, so this is not an inverted bit
+    assert!(m.signed_negated());
+    assert!(m.inverted_phys_val());
+    assert!(m.signed_bit());
+    assert_eq!(m.signed_bit_raw_val(), -1);
+    // Value descriptions list raw values
+    assert_eq!(m.inverted_enum(), SingleBitsInvertedEnum::Active);
+    assert!(bool::from(m.inverted_enum()));
+    assert_eq!(m.signed_enum(), SingleBitsSignedEnum::On);
+    assert!(bool::from(m.signed_enum()));
+
+    m.set_inverted_phys_val(false).unwrap();
+    m.set_inverted_enum(SingleBitsInvertedEnum::Idle).unwrap();
+    m.set_signed_bit(false).unwrap();
+    m.set_signed_enum(SingleBitsSignedEnum::Off).unwrap();
+    m.set_signed_inverted_phys_val(false).unwrap();
+    m.set_signed_negated(false).unwrap();
+    assert_eq!(m.raw(), &[0b01_0011]);
+    assert!(!m.signed_inverted_phys_val());
+    assert!(!m.signed_negated());
+    assert!(!m.inverted_phys_val());
+    assert!(!m.signed_bit());
+    assert_eq!(m.inverted_enum(), SingleBitsInvertedEnum::Idle);
+    assert_eq!(m.signed_enum(), SingleBitsSignedEnum::Off);
+}
+
+#[test]
 fn negative_factor_setter_overflow_is_an_error() {
     let mut m = ScaledSignals::try_from([0, 0].as_slice()).unwrap();
     m.set_negated(-255).unwrap();
@@ -464,4 +513,15 @@ fn test_message_size() {
 
     let m = Foo::new(0.0, 0.0).unwrap();
     assert_eq!(m.raw().len(), Foo::MESSAGE_SIZE);
+}
+
+/// `no_signals` uses the error type of the main module.
+#[test]
+fn shared_error_type() {
+    fn parse(payload: &[u8]) -> Result<(), CanError> {
+        Foo::try_from([0; 4].as_slice())?;
+        no_signals::NoSignals::try_from(payload)?;
+        Ok(())
+    }
+    assert_eq!(parse(&[0; 99]), Err(CanError::InvalidPayloadSize));
 }

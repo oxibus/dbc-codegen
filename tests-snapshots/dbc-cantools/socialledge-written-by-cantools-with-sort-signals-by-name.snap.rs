@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// DRIVER_HEARTBEAT
     DriverHeartbeat(DriverHeartbeat),
@@ -976,11 +976,12 @@ impl embedded_can::Frame for SensorSonars {
     }
 }
 /// Defined values for multiplexed signal SENSOR_SONARS
+#[derive(Clone, Copy)]
 pub enum SensorSonarsSensorSonarsMuxIndex {
     M0(SensorSonarsSensorSonarsMuxM0),
     M1(SensorSonarsSensorSonarsMuxM1),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct SensorSonarsSensorSonarsMuxM0 {
     raw: [u8; 8],
 }
@@ -1197,7 +1198,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct SensorSonarsSensorSonarsMuxM1 {
     raw: [u8; 8],
 }

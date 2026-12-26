@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// BATTERY_VT
     BatteryVt(BatteryVt),
@@ -929,6 +929,7 @@ impl embedded_can::Frame for BatteryVt {
     }
 }
 /// Defined values for multiplexed signal BATTERY_VT
+#[derive(Clone, Copy)]
 pub enum BatteryVtBatteryVtIndexIndex {
     M0(BatteryVtBatteryVtIndexM0),
     M1(BatteryVtBatteryVtIndexM1),
@@ -967,7 +968,7 @@ pub enum BatteryVtBatteryVtIndexIndex {
     M34(BatteryVtBatteryVtIndexM34),
     M35(BatteryVtBatteryVtIndexM35),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM0 {
     raw: [u8; 6],
 }
@@ -1056,7 +1057,7 @@ impl BatteryVtBatteryVtIndexM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM1 {
     raw: [u8; 6],
 }
@@ -1145,7 +1146,7 @@ impl BatteryVtBatteryVtIndexM1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM2 {
     raw: [u8; 6],
 }
@@ -1234,7 +1235,7 @@ impl BatteryVtBatteryVtIndexM2 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM3 {
     raw: [u8; 6],
 }
@@ -1323,7 +1324,7 @@ impl BatteryVtBatteryVtIndexM3 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM4 {
     raw: [u8; 6],
 }
@@ -1412,7 +1413,7 @@ impl BatteryVtBatteryVtIndexM4 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM5 {
     raw: [u8; 6],
 }
@@ -1501,7 +1502,7 @@ impl BatteryVtBatteryVtIndexM5 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM6 {
     raw: [u8; 6],
 }
@@ -1590,7 +1591,7 @@ impl BatteryVtBatteryVtIndexM6 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM7 {
     raw: [u8; 6],
 }
@@ -1679,7 +1680,7 @@ impl BatteryVtBatteryVtIndexM7 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM8 {
     raw: [u8; 6],
 }
@@ -1768,7 +1769,7 @@ impl BatteryVtBatteryVtIndexM8 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM9 {
     raw: [u8; 6],
 }
@@ -1857,7 +1858,7 @@ impl BatteryVtBatteryVtIndexM9 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM10 {
     raw: [u8; 6],
 }
@@ -1946,7 +1947,7 @@ impl BatteryVtBatteryVtIndexM10 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM11 {
     raw: [u8; 6],
 }
@@ -2035,7 +2036,7 @@ impl BatteryVtBatteryVtIndexM11 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM12 {
     raw: [u8; 6],
 }
@@ -2124,7 +2125,7 @@ impl BatteryVtBatteryVtIndexM12 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM13 {
     raw: [u8; 6],
 }
@@ -2213,7 +2214,7 @@ impl BatteryVtBatteryVtIndexM13 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM14 {
     raw: [u8; 6],
 }
@@ -2302,7 +2303,7 @@ impl BatteryVtBatteryVtIndexM14 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM15 {
     raw: [u8; 6],
 }
@@ -2391,7 +2392,7 @@ impl BatteryVtBatteryVtIndexM15 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM16 {
     raw: [u8; 6],
 }
@@ -2480,7 +2481,7 @@ impl BatteryVtBatteryVtIndexM16 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM17 {
     raw: [u8; 6],
 }
@@ -2569,7 +2570,7 @@ impl BatteryVtBatteryVtIndexM17 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM18 {
     raw: [u8; 6],
 }
@@ -2658,7 +2659,7 @@ impl BatteryVtBatteryVtIndexM18 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM19 {
     raw: [u8; 6],
 }
@@ -2747,7 +2748,7 @@ impl BatteryVtBatteryVtIndexM19 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM20 {
     raw: [u8; 6],
 }
@@ -2836,7 +2837,7 @@ impl BatteryVtBatteryVtIndexM20 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM21 {
     raw: [u8; 6],
 }
@@ -2925,7 +2926,7 @@ impl BatteryVtBatteryVtIndexM21 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM22 {
     raw: [u8; 6],
 }
@@ -3014,7 +3015,7 @@ impl BatteryVtBatteryVtIndexM22 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM23 {
     raw: [u8; 6],
 }
@@ -3103,7 +3104,7 @@ impl BatteryVtBatteryVtIndexM23 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM24 {
     raw: [u8; 6],
 }
@@ -3192,7 +3193,7 @@ impl BatteryVtBatteryVtIndexM24 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM25 {
     raw: [u8; 6],
 }
@@ -3281,7 +3282,7 @@ impl BatteryVtBatteryVtIndexM25 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM26 {
     raw: [u8; 6],
 }
@@ -3370,7 +3371,7 @@ impl BatteryVtBatteryVtIndexM26 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM27 {
     raw: [u8; 6],
 }
@@ -3459,7 +3460,7 @@ impl BatteryVtBatteryVtIndexM27 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM28 {
     raw: [u8; 6],
 }
@@ -3548,7 +3549,7 @@ impl BatteryVtBatteryVtIndexM28 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM29 {
     raw: [u8; 6],
 }
@@ -3637,7 +3638,7 @@ impl BatteryVtBatteryVtIndexM29 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM30 {
     raw: [u8; 6],
 }
@@ -3726,7 +3727,7 @@ impl BatteryVtBatteryVtIndexM30 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM31 {
     raw: [u8; 6],
 }
@@ -3815,7 +3816,7 @@ impl BatteryVtBatteryVtIndexM31 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM32 {
     raw: [u8; 6],
 }
@@ -3904,7 +3905,7 @@ impl BatteryVtBatteryVtIndexM32 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM33 {
     raw: [u8; 6],
 }
@@ -3993,7 +3994,7 @@ impl BatteryVtBatteryVtIndexM33 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM34 {
     raw: [u8; 6],
 }
@@ -4082,7 +4083,7 @@ impl BatteryVtBatteryVtIndexM34 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct BatteryVtBatteryVtIndexM35 {
     raw: [u8; 6],
 }
