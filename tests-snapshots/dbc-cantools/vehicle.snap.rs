@@ -1425,7 +1425,7 @@ impl embedded_can::Frame for RtSbInsVelBodyAxes {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -1635,7 +1635,7 @@ impl embedded_can::Frame for RtDl1mk3Speed {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -1923,7 +1923,7 @@ impl embedded_can::Frame for RtDl1mk3GpsTime {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -2117,7 +2117,7 @@ impl embedded_can::Frame for RtDl1mk3GpsPosLlh2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -2509,7 +2509,7 @@ impl embedded_can::Frame for RtDl1mk3GpsPosLlh1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -2815,7 +2815,7 @@ impl embedded_can::Frame for RtDl1mk3GpsSpeed {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -2934,7 +2934,7 @@ impl embedded_can::Frame for RtIrTempTemp7 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -3232,7 +3232,7 @@ impl embedded_can::Frame for RtIrTempTempRr2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -3530,7 +3530,7 @@ impl embedded_can::Frame for RtIrTempTempRl2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -3828,7 +3828,7 @@ impl embedded_can::Frame for RtIrTempTempFr2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -4126,7 +4126,7 @@ impl embedded_can::Frame for RtIrTempTempFl2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -4424,7 +4424,7 @@ impl embedded_can::Frame for RtIrTempTempRr1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -4722,7 +4722,7 @@ impl embedded_can::Frame for RtIrTempTempRl1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -5020,7 +5020,7 @@ impl embedded_can::Frame for RtIrTempTempFr1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -5318,7 +5318,7 @@ impl embedded_can::Frame for RtIrTempTempFl1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -5437,7 +5437,7 @@ impl embedded_can::Frame for RtIrTempTemp32 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -5556,7 +5556,7 @@ impl embedded_can::Frame for RtIrTempTemp31 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -5675,7 +5675,7 @@ impl embedded_can::Frame for RtIrTempTemp30 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -5794,7 +5794,7 @@ impl embedded_can::Frame for RtIrTempTemp29 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -5913,7 +5913,7 @@ impl embedded_can::Frame for RtIrTempTemp28 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -6032,7 +6032,7 @@ impl embedded_can::Frame for RtIrTempTemp27 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -6151,7 +6151,7 @@ impl embedded_can::Frame for RtIrTempTemp26 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -6270,7 +6270,7 @@ impl embedded_can::Frame for RtIrTempTemp25 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -6389,7 +6389,7 @@ impl embedded_can::Frame for RtIrTempTemp24 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -6508,7 +6508,7 @@ impl embedded_can::Frame for RtIrTempTemp22 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -6627,7 +6627,7 @@ impl embedded_can::Frame for RtIrTempTemp23 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -6746,7 +6746,7 @@ impl embedded_can::Frame for RtIrTempTemp21 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -6865,7 +6865,7 @@ impl embedded_can::Frame for RtIrTempTemp20 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -6984,7 +6984,7 @@ impl embedded_can::Frame for RtIrTempTemp19 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -7103,7 +7103,7 @@ impl embedded_can::Frame for RtIrTempTemp18 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -7222,7 +7222,7 @@ impl embedded_can::Frame for RtIrTempTemp16 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -7341,7 +7341,7 @@ impl embedded_can::Frame for RtIrTempTemp15 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -7460,7 +7460,7 @@ impl embedded_can::Frame for RtIrTempTemp14 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -7579,7 +7579,7 @@ impl embedded_can::Frame for RtIrTempTemp13 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -7698,7 +7698,7 @@ impl embedded_can::Frame for RtIrTempTemp12 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -7817,7 +7817,7 @@ impl embedded_can::Frame for RtIrTempTemp11 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -7936,7 +7936,7 @@ impl embedded_can::Frame for RtIrTempTemp10 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -8055,7 +8055,7 @@ impl embedded_can::Frame for RtIrTempTemp8 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -8174,7 +8174,7 @@ impl embedded_can::Frame for RtIrTempTemp9 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -8293,7 +8293,7 @@ impl embedded_can::Frame for RtIrTempTemp17 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -8412,7 +8412,7 @@ impl embedded_can::Frame for RtIrTempTemp6 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -8531,7 +8531,7 @@ impl embedded_can::Frame for RtIrTempTemp5 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -8650,7 +8650,7 @@ impl embedded_can::Frame for RtIrTempTemp4 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -8769,7 +8769,7 @@ impl embedded_can::Frame for RtIrTempTemp3 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -8888,7 +8888,7 @@ impl embedded_can::Frame for RtIrTempTemp2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -9007,7 +9007,7 @@ impl embedded_can::Frame for RtIrTempTemp1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -9166,7 +9166,7 @@ impl embedded_can::Frame for RtSbTrigFinalCondition {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -9511,7 +9511,7 @@ impl embedded_can::Frame for RtSbTrigInitialCondition {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -9698,7 +9698,7 @@ impl embedded_can::Frame for RtSbTrigDirectDist {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -9896,7 +9896,7 @@ impl embedded_can::Frame for RtSbTrigForwardDist {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -10020,7 +10020,7 @@ impl embedded_can::Frame for RtSbTrigPathDist {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -10380,7 +10380,7 @@ impl embedded_can::Frame for RtSbTrigAccel {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -10487,7 +10487,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime12 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -10594,7 +10594,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime11 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -10701,7 +10701,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime10 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -10808,7 +10808,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime9 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -10915,7 +10915,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime8 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -11022,7 +11022,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime7 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -11129,7 +11129,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime6 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -11236,7 +11236,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime5 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -11343,7 +11343,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime4 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -11450,7 +11450,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime3 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -11557,7 +11557,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -11664,7 +11664,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -11768,7 +11768,7 @@ impl embedded_can::Frame for RtDl1mk3Rpm {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -11884,7 +11884,7 @@ impl embedded_can::Frame for RtDl1mk3Freq4 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -12000,7 +12000,7 @@ impl embedded_can::Frame for RtDl1mk3Freq3 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -12116,7 +12116,7 @@ impl embedded_can::Frame for RtDl1mk3Freq2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -12232,7 +12232,7 @@ impl embedded_can::Frame for RtDl1mk3Misc3 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -12348,7 +12348,7 @@ impl embedded_can::Frame for RtDl1mk3Misc2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -12464,7 +12464,7 @@ impl embedded_can::Frame for RtDl1mk3Misc1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -12580,7 +12580,7 @@ impl embedded_can::Frame for RtDl1mk3Aux31 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -12696,7 +12696,7 @@ impl embedded_can::Frame for RtDl1mk3Aux30 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -12812,7 +12812,7 @@ impl embedded_can::Frame for RtDl1mk3Aux29 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -12928,7 +12928,7 @@ impl embedded_can::Frame for RtDl1mk3Aux28 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -13044,7 +13044,7 @@ impl embedded_can::Frame for RtDl1mk3Aux27 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -13160,7 +13160,7 @@ impl embedded_can::Frame for RtDl1mk3Aux26 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -13276,7 +13276,7 @@ impl embedded_can::Frame for RtDl1mk3Aux25 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -13392,7 +13392,7 @@ impl embedded_can::Frame for RtDl1mk3Aux24 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -13508,7 +13508,7 @@ impl embedded_can::Frame for RtDl1mk3Aux23 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -13623,7 +13623,7 @@ impl embedded_can::Frame for RtDl1mk3Aux22 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -13739,7 +13739,7 @@ impl embedded_can::Frame for RtDl1mk3Aux21 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -13855,7 +13855,7 @@ impl embedded_can::Frame for RtDl1mk3Aux20 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -13971,7 +13971,7 @@ impl embedded_can::Frame for RtDl1mk3Aux19 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -14087,7 +14087,7 @@ impl embedded_can::Frame for RtDl1mk3Aux18 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -14203,7 +14203,7 @@ impl embedded_can::Frame for RtDl1mk3Aux17 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -14319,7 +14319,7 @@ impl embedded_can::Frame for RtDl1mk3Aux16 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -14435,7 +14435,7 @@ impl embedded_can::Frame for RtDl1mk3Aux15 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -14551,7 +14551,7 @@ impl embedded_can::Frame for RtDl1mk3Aux14 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -14667,7 +14667,7 @@ impl embedded_can::Frame for RtDl1mk3Aux13 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -14783,7 +14783,7 @@ impl embedded_can::Frame for RtDl1mk3Aux12 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -14899,7 +14899,7 @@ impl embedded_can::Frame for RtDl1mk3Aux11 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -15015,7 +15015,7 @@ impl embedded_can::Frame for RtDl1mk3Aux9 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -15131,7 +15131,7 @@ impl embedded_can::Frame for RtDl1mk3Aux10 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -15247,7 +15247,7 @@ impl embedded_can::Frame for RtDl1mk3Aux8 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -15363,7 +15363,7 @@ impl embedded_can::Frame for RtDl1mk3Aux7 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -15479,7 +15479,7 @@ impl embedded_can::Frame for RtDl1mk3Aux6 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -15595,7 +15595,7 @@ impl embedded_can::Frame for RtDl1mk3Aux5 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -15711,7 +15711,7 @@ impl embedded_can::Frame for RtDl1mk3Aux4 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -15827,7 +15827,7 @@ impl embedded_can::Frame for RtDl1mk3Aux3 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -15943,7 +15943,7 @@ impl embedded_can::Frame for RtDl1mk3Aux2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -16059,7 +16059,7 @@ impl embedded_can::Frame for RtDl1mk3Aux1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -16179,7 +16179,7 @@ impl embedded_can::Frame for RtDl1mk3Pressure5 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -16299,7 +16299,7 @@ impl embedded_can::Frame for RtDl1mk3Pressure4 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -16419,7 +16419,7 @@ impl embedded_can::Frame for RtDl1mk3Pressure3 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -16539,7 +16539,7 @@ impl embedded_can::Frame for RtDl1mk3Pressure2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -16659,7 +16659,7 @@ impl embedded_can::Frame for RtDl1mk3Pressure1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -16778,7 +16778,7 @@ impl embedded_can::Frame for RtDl1mk3Angle3 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -16897,7 +16897,7 @@ impl embedded_can::Frame for RtDl1mk3Angle2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -17016,7 +17016,7 @@ impl embedded_can::Frame for RtDl1mk3Angle1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -17135,7 +17135,7 @@ impl embedded_can::Frame for RtDl1mk3Temp25 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -17254,7 +17254,7 @@ impl embedded_can::Frame for RtDl1mk3Temp24 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -17373,7 +17373,7 @@ impl embedded_can::Frame for RtDl1mk3Temp23 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -17492,7 +17492,7 @@ impl embedded_can::Frame for RtDl1mk3Temp22 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -17611,7 +17611,7 @@ impl embedded_can::Frame for RtDl1mk3Temp21 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -17730,7 +17730,7 @@ impl embedded_can::Frame for RtDl1mk3Temp20 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -17849,7 +17849,7 @@ impl embedded_can::Frame for RtDl1mk3Temp19 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -17968,7 +17968,7 @@ impl embedded_can::Frame for RtDl1mk3Temp18 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -18087,7 +18087,7 @@ impl embedded_can::Frame for RtDl1mk3Temp17 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -18206,7 +18206,7 @@ impl embedded_can::Frame for RtDl1mk3Temp16 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -18325,7 +18325,7 @@ impl embedded_can::Frame for RtDl1mk3Temp15 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -18444,7 +18444,7 @@ impl embedded_can::Frame for RtDl1mk3Temp14 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -18563,7 +18563,7 @@ impl embedded_can::Frame for RtDl1mk3Temp13 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -18682,7 +18682,7 @@ impl embedded_can::Frame for RtDl1mk3Temp12 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -18801,7 +18801,7 @@ impl embedded_can::Frame for RtDl1mk3Temp11 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -18920,7 +18920,7 @@ impl embedded_can::Frame for RtDl1mk3Temp10 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -19039,7 +19039,7 @@ impl embedded_can::Frame for RtDl1mk3Temp9 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -19158,7 +19158,7 @@ impl embedded_can::Frame for RtDl1mk3Temp8 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -19277,7 +19277,7 @@ impl embedded_can::Frame for RtDl1mk3Temp7 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -19396,7 +19396,7 @@ impl embedded_can::Frame for RtDl1mk3Temp6 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -19515,7 +19515,7 @@ impl embedded_can::Frame for RtDl1mk3Temp5 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -19634,7 +19634,7 @@ impl embedded_can::Frame for RtDl1mk3Temp4 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -19753,7 +19753,7 @@ impl embedded_can::Frame for RtDl1mk3Temp3 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -19872,7 +19872,7 @@ impl embedded_can::Frame for RtDl1mk3Temp2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -19991,7 +19991,7 @@ impl embedded_can::Frame for RtDl1mk3Temp1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -20107,7 +20107,7 @@ impl embedded_can::Frame for RtDl1mk3Analog32 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -20223,7 +20223,7 @@ impl embedded_can::Frame for RtDl1mk3Analog31 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -20339,7 +20339,7 @@ impl embedded_can::Frame for RtDl1mk3Analog30 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -20455,7 +20455,7 @@ impl embedded_can::Frame for RtDl1mk3Analog29 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -20571,7 +20571,7 @@ impl embedded_can::Frame for RtDl1mk3Analog28 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -20687,7 +20687,7 @@ impl embedded_can::Frame for RtDl1mk3Analog27 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -20803,7 +20803,7 @@ impl embedded_can::Frame for RtDl1mk3Analog26 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -20919,7 +20919,7 @@ impl embedded_can::Frame for RtDl1mk3Analog25 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -21035,7 +21035,7 @@ impl embedded_can::Frame for RtDl1mk3Analog15 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -21151,7 +21151,7 @@ impl embedded_can::Frame for RtDl1mk3Analog14 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -21267,7 +21267,7 @@ impl embedded_can::Frame for RtDl1mk3Analog17 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -21383,7 +21383,7 @@ impl embedded_can::Frame for RtDl1mk3Analog24 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -21499,7 +21499,7 @@ impl embedded_can::Frame for RtDl1mk3Analog23 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -21615,7 +21615,7 @@ impl embedded_can::Frame for RtDl1mk3Analog22 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -21731,7 +21731,7 @@ impl embedded_can::Frame for RtDl1mk3Analog21 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -21847,7 +21847,7 @@ impl embedded_can::Frame for RtDl1mk3Analog20 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -21963,7 +21963,7 @@ impl embedded_can::Frame for RtDl1mk3Analog19 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -22079,7 +22079,7 @@ impl embedded_can::Frame for RtDl1mk3Analog16 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -22195,7 +22195,7 @@ impl embedded_can::Frame for RtDl1mk3Analog18 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -22311,7 +22311,7 @@ impl embedded_can::Frame for RtDl1mk3Analog12 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -22427,7 +22427,7 @@ impl embedded_can::Frame for RtDl1mk3Analog11 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -22543,7 +22543,7 @@ impl embedded_can::Frame for RtDl1mk3Analog10 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -22659,7 +22659,7 @@ impl embedded_can::Frame for RtDl1mk3Analog9 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -22775,7 +22775,7 @@ impl embedded_can::Frame for RtDl1mk3Analog8 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -22891,7 +22891,7 @@ impl embedded_can::Frame for RtDl1mk3Analog7 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -23007,7 +23007,7 @@ impl embedded_can::Frame for RtDl1mk3Analog6 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -23123,7 +23123,7 @@ impl embedded_can::Frame for RtDl1mk3Analog5 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -23239,7 +23239,7 @@ impl embedded_can::Frame for RtDl1mk3Analog4 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -23355,7 +23355,7 @@ impl embedded_can::Frame for RtDl1mk3Analog3 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -23471,7 +23471,7 @@ impl embedded_can::Frame for RtDl1mk3Analog2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -23587,7 +23587,7 @@ impl embedded_can::Frame for RtDl1mk3Analog1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -23993,7 +23993,7 @@ impl embedded_can::Frame for RtDl1mk3Accel {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -24243,7 +24243,7 @@ impl embedded_can::Frame for RtSbInsVpt4VelNed2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -24437,7 +24437,7 @@ impl embedded_can::Frame for RtSbInsVpt4VelNed1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -24682,7 +24682,7 @@ impl embedded_can::Frame for RtSbInsVpt4Offset {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -24932,7 +24932,7 @@ impl embedded_can::Frame for RtSbInsVpt3VelNed2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -25126,7 +25126,7 @@ impl embedded_can::Frame for RtSbInsVpt3VelNed1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -25371,7 +25371,7 @@ impl embedded_can::Frame for RtSbInsVpt3Offset {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -25621,7 +25621,7 @@ impl embedded_can::Frame for RtSbInsVpt2VelNed2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -25815,7 +25815,7 @@ impl embedded_can::Frame for RtSbInsVpt2VelNed1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -26060,7 +26060,7 @@ impl embedded_can::Frame for RtSbInsVpt2Offset {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -26310,7 +26310,7 @@ impl embedded_can::Frame for RtSbInsVpt1VelNed2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -26504,7 +26504,7 @@ impl embedded_can::Frame for RtSbInsVpt1VelNed1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -26749,7 +26749,7 @@ impl embedded_can::Frame for RtSbInsVpt1Offset {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -27093,7 +27093,7 @@ impl embedded_can::Frame for RtSbInsSlip {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -27363,7 +27363,7 @@ impl embedded_can::Frame for RtSbInsVelEcef2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -27655,7 +27655,7 @@ impl embedded_can::Frame for RtSbInsVelEcef1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -27863,7 +27863,7 @@ impl embedded_can::Frame for RtSbInsVelNed2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -28175,7 +28175,7 @@ impl embedded_can::Frame for RtSbInsVelNed1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -28370,7 +28370,7 @@ impl embedded_can::Frame for RtSbInsPosEcef2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -28746,7 +28746,7 @@ impl embedded_can::Frame for RtSbInsPosEcef1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -28940,7 +28940,7 @@ impl embedded_can::Frame for RtSbInsPosLlh2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -29332,7 +29332,7 @@ impl embedded_can::Frame for RtSbInsPosLlh1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -29677,7 +29677,7 @@ impl embedded_can::Frame for RtSbInsHeadingGradient2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -30025,7 +30025,7 @@ impl embedded_can::Frame for RtSbInsHeadingGradient {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -30139,7 +30139,7 @@ impl embedded_can::Frame for RtSbInsStatus {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -30579,7 +30579,7 @@ impl embedded_can::Frame for RtSbInsAttitude {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -31214,7 +31214,7 @@ impl embedded_can::Frame for RtSbOutputStatus {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -31687,7 +31687,7 @@ impl embedded_can::Frame for RtSbGpsHeadingGradient2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -31952,7 +31952,7 @@ impl embedded_can::Frame for RtSbCumulativeDistance2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -32217,7 +32217,7 @@ impl embedded_can::Frame for RtSbCumulativeDistance1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -32537,7 +32537,7 @@ impl embedded_can::Frame for RtSbTriggerTimestamp {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -32956,7 +32956,7 @@ impl embedded_can::Frame for RtImu06GyroRates {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -33362,7 +33362,7 @@ impl embedded_can::Frame for RtImu06Accel {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -33572,7 +33572,7 @@ impl embedded_can::Frame for RtSbSpeed {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -33958,7 +33958,7 @@ impl embedded_can::Frame for RtSbRtkSlip {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -34361,7 +34361,7 @@ impl embedded_can::Frame for RtSbRtkAttitude {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -34668,7 +34668,7 @@ impl embedded_can::Frame for RtSbGpsMcycleLean {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -35111,7 +35111,7 @@ impl embedded_can::Frame for RtSbGpsStatus {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -35360,7 +35360,7 @@ impl embedded_can::Frame for RtSbGpsPosEcef2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -35736,7 +35736,7 @@ impl embedded_can::Frame for RtSbGpsPosEcef1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -35930,7 +35930,7 @@ impl embedded_can::Frame for RtSbGpsPosLlh2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -36322,7 +36322,7 @@ impl embedded_can::Frame for RtSbGpsPosLlh1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -36670,7 +36670,7 @@ impl embedded_can::Frame for RtSbGpsHeadingGradient {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -36940,7 +36940,7 @@ impl embedded_can::Frame for RtSbGpsVelEcef2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -37232,7 +37232,7 @@ impl embedded_can::Frame for RtSbGpsVelEcef1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -37440,7 +37440,7 @@ impl embedded_can::Frame for RtSbGpsVelNed2 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -37752,7 +37752,7 @@ impl embedded_can::Frame for RtSbGpsVelNed1 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -38058,7 +38058,7 @@ impl embedded_can::Frame for RtSbGpsSpeed {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -38346,7 +38346,7 @@ impl embedded_can::Frame for RtSbGpsTime {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -38752,7 +38752,7 @@ impl embedded_can::Frame for RtSbAccel {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -39155,7 +39155,7 @@ impl embedded_can::Frame for RtSbGyroRates {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }

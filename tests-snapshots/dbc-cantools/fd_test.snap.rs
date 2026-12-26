@@ -122,7 +122,7 @@ impl embedded_can::Frame for TestMsgEx {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -224,7 +224,7 @@ impl embedded_can::Frame for TestMsgStd {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -326,7 +326,7 @@ impl embedded_can::Frame for TestMsgFdStd {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -428,7 +428,7 @@ impl embedded_can::Frame for TestMsgFdEx {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }

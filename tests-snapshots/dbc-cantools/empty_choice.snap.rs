@@ -220,7 +220,7 @@ impl embedded_can::Frame for ExampleMessage {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }

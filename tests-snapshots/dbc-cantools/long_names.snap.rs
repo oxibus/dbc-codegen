@@ -131,7 +131,7 @@ impl embedded_can::Frame for Ss123456789012345678901234587890 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -190,7 +190,7 @@ impl embedded_can::Frame for Ss12345678901234567890123450000 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -249,7 +249,7 @@ impl embedded_can::Frame for Ss12345678901234567890123450001 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -308,7 +308,7 @@ impl embedded_can::Frame for Ss123456789012345678901234577890 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -367,7 +367,7 @@ impl embedded_can::Frame for Ss123456789012345678901234567890 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -472,7 +472,7 @@ impl embedded_can::Frame for S1234567890123456789012345678901 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -577,7 +577,7 @@ impl embedded_can::Frame for M123456789012345678901234560000 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -873,7 +873,7 @@ impl embedded_can::Frame for M1234567890123456789012345678901 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -1122,7 +1122,7 @@ impl embedded_can::Frame for M123456789012345678901234560001 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -1276,7 +1276,7 @@ impl embedded_can::Frame for Mm123456789012345678901234567890 {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
