@@ -81,6 +81,12 @@ pub struct Config<'a> {
     #[builder(default)]
     pub impl_error: FeatureConfig<'a>,
 
+    /// Optional: Path of a `CanError` type that was generated from another DBC file, e.g. `crate::powertrain::CanError`.
+    /// It is used instead of generating a new one, so that all messages have the same error type.
+    /// This ignores [`Self::impl_error`]. Default: `None`.
+    #[builder(default, setter(strip_option))]
+    pub error_type_path: Option<&'a str>,
+
     /// Optional: Generate `embedded_can::Frame` impl for each frame. Default: `Always`
     #[builder(default = FeatureConfig::Always)]
     pub impl_embedded_can_frame: FeatureConfig<'a>,
@@ -194,6 +200,13 @@ impl Config<'_> {
     /// Write Rust structs matching DBC input description to `out` buffer
     fn codegen(&self, out: impl Write) -> Result<()> {
         self.validate_attribute_structs()?;
+        if let Some(path) = self.error_type_path {
+            ensure!(
+                // Generic arguments are not possible in imports
+                is_valid_type_path(path) && !path.contains('<'),
+                "error_type_path: {path:?} is not a valid Rust type path"
+            );
+        }
         let dbc = Dbc::try_from(self.dbc_content).map_err(|e| {
             let msg = "Could not parse dbc file";
             if self.debug_prints {
@@ -231,6 +244,11 @@ impl Config<'_> {
             })?;
         }
 
+        if let Some(path) = self.error_type_path {
+            writeln!(w, "#[allow(unused_imports)]")?;
+            writeln!(w, "use {path} as CanError;")?;
+        }
+
         self.impl_serde.fmt_cfg(&mut w, |w| {
             writeln!(w, "use serde::{{Serialize, Deserialize}};")
         })?;
@@ -238,7 +256,9 @@ impl Config<'_> {
         writeln!(w)?;
         self.render_dbc(&mut w, &dbc)?;
         writeln!(w)?;
-        self.render_error(&mut w)?;
+        if self.error_type_path.is_none() {
+            self.render_error(&mut w)?;
+        }
         if has_f32_arbitrary(&dbc) {
             self.render_arbitrary_helpers(&mut w)?;
         }

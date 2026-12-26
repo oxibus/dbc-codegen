@@ -128,6 +128,24 @@ Config::builder()
     .check_ranges(FeatureConfig::Never);
 ```
 
+### Several DBC files
+
+Every generated file has its own `CanError` type. Use `error_type_path` to share the one from another file, so that all errors have the same type:
+
+```rust,no_run
+use dbc_codegen::Config;
+
+let dbc_file = "";
+// `powertrain.rs` was generated without this option, and is included as `mod powertrain`
+Config::builder()
+    .dbc_name("body.dbc")
+    .dbc_content(dbc_file)
+    .error_type_path("crate::powertrain::CanError")
+    .build()
+    .generate()
+    .unwrap();
+```
+
 ### Attribute-driven constants
 
 Many DBCs contain additional metadata in `BA_` attributes - for example, parameters describing an AUTOSAR E2E protection scheme for specific CAN signals. `attribute_structs` lets you expose this metadata as typed constants in the generated message types.
