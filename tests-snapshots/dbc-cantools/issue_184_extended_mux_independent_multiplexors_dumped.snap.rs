@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// ext_MUX_indep_multiplexors
     ExtMuxIndepMultiplexors(ExtMuxIndepMultiplexors),
@@ -299,12 +299,13 @@ impl embedded_can::Frame for ExtMuxIndepMultiplexors {
     }
 }
 /// Defined values for multiplexed signal ext_MUX_indep_multiplexors
+#[derive(Clone, Copy)]
 pub enum ExtMuxIndepMultiplexorsMuxBIndex {
     M0(ExtMuxIndepMultiplexorsMuxBM0),
     M1(ExtMuxIndepMultiplexorsMuxBM1),
     M2(ExtMuxIndepMultiplexorsMuxBM2),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxIndepMultiplexorsMuxBM0 {
     raw: [u8; 8],
 }
@@ -353,7 +354,7 @@ impl ExtMuxIndepMultiplexorsMuxBM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxIndepMultiplexorsMuxBM1 {
     raw: [u8; 8],
 }
@@ -442,7 +443,7 @@ impl ExtMuxIndepMultiplexorsMuxBM1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxIndepMultiplexorsMuxBM2 {
     raw: [u8; 8],
 }

@@ -280,7 +280,7 @@ impl Config<'_> {
     fn render_root_enum(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
         writeln!(w, "/// All messages")?;
         self.write_allow_dead_code(w)?;
-        writeln!(w, "#[derive(Clone)]")?;
+        writeln!(w, "#[derive(Clone, Copy)]")?;
         self.impl_debug.fmt_attr(w, "derive(Debug)")?;
         self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
         self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
@@ -1700,6 +1700,7 @@ impl Config<'_> {
         writeln!(w, "/// Defined values for multiplexed signal {}", msg.name)?;
         self.write_allow_dead_code(w)?;
 
+        writeln!(w, "#[derive(Clone, Copy)]")?;
         self.impl_debug.fmt_attr(w, "derive(Debug)")?;
         self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
         self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
@@ -1732,7 +1733,7 @@ impl Config<'_> {
             self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
             self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
             self.impl_serde.fmt_attr(w, "derive(Deserialize)")?;
-            writeln!(w, r"#[derive(Default)]")?;
+            writeln!(w, "#[derive(Clone, Copy, Default)]")?;
             writeln!(w, "pub struct {struct_name} {{ raw: [u8; {}] }}", msg.size)?;
             writeln!(w)?;
 
