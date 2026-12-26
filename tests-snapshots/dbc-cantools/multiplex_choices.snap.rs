@@ -82,6 +82,13 @@ impl Message1 {
                     }),
                 )
             }
+            16 => {
+                Ok(
+                    Message1MultiplexorIndex::M16(Message1MultiplexorM16 {
+                        raw: self.raw,
+                    }),
+                )
+            }
             24 => {
                 Ok(
                     Message1MultiplexorIndex::M24(Message1MultiplexorM24 {
@@ -115,6 +122,15 @@ impl Message1 {
             *dst |= *src;
         }
         self.set_multiplexor_raw_val(8);
+        Ok(())
+    }
+    /// Sets the value of `Multiplexor`.
+    #[inline(always)]
+    pub fn set_m16(&mut self, value: Message1MultiplexorM16) -> Result<(), CanError> {
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
+        self.set_multiplexor_raw_val(16);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
@@ -202,6 +218,7 @@ impl From<Message1Multiplexor> for u8 {
 /// Defined values for multiplexed signal Message1
 pub enum Message1MultiplexorIndex {
     M8(Message1MultiplexorM8),
+    M16(Message1MultiplexorM16),
     M24(Message1MultiplexorM24),
 }
 #[derive(Default)]
@@ -209,6 +226,159 @@ pub struct Message1MultiplexorM8 {
     raw: [u8; 8],
 }
 impl Message1MultiplexorM8 {
+    pub fn new() -> Self {
+        Self { raw: [0u8; 8] }
+    }
+    /// Returns the value of `BIT_L`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn bit_l(&self) -> Message1BitL {
+        let signal = self.raw[3] & 0x01;
+        match signal {
+            0 => Message1BitL::Off,
+            1 => Message1BitL::On,
+            _ => Message1BitL::_Other(self.bit_l_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn bit_l_phys_val(&self) -> bool {
+        self.bit_l_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_L`.
+    ///
+    /// - Start bit: 24
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_l_raw_val(&self) -> u8 {
+        self.raw[3] & 0x01
+    }
+    /// Sets the raw value of `BIT_L`.
+    #[inline(always)]
+    pub fn set_bit_l_raw_val(&mut self, value: u8) {
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `BIT_L`.
+    #[inline(always)]
+    pub fn set_bit_l(&mut self, value: Message1BitL) -> Result<(), CanError> {
+        let value = bool::from(value);
+        let value = value as u8;
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+    /// Returns the value of `BIT_G`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_g(&self) -> bool {
+        self.bit_g_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_G`.
+    ///
+    /// - Start bit: 23
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_g_raw_val(&self) -> u8 {
+        self.raw[2] >> 7
+    }
+    /// Sets the raw value of `BIT_G`.
+    #[inline(always)]
+    pub fn set_bit_g_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
+    }
+    /// Sets the value of `BIT_G`.
+    #[inline(always)]
+    pub fn set_bit_g(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
+        Ok(())
+    }
+    /// Returns the value of `BIT_C`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_c(&self) -> bool {
+        self.bit_c_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_C`.
+    ///
+    /// - Start bit: 19
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_c_raw_val(&self) -> u8 {
+        (self.raw[2] >> 3) & 0x01
+    }
+    /// Sets the raw value of `BIT_C`.
+    #[inline(always)]
+    pub fn set_bit_c_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
+    }
+    /// Sets the value of `BIT_C`.
+    #[inline(always)]
+    pub fn set_bit_c(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
+        Ok(())
+    }
+    /// Returns the value of `BIT_J`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_j(&self) -> bool {
+        self.bit_j_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_J`.
+    ///
+    /// - Start bit: 18
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_j_raw_val(&self) -> u8 {
+        (self.raw[2] >> 2) & 0x01
+    }
+    /// Sets the raw value of `BIT_J`.
+    #[inline(always)]
+    pub fn set_bit_j_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
+    }
+    /// Sets the value of `BIT_J`.
+    #[inline(always)]
+    pub fn set_bit_j(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
+        Ok(())
+    }
+}
+#[derive(Default)]
+pub struct Message1MultiplexorM16 {
+    raw: [u8; 8],
+}
+impl Message1MultiplexorM16 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
     }
@@ -603,6 +773,150 @@ impl Message1MultiplexorM24 {
         self.raw[3] = (self.raw[3] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
+    /// Returns the value of `BIT_L`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn bit_l(&self) -> Message1BitL {
+        let signal = self.raw[3] & 0x01;
+        match signal {
+            0 => Message1BitL::Off,
+            1 => Message1BitL::On,
+            _ => Message1BitL::_Other(self.bit_l_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn bit_l_phys_val(&self) -> bool {
+        self.bit_l_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_L`.
+    ///
+    /// - Start bit: 24
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_l_raw_val(&self) -> u8 {
+        self.raw[3] & 0x01
+    }
+    /// Sets the raw value of `BIT_L`.
+    #[inline(always)]
+    pub fn set_bit_l_raw_val(&mut self, value: u8) {
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `BIT_L`.
+    #[inline(always)]
+    pub fn set_bit_l(&mut self, value: Message1BitL) -> Result<(), CanError> {
+        let value = bool::from(value);
+        let value = value as u8;
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+    /// Returns the value of `BIT_G`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_g(&self) -> bool {
+        self.bit_g_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_G`.
+    ///
+    /// - Start bit: 23
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_g_raw_val(&self) -> u8 {
+        self.raw[2] >> 7
+    }
+    /// Sets the raw value of `BIT_G`.
+    #[inline(always)]
+    pub fn set_bit_g_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
+    }
+    /// Sets the value of `BIT_G`.
+    #[inline(always)]
+    pub fn set_bit_g(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
+        Ok(())
+    }
+    /// Returns the value of `BIT_C`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_c(&self) -> bool {
+        self.bit_c_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_C`.
+    ///
+    /// - Start bit: 19
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_c_raw_val(&self) -> u8 {
+        (self.raw[2] >> 3) & 0x01
+    }
+    /// Sets the raw value of `BIT_C`.
+    #[inline(always)]
+    pub fn set_bit_c_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
+    }
+    /// Sets the value of `BIT_C`.
+    #[inline(always)]
+    pub fn set_bit_c(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
+        Ok(())
+    }
+    /// Returns the value of `BIT_J`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_j(&self) -> bool {
+        self.bit_j_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_J`.
+    ///
+    /// - Start bit: 18
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_j_raw_val(&self) -> u8 {
+        (self.raw[2] >> 2) & 0x01
+    }
+    /// Sets the raw value of `BIT_J`.
+    #[inline(always)]
+    pub fn set_bit_j_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
+    }
+    /// Sets the value of `BIT_J`.
+    #[inline(always)]
+    pub fn set_bit_j(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
+        Ok(())
+    }
 }
 /// Message2
 ///
@@ -657,6 +971,13 @@ impl Message2 {
                     }),
                 )
             }
+            16 => {
+                Ok(
+                    Message2MultiplexorIndex::M16(Message2MultiplexorM16 {
+                        raw: self.raw,
+                    }),
+                )
+            }
             24 => {
                 Ok(
                     Message2MultiplexorIndex::M24(Message2MultiplexorM24 {
@@ -690,6 +1011,15 @@ impl Message2 {
             *dst |= *src;
         }
         self.set_multiplexor_raw_val(8);
+        Ok(())
+    }
+    /// Sets the value of `Multiplexor`.
+    #[inline(always)]
+    pub fn set_m16(&mut self, value: Message2MultiplexorM16) -> Result<(), CanError> {
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
+        self.set_multiplexor_raw_val(16);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
@@ -763,6 +1093,7 @@ impl From<Message2Multiplexor> for u8 {
 /// Defined values for multiplexed signal Message2
 pub enum Message2MultiplexorIndex {
     M8(Message2MultiplexorM8),
+    M16(Message2MultiplexorM16),
     M24(Message2MultiplexorM24),
 }
 #[derive(Default)]
@@ -770,6 +1101,151 @@ pub struct Message2MultiplexorM8 {
     raw: [u8; 8],
 }
 impl Message2MultiplexorM8 {
+    pub fn new() -> Self {
+        Self { raw: [0u8; 8] }
+    }
+    /// Returns the value of `BIT_L`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_l(&self) -> bool {
+        self.bit_l_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_L`.
+    ///
+    /// - Start bit: 24
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_l_raw_val(&self) -> u8 {
+        self.raw[3] & 0x01
+    }
+    /// Sets the raw value of `BIT_L`.
+    #[inline(always)]
+    pub fn set_bit_l_raw_val(&mut self, value: u8) {
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `BIT_L`.
+    #[inline(always)]
+    pub fn set_bit_l(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+    /// Returns the value of `BIT_G`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_g(&self) -> bool {
+        self.bit_g_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_G`.
+    ///
+    /// - Start bit: 23
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_g_raw_val(&self) -> u8 {
+        self.raw[2] >> 7
+    }
+    /// Sets the raw value of `BIT_G`.
+    #[inline(always)]
+    pub fn set_bit_g_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
+    }
+    /// Sets the value of `BIT_G`.
+    #[inline(always)]
+    pub fn set_bit_g(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
+        Ok(())
+    }
+    /// Returns the value of `BIT_C`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_c(&self) -> bool {
+        self.bit_c_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_C`.
+    ///
+    /// - Start bit: 19
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_c_raw_val(&self) -> u8 {
+        (self.raw[2] >> 3) & 0x01
+    }
+    /// Sets the raw value of `BIT_C`.
+    #[inline(always)]
+    pub fn set_bit_c_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
+    }
+    /// Sets the value of `BIT_C`.
+    #[inline(always)]
+    pub fn set_bit_c(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
+        Ok(())
+    }
+    /// Returns the value of `BIT_J`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_j(&self) -> bool {
+        self.bit_j_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_J`.
+    ///
+    /// - Start bit: 18
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_j_raw_val(&self) -> u8 {
+        (self.raw[2] >> 2) & 0x01
+    }
+    /// Sets the raw value of `BIT_J`.
+    #[inline(always)]
+    pub fn set_bit_j_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
+    }
+    /// Sets the value of `BIT_J`.
+    #[inline(always)]
+    pub fn set_bit_j(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
+        Ok(())
+    }
+}
+#[derive(Default)]
+pub struct Message2MultiplexorM16 {
+    raw: [u8; 8],
+}
+impl Message2MultiplexorM16 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
     }
@@ -1154,6 +1630,142 @@ impl Message2MultiplexorM24 {
     pub fn set_bit_a(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[3] = (self.raw[3] & 0xfb) | ((value << 2) & 0x04);
+        Ok(())
+    }
+    /// Returns the value of `BIT_L`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_l(&self) -> bool {
+        self.bit_l_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_L`.
+    ///
+    /// - Start bit: 24
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_l_raw_val(&self) -> u8 {
+        self.raw[3] & 0x01
+    }
+    /// Sets the raw value of `BIT_L`.
+    #[inline(always)]
+    pub fn set_bit_l_raw_val(&mut self, value: u8) {
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `BIT_L`.
+    #[inline(always)]
+    pub fn set_bit_l(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+    /// Returns the value of `BIT_G`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_g(&self) -> bool {
+        self.bit_g_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_G`.
+    ///
+    /// - Start bit: 23
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_g_raw_val(&self) -> u8 {
+        self.raw[2] >> 7
+    }
+    /// Sets the raw value of `BIT_G`.
+    #[inline(always)]
+    pub fn set_bit_g_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
+    }
+    /// Sets the value of `BIT_G`.
+    #[inline(always)]
+    pub fn set_bit_g(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
+        Ok(())
+    }
+    /// Returns the value of `BIT_C`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_c(&self) -> bool {
+        self.bit_c_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_C`.
+    ///
+    /// - Start bit: 19
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_c_raw_val(&self) -> u8 {
+        (self.raw[2] >> 3) & 0x01
+    }
+    /// Sets the raw value of `BIT_C`.
+    #[inline(always)]
+    pub fn set_bit_c_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
+    }
+    /// Sets the value of `BIT_C`.
+    #[inline(always)]
+    pub fn set_bit_c(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0xf7) | ((value << 3) & 0x08);
+        Ok(())
+    }
+    /// Returns the value of `BIT_J`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn bit_j(&self) -> bool {
+        self.bit_j_raw_val() == 1
+    }
+    /// Returns the raw value of `BIT_J`.
+    ///
+    /// - Start bit: 18
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_j_raw_val(&self) -> u8 {
+        (self.raw[2] >> 2) & 0x01
+    }
+    /// Sets the raw value of `BIT_J`.
+    #[inline(always)]
+    pub fn set_bit_j_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
+    }
+    /// Sets the value of `BIT_J`.
+    #[inline(always)]
+    pub fn set_bit_j(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
     }
 }

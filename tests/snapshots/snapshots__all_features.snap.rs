@@ -29,6 +29,8 @@ pub enum Messages {
     Dolor(Dolor),
     /// MultiplexTest
     MultiplexTest(MultiplexTest),
+    /// MultiplexedRanges
+    MultiplexedRanges(MultiplexedRanges),
     /// IntegerFactorOffset
     IntegerFactorOffset(IntegerFactorOffset),
     /// NegativeFactorTest
@@ -53,8 +55,6 @@ pub enum Messages {
     BigEndianMultiplexor(BigEndianMultiplexor),
     /// SignedMultiplexor
     SignedMultiplexor(SignedMultiplexor),
-    /// ExtendedMultiplexor
-    ExtendedMultiplexor(ExtendedMultiplexor),
     /// ClashingNames
     ClashingNames(ClashingNames),
     /// LargerIntsWithOffsets
@@ -80,6 +80,9 @@ impl Messages {
             Dolor::MESSAGE_ID => Messages::Dolor(Dolor::try_from(payload)?),
             MultiplexTest::MESSAGE_ID => {
                 Messages::MultiplexTest(MultiplexTest::try_from(payload)?)
+            }
+            MultiplexedRanges::MESSAGE_ID => {
+                Messages::MultiplexedRanges(MultiplexedRanges::try_from(payload)?)
             }
             IntegerFactorOffset::MESSAGE_ID => {
                 Messages::IntegerFactorOffset(IntegerFactorOffset::try_from(payload)?)
@@ -120,9 +123,6 @@ impl Messages {
             }
             SignedMultiplexor::MESSAGE_ID => {
                 Messages::SignedMultiplexor(SignedMultiplexor::try_from(payload)?)
-            }
-            ExtendedMultiplexor::MESSAGE_ID => {
-                Messages::ExtendedMultiplexor(ExtendedMultiplexor::try_from(payload)?)
             }
             ClashingNames::MESSAGE_ID => {
                 Messages::ClashingNames(ClashingNames::try_from(payload)?)
@@ -1944,6 +1944,403 @@ impl MultiplexTestMultiplexorM1 {
         let value = value as u8;
         self.raw[2] = (self.raw[2] & 0x0f) | ((value << 4) & 0xf0);
         self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 4) & 0x0f);
+        Ok(())
+    }
+}
+/// MultiplexedRanges
+///
+/// - Standard ID: 201 (0xc9)
+/// - Size: 3 bytes
+/// - Transmitter: SENSOR
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct MultiplexedRanges {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 3],
+}
+impl MultiplexedRanges {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0xc9).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 3;
+    pub const SELECTOR_MIN: u8 = 0_u8;
+    pub const SELECTOR_MAX: u8 = 255_u8;
+    pub const SHARED_MIN: u8 = 0_u8;
+    pub const SHARED_MAX: u8 = 255_u8;
+    pub const SINGLE_MIN: u8 = 0_u8;
+    pub const SINGLE_MAX: u8 = 255_u8;
+    /// Constructs a new `MultiplexedRanges` message from values.
+    pub fn new(selector: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 3] };
+        res.set_selector(selector)?;
+        Ok(res)
+    }
+    /// Returns the raw `MultiplexedRanges` message payload.
+    pub fn raw(&self) -> &[u8; 3] {
+        &self.raw
+    }
+    /// Returns the raw value of `Selector`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn selector_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Selector`.
+    #[allow(dead_code)]
+    #[inline(always)]
+    fn set_selector_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Selects the active multiplexed sub-message for `Selector`.
+    pub fn selector_multiplexed(
+        &mut self,
+    ) -> Result<MultiplexedRangesSelectorIndex, CanError> {
+        match self.selector_raw_val() {
+            1 => {
+                Ok(
+                    MultiplexedRangesSelectorIndex::M1(MultiplexedRangesSelectorM1 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            3 => {
+                Ok(
+                    MultiplexedRangesSelectorIndex::M3(MultiplexedRangesSelectorM3 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            4 => {
+                Ok(
+                    MultiplexedRangesSelectorIndex::M4(MultiplexedRangesSelectorM4 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            index => {
+                Err(CanError::InvalidMultiplexor {
+                    message_id: MultiplexedRanges::MESSAGE_ID,
+                    multiplexor: index.into(),
+                })
+            }
+        }
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    fn set_selector(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedRanges::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    pub fn set_m1(
+        &mut self,
+        value: MultiplexedRangesSelectorM1,
+    ) -> Result<(), CanError> {
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
+        self.set_selector_raw_val(1);
+        Ok(())
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    pub fn set_m3(
+        &mut self,
+        value: MultiplexedRangesSelectorM3,
+    ) -> Result<(), CanError> {
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
+        self.set_selector_raw_val(3);
+        Ok(())
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    pub fn set_m4(
+        &mut self,
+        value: MultiplexedRangesSelectorM4,
+    ) -> Result<(), CanError> {
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
+        self.set_selector_raw_val(4);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for MultiplexedRanges {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 3 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 3];
+        raw.copy_from_slice(&payload[..3]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for MultiplexedRanges {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for MultiplexedRanges {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("MultiplexedRanges").finish()
+        } else {
+            f.debug_tuple("MultiplexedRanges").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for MultiplexedRanges {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "MultiplexedRanges {{ }}",);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for MultiplexedRanges {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        MultiplexedRanges::new(u.int_in_range(0..=255)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for multiplexed signal MultiplexedRanges
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum MultiplexedRangesSelectorIndex {
+    M1(MultiplexedRangesSelectorM1),
+    M3(MultiplexedRangesSelectorM3),
+    M4(MultiplexedRangesSelectorM4),
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+#[derive(Default)]
+pub struct MultiplexedRangesSelectorM1 {
+    raw: [u8; 3],
+}
+impl MultiplexedRangesSelectorM1 {
+    pub fn new() -> Self {
+        Self { raw: [0u8; 3] }
+    }
+    /// Returns the value of `Shared`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn shared(&self) -> u8 {
+        self.shared_raw_val()
+    }
+    /// Returns the raw value of `Shared`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn shared_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `Shared`.
+    #[inline(always)]
+    pub fn set_shared_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Sets the value of `Shared`.
+    #[inline(always)]
+    pub fn set_shared(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedRanges::MESSAGE_ID,
+            });
+        }
+        self.raw[1] = value;
+        Ok(())
+    }
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+#[derive(Default)]
+pub struct MultiplexedRangesSelectorM3 {
+    raw: [u8; 3],
+}
+impl MultiplexedRangesSelectorM3 {
+    pub fn new() -> Self {
+        Self { raw: [0u8; 3] }
+    }
+    /// Returns the value of `Shared`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn shared(&self) -> u8 {
+        self.shared_raw_val()
+    }
+    /// Returns the raw value of `Shared`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn shared_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `Shared`.
+    #[inline(always)]
+    pub fn set_shared_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Sets the value of `Shared`.
+    #[inline(always)]
+    pub fn set_shared(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedRanges::MESSAGE_ID,
+            });
+        }
+        self.raw[1] = value;
+        Ok(())
+    }
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+#[derive(Default)]
+pub struct MultiplexedRangesSelectorM4 {
+    raw: [u8; 3],
+}
+impl MultiplexedRangesSelectorM4 {
+    pub fn new() -> Self {
+        Self { raw: [0u8; 3] }
+    }
+    /// Returns the value of `Shared`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn shared(&self) -> u8 {
+        self.shared_raw_val()
+    }
+    /// Returns the raw value of `Shared`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn shared_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `Shared`.
+    #[inline(always)]
+    pub fn set_shared_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Sets the value of `Shared`.
+    #[inline(always)]
+    pub fn set_shared(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedRanges::MESSAGE_ID,
+            });
+        }
+        self.raw[1] = value;
+        Ok(())
+    }
+    /// Returns the value of `Single`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn single(&self) -> u8 {
+        self.single_raw_val()
+    }
+    /// Returns the raw value of `Single`.
+    ///
+    /// - Start bit: 16
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn single_raw_val(&self) -> u8 {
+        self.raw[2]
+    }
+    /// Sets the raw value of `Single`.
+    #[inline(always)]
+    pub fn set_single_raw_val(&mut self, value: u8) {
+        self.raw[2] = value;
+    }
+    /// Sets the value of `Single`.
+    #[inline(always)]
+    pub fn set_single(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedRanges::MESSAGE_ID,
+            });
+        }
+        self.raw[2] = value;
         Ok(())
     }
 }
@@ -5187,222 +5584,6 @@ impl SignedMultiplexorMuxM7 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SignedMultiplexor::MESSAGE_ID,
-            });
-        }
-        self.raw[1] = value;
-        Ok(())
-    }
-}
-/// ExtendedMultiplexor
-///
-/// - Standard ID: 1357 (0x54d)
-/// - Size: 4 bytes
-/// - Transmitter: Sit
-#[derive(Clone, Copy)]
-#[cfg_attr(feature = "serde", derive(Serialize))]
-#[cfg_attr(feature = "serde", derive(Deserialize))]
-pub struct ExtendedMultiplexor {
-    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
-    raw: [u8; 4],
-}
-impl ExtendedMultiplexor {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-        StandardId::new(0x54d).unwrap(),
-    );
-    pub const MESSAGE_SIZE: usize = 4;
-    pub const MUX_MIN: u8 = 0_u8;
-    pub const MUX_MAX: u8 = 3_u8;
-    pub const A_MIN: u8 = 0_u8;
-    pub const A_MAX: u8 = 255_u8;
-    pub const NESTED_MIN: u8 = 0_u8;
-    pub const NESTED_MAX: u8 = 255_u8;
-    pub const B_MIN: u8 = 0_u8;
-    pub const B_MAX: u8 = 255_u8;
-    /// Constructs a new `ExtendedMultiplexor` message from values.
-    pub fn new(mux: u8) -> Result<Self, CanError> {
-        let mut res = Self { raw: [0x00; 4] };
-        res.set_mux(mux)?;
-        Ok(res)
-    }
-    /// Returns the raw `ExtendedMultiplexor` message payload.
-    pub fn raw(&self) -> &[u8; 4] {
-        &self.raw
-    }
-    /// Returns the raw value of `Mux`.
-    ///
-    /// - Start bit: 0
-    /// - Signal size: 2 bits
-    /// - Byte order: LittleEndian
-    /// - Value type: Unsigned
-    #[inline(always)]
-    pub fn mux_raw_val(&self) -> u8 {
-        self.raw[0] & 0x03
-    }
-    /// Sets the raw value of `Mux`.
-    #[allow(dead_code)]
-    #[inline(always)]
-    fn set_mux_raw_val(&mut self, value: u8) {
-        self.raw[0] = (self.raw[0] & 0xfc) | (value & 0x03);
-    }
-    /// Selects the active multiplexed sub-message for `Mux`.
-    pub fn mux_multiplexed(&mut self) -> Result<ExtendedMultiplexorMuxIndex, CanError> {
-        match self.mux_raw_val() {
-            0 => {
-                Ok(
-                    ExtendedMultiplexorMuxIndex::M0(ExtendedMultiplexorMuxM0 {
-                        raw: self.raw,
-                    }),
-                )
-            }
-            index => {
-                Err(CanError::InvalidMultiplexor {
-                    message_id: ExtendedMultiplexor::MESSAGE_ID,
-                    multiplexor: index.into(),
-                })
-            }
-        }
-    }
-    /// Sets the value of `Mux`.
-    #[inline(always)]
-    fn set_mux(&mut self, value: u8) -> Result<(), CanError> {
-        #[cfg(feature = "range_checks")]
-        if !(0_u8..=3_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtendedMultiplexor::MESSAGE_ID,
-            });
-        }
-        if !(0..=3).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtendedMultiplexor::MESSAGE_ID,
-            });
-        }
-        self.raw[0] = (self.raw[0] & 0xfc) | (value & 0x03);
-        Ok(())
-    }
-    /// Sets the value of `Mux`.
-    #[inline(always)]
-    pub fn set_m0(&mut self, value: ExtendedMultiplexorMuxM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
-        self.set_mux_raw_val(0);
-        Ok(())
-    }
-}
-impl core::convert::TryFrom<&[u8]> for ExtendedMultiplexor {
-    type Error = CanError;
-    #[inline(always)]
-    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
-        if payload.len() != 4 {
-            return Err(CanError::InvalidPayloadSize);
-        }
-        let mut raw = [0u8; 4];
-        raw.copy_from_slice(&payload[..4]);
-        Ok(Self { raw })
-    }
-}
-impl embedded_can::Frame for ExtendedMultiplexor {
-    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
-        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
-    }
-    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
-    }
-    fn is_extended(&self) -> bool {
-        match Self::MESSAGE_ID {
-            Id::Standard(_) => false,
-            Id::Extended(_) => true,
-        }
-    }
-    fn is_remote_frame(&self) -> bool {
-        false
-    }
-    fn id(&self) -> Id {
-        Self::MESSAGE_ID
-    }
-    fn dlc(&self) -> usize {
-        self.raw.len()
-    }
-    fn data(&self) -> &[u8] {
-        &self.raw
-    }
-}
-impl core::fmt::Debug for ExtendedMultiplexor {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        if f.alternate() {
-            f.debug_struct("ExtendedMultiplexor").finish()
-        } else {
-            f.debug_tuple("ExtendedMultiplexor").field(&self.raw).finish()
-        }
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for ExtendedMultiplexor {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "ExtendedMultiplexor {{ }}",);
-    }
-}
-#[cfg(feature = "arb")]
-impl<'a> Arbitrary<'a> for ExtendedMultiplexor {
-    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
-        ExtendedMultiplexor::new(u.int_in_range(0..=3)?)
-            .map_err(|_| arbitrary::Error::IncorrectFormat)
-    }
-}
-/// Defined values for multiplexed signal ExtendedMultiplexor
-#[derive(Debug)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-#[cfg_attr(feature = "serde", derive(Serialize))]
-#[cfg_attr(feature = "serde", derive(Deserialize))]
-pub enum ExtendedMultiplexorMuxIndex {
-    M0(ExtendedMultiplexorMuxM0),
-}
-#[derive(Debug)]
-#[cfg_attr(feature = "defmt", derive(defmt::Format))]
-#[cfg_attr(feature = "serde", derive(Serialize))]
-#[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
-pub struct ExtendedMultiplexorMuxM0 {
-    raw: [u8; 4],
-}
-impl ExtendedMultiplexorMuxM0 {
-    pub fn new() -> Self {
-        Self { raw: [0u8; 4] }
-    }
-    /// Returns the value of `A`.
-    ///
-    /// - Min: 0
-    /// - Max: 255
-    /// - Unit: Not specified
-    /// - Receivers: Vector__XXX
-    /// - Factor: 1
-    /// - Offset: 0
-    #[inline(always)]
-    pub fn a(&self) -> u8 {
-        self.a_raw_val()
-    }
-    /// Returns the raw value of `A`.
-    ///
-    /// - Start bit: 8
-    /// - Signal size: 8 bits
-    /// - Byte order: LittleEndian
-    /// - Value type: Unsigned
-    #[inline(always)]
-    pub fn a_raw_val(&self) -> u8 {
-        self.raw[1]
-    }
-    /// Sets the raw value of `A`.
-    #[inline(always)]
-    pub fn set_a_raw_val(&mut self, value: u8) {
-        self.raw[1] = value;
-    }
-    /// Sets the value of `A`.
-    #[inline(always)]
-    pub fn set_a(&mut self, value: u8) -> Result<(), CanError> {
-        #[cfg(feature = "range_checks")]
-        if !(0_u8..=255_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtendedMultiplexor::MESSAGE_ID,
             });
         }
         self.raw[1] = value;

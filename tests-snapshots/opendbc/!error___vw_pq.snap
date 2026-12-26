@@ -4,10 +4,7 @@ source: tests/snapshots.rs
 Error {
     context: "could not generate Rust code",
     source: Error {
-        context: "write message `Lenkhilfe_1`",
-        source: Error {
-            context: "write signal impl `LH1_EPS_Diagmode`",
-            source: "signal ends at 17, but message is only 16 bits",
-        },
+        context: "write message `Motor_2`",
+        source: "signal `MO2_Getr_Code` is multiplexed by `MO2_Mp_Code`, which is not the multiplexor of the message",
     },
 }
