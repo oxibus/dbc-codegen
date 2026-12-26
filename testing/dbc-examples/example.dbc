@@ -80,6 +80,50 @@ BO_ 1338 LargerIntsWithOffsets: 8 Sit
  SG_ Twelve : 0|12@1+ (1,-1000) [-1000|3000] "" XXX
  SG_ Sixteen : 12|16@1+ (1,-1000) [-1000|64535] "" XXX
 
+BO_ 1364 NameClash: 7 Sit
+ SG_ Value : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ VALUE : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ value_raw_val : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Raw : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ New : 32|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ State : 40|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ try_from : 48|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1365 NAME_CLASH: 1 Sit
+ SG_ Value : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1366 NameClashState: 1 Sit
+ SG_ Value : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1367 Result: 1 Sit
+ SG_ Value : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1368 Option: 1 Sit
+ SG_ Value : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1369 NumberClash: 3 Sit
+ SG_ Value : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ VALUE : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ VALUE_2 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1370 Number_Clash: 1 Sit
+ SG_ Value : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1371 NumberClash2: 1 Sit
+ SG_ Value : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1372 WithoutMultiplexor: 2 Sit
+ SG_ M0 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ New m0 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 203 _4MultiplexedNameClash: 4 SENSOR
+ SG_ M0 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Selector M : 8|8@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Flag m0 : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FLAG m1 : 16|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Value m0 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ VALUE m1 : 24|8@1+ (1,0) [0|255] "" Vector__XXX
+
 BO_ 513 MsgWithoutSignals: 8 Ipsum
 
 BO_ 809 TruncatedBeSignal: 8 Ipsum
@@ -91,9 +135,16 @@ BO_ 810 TruncatedLeSignal: 8 Ipsum
 BO_ 2147488308 MsgExtendedId: 8 Sit
  SG_ Dummy : 15|2@0+ (1,0) [0|3] "" XXX
 
+CM_ BO_ 1365 "Comment of NAME_CLASH";
+CM_ SG_ 1364 Value "Comment of Value";
+CM_ SG_ 1364 VALUE "Comment of VALUE";
+
 VAL_ 512 Three 0 "OFF" 1 "ON" 2 "ONER" 3 "ONEST";
 VAL_ 512 Four 0 "Off" 1 "On" 2 "Oner" 3 "Onest";
 VAL_ 512 Type 0 "0Off" 1 "1On";
 VAL_ 768 _4DRIVE 0 "OFF" 1 "2WD" 2 "4WD" 3 "ALL";
 VAL_ 1028 OneFloat 3 "Dolor" 5 "Other";
 VAL_ 1345 State -1 "Invalid" 0 "Off" 1 "On";
+VAL_ 1364 State 0 "Off" 1 "On";
+VAL_ 1369 VALUE 1 "OfUpper";
+VAL_ 1369 VALUE_2 2 "OfNumbered";

@@ -17,8 +17,8 @@ pub enum Messages {
     RxTx1(RxTx1),
     /// MSG_CASE_TEST
     MsgCaseTest(MsgCaseTest),
-    /// msg_case_test
-    MsgCaseTest(MsgCaseTest),
+    /// msg_case_test_2
+    MsgCaseTest2(MsgCaseTest2),
     /// Msg_with_value_table_sigs
     MsgWithValueTableSigs(MsgWithValueTableSigs),
     /// Msg_Long_Name_56789_1234567_0000
@@ -41,8 +41,8 @@ impl Messages {
             MsgCaseTest::MESSAGE_ID => {
                 Messages::MsgCaseTest(MsgCaseTest::try_from(payload)?)
             }
-            MsgCaseTest::MESSAGE_ID => {
-                Messages::MsgCaseTest(MsgCaseTest::try_from(payload)?)
+            MsgCaseTest2::MESSAGE_ID => {
+                Messages::MsgCaseTest2(MsgCaseTest2::try_from(payload)?)
             }
             MsgWithValueTableSigs::MESSAGE_ID => {
                 Messages::MsgWithValueTableSigs(
@@ -590,28 +590,30 @@ impl embedded_can::Frame for MsgCaseTest {
         &self.raw
     }
 }
-/// msg_case_test
+/// msg_case_test_2
 ///
 /// - Standard ID: 3 (0x3)
 /// - Size: 8 bytes
+///
+/// Renamed from `msg_case_test` to avoid a name clash.
 #[derive(Clone, Copy)]
-pub struct MsgCaseTest {
+pub struct MsgCaseTest2 {
     raw: [u8; 8],
 }
-impl MsgCaseTest {
+impl MsgCaseTest2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x3).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    /// Constructs a new `msg_case_test` message from values.
+    /// Constructs a new `msg_case_test_2` message from values.
     pub fn new() -> Result<Self, CanError> {
         let res = Self { raw: [0x00; 8] };
         Ok(res)
     }
-    /// Returns the raw `msg_case_test` message payload.
+    /// Returns the raw `msg_case_test_2` message payload.
     pub fn raw(&self) -> &[u8; 8] {
         &self.raw
     }
 }
-impl core::convert::TryFrom<&[u8]> for MsgCaseTest {
+impl core::convert::TryFrom<&[u8]> for MsgCaseTest2 {
     type Error = CanError;
     #[inline(always)]
     fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
@@ -623,7 +625,7 @@ impl core::convert::TryFrom<&[u8]> for MsgCaseTest {
         Ok(Self { raw })
     }
 }
-impl embedded_can::Frame for MsgCaseTest {
+impl embedded_can::Frame for MsgCaseTest2 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }

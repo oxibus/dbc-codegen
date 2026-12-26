@@ -10,6 +10,7 @@
 mod bit_access;
 mod feature_config;
 mod keywords;
+mod names;
 mod pad;
 mod signal_type;
 mod utils;
@@ -194,7 +195,7 @@ impl Config<'_> {
     /// Write Rust structs matching DBC input description to `out` buffer
     fn codegen(&self, out: impl Write) -> Result<()> {
         self.validate_attribute_structs()?;
-        let dbc = Dbc::try_from(self.dbc_content).map_err(|e| {
+        let mut dbc = Dbc::try_from(self.dbc_content).map_err(|e| {
             let msg = "Could not parse dbc file";
             if self.debug_prints {
                 anyhow!("{msg}: {e:#?}")
@@ -205,6 +206,7 @@ impl Config<'_> {
         if self.debug_prints {
             eprintln!("{dbc:#?}");
         }
+        names::make_names_unique(&mut dbc);
         let mut w = BufWriter::new(out);
 
         writeln!(
