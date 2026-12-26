@@ -30076,8 +30076,7 @@ impl RtSbInsStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn ins_status(&self) -> RtSbInsStatusInsStatus {
-        let signal = self.raw[0];
-        match signal {
+        match self.ins_status_raw_val() {
             2 => RtSbInsStatusInsStatus::Converged,
             1 => RtSbInsStatusInsStatus::Initialised,
             0 => RtSbInsStatusInsStatus::Uninitialised,
@@ -30109,7 +30108,16 @@ impl RtSbInsStatus {
         &mut self,
         value: RtSbInsStatusInsStatus,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            RtSbInsStatusInsStatus::Converged => self.set_ins_status_raw_val(2),
+            RtSbInsStatusInsStatus::Initialised => self.set_ins_status_raw_val(1),
+            RtSbInsStatusInsStatus::Uninitialised => self.set_ins_status_raw_val(0),
+            RtSbInsStatusInsStatus::_Other(v) => self.set_ins_status_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_ins_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsStatus::MESSAGE_ID,
@@ -30163,6 +30171,7 @@ pub enum RtSbInsStatusInsStatus {
     Converged,
     Initialised,
     Uninitialised,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<RtSbInsStatusInsStatus> for u8 {
@@ -30431,8 +30440,7 @@ impl RtSbInsAttitude {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn validity_roll(&self) -> RtSbInsAttitudeValidityRoll {
-        let signal = (self.raw[0] >> 2) & 0x01;
-        match signal {
+        match self.validity_roll_raw_val() {
             1 => RtSbInsAttitudeValidityRoll::Valid,
             0 => RtSbInsAttitudeValidityRoll::Invalid,
             _ => RtSbInsAttitudeValidityRoll::_Other(self.validity_roll_phys_val()),
@@ -30463,7 +30471,15 @@ impl RtSbInsAttitude {
         &mut self,
         value: RtSbInsAttitudeValidityRoll,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbInsAttitudeValidityRoll::Valid => self.set_validity_roll_raw_val(1),
+            RtSbInsAttitudeValidityRoll::Invalid => self.set_validity_roll_raw_val(0),
+            RtSbInsAttitudeValidityRoll::_Other(v) => self.set_validity_roll_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_validity_roll_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
@@ -30476,8 +30492,7 @@ impl RtSbInsAttitude {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn validity_pitch(&self) -> RtSbInsAttitudeValidityPitch {
-        let signal = (self.raw[0] >> 1) & 0x01;
-        match signal {
+        match self.validity_pitch_raw_val() {
             1 => RtSbInsAttitudeValidityPitch::Valid,
             0 => RtSbInsAttitudeValidityPitch::Invalid,
             _ => RtSbInsAttitudeValidityPitch::_Other(self.validity_pitch_phys_val()),
@@ -30508,7 +30523,17 @@ impl RtSbInsAttitude {
         &mut self,
         value: RtSbInsAttitudeValidityPitch,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbInsAttitudeValidityPitch::Valid => self.set_validity_pitch_raw_val(1),
+            RtSbInsAttitudeValidityPitch::Invalid => self.set_validity_pitch_raw_val(0),
+            RtSbInsAttitudeValidityPitch::_Other(v) => {
+                self.set_validity_pitch_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_validity_pitch_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -30521,8 +30546,7 @@ impl RtSbInsAttitude {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn validity_yaw(&self) -> RtSbInsAttitudeValidityYaw {
-        let signal = self.raw[0] & 0x01;
-        match signal {
+        match self.validity_yaw_raw_val() {
             1 => RtSbInsAttitudeValidityYaw::Valid,
             0 => RtSbInsAttitudeValidityYaw::Invalid,
             _ => RtSbInsAttitudeValidityYaw::_Other(self.validity_yaw_phys_val()),
@@ -30553,7 +30577,15 @@ impl RtSbInsAttitude {
         &mut self,
         value: RtSbInsAttitudeValidityYaw,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbInsAttitudeValidityYaw::Valid => self.set_validity_yaw_raw_val(1),
+            RtSbInsAttitudeValidityYaw::Invalid => self.set_validity_yaw_raw_val(0),
+            RtSbInsAttitudeValidityYaw::_Other(v) => self.set_validity_yaw_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_validity_yaw_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
@@ -30602,6 +30634,7 @@ impl embedded_can::Frame for RtSbInsAttitude {
 pub enum RtSbInsAttitudeValidityRoll {
     Valid,
     Invalid,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbInsAttitudeValidityRoll> for bool {
@@ -30618,6 +30651,7 @@ impl From<RtSbInsAttitudeValidityRoll> for bool {
 pub enum RtSbInsAttitudeValidityPitch {
     Valid,
     Invalid,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbInsAttitudeValidityPitch> for bool {
@@ -30634,6 +30668,7 @@ impl From<RtSbInsAttitudeValidityPitch> for bool {
 pub enum RtSbInsAttitudeValidityYaw {
     Valid,
     Invalid,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbInsAttitudeValidityYaw> for bool {
@@ -30760,8 +30795,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_trigger(&self) -> RtSbOutputStatusStatusTrigger {
-        let signal = self.raw[1] >> 7;
-        match signal {
+        match self.status_trigger_raw_val() {
             1 => RtSbOutputStatusStatusTrigger::Active,
             0 => RtSbOutputStatusStatusTrigger::Inactive,
             _ => RtSbOutputStatusStatusTrigger::_Other(self.status_trigger_phys_val()),
@@ -30792,7 +30826,17 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusTrigger,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusTrigger::Active => self.set_status_trigger_raw_val(1),
+            RtSbOutputStatusStatusTrigger::Inactive => self.set_status_trigger_raw_val(0),
+            RtSbOutputStatusStatusTrigger::_Other(v) => {
+                self.set_status_trigger_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_trigger_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
@@ -30807,8 +30851,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_serial_output_2(&self) -> RtSbOutputStatusStatusSerialOutput2 {
-        let signal = (self.raw[1] >> 6) & 0x01;
-        match signal {
+        match self.status_serial_output_2_raw_val() {
             1 => RtSbOutputStatusStatusSerialOutput2::Active,
             0 => RtSbOutputStatusStatusSerialOutput2::Inactive,
             _ => {
@@ -30843,7 +30886,24 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusSerialOutput2,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusSerialOutput2::Active => {
+                self.set_status_serial_output_2_raw_val(1)
+            }
+            RtSbOutputStatusStatusSerialOutput2::Inactive => {
+                self.set_status_serial_output_2_raw_val(0)
+            }
+            RtSbOutputStatusStatusSerialOutput2::_Other(v) => {
+                self.set_status_serial_output_2_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_serial_output_2_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xbf) | ((value << 6) & 0x40);
         Ok(())
@@ -30858,8 +30918,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_serial_output_1(&self) -> RtSbOutputStatusStatusSerialOutput1 {
-        let signal = (self.raw[1] >> 5) & 0x01;
-        match signal {
+        match self.status_serial_output_1_raw_val() {
             1 => RtSbOutputStatusStatusSerialOutput1::Active,
             0 => RtSbOutputStatusStatusSerialOutput1::Inactive,
             _ => {
@@ -30894,7 +30953,24 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusSerialOutput1,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusSerialOutput1::Active => {
+                self.set_status_serial_output_1_raw_val(1)
+            }
+            RtSbOutputStatusStatusSerialOutput1::Inactive => {
+                self.set_status_serial_output_1_raw_val(0)
+            }
+            RtSbOutputStatusStatusSerialOutput1::_Other(v) => {
+                self.set_status_serial_output_1_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_serial_output_1_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xdf) | ((value << 5) & 0x20);
         Ok(())
@@ -30909,8 +30985,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_pulse_output(&self) -> RtSbOutputStatusStatusPulseOutput {
-        let signal = (self.raw[1] >> 4) & 0x01;
-        match signal {
+        match self.status_pulse_output_raw_val() {
             1 => RtSbOutputStatusStatusPulseOutput::Active,
             0 => RtSbOutputStatusStatusPulseOutput::Inactive,
             _ => {
@@ -30945,7 +31020,21 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusPulseOutput,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusPulseOutput::Active => {
+                self.set_status_pulse_output_raw_val(1)
+            }
+            RtSbOutputStatusStatusPulseOutput::Inactive => {
+                self.set_status_pulse_output_raw_val(0)
+            }
+            RtSbOutputStatusStatusPulseOutput::_Other(v) => {
+                self.set_status_pulse_output_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_pulse_output_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xef) | ((value << 4) & 0x10);
         Ok(())
@@ -30960,8 +31049,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_4(&self) -> RtSbOutputStatusStatusAnalogue4 {
-        let signal = (self.raw[1] >> 3) & 0x01;
-        match signal {
+        match self.status_analogue_4_raw_val() {
             1 => RtSbOutputStatusStatusAnalogue4::Active,
             0 => RtSbOutputStatusStatusAnalogue4::Inactive,
             _ => {
@@ -30996,7 +31084,21 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue4,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusAnalogue4::Active => {
+                self.set_status_analogue_4_raw_val(1)
+            }
+            RtSbOutputStatusStatusAnalogue4::Inactive => {
+                self.set_status_analogue_4_raw_val(0)
+            }
+            RtSbOutputStatusStatusAnalogue4::_Other(v) => {
+                self.set_status_analogue_4_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_analogue_4_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xf7) | ((value << 3) & 0x08);
         Ok(())
@@ -31011,8 +31113,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_3(&self) -> RtSbOutputStatusStatusAnalogue3 {
-        let signal = (self.raw[1] >> 2) & 0x01;
-        match signal {
+        match self.status_analogue_3_raw_val() {
             1 => RtSbOutputStatusStatusAnalogue3::Active,
             0 => RtSbOutputStatusStatusAnalogue3::Inactive,
             _ => {
@@ -31047,7 +31148,21 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue3,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusAnalogue3::Active => {
+                self.set_status_analogue_3_raw_val(1)
+            }
+            RtSbOutputStatusStatusAnalogue3::Inactive => {
+                self.set_status_analogue_3_raw_val(0)
+            }
+            RtSbOutputStatusStatusAnalogue3::_Other(v) => {
+                self.set_status_analogue_3_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_analogue_3_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
@@ -31062,8 +31177,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_2(&self) -> RtSbOutputStatusStatusAnalogue2 {
-        let signal = (self.raw[1] >> 1) & 0x01;
-        match signal {
+        match self.status_analogue_2_raw_val() {
             1 => RtSbOutputStatusStatusAnalogue2::Active,
             0 => RtSbOutputStatusStatusAnalogue2::Inactive,
             _ => {
@@ -31098,7 +31212,21 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue2,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusAnalogue2::Active => {
+                self.set_status_analogue_2_raw_val(1)
+            }
+            RtSbOutputStatusStatusAnalogue2::Inactive => {
+                self.set_status_analogue_2_raw_val(0)
+            }
+            RtSbOutputStatusStatusAnalogue2::_Other(v) => {
+                self.set_status_analogue_2_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_analogue_2_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -31113,8 +31241,7 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_1(&self) -> RtSbOutputStatusStatusAnalogue1 {
-        let signal = self.raw[1] & 0x01;
-        match signal {
+        match self.status_analogue_1_raw_val() {
             1 => RtSbOutputStatusStatusAnalogue1::Active,
             0 => RtSbOutputStatusStatusAnalogue1::Inactive,
             _ => {
@@ -31149,7 +31276,21 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue1,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusAnalogue1::Active => {
+                self.set_status_analogue_1_raw_val(1)
+            }
+            RtSbOutputStatusStatusAnalogue1::Inactive => {
+                self.set_status_analogue_1_raw_val(0)
+            }
+            RtSbOutputStatusStatusAnalogue1::_Other(v) => {
+                self.set_status_analogue_1_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_analogue_1_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xfe) | (value & 0x01);
         Ok(())
@@ -31237,6 +31378,7 @@ impl embedded_can::Frame for RtSbOutputStatus {
 pub enum RtSbOutputStatusStatusTrigger {
     Active,
     Inactive,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbOutputStatusStatusTrigger> for bool {
@@ -31253,6 +31395,7 @@ impl From<RtSbOutputStatusStatusTrigger> for bool {
 pub enum RtSbOutputStatusStatusSerialOutput2 {
     Active,
     Inactive,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbOutputStatusStatusSerialOutput2> for bool {
@@ -31269,6 +31412,7 @@ impl From<RtSbOutputStatusStatusSerialOutput2> for bool {
 pub enum RtSbOutputStatusStatusSerialOutput1 {
     Active,
     Inactive,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbOutputStatusStatusSerialOutput1> for bool {
@@ -31285,6 +31429,7 @@ impl From<RtSbOutputStatusStatusSerialOutput1> for bool {
 pub enum RtSbOutputStatusStatusPulseOutput {
     Active,
     Inactive,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbOutputStatusStatusPulseOutput> for bool {
@@ -31301,6 +31446,7 @@ impl From<RtSbOutputStatusStatusPulseOutput> for bool {
 pub enum RtSbOutputStatusStatusAnalogue4 {
     Active,
     Inactive,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue4> for bool {
@@ -31317,6 +31463,7 @@ impl From<RtSbOutputStatusStatusAnalogue4> for bool {
 pub enum RtSbOutputStatusStatusAnalogue3 {
     Active,
     Inactive,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue3> for bool {
@@ -31333,6 +31480,7 @@ impl From<RtSbOutputStatusStatusAnalogue3> for bool {
 pub enum RtSbOutputStatusStatusAnalogue2 {
     Active,
     Inactive,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue2> for bool {
@@ -31349,6 +31497,7 @@ impl From<RtSbOutputStatusStatusAnalogue2> for bool {
 pub enum RtSbOutputStatusStatusAnalogue1 {
     Active,
     Inactive,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue1> for bool {
@@ -32346,8 +32495,7 @@ impl RtSbTriggerTimestamp {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn trigger_timestamp_type(&self) -> RtSbTriggerTimestampTriggerTimestampType {
-        let signal = self.raw[2] >> 7;
-        match signal {
+        match self.trigger_timestamp_type_raw_val() {
             1 => RtSbTriggerTimestampTriggerTimestampType::RisingEdge,
             0 => RtSbTriggerTimestampTriggerTimestampType::FallingEdge,
             _ => {
@@ -32382,7 +32530,24 @@ impl RtSbTriggerTimestamp {
         &mut self,
         value: RtSbTriggerTimestampTriggerTimestampType,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbTriggerTimestampTriggerTimestampType::RisingEdge => {
+                self.set_trigger_timestamp_type_raw_val(1)
+            }
+            RtSbTriggerTimestampTriggerTimestampType::FallingEdge => {
+                self.set_trigger_timestamp_type_raw_val(0)
+            }
+            RtSbTriggerTimestampTriggerTimestampType::_Other(v) => {
+                self.set_trigger_timestamp_type_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_trigger_timestamp_type_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
@@ -32560,6 +32725,7 @@ impl embedded_can::Frame for RtSbTriggerTimestamp {
 pub enum RtSbTriggerTimestampTriggerTimestampType {
     RisingEdge,
     FallingEdge,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<RtSbTriggerTimestampTriggerTimestampType> for bool {
@@ -34749,8 +34915,7 @@ impl RtSbGpsStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn rtk_status(&self) -> RtSbGpsStatusRtkStatus {
-        let signal = self.raw[7];
-        match signal {
+        match self.rtk_status_raw_val() {
             4 => RtSbGpsStatusRtkStatus::MultipleRtkSolutionsFound,
             3 => RtSbGpsStatusRtkStatus::RtkSolutionOk,
             2 => RtSbGpsStatusRtkStatus::RtkSolutionFailed,
@@ -34784,7 +34949,24 @@ impl RtSbGpsStatus {
         &mut self,
         value: RtSbGpsStatusRtkStatus,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            RtSbGpsStatusRtkStatus::MultipleRtkSolutionsFound => {
+                self.set_rtk_status_raw_val(4)
+            }
+            RtSbGpsStatusRtkStatus::RtkSolutionOk => self.set_rtk_status_raw_val(3),
+            RtSbGpsStatusRtkStatus::RtkSolutionFailed => self.set_rtk_status_raw_val(2),
+            RtSbGpsStatusRtkStatus::NotEnoughCommonSatellites => {
+                self.set_rtk_status_raw_val(1)
+            }
+            RtSbGpsStatusRtkStatus::NotAttemptingRtkSolution => {
+                self.set_rtk_status_raw_val(0)
+            }
+            RtSbGpsStatusRtkStatus::_Other(v) => self.set_rtk_status_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_rtk_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
@@ -35038,8 +35220,7 @@ impl RtSbGpsStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn gps_status(&self) -> RtSbGpsStatusGpsStatus {
-        let signal = self.raw[0];
-        match signal {
+        match self.gps_status_raw_val() {
             12 => RtSbGpsStatusGpsStatus::LockCarrierSpeedAndPosition,
             11 => RtSbGpsStatusGpsStatus::LockDopplerSpeedAndPosition,
             10 => RtSbGpsStatusGpsStatus::LockPositionButNoSpeed,
@@ -35081,7 +35262,44 @@ impl RtSbGpsStatus {
         &mut self,
         value: RtSbGpsStatusGpsStatus,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            RtSbGpsStatusGpsStatus::LockCarrierSpeedAndPosition => {
+                self.set_gps_status_raw_val(12)
+            }
+            RtSbGpsStatusGpsStatus::LockDopplerSpeedAndPosition => {
+                self.set_gps_status_raw_val(11)
+            }
+            RtSbGpsStatusGpsStatus::LockPositionButNoSpeed => {
+                self.set_gps_status_raw_val(10)
+            }
+            RtSbGpsStatusGpsStatus::Unused(v @ (9 | 8 | 7 | 6)) => {
+                self.set_gps_status_raw_val(v)
+            }
+            RtSbGpsStatusGpsStatus::Unused(_) => {
+                return Err(CanError::ParameterOutOfRange {
+                    message_id: RtSbGpsStatus::MESSAGE_ID,
+                });
+            }
+            RtSbGpsStatusGpsStatus::ExceededMaxSpeedOrAlt => {
+                self.set_gps_status_raw_val(5)
+            }
+            RtSbGpsStatusGpsStatus::SolutionFailed => self.set_gps_status_raw_val(4),
+            RtSbGpsStatusGpsStatus::SolutionAborted => self.set_gps_status_raw_val(3),
+            RtSbGpsStatusGpsStatus::InsufficientSatellites => {
+                self.set_gps_status_raw_val(2)
+            }
+            RtSbGpsStatusGpsStatus::SearchingForSatellites => {
+                self.set_gps_status_raw_val(1)
+            }
+            RtSbGpsStatusGpsStatus::GpsModuleNotDetected => {
+                self.set_gps_status_raw_val(0)
+            }
+            RtSbGpsStatusGpsStatus::_Other(v) => self.set_gps_status_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_gps_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
@@ -35137,6 +35355,7 @@ pub enum RtSbGpsStatusRtkStatus {
     RtkSolutionFailed,
     NotEnoughCommonSatellites,
     NotAttemptingRtkSolution,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<RtSbGpsStatusRtkStatus> for u8 {
@@ -35157,6 +35376,7 @@ pub enum RtSbGpsStatusGpsStatus {
     LockCarrierSpeedAndPosition,
     LockDopplerSpeedAndPosition,
     LockPositionButNoSpeed,
+    /// The raw value, because several values have this description.
     Unused(u8),
     ExceededMaxSpeedOrAlt,
     SolutionFailed,
@@ -35164,6 +35384,7 @@ pub enum RtSbGpsStatusGpsStatus {
     InsufficientSatellites,
     SearchingForSatellites,
     GpsModuleNotDetected,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<RtSbGpsStatusGpsStatus> for u8 {

@@ -58,8 +58,7 @@ impl TestMessage {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn signal_with_choices(&self) -> TestMessageSignalWithChoices {
-        let signal = self.raw[0] & 0x01;
-        match signal {
+        match self.signal_with_choices_raw_val() {
             1 => TestMessageSignalWithChoices::SignalWithChoicesCmdRespOk,
             0 => TestMessageSignalWithChoices::SignalWithChoicesCmdRespErr,
             _ => {
@@ -92,7 +91,21 @@ impl TestMessage {
         &mut self,
         value: TestMessageSignalWithChoices,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            TestMessageSignalWithChoices::SignalWithChoicesCmdRespOk => {
+                self.set_signal_with_choices_raw_val(1)
+            }
+            TestMessageSignalWithChoices::SignalWithChoicesCmdRespErr => {
+                self.set_signal_with_choices_raw_val(0)
+            }
+            TestMessageSignalWithChoices::_Other(v) => {
+                self.set_signal_with_choices_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_signal_with_choices_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
@@ -141,6 +154,7 @@ impl embedded_can::Frame for TestMessage {
 pub enum TestMessageSignalWithChoices {
     SignalWithChoicesCmdRespOk,
     SignalWithChoicesCmdRespErr,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<TestMessageSignalWithChoices> for bool {

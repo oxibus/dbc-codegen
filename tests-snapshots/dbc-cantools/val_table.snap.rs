@@ -54,8 +54,7 @@ impl Message1 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn signal1(&self) -> Message1Signal1 {
-        let signal = self.raw[0];
-        match signal {
+        match self.signal1_raw_val() {
             1 => Message1Signal1::One,
             0 => Message1Signal1::Zero,
             _ => Message1Signal1::_Other(self.signal1_phys_val()),
@@ -84,7 +83,15 @@ impl Message1 {
     /// Sets the value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1(&mut self, value: Message1Signal1) -> Result<(), CanError> {
-        let value = i8::from(value);
+        match value {
+            Message1Signal1::One => self.set_signal1_raw_val(1),
+            Message1Signal1::Zero => self.set_signal1_raw_val(0),
+            Message1Signal1::_Other(v) => self.set_signal1_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_signal1_phys_val(&mut self, value: i8) -> Result<(), CanError> {
         if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message1::MESSAGE_ID,
@@ -138,6 +145,7 @@ impl embedded_can::Frame for Message1 {
 pub enum Message1Signal1 {
     One,
     Zero,
+    /// The physical value, if the raw value has no description.
     _Other(i8),
 }
 impl From<Message1Signal1> for i8 {

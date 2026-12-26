@@ -298,13 +298,22 @@ SG_ Type : 30|1@0+ (1,0) [0|1] "boolean" Dolor
 
 ```rust,ignore
 pub fn xtype(&self) -> BarType {
-    match self.xtype_phys_val() {
-        false => BarType::X0off,
-        true => BarType::X1on,
-        x => BarType::_Other(x),
+    match self.xtype_raw_val() {
+        0 => BarType::X0off,
+        1 => BarType::X1on,
+        _ => BarType::_Other(self.xtype_phys_val()),
     }
 }
 ```
+
+### Value descriptions
+
+Signals with value descriptions (`VAL_`) use a generated enum in `new()`, getters and setters:
+
+* The described values are raw, so the scaling and the DBC range do not apply to them. Values that do not fit into the signal are ignored.
+* `_Other` holds the physical value of anything without a description.
+* If several values have the same description, its variant holds the raw value, e.g. `Reserved(u8)`. Setting it to a value with another description is an error.
+* Converting the enum with `From` returns the physical value.
 
 ## Development
 * This project is easier to develop with [just](https://just.systems/man/en/), a modern alternative to `make`.

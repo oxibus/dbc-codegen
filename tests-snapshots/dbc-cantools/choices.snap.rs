@@ -54,8 +54,7 @@ impl Foo {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn foo(&self) -> FooFoo {
-        let signal = self.raw[0].cast_signed();
-        match signal {
+        match self.foo_raw_val() {
             6 => FooFoo::Reserved(6),
             5 => FooFoo::Reserved(5),
             4 => FooFoo::Unused2,
@@ -90,7 +89,29 @@ impl Foo {
     /// Sets the value of `Foo`.
     #[inline(always)]
     pub fn set_foo(&mut self, value: FooFoo) -> Result<(), CanError> {
-        let value = i8::from(value);
+        match value {
+            FooFoo::Reserved(v @ (6 | 5)) => self.set_foo_raw_val(v),
+            FooFoo::Reserved(_) => {
+                return Err(CanError::ParameterOutOfRange {
+                    message_id: Foo::MESSAGE_ID,
+                });
+            }
+            FooFoo::Unused2 => self.set_foo_raw_val(4),
+            FooFoo::Unused(v @ (3 | 2)) => self.set_foo_raw_val(v),
+            FooFoo::Unused(_) => {
+                return Err(CanError::ParameterOutOfRange {
+                    message_id: Foo::MESSAGE_ID,
+                });
+            }
+            FooFoo::XÄ => self.set_foo_raw_val(1),
+            FooFoo::WithSpace => self.set_foo_raw_val(0),
+            FooFoo::ANegativeValue => self.set_foo_raw_val(-5),
+            FooFoo::_Other(v) => self.set_foo_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_foo_phys_val(&mut self, value: i8) -> Result<(), CanError> {
         if !(-128_i8..=127_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
@@ -142,12 +163,15 @@ impl embedded_can::Frame for Foo {
 /// Defined values for Foo
 #[derive(Clone, Copy, PartialEq)]
 pub enum FooFoo {
+    /// The raw value, because several values have this description.
     Reserved(i8),
     Unused2,
+    /// The raw value, because several values have this description.
     Unused(i8),
     XÄ,
     WithSpace,
     ANegativeValue,
+    /// The physical value, if the raw value has no description.
     _Other(i8),
 }
 impl From<FooFoo> for i8 {

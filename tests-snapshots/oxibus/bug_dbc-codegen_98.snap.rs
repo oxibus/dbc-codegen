@@ -209,6 +209,7 @@ pub enum TestInputTestInputMux {
     Multiplexer2,
     Multiplexer3,
     Multiplexer4,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<TestInputTestInputMux> for u8 {
@@ -607,6 +608,7 @@ pub enum TestOutputTestOutputMux {
     Multiplexer2Out,
     Multiplexer3Out,
     Multiplexer4Out,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<TestOutputTestOutputMux> for u8 {

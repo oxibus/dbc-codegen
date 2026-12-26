@@ -36,8 +36,8 @@ use typed_builder::TypedBuilder;
 pub use crate::feature_config::FeatureConfig;
 use crate::pad::PadAdapter;
 use crate::signal_type::{
-    IntSize, ValType, get_int_limits, get_int_scaling, get_scaling_type, get_settable_limits,
-    get_signal_limits, get_signal_raw_range, to_f32,
+    IntSize, ValType, get_described_raw_value, get_int_limits, get_int_scaling, get_scaling_type,
+    get_settable_limits, get_signal_limits, get_signal_raw_range, to_f32,
 };
 use crate::utils::{
     MessageExt as _, SignalExt as _, enum_name, enum_variant_name, is_screaming_snake_case,
@@ -899,24 +899,16 @@ impl Config<'_> {
         writeln!(w, "#[inline(always)]")?;
         if let Some(variants) = variants {
             let type_name = enum_name(msg, signal);
-            let signal_ty = ValType::from_signal(signal);
-            let variant_infos = generate_variant_info(variants, signal_ty);
 
             writeln!(w, "pub fn {fn_name}(&self) -> {type_name} {{")?;
             {
                 let mut w = PadAdapter::wrap(w);
 
-                // Value descriptions list raw values, so load the raw integer rather than the
-                // physical type. Use a signed type only if there are negative values to match.
-                let has_negative_values = variants.iter().any(|v| v.id < 0);
-                let signed = signal.value_type == Signed && has_negative_values;
-                let read = read_fn(signal, msg, signed)?;
-                writeln!(w, r"let signal = {read};")?;
-                writeln!(w)?;
-                writeln!(w, "match signal {{")?;
+                // Value descriptions list raw values, so they must not be compared to the physical one
+                writeln!(w, "match self.{fn_name}_raw_val() {{")?;
                 {
                     let mut w = PadAdapter::wrap(&mut w);
-                    for info in &variant_infos {
+                    for info in generate_variant_info(variants, signal) {
                         let literal = info.value;
                         let variant = &info.base_name;
                         match info.dup_type {
@@ -979,10 +971,11 @@ impl Config<'_> {
             "pub "
         };
 
+        let field = signal.field_name();
         let accessor = accessor_name(dbc, msg, signal);
         let typ = ValType::from_signal(signal);
         let param_type = signal_pub_type(dbc, msg, signal);
-        let is_enum_backed = param_type != typ.to_string();
+        let variants = signal_variants(dbc, msg, signal);
 
         writeln!(w, "/// Sets the value of `{}`.", signal.name)?;
         writeln!(w, "#[inline(always)]")?;
@@ -992,15 +985,29 @@ impl Config<'_> {
         )?;
         {
             let mut w = PadAdapter::wrap(w);
-            // Enum-backed signals accept the value-description enum; convert it to
-            // the raw primitive before range checks and packing.
-            if is_enum_backed {
-                writeln!(w, "let value = {typ}::from(value);")?;
+            if let Some(variants) = variants {
+                render_set_variant(&mut w, signal, msg, variants)?;
+            } else {
+                self.render_set_signal_body(&mut w, signal, msg)?;
             }
-            self.render_set_signal_body(&mut w, signal, msg)?;
         }
         writeln!(w, "}}")?;
         writeln!(w)?;
+
+        if variants.is_some() {
+            // Private helper for the `_Other()` variant above.
+            writeln!(w, "#[inline(always)]")?;
+            writeln!(
+                w,
+                "fn set_{field}_phys_val(&mut self, value: {typ}) -> Result<(), CanError> {{",
+            )?;
+            {
+                let mut w = PadAdapter::wrap(w);
+                self.render_set_signal_body(&mut w, signal, msg)?;
+            }
+            writeln!(w, "}}")?;
+            writeln!(w)?;
+        }
 
         Ok(())
     }
@@ -1113,7 +1120,7 @@ impl Config<'_> {
         let signal_ty = ValType::from_signal(signal);
 
         // Generate variant info to handle duplicates with tuple variants
-        let variant_infos = generate_variant_info(variants, signal_ty);
+        let variant_infos = generate_variant_info(variants, signal);
 
         writeln!(w, "/// Defined values for {}", signal.name)?;
         self.write_allow_dead_code(w)?;
@@ -1130,49 +1137,73 @@ impl Config<'_> {
                 match info.dup_type {
                     DuplicateType::Unique => writeln!(w, "{variant},")?,
                     DuplicateType::FirstDuplicate => {
-                        writeln!(w, "{variant}({}),", info.value_type)?;
+                        writeln!(
+                            w,
+                            "/// The raw value, because several values have this description."
+                        )?;
+                        writeln!(w, "{variant}({}),", ValType::from_signal_int(signal))?;
                     }
                     DuplicateType::Duplicate => {}
                 }
             }
+            writeln!(
+                w,
+                "/// The physical value, if the raw value has no description."
+            )?;
             writeln!(w, "_Other({signal_ty}),")?;
         }
         writeln!(w, "}}")?;
         writeln!(w)?;
 
+        // Variants stand for raw values, while the result and `_Other` are physical ones
+        let is_bool = signal_ty == ValType::Bool;
+        let is_inverted = is_inverted_bit(signal);
+        let is_scaled = !is_bool && !is_unscaled(signal) && !variant_infos.is_empty();
         writeln!(w, "impl From<{type_name}> for {signal_ty} {{")?;
         {
-            let match_on_raw_type = match ValType::from_signal(signal) {
-                ValType::Bool if is_inverted_bit(signal) => |x: i64| format!("{}", x == 0),
-                // The raw value of a set signed bit is -1
-                ValType::Bool if signal.value_type == Signed => |x: i64| format!("{}", x != 0),
-                ValType::Bool => |x: i64| format!("{}", x == 1),
-                ValType::F32 => |x: i64| format!("{x}_f32"),
-                _ => |x: i64| format!("{x}"),
-            };
-
             let mut w = PadAdapter::wrap(w);
             writeln!(w, "fn from(val: {type_name}) -> {signal_ty} {{")?;
             {
                 let mut w = PadAdapter::wrap(&mut w);
-                writeln!(w, "match val {{")?;
+                let assign = if is_scaled {
+                    format!("let signal: {} = ", ValType::from_signal_int(signal))
+                } else {
+                    String::new()
+                };
+                writeln!(w, "{assign}match val {{")?;
                 {
                     let mut w = PadAdapter::wrap(&mut w);
                     for info in &variant_infos {
+                        let variant = &info.base_name;
                         match info.dup_type {
                             DuplicateType::Unique => {
-                                let literal = match_on_raw_type(info.value);
-                                writeln!(w, "{type_name}::{} => {literal},", info.base_name)?;
+                                let literal = if is_bool {
+                                    ((info.value != 0) != is_inverted).to_string()
+                                } else {
+                                    info.value.to_string()
+                                };
+                                writeln!(w, "{type_name}::{variant} => {literal},")?;
                             }
                             DuplicateType::FirstDuplicate => {
-                                writeln!(w, "{type_name}::{}(v) => v,", info.base_name)?;
+                                let value = match (is_bool, is_inverted) {
+                                    (true, true) => "v == 0",
+                                    (true, false) => "v != 0",
+                                    (false, _) => "v",
+                                };
+                                writeln!(w, "{type_name}::{variant}(v) => {value},")?;
                             }
                             DuplicateType::Duplicate => {}
                         }
                     }
-                    writeln!(w, "{type_name}::_Other(x) => x,")?;
+                    let ret = if is_scaled { "return " } else { "" };
+                    writeln!(w, "{type_name}::_Other(x) => {ret}x,")?;
                 }
-                writeln!(w, "}}")?;
+                if is_scaled {
+                    writeln!(w, "}};")?;
+                    scale_raw_value(&mut w, signal)?;
+                } else {
+                    writeln!(w, "}}")?;
+                }
             }
             writeln!(w, "}}")?;
         }
@@ -1211,6 +1242,61 @@ fn multiplexed_signals<'a>(
         }
     }
     Ok(result)
+}
+
+/// Set an enum-backed signal. Value descriptions list raw values, so they must not be scaled or
+/// checked against the DBC range, which often excludes special values like `Invalid`.
+fn render_set_variant(
+    w: &mut impl Write,
+    signal: &Signal,
+    msg: &Message,
+    variants: &[ValDescription],
+) -> Result<()> {
+    let field = signal.field_name();
+    let enum_type = enum_name(msg, signal);
+    let variant_infos = generate_variant_info(variants, signal);
+
+    writeln!(w, "match value {{")?;
+    {
+        let mut w = PadAdapter::wrap(&mut *w);
+        for info in &variant_infos {
+            let variant = &info.base_name;
+            match info.dup_type {
+                DuplicateType::Unique => {
+                    let value = info.value;
+                    writeln!(
+                        w,
+                        "{enum_type}::{variant} => self.set_{field}_raw_val({value}),"
+                    )?;
+                }
+                DuplicateType::FirstDuplicate => {
+                    let values = variant_infos
+                        .iter()
+                        .filter(|v| v.base_name == *variant)
+                        .map(|v| v.value.to_string())
+                        .collect::<Vec<_>>()
+                        .join(" | ");
+                    writeln!(
+                        w,
+                        "{enum_type}::{variant}(v @ ({values})) => self.set_{field}_raw_val(v),"
+                    )?;
+                    writeln!(
+                        w,
+                        "{enum_type}::{variant}(_) => return Err(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}),",
+                        msg.type_name(),
+                    )?;
+                }
+                DuplicateType::Duplicate => {}
+            }
+        }
+        writeln!(
+            w,
+            "{enum_type}::_Other(v) => self.set_{field}_phys_val(v)?,"
+        )?;
+    }
+    writeln!(w, "}}")?;
+    writeln!(w, "Ok(())")?;
+    Ok(())
 }
 
 fn render_set_signal_multiplexer(
@@ -1325,15 +1411,23 @@ fn accessor_name(dbc: &Dbc, msg: &Message, signal: &Signal) -> String {
 /// enum when the signal has one (and isn't the multiplexor selector), otherwise
 /// it is the raw primitive type.
 fn signal_pub_type(dbc: &Dbc, msg: &Message, signal: &Signal) -> String {
-    if signal.multiplexer_indicator != Multiplexor
-        && dbc
-            .value_descriptions_for_signal(msg.id, &signal.name)
-            .is_some()
-    {
+    if signal_variants(dbc, msg, signal).is_some() {
         enum_name(msg, signal)
     } else {
         ValType::from_signal(signal).to_string()
     }
+}
+
+/// Value descriptions of a signal that uses an enum in its public API.
+fn signal_variants<'a>(
+    dbc: &'a Dbc,
+    msg: &Message,
+    signal: &Signal,
+) -> Option<&'a [ValDescription]> {
+    if signal.multiplexer_indicator == Multiplexor {
+        return None;
+    }
+    dbc.value_descriptions_for_signal(msg.id, &signal.name)
 }
 
 /// Whether the signal has no scaling applied, i.e. its raw and physical values are identical.
@@ -1379,7 +1473,11 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
         read_fn(signal, msg, signal.value_type == Signed)?
     )?;
     writeln!(w)?;
+    scale_raw_value(w, signal)
+}
 
+/// Convert the raw value in the `signal` variable to the physical one.
+fn scale_raw_value(w: &mut impl Write, signal: &Signal) -> Result<()> {
     let typ = ValType::from_signal(signal);
     match typ {
         ValType::F32 => {
@@ -1594,20 +1692,30 @@ enum DuplicateType {
 /// Variant info for enum generation
 struct VariantInfo {
     base_name: String,
-    value: i64,
+    /// Raw value of the signal
+    value: i128,
     dup_type: DuplicateType,
-    value_type: String,
 }
 
 /// Generate variant info for enum generation.
 /// For duplicates, uses tuple variants like `Reserved(u8)` instead of separate variants.
-fn generate_variant_info(variants: &[ValDescription], signal_ty: ValType) -> Vec<VariantInfo> {
+/// Skips values that the signal cannot have, and all but the first description of the same value.
+fn generate_variant_info(variants: &[ValDescription], signal: &Signal) -> Vec<VariantInfo> {
+    let mut seen_values = BTreeSet::new();
+    let variants: Vec<_> = variants
+        .iter()
+        .filter_map(|v| {
+            let value = get_described_raw_value(signal, v.id)?;
+            let is_new = seen_values.insert(value);
+            is_new.then(|| (value, enum_variant_name(&v.description)))
+        })
+        .collect();
+
     // First pass: count occurrences of each base name
     let mut name_counts: HashMap<String, usize> = HashMap::new();
-    for variant in variants {
-        let base_name = enum_variant_name(&variant.description);
+    for (_, base_name) in &variants {
         name_counts
-            .entry(base_name)
+            .entry(base_name.clone())
             .and_modify(|c| *c = c.saturating_add(1))
             .or_insert(1);
     }
@@ -1615,8 +1723,7 @@ fn generate_variant_info(variants: &[ValDescription], signal_ty: ValType) -> Vec
     // Second pass: generate variant info
     let mut variant_infos = Vec::new();
     let mut seen_names: HashMap<String, usize> = HashMap::new();
-    for variant in variants {
-        let base_name = enum_variant_name(&variant.description);
+    for (value, base_name) in variants {
         let count = name_counts.get(&base_name).copied().unwrap_or(0);
         let seen_count = seen_names.entry(base_name.clone()).or_insert(0);
         *seen_count = (*seen_count).saturating_add(1);
@@ -1631,9 +1738,8 @@ fn generate_variant_info(variants: &[ValDescription], signal_ty: ValType) -> Vec
 
         variant_infos.push(VariantInfo {
             base_name,
-            value: variant.id,
+            value,
             dup_type,
-            value_type: signal_ty.to_string(),
         });
     }
     variant_infos

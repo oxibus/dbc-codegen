@@ -63,8 +63,7 @@ impl Message0 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn foo_signal(&self) -> Message0FooSignal {
-        let signal = self.raw[0] & 0x03;
-        match signal {
+        match self.foo_signal_raw_val() {
             0 => Message0FooSignal::FooA,
             1 => Message0FooSignal::FooB,
             2 => Message0FooSignal::FooC,
@@ -94,7 +93,17 @@ impl Message0 {
     /// Sets the value of `FooSignal`.
     #[inline(always)]
     pub fn set_foo_signal(&mut self, value: Message0FooSignal) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Message0FooSignal::FooA => self.set_foo_signal_raw_val(0),
+            Message0FooSignal::FooB => self.set_foo_signal_raw_val(1),
+            Message0FooSignal::FooC => self.set_foo_signal_raw_val(2),
+            Message0FooSignal::FooD => self.set_foo_signal_raw_val(3),
+            Message0FooSignal::_Other(v) => self.set_foo_signal_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_foo_signal_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message0::MESSAGE_ID,
@@ -111,8 +120,7 @@ impl Message0 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn bar_signal(&self) -> Message0BarSignal {
-        let signal = (self.raw[0] >> 2) & 0x07;
-        match signal {
+        match self.bar_signal_raw_val() {
             0 => Message0BarSignal::BarA,
             1 => Message0BarSignal::BarB,
             2 => Message0BarSignal::BarC,
@@ -146,7 +154,21 @@ impl Message0 {
     /// Sets the value of `BarSignal`.
     #[inline(always)]
     pub fn set_bar_signal(&mut self, value: Message0BarSignal) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Message0BarSignal::BarA => self.set_bar_signal_raw_val(0),
+            Message0BarSignal::BarB => self.set_bar_signal_raw_val(1),
+            Message0BarSignal::BarC => self.set_bar_signal_raw_val(2),
+            Message0BarSignal::BarD => self.set_bar_signal_raw_val(3),
+            Message0BarSignal::BarE => self.set_bar_signal_raw_val(4),
+            Message0BarSignal::BarF => self.set_bar_signal_raw_val(5),
+            Message0BarSignal::BarG => self.set_bar_signal_raw_val(6),
+            Message0BarSignal::BarH => self.set_bar_signal_raw_val(7),
+            Message0BarSignal::_Other(v) => self.set_bar_signal_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_bar_signal_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message0::MESSAGE_ID,
@@ -201,6 +223,7 @@ pub enum Message0FooSignal {
     FooB,
     FooC,
     FooD,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<Message0FooSignal> for u8 {
@@ -225,6 +248,7 @@ pub enum Message0BarSignal {
     BarF,
     BarG,
     BarH,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<Message0BarSignal> for u8 {
