@@ -6,7 +6,8 @@ use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargeOffsets, LargerIntsWithOffsets,
     MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
     NarrowPhysicalTypes, NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals,
-    ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal, no_signals,
+    ScaledSignalsState, SingleBits, SingleBitsInvertedEnum, SingleBitsSignedEnum,
+    TruncatedBeSignal, TruncatedLeSignal, no_signals,
 };
 use embedded_can::{ExtendedId, Id, StandardId};
 
@@ -237,6 +238,45 @@ fn scaled_signed_enum_matches_raw_values() {
     assert_eq!(state(0xff), ScaledSignalsState::Invalid);
     assert_eq!(state(1), ScaledSignalsState::On);
     assert_eq!(state(0xfd), ScaledSignalsState::_Other(-1.5));
+}
+
+#[test]
+fn single_bits() {
+    let mut m = SingleBits::new(
+        true,
+        SingleBitsInvertedEnum::Active,
+        true,
+        SingleBitsSignedEnum::On,
+        true,
+        true,
+    )
+    .unwrap();
+    assert_eq!(m.raw(), &[0b10_1100]);
+    assert!(m.signed_inverted_phys_val());
+    // The physical value is 1 or 2, so this is not an inverted bit
+    assert!(m.signed_negated());
+    assert!(m.inverted_phys_val());
+    assert!(m.signed_bit());
+    assert_eq!(m.signed_bit_raw_val(), -1);
+    // Value descriptions list raw values
+    assert_eq!(m.inverted_enum(), SingleBitsInvertedEnum::Active);
+    assert!(bool::from(m.inverted_enum()));
+    assert_eq!(m.signed_enum(), SingleBitsSignedEnum::On);
+    assert!(bool::from(m.signed_enum()));
+
+    m.set_inverted_phys_val(false).unwrap();
+    m.set_inverted_enum(SingleBitsInvertedEnum::Idle).unwrap();
+    m.set_signed_bit(false).unwrap();
+    m.set_signed_enum(SingleBitsSignedEnum::Off).unwrap();
+    m.set_signed_inverted_phys_val(false).unwrap();
+    m.set_signed_negated(false).unwrap();
+    assert_eq!(m.raw(), &[0b01_0011]);
+    assert!(!m.signed_inverted_phys_val());
+    assert!(!m.signed_negated());
+    assert!(!m.inverted_phys_val());
+    assert!(!m.signed_bit());
+    assert_eq!(m.inverted_enum(), SingleBitsInvertedEnum::Idle);
+    assert_eq!(m.signed_enum(), SingleBitsSignedEnum::Off);
 }
 
 #[test]

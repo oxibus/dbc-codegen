@@ -24,7 +24,7 @@ use can_dbc::ByteOrder::{BigEndian, LittleEndian};
 use can_dbc::MultiplexIndicator::{
     MultiplexedSignal, Multiplexor, MultiplexorAndMultiplexedSignal, Plain,
 };
-use can_dbc::ValueType::Signed;
+use can_dbc::ValueType::{Signed, Unsigned};
 use can_dbc::{
     AttributeValue, AttributeValueForRelationType, Dbc, Message, MessageId, Signal, ValDescription,
     ValueDescription,
@@ -464,7 +464,8 @@ impl Config<'_> {
                 )?;
                 for signal in &msg.signals {
                     if matches!(signal.multiplexer_indicator, Plain | Multiplexor) {
-                        writeln!(w, "res.set_{0}({0})?;", signal.field_name())?;
+                        let accessor = accessor_name(dbc, msg, signal);
+                        writeln!(w, "res.set_{accessor}({})?;", signal.field_name())?;
                     }
                 }
                 writeln!(w, "Ok(res)")?;
@@ -531,9 +532,9 @@ impl Config<'_> {
         self.render_embedded_can_frame(w, msg)?;
 
         self.impl_debug
-            .fmt_cfg(&mut *w, |w| render_debug_impl(w, msg))?;
+            .fmt_cfg(&mut *w, |w| render_debug_impl(w, dbc, msg))?;
         self.impl_defmt
-            .fmt_cfg(&mut *w, |w| render_defmt_impl(w, msg))?;
+            .fmt_cfg(&mut *w, |w| render_defmt_impl(w, dbc, msg))?;
         self.impl_arbitrary
             .fmt_cfg(&mut *w, |w| self.render_arbitrary(w, dbc, msg))?;
 
@@ -940,7 +941,8 @@ impl Config<'_> {
             writeln!(w)?;
         } else {
             let typ = ValType::from_signal(signal);
-            writeln!(w, "pub fn {fn_name}(&self) -> {typ} {{")?;
+            let accessor = accessor_name(dbc, msg, signal);
+            writeln!(w, "pub fn {accessor}(&self) -> {typ} {{")?;
             {
                 let mut w = PadAdapter::wrap(w);
                 signal_from_payload(&mut w, signal, msg).context("signal from payload")?;
@@ -971,7 +973,7 @@ impl Config<'_> {
             "pub "
         };
 
-        let field = signal.field_name();
+        let accessor = accessor_name(dbc, msg, signal);
         let typ = ValType::from_signal(signal);
         let param_type = signal_pub_type(dbc, msg, signal);
         let is_enum_backed = param_type != typ.to_string();
@@ -980,7 +982,7 @@ impl Config<'_> {
         writeln!(w, "#[inline(always)]")?;
         writeln!(
             w,
-            "{visibility}fn set_{field}(&mut self, value: {param_type}) -> Result<(), CanError> {{",
+            "{visibility}fn set_{accessor}(&mut self, value: {param_type}) -> Result<(), CanError> {{",
         )?;
         {
             let mut w = PadAdapter::wrap(w);
@@ -1148,6 +1150,9 @@ impl Config<'_> {
         writeln!(w, "impl From<{type_name}> for {signal_ty} {{")?;
         {
             let match_on_raw_type = match ValType::from_signal(signal) {
+                ValType::Bool if is_inverted_bit(signal) => |x: i64| format!("{}", x == 0),
+                // The raw value of a set signed bit is -1
+                ValType::Bool if signal.value_type == Signed => |x: i64| format!("{}", x != 0),
                 ValType::Bool => |x: i64| format!("{}", x == 1),
                 ValType::F32 => |x: i64| format!("{x}_f32"),
                 _ => |x: i64| format!("{x}"),
@@ -1269,6 +1274,24 @@ fn le_start_end_bit(signal: &Signal, msg: &Message) -> Result<(u64, u64)> {
     Ok((start_bit, end_bit))
 }
 
+/// The name of the getter, and of the setter after `set_`.
+///
+/// Inverted bits have a `_phys_val` suffix, so that the name tells that the value is not the raw
+/// bit. Enums don't need it, because their named variants stand for raw values.
+fn accessor_name(dbc: &Dbc, msg: &Message, signal: &Signal) -> String {
+    let field = signal.field_name();
+    if is_inverted_bit(signal)
+        && signal.multiplexer_indicator != Multiplexor
+        && dbc
+            .value_descriptions_for_signal(msg.id, &signal.name)
+            .is_none()
+    {
+        format!("{field}_phys_val")
+    } else {
+        field
+    }
+}
+
 /// Public type of a signal as seen by `new()` and `set_*`. This is the
 /// enum when the signal has one (and isn't the multiplexor selector), otherwise
 /// it is the raw primitive type.
@@ -1291,14 +1314,33 @@ fn is_unscaled(signal: &Signal) -> bool {
     signal.factor == 1.0 && signal.offset == 0.0
 }
 
+/// Whether the signal is a single bit with a physical value of 0 if it is set, and 1 if it is not.
+/// Any other scaling of a single bit is ignored, because its physical type is `bool`.
+#[allow(clippy::float_cmp)]
+fn is_inverted_bit(signal: &Signal) -> bool {
+    // The raw value of a set signed bit is -1
+    let factor = if signal.value_type == Signed {
+        1.0
+    } else {
+        -1.0
+    };
+    signal.size == 1 && signal.factor == factor && signal.offset == 1.0
+}
+
 fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
+    let field = signal.field_name();
+    if signal.size == 1 {
+        let is_set = match (is_inverted_bit(signal), signal.value_type) {
+            (true, _) => "== 0",
+            // The only bit is the sign, so the raw value is -1
+            (false, Signed) => "!= 0",
+            (false, Unsigned) => "== 1",
+        };
+        writeln!(w, "self.{field}_raw_val() {is_set}")?;
+        return Ok(());
+    }
     if is_unscaled(signal) {
-        let field = signal.field_name();
-        if signal.size == 1 {
-            writeln!(w, "self.{field}_raw_val() == 1")?;
-        } else {
-            writeln!(w, "self.{field}_raw_val()")?;
-        }
+        writeln!(w, "self.{field}_raw_val()")?;
         return Ok(());
     }
 
@@ -1311,16 +1353,13 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
 
     let typ = ValType::from_signal(signal);
     match typ {
-        ValType::Bool => {
-            writeln!(w, "signal == 1")?;
-        }
         ValType::F32 => {
             // Scaling is always done on floats
             writeln!(w, "let factor = {}_f32;", to_f32(signal.factor))?;
             writeln!(w, "let offset = {}_f32;", to_f32(signal.offset))?;
             writeln!(w, "(signal as f32) * factor + offset")?;
         }
-        _ => {
+        ValType::Bool | ValType::UnsignedInt(_) | ValType::SignedInt(_) => {
             let calc = get_scaling_type(signal).context("scaling type")?;
             let (factor, offset) = get_int_scaling(signal).context("integer scaling")?;
             writeln!(w, "let factor = {factor};")?;
@@ -1383,7 +1422,8 @@ fn signal_to_payload(
     match typ {
         ValType::Bool => {
             // Map boolean to byte so we can pack it
-            writeln!(w, "let value = value as u8;")?;
+            let not = if is_inverted_bit(signal) { "!" } else { "" };
+            writeln!(w, "let value = {not}value as u8;")?;
         }
         ValType::F32 => {
             // Fractions are dropped, so values less than 1 out of range still fit. If `f32` cannot
@@ -1618,7 +1658,7 @@ impl embedded_can::Frame for {0} {{
     }
 }
 
-fn render_debug_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
+fn render_debug_impl(w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
     let typ = msg.type_name();
     writeln!(w, r"impl core::fmt::Debug for {typ} {{")?;
     {
@@ -1637,7 +1677,9 @@ fn render_debug_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
                     let mut w = PadAdapter::wrap(&mut w);
                     for signal in &msg.signals {
                         if signal.multiplexer_indicator == Plain {
-                            writeln!(w, r#".field("{0}", &self.{0}())"#, signal.field_name())?;
+                            let field = signal.field_name();
+                            let accessor = accessor_name(dbc, msg, signal);
+                            writeln!(w, r#".field("{field}", &self.{accessor}())"#)?;
                         }
                     }
                 }
@@ -1657,7 +1699,7 @@ fn render_debug_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
     Ok(())
 }
 
-fn render_defmt_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
+fn render_defmt_impl(w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
     let typ = msg.type_name();
     writeln!(w, r"impl defmt::Format for {typ} {{")?;
     {
@@ -1680,7 +1722,7 @@ fn render_defmt_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
 
                 for signal in &msg.signals {
                     if signal.multiplexer_indicator == Plain {
-                        writeln!(w, "self.{}(),", signal.field_name())?;
+                        writeln!(w, "self.{}(),", accessor_name(dbc, msg, signal))?;
                     }
                 }
                 writeln!(w, r");")?;
