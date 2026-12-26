@@ -130,36 +130,32 @@ impl TestInput {
     /// Sets the value of `Test_input_Mux`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: TestInputTestInputMuxM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_input_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: TestInputTestInputMuxM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_input_mux_raw_val(1);
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
     #[inline(always)]
     pub fn set_m2(&mut self, value: TestInputTestInputMuxM2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_input_mux_raw_val(2);
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
     #[inline(always)]
     pub fn set_m3(&mut self, value: TestInputTestInputMuxM3) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_input_mux_raw_val(3);
         Ok(())
     }
@@ -229,13 +225,17 @@ pub enum TestInputTestInputMuxIndex {
     M2(TestInputTestInputMuxM2),
     M3(TestInputTestInputMuxM3),
 }
-#[derive(Default)]
 pub struct TestInputTestInputMuxM0 {
     raw: [u8; 8],
 }
+impl Default for TestInputTestInputMuxM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestInputTestInputMuxM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var1`.
     ///
@@ -278,13 +278,17 @@ impl TestInputTestInputMuxM0 {
         Ok(())
     }
 }
-#[derive(Default)]
 pub struct TestInputTestInputMuxM1 {
     raw: [u8; 8],
 }
+impl Default for TestInputTestInputMuxM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestInputTestInputMuxM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var2`.
     ///
@@ -327,13 +331,17 @@ impl TestInputTestInputMuxM1 {
         Ok(())
     }
 }
-#[derive(Default)]
 pub struct TestInputTestInputMuxM2 {
     raw: [u8; 8],
 }
+impl Default for TestInputTestInputMuxM2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestInputTestInputMuxM2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var3`.
     ///
@@ -376,13 +384,17 @@ impl TestInputTestInputMuxM2 {
         Ok(())
     }
 }
-#[derive(Default)]
 pub struct TestInputTestInputMuxM3 {
     raw: [u8; 8],
 }
+impl Default for TestInputTestInputMuxM3 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestInputTestInputMuxM3 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var4`.
     ///
@@ -527,36 +539,32 @@ impl TestOutput {
     /// Sets the value of `Test_output_Mux`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: TestOutputTestOutputMuxM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_output_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: TestOutputTestOutputMuxM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_output_mux_raw_val(1);
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
     #[inline(always)]
     pub fn set_m2(&mut self, value: TestOutputTestOutputMuxM2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_output_mux_raw_val(2);
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
     #[inline(always)]
     pub fn set_m3(&mut self, value: TestOutputTestOutputMuxM3) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_output_mux_raw_val(3);
         Ok(())
     }
@@ -626,13 +634,17 @@ pub enum TestOutputTestOutputMuxIndex {
     M2(TestOutputTestOutputMuxM2),
     M3(TestOutputTestOutputMuxM3),
 }
-#[derive(Default)]
 pub struct TestOutputTestOutputMuxM0 {
     raw: [u8; 8],
 }
+impl Default for TestOutputTestOutputMuxM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestOutputTestOutputMuxM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var5`.
     ///
@@ -675,13 +687,17 @@ impl TestOutputTestOutputMuxM0 {
         Ok(())
     }
 }
-#[derive(Default)]
 pub struct TestOutputTestOutputMuxM1 {
     raw: [u8; 8],
 }
+impl Default for TestOutputTestOutputMuxM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestOutputTestOutputMuxM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var6`.
     ///
@@ -724,13 +740,17 @@ impl TestOutputTestOutputMuxM1 {
         Ok(())
     }
 }
-#[derive(Default)]
 pub struct TestOutputTestOutputMuxM2 {
     raw: [u8; 8],
 }
+impl Default for TestOutputTestOutputMuxM2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestOutputTestOutputMuxM2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var7`.
     ///
@@ -773,13 +793,17 @@ impl TestOutputTestOutputMuxM2 {
         Ok(())
     }
 }
-#[derive(Default)]
 pub struct TestOutputTestOutputMuxM3 {
     raw: [u8; 8],
 }
+impl Default for TestOutputTestOutputMuxM3 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestOutputTestOutputMuxM3 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var8`.
     ///

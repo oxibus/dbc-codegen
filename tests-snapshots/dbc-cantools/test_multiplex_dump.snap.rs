@@ -148,9 +148,7 @@ impl MuxedFrame {
         &mut self,
         value: MuxedFrameMultiplexorSigM42,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_multiplexor_sig_raw_val(42);
         Ok(())
     }
@@ -197,13 +195,17 @@ impl embedded_can::Frame for MuxedFrame {
 pub enum MuxedFrameMultiplexorSigIndex {
     M42(MuxedFrameMultiplexorSigM42),
 }
-#[derive(Default)]
 pub struct MuxedFrameMultiplexorSigM42 {
     raw: [u8; 8],
 }
+impl Default for MuxedFrameMultiplexorSigM42 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl MuxedFrameMultiplexorSigM42 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `MultiplexedSig`.
     ///

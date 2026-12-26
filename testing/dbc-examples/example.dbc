@@ -40,6 +40,13 @@ BO_ 200 MultiplexTest: 8 SENSOR
  SG_ MultiplexedSignalOneA m1 : 12|8@1+ (0.1,0) [0|6] "" Vector__XXX
  SG_ MultiplexedSignalOneB m1 : 20|8@1+ (0.1,0) [0|6] "" Vector__XXX
 
+BO_ 202 MultiplexedLayouts: 4 SENSOR
+ SG_ Selector M : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Always : 4|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Short m0 : 12|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Long m1 : 12|16@1+ (1,0) [0|65535] "" Vector__XXX
+ SG_ OverlapsAlways m2 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+
 BO_ 1337 IntegerFactorOffset: 8 Sit
  SG_ ByteWithOffset : 0|8@1+ (1,1) [1|256] "" Vector__XXX
  SG_ ByteWithFactor : 8|8@1+ (4,0) [0|1020] "" Vector__XXX

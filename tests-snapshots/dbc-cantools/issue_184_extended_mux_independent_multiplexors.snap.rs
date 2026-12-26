@@ -130,9 +130,8 @@ impl ExtMuxIndepMultiplexors {
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxBM0,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_b_raw_val(0);
         Ok(())
     }
@@ -142,9 +141,8 @@ impl ExtMuxIndepMultiplexors {
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxBM1,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_b_raw_val(1);
         Ok(())
     }
@@ -154,9 +152,8 @@ impl ExtMuxIndepMultiplexors {
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxBM2,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_b_raw_val(2);
         Ok(())
     }
@@ -229,9 +226,8 @@ impl ExtMuxIndepMultiplexors {
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxAM0,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_a_raw_val(0);
         Ok(())
     }
@@ -241,9 +237,8 @@ impl ExtMuxIndepMultiplexors {
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxAM1,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_a_raw_val(1);
         Ok(())
     }
@@ -253,9 +248,8 @@ impl ExtMuxIndepMultiplexors {
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxAM2,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_a_raw_val(2);
         Ok(())
     }
@@ -304,13 +298,17 @@ pub enum ExtMuxIndepMultiplexorsMuxBIndex {
     M1(ExtMuxIndepMultiplexorsMuxBM1),
     M2(ExtMuxIndepMultiplexorsMuxBM2),
 }
-#[derive(Default)]
 pub struct ExtMuxIndepMultiplexorsMuxBM0 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxIndepMultiplexorsMuxBM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxIndepMultiplexorsMuxBM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_A_0`.
     ///
@@ -353,13 +351,17 @@ impl ExtMuxIndepMultiplexorsMuxBM0 {
         Ok(())
     }
 }
-#[derive(Default)]
 pub struct ExtMuxIndepMultiplexorsMuxBM1 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxIndepMultiplexorsMuxBM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxIndepMultiplexorsMuxBM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_B_1`.
     ///
@@ -442,13 +444,17 @@ impl ExtMuxIndepMultiplexorsMuxBM1 {
         Ok(())
     }
 }
-#[derive(Default)]
 pub struct ExtMuxIndepMultiplexorsMuxBM2 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxIndepMultiplexorsMuxBM2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxIndepMultiplexorsMuxBM2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_B_2`.
     ///

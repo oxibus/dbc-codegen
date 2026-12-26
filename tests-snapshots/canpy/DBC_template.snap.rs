@@ -122,9 +122,7 @@ impl CanMultiplexed {
         &mut self,
         value: CanMultiplexedMultiplexerM0,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_multiplexer_raw_val(0);
         Ok(())
     }
@@ -134,9 +132,7 @@ impl CanMultiplexed {
         &mut self,
         value: CanMultiplexedMultiplexerM1,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_multiplexer_raw_val(1);
         Ok(())
     }
@@ -222,13 +218,17 @@ pub enum CanMultiplexedMultiplexerIndex {
     M0(CanMultiplexedMultiplexerM0),
     M1(CanMultiplexedMultiplexerM1),
 }
-#[derive(Default)]
 pub struct CanMultiplexedMultiplexerM0 {
     raw: [u8; 2],
 }
+impl Default for CanMultiplexedMultiplexerM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl CanMultiplexedMultiplexerM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `Value0`.
     ///
@@ -278,13 +278,17 @@ impl CanMultiplexedMultiplexerM0 {
         Ok(())
     }
 }
-#[derive(Default)]
 pub struct CanMultiplexedMultiplexerM1 {
     raw: [u8; 2],
 }
+impl Default for CanMultiplexedMultiplexerM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl CanMultiplexedMultiplexerM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `Value1`.
     ///

@@ -432,11 +432,7 @@ impl Config<'_> {
             {
                 let mut w = PadAdapter::wrap(&mut w);
                 let mutable = if msg.signals.is_empty() { "" } else { "mut " };
-                let padding_value = if self.padding_bit_value {
-                    "0xFF"
-                } else {
-                    "0x00"
-                };
+                let padding_value = self.padding_byte();
                 let size = msg.size;
                 // Field names never end with an underscore
                 let res = if msg.signals.iter().any(|s| s.field_name() == "res") {
@@ -1073,8 +1069,8 @@ impl Config<'_> {
 
         self.render_set_signal(w, signal, dbc, msg)?;
 
-        for switch_index in multiplexed_signals.keys() {
-            render_set_signal_multiplexer(w, signal, msg, *switch_index)?;
+        for (switch_index, signals) in &multiplexed_signals {
+            render_set_signal_multiplexer(w, signal, msg, *switch_index, signals)?;
         }
 
         Ok(())
@@ -1193,6 +1189,7 @@ fn render_set_signal_multiplexer(
     multiplexor: &Signal,
     msg: &Message,
     switch_index: u64,
+    signals: &[&Signal],
 ) -> Result<()> {
     writeln!(w, "/// Sets the value of `{}`.", multiplexor.name)?;
     writeln!(w, "#[inline(always)]")?;
@@ -1206,7 +1203,7 @@ fn render_set_signal_multiplexer(
     {
         let mut w = PadAdapter::wrap(w);
 
-        bit_access::bitor_stmts(&mut w)?;
+        bit_access::copy_stmts(&mut w, &multiplexed_bits(msg, signals)?)?;
         // The index is a raw value, so it must not be scaled or checked against the DBC range
         writeln!(
             w,
@@ -1220,6 +1217,28 @@ fn render_set_signal_multiplexer(
     writeln!(w)?;
 
     Ok(())
+}
+
+/// The payload bits to replace when selecting the given multiplexed signals.
+/// They include the bits that only other multiplexed signals use, which resets them.
+fn multiplexed_bits(msg: &Message, selected: &[&Signal]) -> Result<BTreeMap<u64, u8>> {
+    let (always, multiplexed): (Vec<&Signal>, Vec<&Signal>) = msg
+        .signals
+        .iter()
+        .partition(|v| matches!(v.multiplexer_indicator, Plain | Multiplexor));
+    let mut mask = BTreeMap::new();
+    // Bits of other multiplexed signals can overlap with signals that are always present
+    for (signals, include) in [
+        (multiplexed.as_slice(), true),
+        (always.as_slice(), false),
+        (selected, true),
+    ] {
+        for signal in signals {
+            let (start, end) = start_end_bit(signal, msg)?;
+            bit_access::update_mask(&mut mask, signal.byte_order, start, end, include)?;
+        }
+    }
+    Ok(mask)
 }
 
 /// The signal's bit range within the message payload, validated to fit into the payload.
@@ -1753,8 +1772,12 @@ impl Config<'_> {
             self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
             self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
             self.impl_serde.fmt_attr(w, "derive(Deserialize)")?;
-            writeln!(w, r"#[derive(Default)]")?;
             writeln!(w, "pub struct {struct_name} {{ raw: [u8; {}] }}", msg.size)?;
+            writeln!(w)?;
+
+            writeln!(w, "impl Default for {struct_name} {{")?;
+            writeln!(w, "    fn default() -> Self {{ Self::new() }}")?;
+            writeln!(w, "}}")?;
             writeln!(w)?;
 
             self.write_allow_dead_code(w)?;
@@ -1762,7 +1785,8 @@ impl Config<'_> {
 
             writeln!(
                 w,
-                "pub fn new() -> Self {{ Self {{ raw: [0u8; {}] }} }}",
+                "pub fn new() -> Self {{ Self {{ raw: [{}; {}] }} }}",
+                self.padding_byte(),
                 msg.size
             )?;
 
@@ -2061,6 +2085,15 @@ impl Config<'_> {
             .open(path.as_ref())?;
 
         self.write(file)
+    }
+
+    /// Initial value of all payload bytes in new messages.
+    fn padding_byte(&self) -> &'static str {
+        if self.padding_bit_value {
+            "0xFF"
+        } else {
+            "0x00"
+        }
     }
 
     fn write_allow_dead_code(&self, w: &mut impl Write) -> Result<()> {

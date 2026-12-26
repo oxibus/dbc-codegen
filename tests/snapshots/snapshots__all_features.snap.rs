@@ -29,6 +29,8 @@ pub enum Messages {
     Dolor(Dolor),
     /// MultiplexTest
     MultiplexTest(MultiplexTest),
+    /// MultiplexedLayouts
+    MultiplexedLayouts(MultiplexedLayouts),
     /// IntegerFactorOffset
     IntegerFactorOffset(IntegerFactorOffset),
     /// NegativeFactorTest
@@ -80,6 +82,9 @@ impl Messages {
             Dolor::MESSAGE_ID => Messages::Dolor(Dolor::try_from(payload)?),
             MultiplexTest::MESSAGE_ID => {
                 Messages::MultiplexTest(MultiplexTest::try_from(payload)?)
+            }
+            MultiplexedLayouts::MESSAGE_ID => {
+                Messages::MultiplexedLayouts(MultiplexedLayouts::try_from(payload)?)
             }
             IntegerFactorOffset::MESSAGE_ID => {
                 Messages::IntegerFactorOffset(IntegerFactorOffset::try_from(payload)?)
@@ -1578,18 +1583,18 @@ impl MultiplexTest {
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: MultiplexTestMultiplexorM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = (self.raw[1] & 0x0f) | (value.raw[1] & 0xf0);
+        self.raw[2] = value.raw[2];
+        self.raw[3] = (self.raw[3] & 0xf0) | (value.raw[3] & 0x0f);
         self.set_multiplexor_raw_val(0);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: MultiplexTestMultiplexorM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = (self.raw[1] & 0x0f) | (value.raw[1] & 0xf0);
+        self.raw[2] = value.raw[2];
+        self.raw[3] = (self.raw[3] & 0xf0) | (value.raw[3] & 0x0f);
         self.set_multiplexor_raw_val(1);
         Ok(())
     }
@@ -1713,13 +1718,17 @@ pub enum MultiplexTestMultiplexorIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
 pub struct MultiplexTestMultiplexorM0 {
     raw: [u8; 8],
 }
+impl Default for MultiplexTestMultiplexorM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl MultiplexTestMultiplexorM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `MultiplexedSignalZeroA`.
     ///
@@ -1832,13 +1841,17 @@ impl MultiplexTestMultiplexorM0 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
 pub struct MultiplexTestMultiplexorM1 {
     raw: [u8; 8],
 }
+impl Default for MultiplexTestMultiplexorM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl MultiplexTestMultiplexorM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `MultiplexedSignalOneA`.
     ///
@@ -1944,6 +1957,434 @@ impl MultiplexTestMultiplexorM1 {
         let value = value as u8;
         self.raw[2] = (self.raw[2] & 0x0f) | ((value << 4) & 0xf0);
         self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 4) & 0x0f);
+        Ok(())
+    }
+}
+/// MultiplexedLayouts
+///
+/// - Standard ID: 202 (0xca)
+/// - Size: 4 bytes
+/// - Transmitter: SENSOR
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct MultiplexedLayouts {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 4],
+}
+impl MultiplexedLayouts {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0xca).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 4;
+    pub const SELECTOR_MIN: u8 = 0_u8;
+    pub const SELECTOR_MAX: u8 = 15_u8;
+    pub const ALWAYS_MIN: u8 = 0_u8;
+    pub const ALWAYS_MAX: u8 = 255_u8;
+    pub const SHORT_MIN: u8 = 0_u8;
+    pub const SHORT_MAX: u8 = 255_u8;
+    pub const LONG_MIN: u16 = 0_u16;
+    pub const LONG_MAX: u16 = 65535_u16;
+    pub const OVERLAPS_ALWAYS_MIN: u8 = 0_u8;
+    pub const OVERLAPS_ALWAYS_MAX: u8 = 255_u8;
+    /// Constructs a new `MultiplexedLayouts` message from values.
+    pub fn new(selector: u8, always: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 4] };
+        res.set_selector(selector)?;
+        res.set_always(always)?;
+        Ok(res)
+    }
+    /// Returns the raw `MultiplexedLayouts` message payload.
+    pub fn raw(&self) -> &[u8; 4] {
+        &self.raw
+    }
+    /// Returns the raw value of `Selector`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 4 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn selector_raw_val(&self) -> u8 {
+        self.raw[0] & 0x0f
+    }
+    /// Sets the raw value of `Selector`.
+    #[allow(dead_code)]
+    #[inline(always)]
+    fn set_selector_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
+    }
+    /// Selects the active multiplexed sub-message for `Selector`.
+    pub fn selector_multiplexed(
+        &mut self,
+    ) -> Result<MultiplexedLayoutsSelectorIndex, CanError> {
+        match self.selector_raw_val() {
+            0 => {
+                Ok(
+                    MultiplexedLayoutsSelectorIndex::M0(MultiplexedLayoutsSelectorM0 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            1 => {
+                Ok(
+                    MultiplexedLayoutsSelectorIndex::M1(MultiplexedLayoutsSelectorM1 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            2 => {
+                Ok(
+                    MultiplexedLayoutsSelectorIndex::M2(MultiplexedLayoutsSelectorM2 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            index => {
+                Err(CanError::InvalidMultiplexor {
+                    message_id: MultiplexedLayouts::MESSAGE_ID,
+                    multiplexor: index.into(),
+                })
+            }
+        }
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    fn set_selector(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=15_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedLayouts::MESSAGE_ID,
+            });
+        }
+        if !(0..=15).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedLayouts::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
+        Ok(())
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    pub fn set_m0(
+        &mut self,
+        value: MultiplexedLayoutsSelectorM0,
+    ) -> Result<(), CanError> {
+        self.raw[1] = (self.raw[1] & 0x0f) | (value.raw[1] & 0xf0);
+        self.raw[2] = value.raw[2];
+        self.raw[3] = (self.raw[3] & 0xf0) | (value.raw[3] & 0x0f);
+        self.set_selector_raw_val(0);
+        Ok(())
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    pub fn set_m1(
+        &mut self,
+        value: MultiplexedLayoutsSelectorM1,
+    ) -> Result<(), CanError> {
+        self.raw[1] = (self.raw[1] & 0x0f) | (value.raw[1] & 0xf0);
+        self.raw[2] = value.raw[2];
+        self.raw[3] = (self.raw[3] & 0xf0) | (value.raw[3] & 0x0f);
+        self.set_selector_raw_val(1);
+        Ok(())
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    pub fn set_m2(
+        &mut self,
+        value: MultiplexedLayoutsSelectorM2,
+    ) -> Result<(), CanError> {
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = (self.raw[3] & 0xf0) | (value.raw[3] & 0x0f);
+        self.set_selector_raw_val(2);
+        Ok(())
+    }
+    /// Returns the value of `Always`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn always(&self) -> u8 {
+        self.always_raw_val()
+    }
+    /// Returns the raw value of `Always`.
+    ///
+    /// - Start bit: 4
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn always_raw_val(&self) -> u8 {
+        (self.raw[0] >> 4) | ((self.raw[1] & 0x0f) << 4)
+    }
+    /// Sets the raw value of `Always`.
+    #[inline(always)]
+    pub fn set_always_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
+        self.raw[1] = (self.raw[1] & 0xf0) | ((value >> 4) & 0x0f);
+    }
+    /// Sets the value of `Always`.
+    #[inline(always)]
+    pub fn set_always(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedLayouts::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
+        self.raw[1] = (self.raw[1] & 0xf0) | ((value >> 4) & 0x0f);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for MultiplexedLayouts {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 4 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 4];
+        raw.copy_from_slice(&payload[..4]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for MultiplexedLayouts {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for MultiplexedLayouts {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("MultiplexedLayouts").field("always", &self.always()).finish()
+        } else {
+            f.debug_tuple("MultiplexedLayouts").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for MultiplexedLayouts {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "MultiplexedLayouts {{ Always={:?} }}", self.always(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for MultiplexedLayouts {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        MultiplexedLayouts::new(u.int_in_range(0..=15)?, u.int_in_range(0..=255)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for multiplexed signal MultiplexedLayouts
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum MultiplexedLayoutsSelectorIndex {
+    M0(MultiplexedLayoutsSelectorM0),
+    M1(MultiplexedLayoutsSelectorM1),
+    M2(MultiplexedLayoutsSelectorM2),
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct MultiplexedLayoutsSelectorM0 {
+    raw: [u8; 4],
+}
+impl Default for MultiplexedLayoutsSelectorM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+impl MultiplexedLayoutsSelectorM0 {
+    pub fn new() -> Self {
+        Self { raw: [0x00; 4] }
+    }
+    /// Returns the value of `Short`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn short(&self) -> u8 {
+        self.short_raw_val()
+    }
+    /// Returns the raw value of `Short`.
+    ///
+    /// - Start bit: 12
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn short_raw_val(&self) -> u8 {
+        (self.raw[1] >> 4) | ((self.raw[2] & 0x0f) << 4)
+    }
+    /// Sets the raw value of `Short`.
+    #[inline(always)]
+    pub fn set_short_raw_val(&mut self, value: u8) {
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
+        self.raw[2] = (self.raw[2] & 0xf0) | ((value >> 4) & 0x0f);
+    }
+    /// Sets the value of `Short`.
+    #[inline(always)]
+    pub fn set_short(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedLayouts::MESSAGE_ID,
+            });
+        }
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
+        self.raw[2] = (self.raw[2] & 0xf0) | ((value >> 4) & 0x0f);
+        Ok(())
+    }
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct MultiplexedLayoutsSelectorM1 {
+    raw: [u8; 4],
+}
+impl Default for MultiplexedLayoutsSelectorM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+impl MultiplexedLayoutsSelectorM1 {
+    pub fn new() -> Self {
+        Self { raw: [0x00; 4] }
+    }
+    /// Returns the value of `Long`.
+    ///
+    /// - Min: 0
+    /// - Max: 65535
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn long(&self) -> u16 {
+        self.long_raw_val()
+    }
+    /// Returns the raw value of `Long`.
+    ///
+    /// - Start bit: 12
+    /// - Signal size: 16 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn long_raw_val(&self) -> u16 {
+        u16::from(self.raw[1] >> 4) | (u16::from(self.raw[2]) << 4)
+            | (u16::from(self.raw[3] & 0x0f) << 12)
+    }
+    /// Sets the raw value of `Long`.
+    #[inline(always)]
+    pub fn set_long_raw_val(&mut self, value: u16) {
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[2] = (value >> 4).to_le_bytes()[0];
+        self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 12).to_le_bytes()[0] & 0x0f);
+    }
+    /// Sets the value of `Long`.
+    #[inline(always)]
+    pub fn set_long(&mut self, value: u16) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u16..=65535_u16).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedLayouts::MESSAGE_ID,
+            });
+        }
+        self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[2] = (value >> 4).to_le_bytes()[0];
+        self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 12).to_le_bytes()[0] & 0x0f);
+        Ok(())
+    }
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct MultiplexedLayoutsSelectorM2 {
+    raw: [u8; 4],
+}
+impl Default for MultiplexedLayoutsSelectorM2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+impl MultiplexedLayoutsSelectorM2 {
+    pub fn new() -> Self {
+        Self { raw: [0x00; 4] }
+    }
+    /// Returns the value of `OverlapsAlways`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn overlaps_always(&self) -> u8 {
+        self.overlaps_always_raw_val()
+    }
+    /// Returns the raw value of `OverlapsAlways`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn overlaps_always_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `OverlapsAlways`.
+    #[inline(always)]
+    pub fn set_overlaps_always_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Sets the value of `OverlapsAlways`.
+    #[inline(always)]
+    pub fn set_overlaps_always(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedLayouts::MESSAGE_ID,
+            });
+        }
+        self.raw[1] = value;
         Ok(())
     }
 }
@@ -3991,18 +4432,14 @@ impl BoolMultiplexor {
     /// Sets the value of `Mux`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: BoolMultiplexorMuxM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `Mux`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: BoolMultiplexorMuxM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_mux_raw_val(1);
         Ok(())
     }
@@ -4080,13 +4517,17 @@ pub enum BoolMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
 pub struct BoolMultiplexorMuxM0 {
     raw: [u8; 2],
 }
+impl Default for BoolMultiplexorMuxM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BoolMultiplexorMuxM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `A`.
     ///
@@ -4132,13 +4573,17 @@ impl BoolMultiplexorMuxM0 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
 pub struct BoolMultiplexorMuxM1 {
     raw: [u8; 2],
 }
+impl Default for BoolMultiplexorMuxM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BoolMultiplexorMuxM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `B`.
     ///
@@ -4278,18 +4723,14 @@ impl IntScaledMultiplexor {
     /// Sets the value of `Mux`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: IntScaledMultiplexorMuxM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `Mux`.
     #[inline(always)]
     pub fn set_m1(&mut self, value: IntScaledMultiplexorMuxM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_mux_raw_val(1);
         Ok(())
     }
@@ -4367,13 +4808,17 @@ pub enum IntScaledMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
 pub struct IntScaledMultiplexorMuxM0 {
     raw: [u8; 2],
 }
+impl Default for IntScaledMultiplexorMuxM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl IntScaledMultiplexorMuxM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `A`.
     ///
@@ -4419,13 +4864,17 @@ impl IntScaledMultiplexorMuxM0 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
 pub struct IntScaledMultiplexorMuxM1 {
     raw: [u8; 2],
 }
+impl Default for IntScaledMultiplexorMuxM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl IntScaledMultiplexorMuxM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `B`.
     ///
@@ -4570,9 +5019,7 @@ impl FloatScaledMultiplexor {
         &mut self,
         value: FloatScaledMultiplexorMuxM0,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_mux_raw_val(0);
         Ok(())
     }
@@ -4582,9 +5029,7 @@ impl FloatScaledMultiplexor {
         &mut self,
         value: FloatScaledMultiplexorMuxM9,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_mux_raw_val(9);
         Ok(())
     }
@@ -4662,13 +5107,17 @@ pub enum FloatScaledMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
 pub struct FloatScaledMultiplexorMuxM0 {
     raw: [u8; 2],
 }
+impl Default for FloatScaledMultiplexorMuxM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl FloatScaledMultiplexorMuxM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `A`.
     ///
@@ -4714,13 +5163,17 @@ impl FloatScaledMultiplexorMuxM0 {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
 pub struct FloatScaledMultiplexorMuxM9 {
     raw: [u8; 2],
 }
+impl Default for FloatScaledMultiplexorMuxM9 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl FloatScaledMultiplexorMuxM9 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `B`.
     ///
@@ -4852,9 +5305,7 @@ impl BigEndianMultiplexor {
         &mut self,
         value: BigEndianMultiplexorMuxM291,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
         self.set_mux_raw_val(291);
         Ok(())
     }
@@ -4931,13 +5382,17 @@ pub enum BigEndianMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
 pub struct BigEndianMultiplexorMuxM291 {
     raw: [u8; 3],
 }
+impl Default for BigEndianMultiplexorMuxM291 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BigEndianMultiplexorMuxM291 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 3] }
+        Self { raw: [0x00; 3] }
     }
     /// Returns the value of `A`.
     ///
@@ -5066,9 +5521,7 @@ impl SignedMultiplexor {
     /// Sets the value of `Mux`.
     #[inline(always)]
     pub fn set_m7(&mut self, value: SignedMultiplexorMuxM7) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_mux_raw_val(7);
         Ok(())
     }
@@ -5145,13 +5598,17 @@ pub enum SignedMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
 pub struct SignedMultiplexorMuxM7 {
     raw: [u8; 2],
 }
+impl Default for SignedMultiplexorMuxM7 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl SignedMultiplexorMuxM7 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `A`.
     ///
@@ -5282,9 +5739,8 @@ impl ExtendedMultiplexor {
     /// Sets the value of `Mux`.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedMultiplexorMuxM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
         self.set_mux_raw_val(0);
         Ok(())
     }
@@ -5361,13 +5817,17 @@ pub enum ExtendedMultiplexorMuxIndex {
 #[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[cfg_attr(feature = "serde", derive(Serialize))]
 #[cfg_attr(feature = "serde", derive(Deserialize))]
-#[derive(Default)]
 pub struct ExtendedMultiplexorMuxM0 {
     raw: [u8; 4],
 }
+impl Default for ExtendedMultiplexorMuxM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtendedMultiplexorMuxM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 4] }
+        Self { raw: [0x00; 4] }
     }
     /// Returns the value of `A`.
     ///

@@ -6,6 +6,7 @@
 //! constants smaller than the width of the shifted type. It also has no `as` casts, which could hide
 //! an unintended loss of data.
 
+use std::collections::BTreeMap;
 use std::fmt::Display;
 use std::io::Write;
 
@@ -196,14 +197,41 @@ pub(crate) fn write_stmts(
     Ok(())
 }
 
-/// Generate statements OR-ing all bytes of `value.raw` into `self.raw`.
-pub(crate) fn bitor_stmts(w: &mut impl Write) -> Result<()> {
-    writeln!(
-        w,
-        "for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {{"
-    )?;
-    writeln!(w, "    *dst |= *src;")?;
-    writeln!(w, "}}")?;
+/// Add the signal bits `start..end` to the masks of the payload bytes, or remove them if not `include`.
+pub(crate) fn update_mask(
+    mask: &mut BTreeMap<u64, u8>,
+    byte_order: ByteOrder,
+    start: u64,
+    end: u64,
+    include: bool,
+) -> Result<()> {
+    for chunk in chunks(byte_order, start, end)? {
+        let byte_mask = mask.entry(chunk.byte).or_default();
+        if include {
+            *byte_mask |= chunk.mask;
+        } else {
+            *byte_mask &= !chunk.mask;
+        }
+    }
+    Ok(())
+}
+
+/// Generate statements copying the bits in the mask from `value.raw` to `self.raw`, leaving all
+/// other payload bits unchanged.
+pub(crate) fn copy_stmts(w: &mut impl Write, mask: &BTreeMap<u64, u8>) -> Result<()> {
+    for (byte, &mask) in mask {
+        match mask {
+            0 => {}
+            u8::MAX => writeln!(w, "self.raw[{byte}] = value.raw[{byte}];")?,
+            _ => {
+                let keep = !mask;
+                writeln!(
+                    w,
+                    "self.raw[{byte}] = (self.raw[{byte}] & 0x{keep:02x}) | (value.raw[{byte}] & 0x{mask:02x});",
+                )?;
+            }
+        }
+    }
     Ok(())
 }
 

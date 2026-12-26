@@ -111,18 +111,18 @@ impl Message1 {
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m8(&mut self, value: Message1MultiplexorM8) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = (self.raw[2] & 0x73) | (value.raw[2] & 0x8c);
+        self.raw[3] = (self.raw[3] & 0xca) | (value.raw[3] & 0x35);
+        self.raw[4] = (self.raw[4] & 0x3c) | (value.raw[4] & 0xc3);
         self.set_multiplexor_raw_val(8);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m24(&mut self, value: Message1MultiplexorM24) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = (self.raw[2] & 0x73) | (value.raw[2] & 0x8c);
+        self.raw[3] = (self.raw[3] & 0xca) | (value.raw[3] & 0x35);
+        self.raw[4] = (self.raw[4] & 0x3c) | (value.raw[4] & 0xc3);
         self.set_multiplexor_raw_val(24);
         Ok(())
     }
@@ -204,13 +204,17 @@ pub enum Message1MultiplexorIndex {
     M8(Message1MultiplexorM8),
     M24(Message1MultiplexorM24),
 }
-#[derive(Default)]
 pub struct Message1MultiplexorM8 {
     raw: [u8; 8],
 }
+impl Default for Message1MultiplexorM8 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Message1MultiplexorM8 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `BIT_L`.
     ///
@@ -357,13 +361,17 @@ impl Message1MultiplexorM8 {
         Ok(())
     }
 }
-#[derive(Default)]
 pub struct Message1MultiplexorM24 {
     raw: [u8; 8],
 }
+impl Default for Message1MultiplexorM24 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Message1MultiplexorM24 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `BIT_K`.
     ///
@@ -686,18 +694,18 @@ impl Message2 {
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m8(&mut self, value: Message2MultiplexorM8) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = (self.raw[2] & 0x73) | (value.raw[2] & 0x8c);
+        self.raw[3] = (self.raw[3] & 0xca) | (value.raw[3] & 0x35);
+        self.raw[4] = (self.raw[4] & 0x3c) | (value.raw[4] & 0xc3);
         self.set_multiplexor_raw_val(8);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m24(&mut self, value: Message2MultiplexorM24) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = (self.raw[2] & 0x73) | (value.raw[2] & 0x8c);
+        self.raw[3] = (self.raw[3] & 0xca) | (value.raw[3] & 0x35);
+        self.raw[4] = (self.raw[4] & 0x3c) | (value.raw[4] & 0xc3);
         self.set_multiplexor_raw_val(24);
         Ok(())
     }
@@ -765,13 +773,17 @@ pub enum Message2MultiplexorIndex {
     M8(Message2MultiplexorM8),
     M24(Message2MultiplexorM24),
 }
-#[derive(Default)]
 pub struct Message2MultiplexorM8 {
     raw: [u8; 8],
 }
+impl Default for Message2MultiplexorM8 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Message2MultiplexorM8 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `BIT_L`.
     ///
@@ -910,13 +922,17 @@ impl Message2MultiplexorM8 {
         Ok(())
     }
 }
-#[derive(Default)]
 pub struct Message2MultiplexorM24 {
     raw: [u8; 8],
 }
+impl Default for Message2MultiplexorM24 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Message2MultiplexorM24 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `BIT_K`.
     ///
@@ -1232,9 +1248,8 @@ impl Message3 {
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     pub fn set_m8(&mut self, value: Message3MultiplexorM8) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = (self.raw[2] & 0x73) | (value.raw[2] & 0x8c);
+        self.raw[3] = (self.raw[3] & 0xfe) | (value.raw[3] & 0x01);
         self.set_multiplexor_raw_val(8);
         Ok(())
     }
@@ -1281,13 +1296,17 @@ impl embedded_can::Frame for Message3 {
 pub enum Message3MultiplexorIndex {
     M8(Message3MultiplexorM8),
 }
-#[derive(Default)]
 pub struct Message3MultiplexorM8 {
     raw: [u8; 8],
 }
+impl Default for Message3MultiplexorM8 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Message3MultiplexorM8 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `BIT_L`.
     ///

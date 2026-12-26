@@ -8,9 +8,11 @@ use can_messages::{
     ExtendedMultiplexor, ExtendedMultiplexorMuxIndex, ExtendedMultiplexorMuxM0,
     FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, IntScaledMultiplexor,
     IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, MsgExtendedId, MultiplexTest,
-    MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, NarrowPhysicalTypes,
-    NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals, ScaledSignalsState,
-    SignedMultiplexor, SignedMultiplexorMuxM7, TruncatedBeSignal, TruncatedLeSignal,
+    MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, MultiplexedLayouts,
+    MultiplexedLayoutsSelectorM0, MultiplexedLayoutsSelectorM1, MultiplexedLayoutsSelectorM2,
+    NarrowPhysicalTypes, NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals,
+    ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, TruncatedBeSignal,
+    TruncatedLeSignal,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
@@ -204,6 +206,35 @@ fn signal_names_do_not_clash() {
     assert!(!m.is_extended());
     #[cfg(feature = "arb")]
     ClashingNames::arbitrary(&mut Unstructured::new(&[3, 4, 5])).unwrap();
+}
+
+#[test]
+fn setting_multiplexed_signals_replaces_previous_ones() {
+    let m0 = |value| {
+        let mut m0 = MultiplexedLayoutsSelectorM0::default();
+        m0.set_short(value).unwrap();
+        m0
+    };
+    let mut m1 = MultiplexedLayoutsSelectorM1::new();
+    m1.set_long(0xffff).unwrap();
+    let mut m2 = MultiplexedLayoutsSelectorM2::new();
+    m2.set_overlaps_always(0xaa).unwrap();
+
+    let mut m = MultiplexedLayouts::new(0, 0x11).unwrap();
+    m.set_m0(m0(0x0f)).unwrap();
+    assert_eq!(m.raw(), &[0x10, 0xf1, 0x00, 0]);
+    m.set_m0(m0(0xf0)).unwrap();
+    assert_eq!(m.raw(), &[0x10, 0x01, 0x0f, 0]);
+
+    m.set_m1(m1).unwrap();
+    assert_eq!(m.raw(), &[0x11, 0xf1, 0xff, 0x0f]);
+    // Also resets the bits that only `m1` uses
+    m.set_m0(m0(0x0f)).unwrap();
+    assert_eq!(m.raw(), &[0x10, 0xf1, 0x00, 0]);
+    assert_eq!(m.always(), 0x11);
+
+    m.set_m2(m2).unwrap();
+    assert_eq!(m.raw(), &[0x12, 0xaa, 0x00, 0]);
 }
 
 #[test]
