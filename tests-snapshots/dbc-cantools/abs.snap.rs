@@ -2609,7 +2609,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(1)?;
+        self.set_mplx_sw_info_raw_val(1);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2618,7 +2618,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(2)?;
+        self.set_mplx_sw_info_raw_val(2);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2627,7 +2627,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(3)?;
+        self.set_mplx_sw_info_raw_val(3);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2636,7 +2636,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(4)?;
+        self.set_mplx_sw_info_raw_val(4);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2645,7 +2645,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(5)?;
+        self.set_mplx_sw_info_raw_val(5);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2654,7 +2654,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(6)?;
+        self.set_mplx_sw_info_raw_val(6);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2663,7 +2663,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(7)?;
+        self.set_mplx_sw_info_raw_val(7);
         Ok(())
     }
 }

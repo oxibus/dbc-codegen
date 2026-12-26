@@ -881,7 +881,7 @@ impl SensorSonars {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_sensor_sonars_mux(0)?;
+        self.set_sensor_sonars_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `SENSOR_SONARS_mux`.
@@ -893,7 +893,7 @@ impl SensorSonars {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_sensor_sonars_mux(1)?;
+        self.set_sensor_sonars_mux_raw_val(1);
         Ok(())
     }
     /// Returns the value of `SENSOR_SONARS_err_count`.

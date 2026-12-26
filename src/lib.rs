@@ -438,16 +438,22 @@ impl Config<'_> {
                     "0x00"
                 };
                 let size = msg.size;
+                // Field names never end with an underscore
+                let res = if msg.signals.iter().any(|s| s.field_name() == "res") {
+                    "res_"
+                } else {
+                    "res"
+                };
                 writeln!(
                     w,
-                    "let {mutable}res = Self {{ raw: [{padding_value}; {size}] }};"
+                    "let {mutable}{res} = Self {{ raw: [{padding_value}; {size}] }};"
                 )?;
                 for signal in &msg.signals {
                     if matches!(signal.multiplexer_indicator, Plain | Multiplexor) {
-                        writeln!(w, "res.set_{0}({0})?;", signal.field_name())?;
+                        writeln!(w, "{res}.set_{0}({0})?;", signal.field_name())?;
                     }
                 }
-                writeln!(w, "Ok(res)")?;
+                writeln!(w, "Ok({res})")?;
             }
             writeln!(w, "}}")?;
             writeln!(w)?;
@@ -1018,8 +1024,6 @@ impl Config<'_> {
         dbc: &Dbc,
         msg: &Message,
     ) -> Result<()> {
-        let signal_typ = ValType::from_signal(signal);
-
         render_raw_accessors(w, signal, msg)?;
 
         let field = signal.field_name();
@@ -1047,6 +1051,16 @@ impl Config<'_> {
             .copied()
             .collect();
 
+        let (low, high) = get_signal_raw_range(signal).context("raw range")?;
+        for idx in &multiplexer_indexes {
+            ensure!(
+                (low..=high).contains(&i128::from(*idx)),
+                "multiplexor `{}` of message `{}` cannot have the value {idx}",
+                signal.name,
+                msg.name,
+            );
+        }
+
         {
             let mut w = PadAdapter::wrap(w);
             writeln!(w, "match self.{}_raw_val() {{", signal.field_name())?;
@@ -1062,7 +1076,7 @@ impl Config<'_> {
                         multiplexed_name = multiplexed_enum_variant_name(msg, signal, *idx)?,
                     )?;
                 }
-                let to_u16 = match signal_typ {
+                let to_u16 = match ValType::from_signal_int(signal) {
                     ValType::UnsignedInt(IntSize::Size8) => "index.into()",
                     ValType::UnsignedInt(IntSize::Size16) => "index",
                     _ => "u16::try_from(index).unwrap_or(u16::MAX)",
@@ -1183,7 +1197,12 @@ fn render_set_signal_multiplexer(
         let mut w = PadAdapter::wrap(w);
 
         bit_access::bitor_stmts(&mut w)?;
-        writeln!(w, "self.set_{}({switch_index})?;", multiplexor.field_name())?;
+        // The index is a raw value, so it must not be scaled or checked against the DBC range
+        writeln!(
+            w,
+            "self.set_{}_raw_val({switch_index});",
+            multiplexor.field_name()
+        )?;
         writeln!(w, "Ok(())")?;
     }
 
@@ -1478,7 +1497,7 @@ fn render_raw_accessors(w: &mut impl Write, signal: &Signal, msg: &Message) -> R
 
     writeln!(w, "/// Sets the raw value of `{}`.", signal.name)?;
     if visibility.is_empty() {
-        // Private multiplexor raw setters have no internal caller.
+        // Only used if the message has multiplexed signals.
         writeln!(w, "#[allow(dead_code)]")?;
     }
     writeln!(w, "#[inline(always)]")?;
@@ -1771,28 +1790,20 @@ impl Config<'_> {
             {
                 let mut w = PadAdapter::wrap(&mut w);
 
-                for signal in &filtered_signals {
-                    writeln!(
-                        w,
-                        "let {field_name} = {arbitrary_value};",
-                        field_name = signal.field_name(),
-                        arbitrary_value = signal_to_arbitrary(signal)?,
-                    )?;
-                }
-
-                let args: Vec<String> = filtered_signals
+                // Not assigned to variables, because a signal can have the same name as `u`
+                let args = filtered_signals
                     .iter()
                     .map(|signal| {
-                        let field = signal.field_name();
+                        let value = signal_to_arbitrary(signal)?;
                         let is_enum_backed = signal_pub_type(dbc, msg, signal)
                             != ValType::from_signal(signal).to_string();
-                        if is_enum_backed {
-                            format!("{}::_Other({field})", enum_name(msg, signal))
+                        Ok(if is_enum_backed {
+                            format!("{}::_Other({value})", enum_name(msg, signal))
                         } else {
-                            field
-                        }
+                            value
+                        })
                     })
-                    .collect();
+                    .collect::<Result<Vec<_>>>()?;
 
                 writeln!(
                     w,

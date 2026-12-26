@@ -102,7 +102,7 @@ impl Msg1 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_sig1(1)?;
+        self.set_sig1_raw_val(1);
         Ok(())
     }
     /// Sets the value of `sig1`.
@@ -111,7 +111,7 @@ impl Msg1 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_sig1(2)?;
+        self.set_sig1_raw_val(2);
         Ok(())
     }
 }

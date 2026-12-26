@@ -3,12 +3,15 @@
 #[cfg(feature = "arb")]
 use arbitrary::{Arbitrary as _, Unstructured};
 use can_messages::{
-    Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargeOffsets, LargerIntsWithOffsets,
-    MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
-    NarrowPhysicalTypes, NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals,
-    ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal,
+    Amet, Bar, BarFour, BarThree, BarType, BoolMultiplexor, BoolMultiplexorMuxIndex,
+    BoolMultiplexorMuxM1, CanError, ClashingNames, FloatScaledMultiplexor,
+    FloatScaledMultiplexorMuxM9, Foo, IntScaledMultiplexor, IntScaledMultiplexorMuxM1,
+    LargeOffsets, LargerIntsWithOffsets, MsgExtendedId, MultiplexTest,
+    MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, NarrowPhysicalTypes,
+    NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals, ScaledSignalsState,
+    TruncatedBeSignal, TruncatedLeSignal,
 };
-use embedded_can::{ExtendedId, Id, StandardId};
+use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
 #[test]
 fn check_range_value_error() {
@@ -116,6 +119,46 @@ fn setting_multiplexed_signals_twice_keeps_their_value() {
         result.set_m0(m0).unwrap();
     }
     assert_eq!(result.raw(), &[0x20, 0xc0, 0, 0, 0, 0, 0, 0]);
+}
+
+/// Multiplexor indexes are raw values, so neither the scaling nor the DBC range applies to them.
+#[test]
+fn multiplexor_indexes_are_raw_values() {
+    let mut m = BoolMultiplexor::new(false).unwrap();
+    let mut b = BoolMultiplexorMuxM1::new();
+    b.set_b(7).unwrap();
+    m.set_m1(b).unwrap();
+    assert_eq!(m.raw(), &[1, 7]);
+    let BoolMultiplexorMuxIndex::M1(b) = m.mux_multiplexed().unwrap() else {
+        panic!("Invalid multiplexor value");
+    };
+    assert_eq!(b.b(), 7);
+
+    let mut m = IntScaledMultiplexor::new(0).unwrap();
+    m.set_m1(IntScaledMultiplexorMuxM1::new()).unwrap();
+    assert_eq!((m.mux_raw_val(), m.raw()), (1, &[1, 0]));
+    let mut m = IntScaledMultiplexor::new(4).unwrap();
+    assert_eq!(
+        m.mux_multiplexed().err(),
+        Some(CanError::InvalidMultiplexor {
+            message_id: IntScaledMultiplexor::MESSAGE_ID,
+            multiplexor: 2,
+        })
+    );
+
+    let mut m = FloatScaledMultiplexor::try_from([0, 0].as_slice()).unwrap();
+    m.set_m9(FloatScaledMultiplexorMuxM9::new()).unwrap();
+    assert_eq!(m.raw(), &[9, 0]);
+}
+
+/// Signals with the names of variables and trait methods that the generated code uses.
+#[test]
+fn signal_names_do_not_clash() {
+    let m = ClashingNames::new(1, 2, 3).unwrap();
+    assert_eq!((m.res(), m.u(), m.id()), (1, 2, 3));
+    assert!(!m.is_extended());
+    #[cfg(feature = "arb")]
+    ClashingNames::arbitrary(&mut Unstructured::new(&[3, 4, 5])).unwrap();
 }
 
 #[test]

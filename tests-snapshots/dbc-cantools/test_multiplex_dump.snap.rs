@@ -151,7 +151,7 @@ impl MuxedFrame {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexor_sig(42)?;
+        self.set_multiplexor_sig_raw_val(42);
         Ok(())
     }
 }

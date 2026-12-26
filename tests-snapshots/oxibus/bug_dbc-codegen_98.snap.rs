@@ -133,7 +133,7 @@ impl TestInput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_input_mux(0)?;
+        self.set_test_input_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
@@ -142,7 +142,7 @@ impl TestInput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_input_mux(1)?;
+        self.set_test_input_mux_raw_val(1);
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
@@ -151,7 +151,7 @@ impl TestInput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_input_mux(2)?;
+        self.set_test_input_mux_raw_val(2);
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
@@ -160,7 +160,7 @@ impl TestInput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_input_mux(3)?;
+        self.set_test_input_mux_raw_val(3);
         Ok(())
     }
 }
@@ -530,7 +530,7 @@ impl TestOutput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_output_mux(0)?;
+        self.set_test_output_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
@@ -539,7 +539,7 @@ impl TestOutput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_output_mux(1)?;
+        self.set_test_output_mux_raw_val(1);
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
@@ -548,7 +548,7 @@ impl TestOutput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_output_mux(2)?;
+        self.set_test_output_mux_raw_val(2);
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
@@ -557,7 +557,7 @@ impl TestOutput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_output_mux(3)?;
+        self.set_test_output_mux_raw_val(3);
         Ok(())
     }
 }

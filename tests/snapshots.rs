@@ -193,11 +193,7 @@ static BAD_TESTS: &[&str] = &[
     "multiplex_2_dumped.snap.rs",
     //
     "ford_lincoln_base_pt.snap.rs",
-    "gm_global_a_high_voltage_management.snap.rs",
     "gm_global_a_lowspeed.snap.rs",
-    "hyundai_2015_ccan.snap.rs",
-    "hyundai_kia_generic.snap.rs",
-    "toyota_radar_dsu_tssp.snap.rs",
     "vw_meb.snap.rs",
     "vw_mlb.snap.rs",
     "vw_mqbevo.snap.rs",
