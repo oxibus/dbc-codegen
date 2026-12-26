@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "6.0";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// Msg1
@@ -23,15 +14,6 @@ pub enum Messages {
     /// Msg2
     Msg2(Msg2),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -53,15 +35,6 @@ impl Messages {
 pub struct Msg1 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Msg1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x620).unwrap(),
@@ -104,10 +77,10 @@ impl Msg1 {
         match self.sig1_raw_val() {
             1 => Ok(Msg1Sig1Index::M1(Msg1Sig1M1 { raw: self.raw })),
             2 => Ok(Msg1Sig1Index::M2(Msg1Sig1M2 { raw: self.raw })),
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: Msg1::MESSAGE_ID,
-                    multiplexor: multiplexor.into(),
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -115,7 +88,7 @@ impl Msg1 {
     /// Sets the value of `sig1`.
     #[inline(always)]
     fn set_sig1(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg1::MESSAGE_ID,
             });
@@ -181,41 +154,14 @@ impl embedded_can::Frame for Msg1 {
     }
 }
 /// Defined values for multiplexed signal Msg1
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum Msg1Sig1Index {
     M1(Msg1Sig1M1),
     M2(Msg1Sig1M2),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct Msg1Sig1M1 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Msg1Sig1M1 {
     pub fn new() -> Self {
         Self { raw: [0u8; 2] }
@@ -252,7 +198,7 @@ impl Msg1Sig1M1 {
     /// Sets the value of `sig12`.
     #[inline(always)]
     pub fn set_sig12(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 1_u8 < value {
+        if !(0_u8..=1_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg1::MESSAGE_ID,
             });
@@ -261,28 +207,10 @@ impl Msg1Sig1M1 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct Msg1Sig1M2 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Msg1Sig1M2 {
     pub fn new() -> Self {
         Self { raw: [0u8; 2] }
@@ -319,7 +247,7 @@ impl Msg1Sig1M2 {
     /// Sets the value of `sig22`.
     #[inline(always)]
     pub fn set_sig22(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 1_u8 < value {
+        if !(0_u8..=1_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg1::MESSAGE_ID,
             });
@@ -339,15 +267,6 @@ impl Msg1Sig1M2 {
 pub struct Msg2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Msg2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x555).unwrap(),
@@ -435,7 +354,7 @@ impl Msg2 {
     #[inline(always)]
     pub fn set_test7(&mut self, value: Msg2Test7) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg2::MESSAGE_ID,
             });
@@ -473,7 +392,7 @@ impl Msg2 {
     /// Sets the value of `Test6`.
     #[inline(always)]
     pub fn set_test6(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg2::MESSAGE_ID,
             });
@@ -511,7 +430,7 @@ impl Msg2 {
     /// Sets the value of `Test5`.
     #[inline(always)]
     pub fn set_test5(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg2::MESSAGE_ID,
             });
@@ -549,7 +468,7 @@ impl Msg2 {
     /// Sets the value of `Test4`.
     #[inline(always)]
     pub fn set_test4(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg2::MESSAGE_ID,
             });
@@ -587,7 +506,7 @@ impl Msg2 {
     /// Sets the value of `Test3`.
     #[inline(always)]
     pub fn set_test3(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg2::MESSAGE_ID,
             });
@@ -625,7 +544,7 @@ impl Msg2 {
     /// Sets the value of `Test2`.
     #[inline(always)]
     pub fn set_test2(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg2::MESSAGE_ID,
             });
@@ -663,7 +582,7 @@ impl Msg2 {
     /// Sets the value of `Test1`.
     #[inline(always)]
     pub fn set_test1(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg2::MESSAGE_ID,
             });
@@ -701,7 +620,7 @@ impl Msg2 {
     /// Sets the value of `Test0`.
     #[inline(always)]
     pub fn set_test0(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg2::MESSAGE_ID,
             });
@@ -749,15 +668,6 @@ impl embedded_can::Frame for Msg2 {
     }
 }
 /// Defined values for Test7
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum Msg2Test7 {
     A,

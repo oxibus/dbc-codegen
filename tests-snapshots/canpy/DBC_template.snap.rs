@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "1.0";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// CANMultiplexed
@@ -23,15 +14,6 @@ pub enum Messages {
     /// CANMessage
     CanMessage(CanMessage),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -59,15 +41,6 @@ impl Messages {
 pub struct CanMultiplexed {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl CanMultiplexed {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x10e1).unwrap(),
@@ -124,10 +97,10 @@ impl CanMultiplexed {
                     }),
                 )
             }
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: CanMultiplexed::MESSAGE_ID,
-                    multiplexor: multiplexor.into(),
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -135,7 +108,7 @@ impl CanMultiplexed {
     /// Sets the value of `Multiplexer`.
     #[inline(always)]
     fn set_multiplexer(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanMultiplexed::MESSAGE_ID,
             });
@@ -207,15 +180,6 @@ impl embedded_can::Frame for CanMultiplexed {
     }
 }
 /// Defined values for Value1
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum CanMultiplexedValue1 {
     Three,
@@ -236,15 +200,6 @@ impl From<CanMultiplexedValue1> for u8 {
     }
 }
 /// Defined values for Value0
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum CanMultiplexedValue0 {
     Value2,
@@ -263,41 +218,14 @@ impl From<CanMultiplexedValue0> for u8 {
     }
 }
 /// Defined values for multiplexed signal CANMultiplexed
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum CanMultiplexedMultiplexerIndex {
     M0(CanMultiplexedMultiplexerM0),
     M1(CanMultiplexedMultiplexerM1),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct CanMultiplexedMultiplexerM0 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl CanMultiplexedMultiplexerM0 {
     pub fn new() -> Self {
         Self { raw: [0u8; 2] }
@@ -341,7 +269,7 @@ impl CanMultiplexedMultiplexerM0 {
     #[inline(always)]
     pub fn set_value0(&mut self, value: CanMultiplexedValue0) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanMultiplexed::MESSAGE_ID,
             });
@@ -350,28 +278,10 @@ impl CanMultiplexedMultiplexerM0 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct CanMultiplexedMultiplexerM1 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl CanMultiplexedMultiplexerM1 {
     pub fn new() -> Self {
         Self { raw: [0u8; 2] }
@@ -416,7 +326,7 @@ impl CanMultiplexedMultiplexerM1 {
     #[inline(always)]
     pub fn set_value1(&mut self, value: CanMultiplexedValue1) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanMultiplexed::MESSAGE_ID,
             });
@@ -434,15 +344,6 @@ impl CanMultiplexedMultiplexerM1 {
 pub struct CanMessage {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl CanMessage {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x4d2).unwrap(),
@@ -500,7 +401,7 @@ impl CanMessage {
     /// Sets the value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1(&mut self, value: u64) -> Result<(), CanError> {
-        if value < 0_u64 || 100_u64 < value {
+        if !(0_u64..=100_u64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanMessage::MESSAGE_ID,
             });
@@ -558,7 +459,7 @@ impl CanMessage {
     /// Sets the value of `Signal0`.
     #[inline(always)]
     pub fn set_signal0(&mut self, value: i32) -> Result<(), CanError> {
-        if value < 0_i32 || 0_i32 < value {
+        if !(0_i32..=0_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanMessage::MESSAGE_ID,
             });

@@ -81,6 +81,18 @@ mod messages {
 }
 ```
 
+The generated code avoids warnings from the default compiler and Clippy lints, except for those that depend on the DBC file,
+e.g. `clippy::too_many_arguments` for a message with many signals,
+or `clippy::approx_constant` for a factor or limit that is close to a constant like π. Use `allow_dead_code(true)` in the generator config if you do not use all of the code.
+To allow these or any stricter lints that your crate enables, add them to the generated module:
+
+```rust,ignore
+#[allow(clippy::approx_constant, clippy::pedantic, clippy::too_many_arguments)]
+mod messages {
+    include!(concat!(env!("OUT_DIR"), "/messages.rs"));
+}
+```
+
 You will most likely want to interact with the generated `Messages` enum, and call `Messages::from_can_message(id, &payload)`.
 
 Note: The generated code contains a lot of documentation.

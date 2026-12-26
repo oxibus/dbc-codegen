@@ -7,29 +7,11 @@ pub const DBC_FILE_VERSION: &str = "1.0";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// ExampleMessage
     ExampleMessage(ExampleMessage),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -54,15 +36,6 @@ impl Messages {
 pub struct ExampleMessage {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl ExampleMessage {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x1f0).unwrap(),
@@ -130,7 +103,7 @@ impl ExampleMessage {
     /// Sets the value of `Temperature`.
     #[inline(always)]
     pub fn set_temperature(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 229.52_f32 || 270.47_f32 < value {
+        if !(229.52_f32..=270.47_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
             });
@@ -185,7 +158,7 @@ impl ExampleMessage {
     /// Sets the value of `AverageRadius`.
     #[inline(always)]
     pub fn set_average_radius(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 5_f32 < value {
+        if !(0_f32..=5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
             });
@@ -286,15 +259,6 @@ impl embedded_can::Frame for ExampleMessage {
     }
 }
 /// Defined values for Enable
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum ExampleMessageEnable {
     Disabled,

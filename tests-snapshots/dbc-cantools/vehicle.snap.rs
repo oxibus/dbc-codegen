@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// RT_SB_INS_Vel_Body_Axes
@@ -453,15 +444,6 @@ pub enum Messages {
     /// RT_SB_Gyro_Rates
     RtSbGyroRates(RtSbGyroRates),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -1149,15 +1131,6 @@ impl Messages {
 pub struct RtSbInsVelBodyAxes {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVelBodyAxes {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9588322).unwrap(),
@@ -1231,7 +1204,7 @@ impl RtSbInsVelBodyAxes {
     /// Sets the value of `INS_Vel_Sideways_2D`.
     #[inline(always)]
     pub fn set_ins_vel_sideways_2d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
             });
@@ -1293,7 +1266,7 @@ impl RtSbInsVelBodyAxes {
     /// Sets the value of `INS_Vel_Forwards_2D`.
     #[inline(always)]
     pub fn set_ins_vel_forwards_2d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
             });
@@ -1345,7 +1318,7 @@ impl RtSbInsVelBodyAxes {
     /// Sets the value of `Accuracy_INS_Vel_Body`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_body(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
             });
@@ -1478,15 +1451,6 @@ impl embedded_can::Frame for RtSbInsVelBodyAxes {
 pub struct RtDl1mk3Speed {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Speed {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94a7c24).unwrap(),
@@ -1553,7 +1517,7 @@ impl RtDl1mk3Speed {
     /// Sets the value of `Speed`.
     #[inline(always)]
     pub fn set_speed(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -20000_f32 || 20000_f32 < value {
+        if !(-20000_f32..=20000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Speed::MESSAGE_ID,
             });
@@ -1606,7 +1570,7 @@ impl RtDl1mk3Speed {
     /// Sets the value of `Accuracy_Speed`.
     #[inline(always)]
     pub fn set_accuracy_speed(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Speed::MESSAGE_ID,
             });
@@ -1697,15 +1661,6 @@ impl embedded_can::Frame for RtDl1mk3Speed {
 pub struct RtDl1mk3GpsTime {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3GpsTime {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9566d24).unwrap(),
@@ -1768,7 +1723,7 @@ impl RtDl1mk3GpsTime {
     /// Sets the value of `GPS_Week`.
     #[inline(always)]
     pub fn set_gps_week(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 65535_u16 < value {
+        if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
             });
@@ -1817,7 +1772,7 @@ impl RtDl1mk3GpsTime {
     /// Sets the value of `GPS_Time`.
     #[inline(always)]
     pub fn set_gps_time(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 604800_f32 < value {
+        if !(0_f32..=604800_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
             });
@@ -1867,7 +1822,7 @@ impl RtDl1mk3GpsTime {
     /// Sets the value of `Accuracy_GPS_Time`.
     #[inline(always)]
     pub fn set_accuracy_gps_time(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
             });
@@ -1994,15 +1949,6 @@ impl embedded_can::Frame for RtDl1mk3GpsTime {
 pub struct RtDl1mk3GpsPosLlh2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3GpsPosLlh2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9566f24).unwrap(),
@@ -2067,7 +2013,7 @@ impl RtDl1mk3GpsPosLlh2 {
     /// Sets the value of `GPS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_altitude(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -1000_f32 || 100000_f32 < value {
+        if !(-1000_f32..=100000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
             });
@@ -2129,7 +2075,7 @@ impl RtDl1mk3GpsPosLlh2 {
     /// Sets the value of `GPS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_longitude(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
             });
@@ -2197,15 +2143,6 @@ impl embedded_can::Frame for RtDl1mk3GpsPosLlh2 {
 pub struct RtDl1mk3GpsPosLlh1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3GpsPosLlh1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9566e24).unwrap(),
@@ -2284,7 +2221,7 @@ impl RtDl1mk3GpsPosLlh1 {
     /// Sets the value of `GPS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_latitude(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -90_f32 || 90_f32 < value {
+        if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
             });
@@ -2340,7 +2277,7 @@ impl RtDl1mk3GpsPosLlh1 {
         &mut self,
         value: u8,
     ) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
             });
@@ -2383,7 +2320,7 @@ impl RtDl1mk3GpsPosLlh1 {
         &mut self,
         value: u8,
     ) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
             });
@@ -2426,7 +2363,7 @@ impl RtDl1mk3GpsPosLlh1 {
         &mut self,
         value: u8,
     ) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
             });
@@ -2598,15 +2535,6 @@ impl embedded_can::Frame for RtDl1mk3GpsPosLlh1 {
 pub struct RtDl1mk3GpsSpeed {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3GpsSpeed {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9567c24).unwrap(),
@@ -2677,7 +2605,7 @@ impl RtDl1mk3GpsSpeed {
     /// Sets the value of `GPS_Speed_3D`.
     #[inline(always)]
     pub fn set_gps_speed_3d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 1675_f32 < value {
+        if !(0_f32..=1675_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
             });
@@ -2735,7 +2663,7 @@ impl RtDl1mk3GpsSpeed {
     /// Sets the value of `GPS_Speed_2D`.
     #[inline(always)]
     pub fn set_gps_speed_2d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 1675_f32 < value {
+        if !(0_f32..=1675_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
             });
@@ -2786,7 +2714,7 @@ impl RtDl1mk3GpsSpeed {
     /// Sets the value of `Accuracy_GPS_Speed`.
     #[inline(always)]
     pub fn set_accuracy_gps_speed(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
             });
@@ -2913,15 +2841,6 @@ impl embedded_can::Frame for RtDl1mk3GpsSpeed {
 pub struct RtIrTempTemp7 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp7 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7325).unwrap(),
@@ -2975,7 +2894,7 @@ impl RtIrTempTemp7 {
     /// Sets the value of `IR_Temperature_7`.
     #[inline(always)]
     pub fn set_ir_temperature_7(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp7::MESSAGE_ID,
             });
@@ -3041,15 +2960,6 @@ impl embedded_can::Frame for RtIrTempTemp7 {
 pub struct RtIrTempTempRr2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTempRr2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9627425).unwrap(),
@@ -3117,7 +3027,7 @@ impl RtIrTempTempRr2 {
     /// Sets the value of `IR_Temperature_32`.
     #[inline(always)]
     pub fn set_ir_temperature_32(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
             });
@@ -3172,7 +3082,7 @@ impl RtIrTempTempRr2 {
     /// Sets the value of `IR_Temperature_31`.
     #[inline(always)]
     pub fn set_ir_temperature_31(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
             });
@@ -3227,7 +3137,7 @@ impl RtIrTempTempRr2 {
     /// Sets the value of `IR_Temperature_30`.
     #[inline(always)]
     pub fn set_ir_temperature_30(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
             });
@@ -3282,7 +3192,7 @@ impl RtIrTempTempRr2 {
     /// Sets the value of `IR_Temperature_29`.
     #[inline(always)]
     pub fn set_ir_temperature_29(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
             });
@@ -3348,15 +3258,6 @@ impl embedded_can::Frame for RtIrTempTempRr2 {
 pub struct RtIrTempTempRl2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTempRl2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9627225).unwrap(),
@@ -3424,7 +3325,7 @@ impl RtIrTempTempRl2 {
     /// Sets the value of `IR_Temperature_24`.
     #[inline(always)]
     pub fn set_ir_temperature_24(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
             });
@@ -3479,7 +3380,7 @@ impl RtIrTempTempRl2 {
     /// Sets the value of `IR_Temperature_23`.
     #[inline(always)]
     pub fn set_ir_temperature_23(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
             });
@@ -3534,7 +3435,7 @@ impl RtIrTempTempRl2 {
     /// Sets the value of `IR_Temperature_22`.
     #[inline(always)]
     pub fn set_ir_temperature_22(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
             });
@@ -3589,7 +3490,7 @@ impl RtIrTempTempRl2 {
     /// Sets the value of `IR_Temperature_21`.
     #[inline(always)]
     pub fn set_ir_temperature_21(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
             });
@@ -3655,15 +3556,6 @@ impl embedded_can::Frame for RtIrTempTempRl2 {
 pub struct RtIrTempTempFr2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTempFr2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9627025).unwrap(),
@@ -3731,7 +3623,7 @@ impl RtIrTempTempFr2 {
     /// Sets the value of `IR_Temperature_16`.
     #[inline(always)]
     pub fn set_ir_temperature_16(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
             });
@@ -3786,7 +3678,7 @@ impl RtIrTempTempFr2 {
     /// Sets the value of `IR_Temperature_15`.
     #[inline(always)]
     pub fn set_ir_temperature_15(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
             });
@@ -3841,7 +3733,7 @@ impl RtIrTempTempFr2 {
     /// Sets the value of `IR_Temperature_14`.
     #[inline(always)]
     pub fn set_ir_temperature_14(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
             });
@@ -3896,7 +3788,7 @@ impl RtIrTempTempFr2 {
     /// Sets the value of `IR_Temperature_13`.
     #[inline(always)]
     pub fn set_ir_temperature_13(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
             });
@@ -3962,15 +3854,6 @@ impl embedded_can::Frame for RtIrTempTempFr2 {
 pub struct RtIrTempTempFl2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTempFl2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9626e25).unwrap(),
@@ -4038,7 +3921,7 @@ impl RtIrTempTempFl2 {
     /// Sets the value of `IR_Temperature_8`.
     #[inline(always)]
     pub fn set_ir_temperature_8(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
             });
@@ -4093,7 +3976,7 @@ impl RtIrTempTempFl2 {
     /// Sets the value of `IR_Temperature_7`.
     #[inline(always)]
     pub fn set_ir_temperature_7(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
             });
@@ -4148,7 +4031,7 @@ impl RtIrTempTempFl2 {
     /// Sets the value of `IR_Temperature_6`.
     #[inline(always)]
     pub fn set_ir_temperature_6(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
             });
@@ -4203,7 +4086,7 @@ impl RtIrTempTempFl2 {
     /// Sets the value of `IR_Temperature_5`.
     #[inline(always)]
     pub fn set_ir_temperature_5(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
             });
@@ -4269,15 +4152,6 @@ impl embedded_can::Frame for RtIrTempTempFl2 {
 pub struct RtIrTempTempRr1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTempRr1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9627325).unwrap(),
@@ -4345,7 +4219,7 @@ impl RtIrTempTempRr1 {
     /// Sets the value of `IR_Temperature_28`.
     #[inline(always)]
     pub fn set_ir_temperature_28(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
             });
@@ -4400,7 +4274,7 @@ impl RtIrTempTempRr1 {
     /// Sets the value of `IR_Temperature_27`.
     #[inline(always)]
     pub fn set_ir_temperature_27(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
             });
@@ -4455,7 +4329,7 @@ impl RtIrTempTempRr1 {
     /// Sets the value of `IR_Temperature_26`.
     #[inline(always)]
     pub fn set_ir_temperature_26(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
             });
@@ -4510,7 +4384,7 @@ impl RtIrTempTempRr1 {
     /// Sets the value of `IR_Temperature_25`.
     #[inline(always)]
     pub fn set_ir_temperature_25(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
             });
@@ -4576,15 +4450,6 @@ impl embedded_can::Frame for RtIrTempTempRr1 {
 pub struct RtIrTempTempRl1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTempRl1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9627125).unwrap(),
@@ -4652,7 +4517,7 @@ impl RtIrTempTempRl1 {
     /// Sets the value of `IR_Temperature_20`.
     #[inline(always)]
     pub fn set_ir_temperature_20(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
             });
@@ -4707,7 +4572,7 @@ impl RtIrTempTempRl1 {
     /// Sets the value of `IR_Temperature_19`.
     #[inline(always)]
     pub fn set_ir_temperature_19(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
             });
@@ -4762,7 +4627,7 @@ impl RtIrTempTempRl1 {
     /// Sets the value of `IR_Temperature_18`.
     #[inline(always)]
     pub fn set_ir_temperature_18(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
             });
@@ -4817,7 +4682,7 @@ impl RtIrTempTempRl1 {
     /// Sets the value of `IR_Temperature_17`.
     #[inline(always)]
     pub fn set_ir_temperature_17(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
             });
@@ -4883,15 +4748,6 @@ impl embedded_can::Frame for RtIrTempTempRl1 {
 pub struct RtIrTempTempFr1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTempFr1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9626f25).unwrap(),
@@ -4959,7 +4815,7 @@ impl RtIrTempTempFr1 {
     /// Sets the value of `IR_Temperature_12`.
     #[inline(always)]
     pub fn set_ir_temperature_12(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
             });
@@ -5014,7 +4870,7 @@ impl RtIrTempTempFr1 {
     /// Sets the value of `IR_Temperature_11`.
     #[inline(always)]
     pub fn set_ir_temperature_11(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
             });
@@ -5069,7 +4925,7 @@ impl RtIrTempTempFr1 {
     /// Sets the value of `IR_Temperature_10`.
     #[inline(always)]
     pub fn set_ir_temperature_10(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
             });
@@ -5124,7 +4980,7 @@ impl RtIrTempTempFr1 {
     /// Sets the value of `IR_Temperature_9`.
     #[inline(always)]
     pub fn set_ir_temperature_9(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
             });
@@ -5190,15 +5046,6 @@ impl embedded_can::Frame for RtIrTempTempFr1 {
 pub struct RtIrTempTempFl1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTempFl1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9626d25).unwrap(),
@@ -5266,7 +5113,7 @@ impl RtIrTempTempFl1 {
     /// Sets the value of `IR_Temperature_4`.
     #[inline(always)]
     pub fn set_ir_temperature_4(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
             });
@@ -5321,7 +5168,7 @@ impl RtIrTempTempFl1 {
     /// Sets the value of `IR_Temperature_3`.
     #[inline(always)]
     pub fn set_ir_temperature_3(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
             });
@@ -5376,7 +5223,7 @@ impl RtIrTempTempFl1 {
     /// Sets the value of `IR_Temperature_2`.
     #[inline(always)]
     pub fn set_ir_temperature_2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
             });
@@ -5431,7 +5278,7 @@ impl RtIrTempTempFl1 {
     /// Sets the value of `IR_Temperature_1`.
     #[inline(always)]
     pub fn set_ir_temperature_1(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
             });
@@ -5497,15 +5344,6 @@ impl embedded_can::Frame for RtIrTempTempFl1 {
 pub struct RtIrTempTemp32 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp32 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8c25).unwrap(),
@@ -5559,7 +5397,7 @@ impl RtIrTempTemp32 {
     /// Sets the value of `IR_Temperature_32`.
     #[inline(always)]
     pub fn set_ir_temperature_32(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp32::MESSAGE_ID,
             });
@@ -5625,15 +5463,6 @@ impl embedded_can::Frame for RtIrTempTemp32 {
 pub struct RtIrTempTemp31 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp31 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8b25).unwrap(),
@@ -5687,7 +5516,7 @@ impl RtIrTempTemp31 {
     /// Sets the value of `IR_Temperature_31`.
     #[inline(always)]
     pub fn set_ir_temperature_31(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp31::MESSAGE_ID,
             });
@@ -5753,15 +5582,6 @@ impl embedded_can::Frame for RtIrTempTemp31 {
 pub struct RtIrTempTemp30 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp30 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8a25).unwrap(),
@@ -5815,7 +5635,7 @@ impl RtIrTempTemp30 {
     /// Sets the value of `IR_Temperature_30`.
     #[inline(always)]
     pub fn set_ir_temperature_30(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp30::MESSAGE_ID,
             });
@@ -5881,15 +5701,6 @@ impl embedded_can::Frame for RtIrTempTemp30 {
 pub struct RtIrTempTemp29 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp29 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8925).unwrap(),
@@ -5943,7 +5754,7 @@ impl RtIrTempTemp29 {
     /// Sets the value of `IR_Temperature_29`.
     #[inline(always)]
     pub fn set_ir_temperature_29(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp29::MESSAGE_ID,
             });
@@ -6009,15 +5820,6 @@ impl embedded_can::Frame for RtIrTempTemp29 {
 pub struct RtIrTempTemp28 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp28 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8825).unwrap(),
@@ -6071,7 +5873,7 @@ impl RtIrTempTemp28 {
     /// Sets the value of `IR_Temperature_28`.
     #[inline(always)]
     pub fn set_ir_temperature_28(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp28::MESSAGE_ID,
             });
@@ -6137,15 +5939,6 @@ impl embedded_can::Frame for RtIrTempTemp28 {
 pub struct RtIrTempTemp27 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp27 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8725).unwrap(),
@@ -6199,7 +5992,7 @@ impl RtIrTempTemp27 {
     /// Sets the value of `IR_Temperature_27`.
     #[inline(always)]
     pub fn set_ir_temperature_27(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp27::MESSAGE_ID,
             });
@@ -6265,15 +6058,6 @@ impl embedded_can::Frame for RtIrTempTemp27 {
 pub struct RtIrTempTemp26 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp26 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8625).unwrap(),
@@ -6327,7 +6111,7 @@ impl RtIrTempTemp26 {
     /// Sets the value of `IR_Temperature_26`.
     #[inline(always)]
     pub fn set_ir_temperature_26(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp26::MESSAGE_ID,
             });
@@ -6393,15 +6177,6 @@ impl embedded_can::Frame for RtIrTempTemp26 {
 pub struct RtIrTempTemp25 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp25 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8525).unwrap(),
@@ -6455,7 +6230,7 @@ impl RtIrTempTemp25 {
     /// Sets the value of `IR_Temperature_25`.
     #[inline(always)]
     pub fn set_ir_temperature_25(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp25::MESSAGE_ID,
             });
@@ -6521,15 +6296,6 @@ impl embedded_can::Frame for RtIrTempTemp25 {
 pub struct RtIrTempTemp24 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp24 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8425).unwrap(),
@@ -6583,7 +6349,7 @@ impl RtIrTempTemp24 {
     /// Sets the value of `IR_Temperature_24`.
     #[inline(always)]
     pub fn set_ir_temperature_24(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp24::MESSAGE_ID,
             });
@@ -6649,15 +6415,6 @@ impl embedded_can::Frame for RtIrTempTemp24 {
 pub struct RtIrTempTemp22 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp22 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8225).unwrap(),
@@ -6711,7 +6468,7 @@ impl RtIrTempTemp22 {
     /// Sets the value of `IR_Temperature_22`.
     #[inline(always)]
     pub fn set_ir_temperature_22(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp22::MESSAGE_ID,
             });
@@ -6777,15 +6534,6 @@ impl embedded_can::Frame for RtIrTempTemp22 {
 pub struct RtIrTempTemp23 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp23 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8325).unwrap(),
@@ -6839,7 +6587,7 @@ impl RtIrTempTemp23 {
     /// Sets the value of `IR_Temperature_23`.
     #[inline(always)]
     pub fn set_ir_temperature_23(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp23::MESSAGE_ID,
             });
@@ -6905,15 +6653,6 @@ impl embedded_can::Frame for RtIrTempTemp23 {
 pub struct RtIrTempTemp21 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp21 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8125).unwrap(),
@@ -6967,7 +6706,7 @@ impl RtIrTempTemp21 {
     /// Sets the value of `IR_Temperature_21`.
     #[inline(always)]
     pub fn set_ir_temperature_21(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp21::MESSAGE_ID,
             });
@@ -7033,15 +6772,6 @@ impl embedded_can::Frame for RtIrTempTemp21 {
 pub struct RtIrTempTemp20 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp20 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8025).unwrap(),
@@ -7095,7 +6825,7 @@ impl RtIrTempTemp20 {
     /// Sets the value of `IR_Temperature_20`.
     #[inline(always)]
     pub fn set_ir_temperature_20(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp20::MESSAGE_ID,
             });
@@ -7161,15 +6891,6 @@ impl embedded_can::Frame for RtIrTempTemp20 {
 pub struct RtIrTempTemp19 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp19 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7f25).unwrap(),
@@ -7223,7 +6944,7 @@ impl RtIrTempTemp19 {
     /// Sets the value of `IR_Temperature_19`.
     #[inline(always)]
     pub fn set_ir_temperature_19(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp19::MESSAGE_ID,
             });
@@ -7289,15 +7010,6 @@ impl embedded_can::Frame for RtIrTempTemp19 {
 pub struct RtIrTempTemp18 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp18 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7e25).unwrap(),
@@ -7351,7 +7063,7 @@ impl RtIrTempTemp18 {
     /// Sets the value of `IR_Temperature_18`.
     #[inline(always)]
     pub fn set_ir_temperature_18(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp18::MESSAGE_ID,
             });
@@ -7417,15 +7129,6 @@ impl embedded_can::Frame for RtIrTempTemp18 {
 pub struct RtIrTempTemp16 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp16 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7c25).unwrap(),
@@ -7479,7 +7182,7 @@ impl RtIrTempTemp16 {
     /// Sets the value of `IR_Temperature_16`.
     #[inline(always)]
     pub fn set_ir_temperature_16(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp16::MESSAGE_ID,
             });
@@ -7545,15 +7248,6 @@ impl embedded_can::Frame for RtIrTempTemp16 {
 pub struct RtIrTempTemp15 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp15 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7b25).unwrap(),
@@ -7607,7 +7301,7 @@ impl RtIrTempTemp15 {
     /// Sets the value of `IR_Temperature_15`.
     #[inline(always)]
     pub fn set_ir_temperature_15(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp15::MESSAGE_ID,
             });
@@ -7673,15 +7367,6 @@ impl embedded_can::Frame for RtIrTempTemp15 {
 pub struct RtIrTempTemp14 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp14 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7a25).unwrap(),
@@ -7735,7 +7420,7 @@ impl RtIrTempTemp14 {
     /// Sets the value of `IR_Temperature_14`.
     #[inline(always)]
     pub fn set_ir_temperature_14(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp14::MESSAGE_ID,
             });
@@ -7801,15 +7486,6 @@ impl embedded_can::Frame for RtIrTempTemp14 {
 pub struct RtIrTempTemp13 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp13 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7925).unwrap(),
@@ -7863,7 +7539,7 @@ impl RtIrTempTemp13 {
     /// Sets the value of `IR_Temperature_13`.
     #[inline(always)]
     pub fn set_ir_temperature_13(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp13::MESSAGE_ID,
             });
@@ -7929,15 +7605,6 @@ impl embedded_can::Frame for RtIrTempTemp13 {
 pub struct RtIrTempTemp12 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp12 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7825).unwrap(),
@@ -7991,7 +7658,7 @@ impl RtIrTempTemp12 {
     /// Sets the value of `IR_Temperature_12`.
     #[inline(always)]
     pub fn set_ir_temperature_12(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp12::MESSAGE_ID,
             });
@@ -8057,15 +7724,6 @@ impl embedded_can::Frame for RtIrTempTemp12 {
 pub struct RtIrTempTemp11 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp11 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7725).unwrap(),
@@ -8119,7 +7777,7 @@ impl RtIrTempTemp11 {
     /// Sets the value of `IR_Temperature_11`.
     #[inline(always)]
     pub fn set_ir_temperature_11(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp11::MESSAGE_ID,
             });
@@ -8185,15 +7843,6 @@ impl embedded_can::Frame for RtIrTempTemp11 {
 pub struct RtIrTempTemp10 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp10 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7625).unwrap(),
@@ -8247,7 +7896,7 @@ impl RtIrTempTemp10 {
     /// Sets the value of `IR_Temperature_10`.
     #[inline(always)]
     pub fn set_ir_temperature_10(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp10::MESSAGE_ID,
             });
@@ -8313,15 +7962,6 @@ impl embedded_can::Frame for RtIrTempTemp10 {
 pub struct RtIrTempTemp8 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp8 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7425).unwrap(),
@@ -8375,7 +8015,7 @@ impl RtIrTempTemp8 {
     /// Sets the value of `IR_Temperature_8`.
     #[inline(always)]
     pub fn set_ir_temperature_8(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp8::MESSAGE_ID,
             });
@@ -8441,15 +8081,6 @@ impl embedded_can::Frame for RtIrTempTemp8 {
 pub struct RtIrTempTemp9 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp9 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7525).unwrap(),
@@ -8503,7 +8134,7 @@ impl RtIrTempTemp9 {
     /// Sets the value of `IR_Temperature_9`.
     #[inline(always)]
     pub fn set_ir_temperature_9(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp9::MESSAGE_ID,
             });
@@ -8569,15 +8200,6 @@ impl embedded_can::Frame for RtIrTempTemp9 {
 pub struct RtIrTempTemp17 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp17 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7d25).unwrap(),
@@ -8631,7 +8253,7 @@ impl RtIrTempTemp17 {
     /// Sets the value of `IR_Temperature_17`.
     #[inline(always)]
     pub fn set_ir_temperature_17(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp17::MESSAGE_ID,
             });
@@ -8697,15 +8319,6 @@ impl embedded_can::Frame for RtIrTempTemp17 {
 pub struct RtIrTempTemp6 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp6 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7225).unwrap(),
@@ -8759,7 +8372,7 @@ impl RtIrTempTemp6 {
     /// Sets the value of `IR_Temperature_6`.
     #[inline(always)]
     pub fn set_ir_temperature_6(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp6::MESSAGE_ID,
             });
@@ -8825,15 +8438,6 @@ impl embedded_can::Frame for RtIrTempTemp6 {
 pub struct RtIrTempTemp5 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp5 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7125).unwrap(),
@@ -8887,7 +8491,7 @@ impl RtIrTempTemp5 {
     /// Sets the value of `IR_Temperature_5`.
     #[inline(always)]
     pub fn set_ir_temperature_5(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp5::MESSAGE_ID,
             });
@@ -8953,15 +8557,6 @@ impl embedded_can::Frame for RtIrTempTemp5 {
 pub struct RtIrTempTemp4 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp4 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7025).unwrap(),
@@ -9015,7 +8610,7 @@ impl RtIrTempTemp4 {
     /// Sets the value of `IR_Temperature_4`.
     #[inline(always)]
     pub fn set_ir_temperature_4(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp4::MESSAGE_ID,
             });
@@ -9081,15 +8676,6 @@ impl embedded_can::Frame for RtIrTempTemp4 {
 pub struct RtIrTempTemp3 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp3 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b6f25).unwrap(),
@@ -9143,7 +8729,7 @@ impl RtIrTempTemp3 {
     /// Sets the value of `IR_Temperature_3`.
     #[inline(always)]
     pub fn set_ir_temperature_3(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp3::MESSAGE_ID,
             });
@@ -9209,15 +8795,6 @@ impl embedded_can::Frame for RtIrTempTemp3 {
 pub struct RtIrTempTemp2 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b6e25).unwrap(),
@@ -9271,7 +8848,7 @@ impl RtIrTempTemp2 {
     /// Sets the value of `IR_Temperature_2`.
     #[inline(always)]
     pub fn set_ir_temperature_2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp2::MESSAGE_ID,
             });
@@ -9337,15 +8914,6 @@ impl embedded_can::Frame for RtIrTempTemp2 {
 pub struct RtIrTempTemp1 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtIrTempTemp1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b6d25).unwrap(),
@@ -9399,7 +8967,7 @@ impl RtIrTempTemp1 {
     /// Sets the value of `IR_Temperature_1`.
     #[inline(always)]
     pub fn set_ir_temperature_1(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp1::MESSAGE_ID,
             });
@@ -9465,15 +9033,6 @@ impl embedded_can::Frame for RtIrTempTemp1 {
 pub struct RtSbTrigFinalCondition {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbTrigFinalCondition {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9577322).unwrap(),
@@ -9531,7 +9090,7 @@ impl RtSbTrigFinalCondition {
     /// Sets the value of `Final_Speed`.
     #[inline(always)]
     pub fn set_final_speed(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 1675_f32 < value {
+        if !(0_f32..=1675_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigFinalCondition::MESSAGE_ID,
             });
@@ -9633,15 +9192,6 @@ impl embedded_can::Frame for RtSbTrigFinalCondition {
 pub struct RtSbTrigInitialCondition {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbTrigInitialCondition {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9577222).unwrap(),
@@ -9707,7 +9257,7 @@ impl RtSbTrigInitialCondition {
     /// Sets the value of `MFDD_End_Threshold`.
     #[inline(always)]
     pub fn set_mfdd_end_threshold(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 100_u8 < value {
+        if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
             });
@@ -9745,7 +9295,7 @@ impl RtSbTrigInitialCondition {
     /// Sets the value of `MFDD_Start_Threshold`.
     #[inline(always)]
     pub fn set_mfdd_start_threshold(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 100_u8 < value {
+        if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
             });
@@ -9791,7 +9341,7 @@ impl RtSbTrigInitialCondition {
     /// Sets the value of `Initial_Heading`.
     #[inline(always)]
     pub fn set_initial_heading(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
             });
@@ -9849,7 +9399,7 @@ impl RtSbTrigInitialCondition {
     /// Sets the value of `Initial_Speed`.
     #[inline(always)]
     pub fn set_initial_speed(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 1675_f32 < value {
+        if !(0_f32..=1675_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
             });
@@ -9987,15 +9537,6 @@ impl embedded_can::Frame for RtSbTrigInitialCondition {
 pub struct RtSbTrigDirectDist {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbTrigDirectDist {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9577122).unwrap(),
@@ -10056,7 +9597,7 @@ impl RtSbTrigDirectDist {
     /// Sets the value of `Path_Distance_2D`.
     #[inline(always)]
     pub fn set_path_distance_2d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 4294967_f32 < value {
+        if !(0_f32..=4294967_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
             });
@@ -10116,7 +9657,7 @@ impl RtSbTrigDirectDist {
     /// Sets the value of `Direct_Distance`.
     #[inline(always)]
     pub fn set_direct_distance(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 4294967_f32 < value {
+        if !(0_f32..=4294967_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
             });
@@ -10183,24 +9724,15 @@ impl embedded_can::Frame for RtSbTrigDirectDist {
 pub struct RtSbTrigForwardDist {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbTrigForwardDist {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9577022).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const DEVIATION_DISTANCE_MIN: f32 = -2147483.648_f32;
-    pub const DEVIATION_DISTANCE_MAX: f32 = 2147483.647_f32;
-    pub const FORWARD_DISTANCE_MIN: f32 = -2147483.648_f32;
-    pub const FORWARD_DISTANCE_MAX: f32 = 2147483.647_f32;
+    pub const DEVIATION_DISTANCE_MIN: f32 = -2147483.8_f32;
+    pub const DEVIATION_DISTANCE_MAX: f32 = 2147483.8_f32;
+    pub const FORWARD_DISTANCE_MIN: f32 = -2147483.8_f32;
+    pub const FORWARD_DISTANCE_MAX: f32 = 2147483.8_f32;
     /// Constructs a new `RT_SB_Trig_Forward_Dist` message from values.
     pub fn new(
         deviation_distance: f32,
@@ -10258,7 +9790,7 @@ impl RtSbTrigForwardDist {
     /// Sets the value of `Deviation_Distance`.
     #[inline(always)]
     pub fn set_deviation_distance(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -2147483.648_f32 || 2147483.647_f32 < value {
+        if !(-2147483.8_f32..=2147483.8_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
             });
@@ -10322,7 +9854,7 @@ impl RtSbTrigForwardDist {
     /// Sets the value of `Forward_Distance`.
     #[inline(always)]
     pub fn set_forward_distance(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -2147483.648_f32 || 2147483.647_f32 < value {
+        if !(-2147483.8_f32..=2147483.8_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
             });
@@ -10390,15 +9922,6 @@ impl embedded_can::Frame for RtSbTrigForwardDist {
 pub struct RtSbTrigPathDist {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbTrigPathDist {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9576f22).unwrap(),
@@ -10456,7 +9979,7 @@ impl RtSbTrigPathDist {
     /// Sets the value of `Path_Distance_3D`.
     #[inline(always)]
     pub fn set_path_distance_3d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 4294967_f32 < value {
+        if !(0_f32..=4294967_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigPathDist::MESSAGE_ID,
             });
@@ -10523,15 +10046,6 @@ impl embedded_can::Frame for RtSbTrigPathDist {
 pub struct RtSbTrigAccel {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbTrigAccel {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9576e22).unwrap(),
@@ -10604,7 +10118,7 @@ impl RtSbTrigAccel {
     /// Sets the value of `Triggered_Time`.
     #[inline(always)]
     pub fn set_triggered_time(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 167772_f32 < value {
+        if !(0_f32..=167772_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
             });
@@ -10661,7 +10175,7 @@ impl RtSbTrigAccel {
     /// Sets the value of `Average_Accel`.
     #[inline(always)]
     pub fn set_average_accel(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
             });
@@ -10718,7 +10232,7 @@ impl RtSbTrigAccel {
     /// Sets the value of `MFDD`.
     #[inline(always)]
     pub fn set_mfdd(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
             });
@@ -10892,15 +10406,6 @@ impl embedded_can::Frame for RtSbTrigAccel {
 pub struct RtDl1mk3MeasureTime12 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime12 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9607824).unwrap(),
@@ -10951,7 +10456,7 @@ impl RtDl1mk3MeasureTime12 {
     /// Sets the value of `Measured_Time_12`.
     #[inline(always)]
     pub fn set_measured_time_12(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime12::MESSAGE_ID,
             });
@@ -11008,15 +10513,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime12 {
 pub struct RtDl1mk3MeasureTime11 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime11 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9607724).unwrap(),
@@ -11067,7 +10563,7 @@ impl RtDl1mk3MeasureTime11 {
     /// Sets the value of `Measured_Time_11`.
     #[inline(always)]
     pub fn set_measured_time_11(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime11::MESSAGE_ID,
             });
@@ -11124,15 +10620,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime11 {
 pub struct RtDl1mk3MeasureTime10 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime10 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9607624).unwrap(),
@@ -11183,7 +10670,7 @@ impl RtDl1mk3MeasureTime10 {
     /// Sets the value of `Measured_Time_10`.
     #[inline(always)]
     pub fn set_measured_time_10(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime10::MESSAGE_ID,
             });
@@ -11240,15 +10727,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime10 {
 pub struct RtDl1mk3MeasureTime9 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime9 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9607524).unwrap(),
@@ -11299,7 +10777,7 @@ impl RtDl1mk3MeasureTime9 {
     /// Sets the value of `Measured_Time_9`.
     #[inline(always)]
     pub fn set_measured_time_9(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime9::MESSAGE_ID,
             });
@@ -11356,15 +10834,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime9 {
 pub struct RtDl1mk3MeasureTime8 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime8 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9607424).unwrap(),
@@ -11415,7 +10884,7 @@ impl RtDl1mk3MeasureTime8 {
     /// Sets the value of `Measured_Time_8`.
     #[inline(always)]
     pub fn set_measured_time_8(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime8::MESSAGE_ID,
             });
@@ -11472,15 +10941,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime8 {
 pub struct RtDl1mk3MeasureTime7 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime7 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9607324).unwrap(),
@@ -11531,7 +10991,7 @@ impl RtDl1mk3MeasureTime7 {
     /// Sets the value of `Measured_Time_7`.
     #[inline(always)]
     pub fn set_measured_time_7(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime7::MESSAGE_ID,
             });
@@ -11588,15 +11048,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime7 {
 pub struct RtDl1mk3MeasureTime6 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime6 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9607224).unwrap(),
@@ -11647,7 +11098,7 @@ impl RtDl1mk3MeasureTime6 {
     /// Sets the value of `Measured_Time_6`.
     #[inline(always)]
     pub fn set_measured_time_6(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime6::MESSAGE_ID,
             });
@@ -11704,15 +11155,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime6 {
 pub struct RtDl1mk3MeasureTime5 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime5 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9607124).unwrap(),
@@ -11763,7 +11205,7 @@ impl RtDl1mk3MeasureTime5 {
     /// Sets the value of `Measured_Time_5`.
     #[inline(always)]
     pub fn set_measured_time_5(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime5::MESSAGE_ID,
             });
@@ -11820,15 +11262,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime5 {
 pub struct RtDl1mk3MeasureTime4 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime4 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9607024).unwrap(),
@@ -11879,7 +11312,7 @@ impl RtDl1mk3MeasureTime4 {
     /// Sets the value of `Measured_Time_4`.
     #[inline(always)]
     pub fn set_measured_time_4(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime4::MESSAGE_ID,
             });
@@ -11936,15 +11369,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime4 {
 pub struct RtDl1mk3MeasureTime3 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime3 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9606f24).unwrap(),
@@ -11995,7 +11419,7 @@ impl RtDl1mk3MeasureTime3 {
     /// Sets the value of `Measured_Time_3`.
     #[inline(always)]
     pub fn set_measured_time_3(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime3::MESSAGE_ID,
             });
@@ -12052,15 +11476,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime3 {
 pub struct RtDl1mk3MeasureTime2 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9606e24).unwrap(),
@@ -12111,7 +11526,7 @@ impl RtDl1mk3MeasureTime2 {
     /// Sets the value of `Measured_Time_2`.
     #[inline(always)]
     pub fn set_measured_time_2(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime2::MESSAGE_ID,
             });
@@ -12168,15 +11583,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime2 {
 pub struct RtDl1mk3MeasureTime1 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3MeasureTime1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9606d24).unwrap(),
@@ -12227,7 +11633,7 @@ impl RtDl1mk3MeasureTime1 {
     /// Sets the value of `Measured_Time_1`.
     #[inline(always)]
     pub fn set_measured_time_1(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime1::MESSAGE_ID,
             });
@@ -12284,15 +11690,6 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime1 {
 pub struct RtDl1mk3Rpm {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Rpm {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95f7824).unwrap(),
@@ -12341,7 +11738,7 @@ impl RtDl1mk3Rpm {
     /// Sets the value of `RPM`.
     #[inline(always)]
     pub fn set_rpm(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Rpm::MESSAGE_ID,
             });
@@ -12397,15 +11794,6 @@ impl embedded_can::Frame for RtDl1mk3Rpm {
 pub struct RtDl1mk3Freq4 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Freq4 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95f7724).unwrap(),
@@ -12457,7 +11845,7 @@ impl RtDl1mk3Freq4 {
     /// Sets the value of `Frequency_4`.
     #[inline(always)]
     pub fn set_frequency_4(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq4::MESSAGE_ID,
             });
@@ -12522,15 +11910,6 @@ impl embedded_can::Frame for RtDl1mk3Freq4 {
 pub struct RtDl1mk3Freq3 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Freq3 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95f7624).unwrap(),
@@ -12582,7 +11961,7 @@ impl RtDl1mk3Freq3 {
     /// Sets the value of `Frequency_3`.
     #[inline(always)]
     pub fn set_frequency_3(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq3::MESSAGE_ID,
             });
@@ -12647,15 +12026,6 @@ impl embedded_can::Frame for RtDl1mk3Freq3 {
 pub struct RtDl1mk3Freq2 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Freq2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95f7524).unwrap(),
@@ -12707,7 +12077,7 @@ impl RtDl1mk3Freq2 {
     /// Sets the value of `Frequency_2`.
     #[inline(always)]
     pub fn set_frequency_2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq2::MESSAGE_ID,
             });
@@ -12772,15 +12142,6 @@ impl embedded_can::Frame for RtDl1mk3Freq2 {
 pub struct RtDl1mk3Misc3 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Misc3 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9616f24).unwrap(),
@@ -12832,7 +12193,7 @@ impl RtDl1mk3Misc3 {
     /// Sets the value of `Misc_3`.
     #[inline(always)]
     pub fn set_misc_3(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc3::MESSAGE_ID,
             });
@@ -12897,15 +12258,6 @@ impl embedded_can::Frame for RtDl1mk3Misc3 {
 pub struct RtDl1mk3Misc2 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Misc2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9616e24).unwrap(),
@@ -12957,7 +12309,7 @@ impl RtDl1mk3Misc2 {
     /// Sets the value of `Misc_2`.
     #[inline(always)]
     pub fn set_misc_2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc2::MESSAGE_ID,
             });
@@ -13022,15 +12374,6 @@ impl embedded_can::Frame for RtDl1mk3Misc2 {
 pub struct RtDl1mk3Misc1 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Misc1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9616d24).unwrap(),
@@ -13082,7 +12425,7 @@ impl RtDl1mk3Misc1 {
     /// Sets the value of `Misc_1`.
     #[inline(always)]
     pub fn set_misc_1(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc1::MESSAGE_ID,
             });
@@ -13147,15 +12490,6 @@ impl embedded_can::Frame for RtDl1mk3Misc1 {
 pub struct RtDl1mk3Aux31 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux31 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8b24).unwrap(),
@@ -13207,7 +12541,7 @@ impl RtDl1mk3Aux31 {
     /// Sets the value of `AUX_31`.
     #[inline(always)]
     pub fn set_aux_31(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux31::MESSAGE_ID,
             });
@@ -13272,15 +12606,6 @@ impl embedded_can::Frame for RtDl1mk3Aux31 {
 pub struct RtDl1mk3Aux30 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux30 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8a24).unwrap(),
@@ -13332,7 +12657,7 @@ impl RtDl1mk3Aux30 {
     /// Sets the value of `AUX_30`.
     #[inline(always)]
     pub fn set_aux_30(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux30::MESSAGE_ID,
             });
@@ -13397,15 +12722,6 @@ impl embedded_can::Frame for RtDl1mk3Aux30 {
 pub struct RtDl1mk3Aux29 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux29 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8924).unwrap(),
@@ -13457,7 +12773,7 @@ impl RtDl1mk3Aux29 {
     /// Sets the value of `AUX_29`.
     #[inline(always)]
     pub fn set_aux_29(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux29::MESSAGE_ID,
             });
@@ -13522,15 +12838,6 @@ impl embedded_can::Frame for RtDl1mk3Aux29 {
 pub struct RtDl1mk3Aux28 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux28 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8824).unwrap(),
@@ -13582,7 +12889,7 @@ impl RtDl1mk3Aux28 {
     /// Sets the value of `AUX_28`.
     #[inline(always)]
     pub fn set_aux_28(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux28::MESSAGE_ID,
             });
@@ -13647,15 +12954,6 @@ impl embedded_can::Frame for RtDl1mk3Aux28 {
 pub struct RtDl1mk3Aux27 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux27 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8724).unwrap(),
@@ -13707,7 +13005,7 @@ impl RtDl1mk3Aux27 {
     /// Sets the value of `AUX_27`.
     #[inline(always)]
     pub fn set_aux_27(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux27::MESSAGE_ID,
             });
@@ -13772,15 +13070,6 @@ impl embedded_can::Frame for RtDl1mk3Aux27 {
 pub struct RtDl1mk3Aux26 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux26 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8624).unwrap(),
@@ -13832,7 +13121,7 @@ impl RtDl1mk3Aux26 {
     /// Sets the value of `AUX_26`.
     #[inline(always)]
     pub fn set_aux_26(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux26::MESSAGE_ID,
             });
@@ -13897,15 +13186,6 @@ impl embedded_can::Frame for RtDl1mk3Aux26 {
 pub struct RtDl1mk3Aux25 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux25 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8524).unwrap(),
@@ -13957,7 +13237,7 @@ impl RtDl1mk3Aux25 {
     /// Sets the value of `AUX_25`.
     #[inline(always)]
     pub fn set_aux_25(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux25::MESSAGE_ID,
             });
@@ -14022,15 +13302,6 @@ impl embedded_can::Frame for RtDl1mk3Aux25 {
 pub struct RtDl1mk3Aux24 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux24 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8424).unwrap(),
@@ -14082,7 +13353,7 @@ impl RtDl1mk3Aux24 {
     /// Sets the value of `AUX_24`.
     #[inline(always)]
     pub fn set_aux_24(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux24::MESSAGE_ID,
             });
@@ -14147,15 +13418,6 @@ impl embedded_can::Frame for RtDl1mk3Aux24 {
 pub struct RtDl1mk3Aux23 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux23 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8324).unwrap(),
@@ -14207,7 +13469,7 @@ impl RtDl1mk3Aux23 {
     /// Sets the value of `AUX_23`.
     #[inline(always)]
     pub fn set_aux_23(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux23::MESSAGE_ID,
             });
@@ -14272,15 +13534,6 @@ impl embedded_can::Frame for RtDl1mk3Aux23 {
 pub struct RtDl1mk3Aux22 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux22 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8224).unwrap(),
@@ -14331,7 +13584,7 @@ impl RtDl1mk3Aux22 {
     /// Sets the value of `AUX_22`.
     #[inline(always)]
     pub fn set_aux_22(&mut self, value: u32) -> Result<(), CanError> {
-        if value < 0_u32 || 0_u32 < value {
+        if !(0_u32..=0_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux22::MESSAGE_ID,
             });
@@ -14396,15 +13649,6 @@ impl embedded_can::Frame for RtDl1mk3Aux22 {
 pub struct RtDl1mk3Aux21 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux21 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8124).unwrap(),
@@ -14456,7 +13700,7 @@ impl RtDl1mk3Aux21 {
     /// Sets the value of `AUX_21`.
     #[inline(always)]
     pub fn set_aux_21(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux21::MESSAGE_ID,
             });
@@ -14521,15 +13765,6 @@ impl embedded_can::Frame for RtDl1mk3Aux21 {
 pub struct RtDl1mk3Aux20 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux20 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e8024).unwrap(),
@@ -14581,7 +13816,7 @@ impl RtDl1mk3Aux20 {
     /// Sets the value of `AUX_20`.
     #[inline(always)]
     pub fn set_aux_20(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux20::MESSAGE_ID,
             });
@@ -14646,15 +13881,6 @@ impl embedded_can::Frame for RtDl1mk3Aux20 {
 pub struct RtDl1mk3Aux19 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux19 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7f24).unwrap(),
@@ -14706,7 +13932,7 @@ impl RtDl1mk3Aux19 {
     /// Sets the value of `AUX_19`.
     #[inline(always)]
     pub fn set_aux_19(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux19::MESSAGE_ID,
             });
@@ -14771,15 +13997,6 @@ impl embedded_can::Frame for RtDl1mk3Aux19 {
 pub struct RtDl1mk3Aux18 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux18 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7e24).unwrap(),
@@ -14831,7 +14048,7 @@ impl RtDl1mk3Aux18 {
     /// Sets the value of `AUX_18`.
     #[inline(always)]
     pub fn set_aux_18(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux18::MESSAGE_ID,
             });
@@ -14896,15 +14113,6 @@ impl embedded_can::Frame for RtDl1mk3Aux18 {
 pub struct RtDl1mk3Aux17 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux17 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7d24).unwrap(),
@@ -14956,7 +14164,7 @@ impl RtDl1mk3Aux17 {
     /// Sets the value of `AUX_17`.
     #[inline(always)]
     pub fn set_aux_17(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux17::MESSAGE_ID,
             });
@@ -15021,15 +14229,6 @@ impl embedded_can::Frame for RtDl1mk3Aux17 {
 pub struct RtDl1mk3Aux16 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux16 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7c24).unwrap(),
@@ -15081,7 +14280,7 @@ impl RtDl1mk3Aux16 {
     /// Sets the value of `AUX_16`.
     #[inline(always)]
     pub fn set_aux_16(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux16::MESSAGE_ID,
             });
@@ -15146,15 +14345,6 @@ impl embedded_can::Frame for RtDl1mk3Aux16 {
 pub struct RtDl1mk3Aux15 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux15 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7b24).unwrap(),
@@ -15206,7 +14396,7 @@ impl RtDl1mk3Aux15 {
     /// Sets the value of `AUX_15`.
     #[inline(always)]
     pub fn set_aux_15(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux15::MESSAGE_ID,
             });
@@ -15271,15 +14461,6 @@ impl embedded_can::Frame for RtDl1mk3Aux15 {
 pub struct RtDl1mk3Aux14 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux14 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7a24).unwrap(),
@@ -15331,7 +14512,7 @@ impl RtDl1mk3Aux14 {
     /// Sets the value of `AUX_14`.
     #[inline(always)]
     pub fn set_aux_14(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux14::MESSAGE_ID,
             });
@@ -15396,15 +14577,6 @@ impl embedded_can::Frame for RtDl1mk3Aux14 {
 pub struct RtDl1mk3Aux13 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux13 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7924).unwrap(),
@@ -15456,7 +14628,7 @@ impl RtDl1mk3Aux13 {
     /// Sets the value of `AUX_13`.
     #[inline(always)]
     pub fn set_aux_13(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux13::MESSAGE_ID,
             });
@@ -15521,15 +14693,6 @@ impl embedded_can::Frame for RtDl1mk3Aux13 {
 pub struct RtDl1mk3Aux12 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux12 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7824).unwrap(),
@@ -15581,7 +14744,7 @@ impl RtDl1mk3Aux12 {
     /// Sets the value of `AUX_12`.
     #[inline(always)]
     pub fn set_aux_12(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux12::MESSAGE_ID,
             });
@@ -15646,15 +14809,6 @@ impl embedded_can::Frame for RtDl1mk3Aux12 {
 pub struct RtDl1mk3Aux11 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux11 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7724).unwrap(),
@@ -15706,7 +14860,7 @@ impl RtDl1mk3Aux11 {
     /// Sets the value of `AUX_11`.
     #[inline(always)]
     pub fn set_aux_11(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux11::MESSAGE_ID,
             });
@@ -15771,15 +14925,6 @@ impl embedded_can::Frame for RtDl1mk3Aux11 {
 pub struct RtDl1mk3Aux9 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux9 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7524).unwrap(),
@@ -15831,7 +14976,7 @@ impl RtDl1mk3Aux9 {
     /// Sets the value of `AUX_9`.
     #[inline(always)]
     pub fn set_aux_9(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux9::MESSAGE_ID,
             });
@@ -15896,15 +15041,6 @@ impl embedded_can::Frame for RtDl1mk3Aux9 {
 pub struct RtDl1mk3Aux10 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux10 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7624).unwrap(),
@@ -15956,7 +15092,7 @@ impl RtDl1mk3Aux10 {
     /// Sets the value of `AUX_10`.
     #[inline(always)]
     pub fn set_aux_10(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux10::MESSAGE_ID,
             });
@@ -16021,15 +15157,6 @@ impl embedded_can::Frame for RtDl1mk3Aux10 {
 pub struct RtDl1mk3Aux8 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux8 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7424).unwrap(),
@@ -16081,7 +15208,7 @@ impl RtDl1mk3Aux8 {
     /// Sets the value of `AUX_8`.
     #[inline(always)]
     pub fn set_aux_8(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux8::MESSAGE_ID,
             });
@@ -16146,15 +15273,6 @@ impl embedded_can::Frame for RtDl1mk3Aux8 {
 pub struct RtDl1mk3Aux7 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux7 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7324).unwrap(),
@@ -16206,7 +15324,7 @@ impl RtDl1mk3Aux7 {
     /// Sets the value of `AUX_7`.
     #[inline(always)]
     pub fn set_aux_7(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux7::MESSAGE_ID,
             });
@@ -16271,15 +15389,6 @@ impl embedded_can::Frame for RtDl1mk3Aux7 {
 pub struct RtDl1mk3Aux6 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux6 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7224).unwrap(),
@@ -16331,7 +15440,7 @@ impl RtDl1mk3Aux6 {
     /// Sets the value of `AUX_6`.
     #[inline(always)]
     pub fn set_aux_6(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux6::MESSAGE_ID,
             });
@@ -16396,15 +15505,6 @@ impl embedded_can::Frame for RtDl1mk3Aux6 {
 pub struct RtDl1mk3Aux5 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux5 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7124).unwrap(),
@@ -16456,7 +15556,7 @@ impl RtDl1mk3Aux5 {
     /// Sets the value of `AUX_5`.
     #[inline(always)]
     pub fn set_aux_5(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux5::MESSAGE_ID,
             });
@@ -16521,15 +15621,6 @@ impl embedded_can::Frame for RtDl1mk3Aux5 {
 pub struct RtDl1mk3Aux4 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux4 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e7024).unwrap(),
@@ -16581,7 +15672,7 @@ impl RtDl1mk3Aux4 {
     /// Sets the value of `AUX_4`.
     #[inline(always)]
     pub fn set_aux_4(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux4::MESSAGE_ID,
             });
@@ -16646,15 +15737,6 @@ impl embedded_can::Frame for RtDl1mk3Aux4 {
 pub struct RtDl1mk3Aux3 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux3 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e6f24).unwrap(),
@@ -16706,7 +15788,7 @@ impl RtDl1mk3Aux3 {
     /// Sets the value of `AUX_3`.
     #[inline(always)]
     pub fn set_aux_3(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux3::MESSAGE_ID,
             });
@@ -16771,15 +15853,6 @@ impl embedded_can::Frame for RtDl1mk3Aux3 {
 pub struct RtDl1mk3Aux2 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e6e24).unwrap(),
@@ -16831,7 +15904,7 @@ impl RtDl1mk3Aux2 {
     /// Sets the value of `AUX_2`.
     #[inline(always)]
     pub fn set_aux_2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux2::MESSAGE_ID,
             });
@@ -16896,15 +15969,6 @@ impl embedded_can::Frame for RtDl1mk3Aux2 {
 pub struct RtDl1mk3Aux1 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Aux1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95e6d24).unwrap(),
@@ -16956,7 +16020,7 @@ impl RtDl1mk3Aux1 {
     /// Sets the value of `AUX_1`.
     #[inline(always)]
     pub fn set_aux_1(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux1::MESSAGE_ID,
             });
@@ -17021,15 +16085,6 @@ impl embedded_can::Frame for RtDl1mk3Aux1 {
 pub struct RtDl1mk3Pressure5 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Pressure5 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95a7124).unwrap(),
@@ -17084,7 +16139,7 @@ impl RtDl1mk3Pressure5 {
     /// Sets the value of `Pressure_5`.
     #[inline(always)]
     pub fn set_pressure_5(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure5::MESSAGE_ID,
             });
@@ -17150,15 +16205,6 @@ impl embedded_can::Frame for RtDl1mk3Pressure5 {
 pub struct RtDl1mk3Pressure4 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Pressure4 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95a7024).unwrap(),
@@ -17213,7 +16259,7 @@ impl RtDl1mk3Pressure4 {
     /// Sets the value of `Pressure_4`.
     #[inline(always)]
     pub fn set_pressure_4(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure4::MESSAGE_ID,
             });
@@ -17279,15 +16325,6 @@ impl embedded_can::Frame for RtDl1mk3Pressure4 {
 pub struct RtDl1mk3Pressure3 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Pressure3 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95a6f24).unwrap(),
@@ -17342,7 +16379,7 @@ impl RtDl1mk3Pressure3 {
     /// Sets the value of `Pressure_3`.
     #[inline(always)]
     pub fn set_pressure_3(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure3::MESSAGE_ID,
             });
@@ -17408,15 +16445,6 @@ impl embedded_can::Frame for RtDl1mk3Pressure3 {
 pub struct RtDl1mk3Pressure2 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Pressure2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95a6e24).unwrap(),
@@ -17471,7 +16499,7 @@ impl RtDl1mk3Pressure2 {
     /// Sets the value of `Pressure_2`.
     #[inline(always)]
     pub fn set_pressure_2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure2::MESSAGE_ID,
             });
@@ -17537,15 +16565,6 @@ impl embedded_can::Frame for RtDl1mk3Pressure2 {
 pub struct RtDl1mk3Pressure1 {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Pressure1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95a6d24).unwrap(),
@@ -17600,7 +16619,7 @@ impl RtDl1mk3Pressure1 {
     /// Sets the value of `Pressure_1`.
     #[inline(always)]
     pub fn set_pressure_1(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure1::MESSAGE_ID,
             });
@@ -17666,15 +16685,6 @@ impl embedded_can::Frame for RtDl1mk3Pressure1 {
 pub struct RtDl1mk3Angle3 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Angle3 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95c6f24).unwrap(),
@@ -17728,7 +16738,7 @@ impl RtDl1mk3Angle3 {
     /// Sets the value of `Angle_3`.
     #[inline(always)]
     pub fn set_angle_3(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle3::MESSAGE_ID,
             });
@@ -17794,15 +16804,6 @@ impl embedded_can::Frame for RtDl1mk3Angle3 {
 pub struct RtDl1mk3Angle2 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Angle2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95c6e24).unwrap(),
@@ -17856,7 +16857,7 @@ impl RtDl1mk3Angle2 {
     /// Sets the value of `Angle_2`.
     #[inline(always)]
     pub fn set_angle_2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle2::MESSAGE_ID,
             });
@@ -17922,15 +16923,6 @@ impl embedded_can::Frame for RtDl1mk3Angle2 {
 pub struct RtDl1mk3Angle1 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Angle1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95c6d24).unwrap(),
@@ -17984,7 +16976,7 @@ impl RtDl1mk3Angle1 {
     /// Sets the value of `Angle_1`.
     #[inline(always)]
     pub fn set_angle_1(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle1::MESSAGE_ID,
             });
@@ -18050,15 +17042,6 @@ impl embedded_can::Frame for RtDl1mk3Angle1 {
 pub struct RtDl1mk3Temp25 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp25 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8524).unwrap(),
@@ -18112,7 +17095,7 @@ impl RtDl1mk3Temp25 {
     /// Sets the value of `Temperature_25`.
     #[inline(always)]
     pub fn set_temperature_25(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp25::MESSAGE_ID,
             });
@@ -18178,15 +17161,6 @@ impl embedded_can::Frame for RtDl1mk3Temp25 {
 pub struct RtDl1mk3Temp24 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp24 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8424).unwrap(),
@@ -18240,7 +17214,7 @@ impl RtDl1mk3Temp24 {
     /// Sets the value of `Temperature_24`.
     #[inline(always)]
     pub fn set_temperature_24(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp24::MESSAGE_ID,
             });
@@ -18306,15 +17280,6 @@ impl embedded_can::Frame for RtDl1mk3Temp24 {
 pub struct RtDl1mk3Temp23 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp23 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8324).unwrap(),
@@ -18368,7 +17333,7 @@ impl RtDl1mk3Temp23 {
     /// Sets the value of `Temperature_23`.
     #[inline(always)]
     pub fn set_temperature_23(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp23::MESSAGE_ID,
             });
@@ -18434,15 +17399,6 @@ impl embedded_can::Frame for RtDl1mk3Temp23 {
 pub struct RtDl1mk3Temp22 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp22 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8224).unwrap(),
@@ -18496,7 +17452,7 @@ impl RtDl1mk3Temp22 {
     /// Sets the value of `Temperature_22`.
     #[inline(always)]
     pub fn set_temperature_22(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp22::MESSAGE_ID,
             });
@@ -18562,15 +17518,6 @@ impl embedded_can::Frame for RtDl1mk3Temp22 {
 pub struct RtDl1mk3Temp21 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp21 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8124).unwrap(),
@@ -18624,7 +17571,7 @@ impl RtDl1mk3Temp21 {
     /// Sets the value of `Temperature_21`.
     #[inline(always)]
     pub fn set_temperature_21(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp21::MESSAGE_ID,
             });
@@ -18690,15 +17637,6 @@ impl embedded_can::Frame for RtDl1mk3Temp21 {
 pub struct RtDl1mk3Temp20 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp20 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b8024).unwrap(),
@@ -18752,7 +17690,7 @@ impl RtDl1mk3Temp20 {
     /// Sets the value of `Temperature_20`.
     #[inline(always)]
     pub fn set_temperature_20(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp20::MESSAGE_ID,
             });
@@ -18818,15 +17756,6 @@ impl embedded_can::Frame for RtDl1mk3Temp20 {
 pub struct RtDl1mk3Temp19 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp19 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7f24).unwrap(),
@@ -18880,7 +17809,7 @@ impl RtDl1mk3Temp19 {
     /// Sets the value of `Temperature_19`.
     #[inline(always)]
     pub fn set_temperature_19(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp19::MESSAGE_ID,
             });
@@ -18946,15 +17875,6 @@ impl embedded_can::Frame for RtDl1mk3Temp19 {
 pub struct RtDl1mk3Temp18 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp18 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7e24).unwrap(),
@@ -19008,7 +17928,7 @@ impl RtDl1mk3Temp18 {
     /// Sets the value of `Temperature_18`.
     #[inline(always)]
     pub fn set_temperature_18(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp18::MESSAGE_ID,
             });
@@ -19074,15 +17994,6 @@ impl embedded_can::Frame for RtDl1mk3Temp18 {
 pub struct RtDl1mk3Temp17 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp17 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7d24).unwrap(),
@@ -19136,7 +18047,7 @@ impl RtDl1mk3Temp17 {
     /// Sets the value of `Temperature_17`.
     #[inline(always)]
     pub fn set_temperature_17(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp17::MESSAGE_ID,
             });
@@ -19202,15 +18113,6 @@ impl embedded_can::Frame for RtDl1mk3Temp17 {
 pub struct RtDl1mk3Temp16 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp16 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7c24).unwrap(),
@@ -19264,7 +18166,7 @@ impl RtDl1mk3Temp16 {
     /// Sets the value of `Temperature_16`.
     #[inline(always)]
     pub fn set_temperature_16(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp16::MESSAGE_ID,
             });
@@ -19330,15 +18232,6 @@ impl embedded_can::Frame for RtDl1mk3Temp16 {
 pub struct RtDl1mk3Temp15 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp15 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7b24).unwrap(),
@@ -19392,7 +18285,7 @@ impl RtDl1mk3Temp15 {
     /// Sets the value of `Temperature_15`.
     #[inline(always)]
     pub fn set_temperature_15(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp15::MESSAGE_ID,
             });
@@ -19458,15 +18351,6 @@ impl embedded_can::Frame for RtDl1mk3Temp15 {
 pub struct RtDl1mk3Temp14 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp14 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7a24).unwrap(),
@@ -19520,7 +18404,7 @@ impl RtDl1mk3Temp14 {
     /// Sets the value of `Temperature_14`.
     #[inline(always)]
     pub fn set_temperature_14(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp14::MESSAGE_ID,
             });
@@ -19586,15 +18470,6 @@ impl embedded_can::Frame for RtDl1mk3Temp14 {
 pub struct RtDl1mk3Temp13 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp13 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7924).unwrap(),
@@ -19648,7 +18523,7 @@ impl RtDl1mk3Temp13 {
     /// Sets the value of `Temperature_13`.
     #[inline(always)]
     pub fn set_temperature_13(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp13::MESSAGE_ID,
             });
@@ -19714,15 +18589,6 @@ impl embedded_can::Frame for RtDl1mk3Temp13 {
 pub struct RtDl1mk3Temp12 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp12 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7824).unwrap(),
@@ -19776,7 +18642,7 @@ impl RtDl1mk3Temp12 {
     /// Sets the value of `Temperature_12`.
     #[inline(always)]
     pub fn set_temperature_12(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp12::MESSAGE_ID,
             });
@@ -19842,15 +18708,6 @@ impl embedded_can::Frame for RtDl1mk3Temp12 {
 pub struct RtDl1mk3Temp11 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp11 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7724).unwrap(),
@@ -19904,7 +18761,7 @@ impl RtDl1mk3Temp11 {
     /// Sets the value of `Temperature_11`.
     #[inline(always)]
     pub fn set_temperature_11(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp11::MESSAGE_ID,
             });
@@ -19970,15 +18827,6 @@ impl embedded_can::Frame for RtDl1mk3Temp11 {
 pub struct RtDl1mk3Temp10 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp10 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7624).unwrap(),
@@ -20032,7 +18880,7 @@ impl RtDl1mk3Temp10 {
     /// Sets the value of `Temperature_10`.
     #[inline(always)]
     pub fn set_temperature_10(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp10::MESSAGE_ID,
             });
@@ -20098,15 +18946,6 @@ impl embedded_can::Frame for RtDl1mk3Temp10 {
 pub struct RtDl1mk3Temp9 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp9 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7524).unwrap(),
@@ -20160,7 +18999,7 @@ impl RtDl1mk3Temp9 {
     /// Sets the value of `Temperature_9`.
     #[inline(always)]
     pub fn set_temperature_9(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp9::MESSAGE_ID,
             });
@@ -20226,15 +19065,6 @@ impl embedded_can::Frame for RtDl1mk3Temp9 {
 pub struct RtDl1mk3Temp8 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp8 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7424).unwrap(),
@@ -20288,7 +19118,7 @@ impl RtDl1mk3Temp8 {
     /// Sets the value of `Temperature_8`.
     #[inline(always)]
     pub fn set_temperature_8(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp8::MESSAGE_ID,
             });
@@ -20354,15 +19184,6 @@ impl embedded_can::Frame for RtDl1mk3Temp8 {
 pub struct RtDl1mk3Temp7 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp7 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7324).unwrap(),
@@ -20416,7 +19237,7 @@ impl RtDl1mk3Temp7 {
     /// Sets the value of `Temperature_7`.
     #[inline(always)]
     pub fn set_temperature_7(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp7::MESSAGE_ID,
             });
@@ -20482,15 +19303,6 @@ impl embedded_can::Frame for RtDl1mk3Temp7 {
 pub struct RtDl1mk3Temp6 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp6 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7224).unwrap(),
@@ -20544,7 +19356,7 @@ impl RtDl1mk3Temp6 {
     /// Sets the value of `Temperature_6`.
     #[inline(always)]
     pub fn set_temperature_6(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp6::MESSAGE_ID,
             });
@@ -20610,15 +19422,6 @@ impl embedded_can::Frame for RtDl1mk3Temp6 {
 pub struct RtDl1mk3Temp5 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp5 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7124).unwrap(),
@@ -20672,7 +19475,7 @@ impl RtDl1mk3Temp5 {
     /// Sets the value of `Temperature_5`.
     #[inline(always)]
     pub fn set_temperature_5(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp5::MESSAGE_ID,
             });
@@ -20738,15 +19541,6 @@ impl embedded_can::Frame for RtDl1mk3Temp5 {
 pub struct RtDl1mk3Temp4 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp4 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b7024).unwrap(),
@@ -20800,7 +19594,7 @@ impl RtDl1mk3Temp4 {
     /// Sets the value of `Temperature_4`.
     #[inline(always)]
     pub fn set_temperature_4(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp4::MESSAGE_ID,
             });
@@ -20866,15 +19660,6 @@ impl embedded_can::Frame for RtDl1mk3Temp4 {
 pub struct RtDl1mk3Temp3 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp3 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b6f24).unwrap(),
@@ -20928,7 +19713,7 @@ impl RtDl1mk3Temp3 {
     /// Sets the value of `Temperature_3`.
     #[inline(always)]
     pub fn set_temperature_3(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp3::MESSAGE_ID,
             });
@@ -20994,15 +19779,6 @@ impl embedded_can::Frame for RtDl1mk3Temp3 {
 pub struct RtDl1mk3Temp2 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b6e24).unwrap(),
@@ -21056,7 +19832,7 @@ impl RtDl1mk3Temp2 {
     /// Sets the value of `Temperature_2`.
     #[inline(always)]
     pub fn set_temperature_2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp2::MESSAGE_ID,
             });
@@ -21122,15 +19898,6 @@ impl embedded_can::Frame for RtDl1mk3Temp2 {
 pub struct RtDl1mk3Temp1 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Temp1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x95b6d24).unwrap(),
@@ -21184,7 +19951,7 @@ impl RtDl1mk3Temp1 {
     /// Sets the value of `Temperature_1`.
     #[inline(always)]
     pub fn set_temperature_1(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp1::MESSAGE_ID,
             });
@@ -21250,15 +20017,6 @@ impl embedded_can::Frame for RtDl1mk3Temp1 {
 pub struct RtDl1mk3Analog32 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog32 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8b24).unwrap(),
@@ -21310,7 +20068,7 @@ impl RtDl1mk3Analog32 {
     /// Sets the value of `Analog_32`.
     #[inline(always)]
     pub fn set_analog_32(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog32::MESSAGE_ID,
             });
@@ -21375,15 +20133,6 @@ impl embedded_can::Frame for RtDl1mk3Analog32 {
 pub struct RtDl1mk3Analog31 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog31 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8a24).unwrap(),
@@ -21435,7 +20184,7 @@ impl RtDl1mk3Analog31 {
     /// Sets the value of `Analog_31`.
     #[inline(always)]
     pub fn set_analog_31(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog31::MESSAGE_ID,
             });
@@ -21500,15 +20249,6 @@ impl embedded_can::Frame for RtDl1mk3Analog31 {
 pub struct RtDl1mk3Analog30 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog30 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8924).unwrap(),
@@ -21560,7 +20300,7 @@ impl RtDl1mk3Analog30 {
     /// Sets the value of `Analog_30`.
     #[inline(always)]
     pub fn set_analog_30(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog30::MESSAGE_ID,
             });
@@ -21625,15 +20365,6 @@ impl embedded_can::Frame for RtDl1mk3Analog30 {
 pub struct RtDl1mk3Analog29 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog29 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8824).unwrap(),
@@ -21685,7 +20416,7 @@ impl RtDl1mk3Analog29 {
     /// Sets the value of `Analog_29`.
     #[inline(always)]
     pub fn set_analog_29(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog29::MESSAGE_ID,
             });
@@ -21750,15 +20481,6 @@ impl embedded_can::Frame for RtDl1mk3Analog29 {
 pub struct RtDl1mk3Analog28 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog28 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8724).unwrap(),
@@ -21810,7 +20532,7 @@ impl RtDl1mk3Analog28 {
     /// Sets the value of `Analog_28`.
     #[inline(always)]
     pub fn set_analog_28(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog28::MESSAGE_ID,
             });
@@ -21875,15 +20597,6 @@ impl embedded_can::Frame for RtDl1mk3Analog28 {
 pub struct RtDl1mk3Analog27 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog27 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8624).unwrap(),
@@ -21935,7 +20648,7 @@ impl RtDl1mk3Analog27 {
     /// Sets the value of `Analog_27`.
     #[inline(always)]
     pub fn set_analog_27(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog27::MESSAGE_ID,
             });
@@ -22000,15 +20713,6 @@ impl embedded_can::Frame for RtDl1mk3Analog27 {
 pub struct RtDl1mk3Analog26 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog26 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8524).unwrap(),
@@ -22060,7 +20764,7 @@ impl RtDl1mk3Analog26 {
     /// Sets the value of `Analog_26`.
     #[inline(always)]
     pub fn set_analog_26(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog26::MESSAGE_ID,
             });
@@ -22125,15 +20829,6 @@ impl embedded_can::Frame for RtDl1mk3Analog26 {
 pub struct RtDl1mk3Analog25 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog25 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8424).unwrap(),
@@ -22185,7 +20880,7 @@ impl RtDl1mk3Analog25 {
     /// Sets the value of `Analog_25`.
     #[inline(always)]
     pub fn set_analog_25(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog25::MESSAGE_ID,
             });
@@ -22250,15 +20945,6 @@ impl embedded_can::Frame for RtDl1mk3Analog25 {
 pub struct RtDl1mk3Analog15 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog15 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7a24).unwrap(),
@@ -22310,7 +20996,7 @@ impl RtDl1mk3Analog15 {
     /// Sets the value of `Analog_15`.
     #[inline(always)]
     pub fn set_analog_15(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog15::MESSAGE_ID,
             });
@@ -22375,15 +21061,6 @@ impl embedded_can::Frame for RtDl1mk3Analog15 {
 pub struct RtDl1mk3Analog14 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog14 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7924).unwrap(),
@@ -22435,7 +21112,7 @@ impl RtDl1mk3Analog14 {
     /// Sets the value of `Analog_14`.
     #[inline(always)]
     pub fn set_analog_14(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog14::MESSAGE_ID,
             });
@@ -22500,15 +21177,6 @@ impl embedded_can::Frame for RtDl1mk3Analog14 {
 pub struct RtDl1mk3Analog17 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog17 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7c24).unwrap(),
@@ -22560,7 +21228,7 @@ impl RtDl1mk3Analog17 {
     /// Sets the value of `Analog_17`.
     #[inline(always)]
     pub fn set_analog_17(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog17::MESSAGE_ID,
             });
@@ -22625,15 +21293,6 @@ impl embedded_can::Frame for RtDl1mk3Analog17 {
 pub struct RtDl1mk3Analog24 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog24 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8324).unwrap(),
@@ -22685,7 +21344,7 @@ impl RtDl1mk3Analog24 {
     /// Sets the value of `Analog_24`.
     #[inline(always)]
     pub fn set_analog_24(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog24::MESSAGE_ID,
             });
@@ -22750,15 +21409,6 @@ impl embedded_can::Frame for RtDl1mk3Analog24 {
 pub struct RtDl1mk3Analog23 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog23 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8224).unwrap(),
@@ -22810,7 +21460,7 @@ impl RtDl1mk3Analog23 {
     /// Sets the value of `Analog_23`.
     #[inline(always)]
     pub fn set_analog_23(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog23::MESSAGE_ID,
             });
@@ -22875,15 +21525,6 @@ impl embedded_can::Frame for RtDl1mk3Analog23 {
 pub struct RtDl1mk3Analog22 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog22 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8124).unwrap(),
@@ -22935,7 +21576,7 @@ impl RtDl1mk3Analog22 {
     /// Sets the value of `Analog_22`.
     #[inline(always)]
     pub fn set_analog_22(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog22::MESSAGE_ID,
             });
@@ -23000,15 +21641,6 @@ impl embedded_can::Frame for RtDl1mk3Analog22 {
 pub struct RtDl1mk3Analog21 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog21 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c8024).unwrap(),
@@ -23060,7 +21692,7 @@ impl RtDl1mk3Analog21 {
     /// Sets the value of `Analog_21`.
     #[inline(always)]
     pub fn set_analog_21(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog21::MESSAGE_ID,
             });
@@ -23125,15 +21757,6 @@ impl embedded_can::Frame for RtDl1mk3Analog21 {
 pub struct RtDl1mk3Analog20 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog20 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7f24).unwrap(),
@@ -23185,7 +21808,7 @@ impl RtDl1mk3Analog20 {
     /// Sets the value of `Analog_20`.
     #[inline(always)]
     pub fn set_analog_20(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog20::MESSAGE_ID,
             });
@@ -23250,15 +21873,6 @@ impl embedded_can::Frame for RtDl1mk3Analog20 {
 pub struct RtDl1mk3Analog19 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog19 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7e24).unwrap(),
@@ -23310,7 +21924,7 @@ impl RtDl1mk3Analog19 {
     /// Sets the value of `Analog_19`.
     #[inline(always)]
     pub fn set_analog_19(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog19::MESSAGE_ID,
             });
@@ -23375,15 +21989,6 @@ impl embedded_can::Frame for RtDl1mk3Analog19 {
 pub struct RtDl1mk3Analog16 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog16 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7b24).unwrap(),
@@ -23435,7 +22040,7 @@ impl RtDl1mk3Analog16 {
     /// Sets the value of `Analog_16`.
     #[inline(always)]
     pub fn set_analog_16(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog16::MESSAGE_ID,
             });
@@ -23500,15 +22105,6 @@ impl embedded_can::Frame for RtDl1mk3Analog16 {
 pub struct RtDl1mk3Analog18 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog18 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7d24).unwrap(),
@@ -23560,7 +22156,7 @@ impl RtDl1mk3Analog18 {
     /// Sets the value of `Analog_18`.
     #[inline(always)]
     pub fn set_analog_18(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog18::MESSAGE_ID,
             });
@@ -23625,15 +22221,6 @@ impl embedded_can::Frame for RtDl1mk3Analog18 {
 pub struct RtDl1mk3Analog12 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog12 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7724).unwrap(),
@@ -23685,7 +22272,7 @@ impl RtDl1mk3Analog12 {
     /// Sets the value of `Analog_12`.
     #[inline(always)]
     pub fn set_analog_12(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog12::MESSAGE_ID,
             });
@@ -23750,15 +22337,6 @@ impl embedded_can::Frame for RtDl1mk3Analog12 {
 pub struct RtDl1mk3Analog11 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog11 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7624).unwrap(),
@@ -23810,7 +22388,7 @@ impl RtDl1mk3Analog11 {
     /// Sets the value of `Analog_11`.
     #[inline(always)]
     pub fn set_analog_11(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog11::MESSAGE_ID,
             });
@@ -23875,15 +22453,6 @@ impl embedded_can::Frame for RtDl1mk3Analog11 {
 pub struct RtDl1mk3Analog10 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog10 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7524).unwrap(),
@@ -23935,7 +22504,7 @@ impl RtDl1mk3Analog10 {
     /// Sets the value of `Analog_10`.
     #[inline(always)]
     pub fn set_analog_10(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog10::MESSAGE_ID,
             });
@@ -24000,15 +22569,6 @@ impl embedded_can::Frame for RtDl1mk3Analog10 {
 pub struct RtDl1mk3Analog9 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog9 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7424).unwrap(),
@@ -24060,7 +22620,7 @@ impl RtDl1mk3Analog9 {
     /// Sets the value of `Analog_9`.
     #[inline(always)]
     pub fn set_analog_9(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog9::MESSAGE_ID,
             });
@@ -24125,15 +22685,6 @@ impl embedded_can::Frame for RtDl1mk3Analog9 {
 pub struct RtDl1mk3Analog8 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog8 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7324).unwrap(),
@@ -24185,7 +22736,7 @@ impl RtDl1mk3Analog8 {
     /// Sets the value of `Analog_8`.
     #[inline(always)]
     pub fn set_analog_8(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog8::MESSAGE_ID,
             });
@@ -24250,15 +22801,6 @@ impl embedded_can::Frame for RtDl1mk3Analog8 {
 pub struct RtDl1mk3Analog7 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog7 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7224).unwrap(),
@@ -24310,7 +22852,7 @@ impl RtDl1mk3Analog7 {
     /// Sets the value of `Analog_7`.
     #[inline(always)]
     pub fn set_analog_7(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog7::MESSAGE_ID,
             });
@@ -24375,15 +22917,6 @@ impl embedded_can::Frame for RtDl1mk3Analog7 {
 pub struct RtDl1mk3Analog6 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog6 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7124).unwrap(),
@@ -24435,7 +22968,7 @@ impl RtDl1mk3Analog6 {
     /// Sets the value of `Analog_6`.
     #[inline(always)]
     pub fn set_analog_6(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog6::MESSAGE_ID,
             });
@@ -24500,15 +23033,6 @@ impl embedded_can::Frame for RtDl1mk3Analog6 {
 pub struct RtDl1mk3Analog5 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog5 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c7024).unwrap(),
@@ -24560,7 +23084,7 @@ impl RtDl1mk3Analog5 {
     /// Sets the value of `Analog_5`.
     #[inline(always)]
     pub fn set_analog_5(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog5::MESSAGE_ID,
             });
@@ -24625,15 +23149,6 @@ impl embedded_can::Frame for RtDl1mk3Analog5 {
 pub struct RtDl1mk3Analog4 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog4 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c6f24).unwrap(),
@@ -24685,7 +23200,7 @@ impl RtDl1mk3Analog4 {
     /// Sets the value of `Analog_4`.
     #[inline(always)]
     pub fn set_analog_4(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog4::MESSAGE_ID,
             });
@@ -24750,15 +23265,6 @@ impl embedded_can::Frame for RtDl1mk3Analog4 {
 pub struct RtDl1mk3Analog3 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog3 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c6e24).unwrap(),
@@ -24810,7 +23316,7 @@ impl RtDl1mk3Analog3 {
     /// Sets the value of `Analog_3`.
     #[inline(always)]
     pub fn set_analog_3(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog3::MESSAGE_ID,
             });
@@ -24875,15 +23381,6 @@ impl embedded_can::Frame for RtDl1mk3Analog3 {
 pub struct RtDl1mk3Analog2 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c6d24).unwrap(),
@@ -24935,7 +23432,7 @@ impl RtDl1mk3Analog2 {
     /// Sets the value of `Analog_2`.
     #[inline(always)]
     pub fn set_analog_2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog2::MESSAGE_ID,
             });
@@ -25000,15 +23497,6 @@ impl embedded_can::Frame for RtDl1mk3Analog2 {
 pub struct RtDl1mk3Analog1 {
     raw: [u8; 2],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Analog1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94c6c24).unwrap(),
@@ -25060,7 +23548,7 @@ impl RtDl1mk3Analog1 {
     /// Sets the value of `Analog_1`.
     #[inline(always)]
     pub fn set_analog_1(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog1::MESSAGE_ID,
             });
@@ -25125,15 +23613,6 @@ impl embedded_can::Frame for RtDl1mk3Analog1 {
 pub struct RtDl1mk3Accel {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtDl1mk3Accel {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94a6c24).unwrap(),
@@ -25209,7 +23688,7 @@ impl RtDl1mk3Accel {
     /// Sets the value of `Accel_Vertical`.
     #[inline(always)]
     pub fn set_accel_vertical(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
             });
@@ -25266,7 +23745,7 @@ impl RtDl1mk3Accel {
     /// Sets the value of `Accel_Lateral`.
     #[inline(always)]
     pub fn set_accel_lateral(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
             });
@@ -25323,7 +23802,7 @@ impl RtDl1mk3Accel {
     /// Sets the value of `Accel_Longitudinal`.
     #[inline(always)]
     pub fn set_accel_longitudinal(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
             });
@@ -25374,7 +23853,7 @@ impl RtDl1mk3Accel {
     /// Sets the value of `Accuracy_Accel`.
     #[inline(always)]
     pub fn set_accuracy_accel(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
             });
@@ -25540,15 +24019,6 @@ impl embedded_can::Frame for RtDl1mk3Accel {
 pub struct RtSbInsVpt4VelNed2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt4VelNed2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9599e22).unwrap(),
@@ -25614,7 +24084,7 @@ impl RtSbInsVpt4VelNed2 {
     /// Sets the value of `Virtual_4_Slip`.
     #[inline(always)]
     pub fn set_virtual_4_slip(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
             });
@@ -25671,7 +24141,7 @@ impl RtSbInsVpt4VelNed2 {
     /// Sets the value of `Virtual_4_Heading`.
     #[inline(always)]
     pub fn set_virtual_4_heading(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
             });
@@ -25732,7 +24202,7 @@ impl RtSbInsVpt4VelNed2 {
     /// Sets the value of `Virtual_4_Vel_NED_D`.
     #[inline(always)]
     pub fn set_virtual_4_vel_ned_d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
             });
@@ -25799,15 +24269,6 @@ impl embedded_can::Frame for RtSbInsVpt4VelNed2 {
 pub struct RtSbInsVpt4VelNed1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt4VelNed1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9599d22).unwrap(),
@@ -25873,7 +24334,7 @@ impl RtSbInsVpt4VelNed1 {
     /// Sets the value of `Virtual_4_Vel_NED_E`.
     #[inline(always)]
     pub fn set_virtual_4_vel_ned_e(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
             });
@@ -25935,7 +24396,7 @@ impl RtSbInsVpt4VelNed1 {
     /// Sets the value of `Virtual_4_Vel_NED_N`.
     #[inline(always)]
     pub fn set_virtual_4_vel_ned_n(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
             });
@@ -26002,15 +24463,6 @@ impl embedded_can::Frame for RtSbInsVpt4VelNed1 {
 pub struct RtSbInsVpt4Offset {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt4Offset {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9599c22).unwrap(),
@@ -26076,7 +24528,7 @@ impl RtSbInsVpt4Offset {
     /// Sets the value of `Virtual_4_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_4_offset_z(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
             });
@@ -26133,7 +24585,7 @@ impl RtSbInsVpt4Offset {
     /// Sets the value of `Virtual_4_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_4_offset_y(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
             });
@@ -26190,7 +24642,7 @@ impl RtSbInsVpt4Offset {
     /// Sets the value of `Virtual_4_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_4_offset_x(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
             });
@@ -26256,15 +24708,6 @@ impl embedded_can::Frame for RtSbInsVpt4Offset {
 pub struct RtSbInsVpt3VelNed2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt3VelNed2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9598e22).unwrap(),
@@ -26330,7 +24773,7 @@ impl RtSbInsVpt3VelNed2 {
     /// Sets the value of `Virtual_3_Slip`.
     #[inline(always)]
     pub fn set_virtual_3_slip(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
             });
@@ -26387,7 +24830,7 @@ impl RtSbInsVpt3VelNed2 {
     /// Sets the value of `Virtual_3_Heading`.
     #[inline(always)]
     pub fn set_virtual_3_heading(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
             });
@@ -26448,7 +24891,7 @@ impl RtSbInsVpt3VelNed2 {
     /// Sets the value of `Virtual_3_Vel_NED_D`.
     #[inline(always)]
     pub fn set_virtual_3_vel_ned_d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
             });
@@ -26515,15 +24958,6 @@ impl embedded_can::Frame for RtSbInsVpt3VelNed2 {
 pub struct RtSbInsVpt3VelNed1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt3VelNed1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9598d22).unwrap(),
@@ -26589,7 +25023,7 @@ impl RtSbInsVpt3VelNed1 {
     /// Sets the value of `Virtual_3_Vel_NED_E`.
     #[inline(always)]
     pub fn set_virtual_3_vel_ned_e(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
             });
@@ -26651,7 +25085,7 @@ impl RtSbInsVpt3VelNed1 {
     /// Sets the value of `Virtual_3_Vel_NED_N`.
     #[inline(always)]
     pub fn set_virtual_3_vel_ned_n(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
             });
@@ -26718,15 +25152,6 @@ impl embedded_can::Frame for RtSbInsVpt3VelNed1 {
 pub struct RtSbInsVpt3Offset {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt3Offset {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9598c22).unwrap(),
@@ -26792,7 +25217,7 @@ impl RtSbInsVpt3Offset {
     /// Sets the value of `Virtual_3_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_3_offset_z(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
             });
@@ -26849,7 +25274,7 @@ impl RtSbInsVpt3Offset {
     /// Sets the value of `Virtual_3_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_3_offset_y(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
             });
@@ -26906,7 +25331,7 @@ impl RtSbInsVpt3Offset {
     /// Sets the value of `Virtual_3_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_3_offset_x(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
             });
@@ -26972,15 +25397,6 @@ impl embedded_can::Frame for RtSbInsVpt3Offset {
 pub struct RtSbInsVpt2VelNed2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt2VelNed2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9597e22).unwrap(),
@@ -27046,7 +25462,7 @@ impl RtSbInsVpt2VelNed2 {
     /// Sets the value of `Virtual_2_Slip`.
     #[inline(always)]
     pub fn set_virtual_2_slip(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
             });
@@ -27103,7 +25519,7 @@ impl RtSbInsVpt2VelNed2 {
     /// Sets the value of `Virtual_2_Heading`.
     #[inline(always)]
     pub fn set_virtual_2_heading(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
             });
@@ -27164,7 +25580,7 @@ impl RtSbInsVpt2VelNed2 {
     /// Sets the value of `Virtual_2_Vel_NED_D`.
     #[inline(always)]
     pub fn set_virtual_2_vel_ned_d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
             });
@@ -27231,15 +25647,6 @@ impl embedded_can::Frame for RtSbInsVpt2VelNed2 {
 pub struct RtSbInsVpt2VelNed1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt2VelNed1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9597d22).unwrap(),
@@ -27305,7 +25712,7 @@ impl RtSbInsVpt2VelNed1 {
     /// Sets the value of `Virtual_2_Vel_NED_E`.
     #[inline(always)]
     pub fn set_virtual_2_vel_ned_e(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
             });
@@ -27367,7 +25774,7 @@ impl RtSbInsVpt2VelNed1 {
     /// Sets the value of `Virtual_2_Vel_NED_N`.
     #[inline(always)]
     pub fn set_virtual_2_vel_ned_n(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
             });
@@ -27434,15 +25841,6 @@ impl embedded_can::Frame for RtSbInsVpt2VelNed1 {
 pub struct RtSbInsVpt2Offset {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt2Offset {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9597c22).unwrap(),
@@ -27508,7 +25906,7 @@ impl RtSbInsVpt2Offset {
     /// Sets the value of `Virtual_2_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_2_offset_z(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
             });
@@ -27565,7 +25963,7 @@ impl RtSbInsVpt2Offset {
     /// Sets the value of `Virtual_2_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_2_offset_y(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
             });
@@ -27622,7 +26020,7 @@ impl RtSbInsVpt2Offset {
     /// Sets the value of `Virtual_2_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_2_offset_x(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
             });
@@ -27688,15 +26086,6 @@ impl embedded_can::Frame for RtSbInsVpt2Offset {
 pub struct RtSbInsVpt1VelNed2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt1VelNed2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9596e22).unwrap(),
@@ -27762,7 +26151,7 @@ impl RtSbInsVpt1VelNed2 {
     /// Sets the value of `Virtual_1_Slip`.
     #[inline(always)]
     pub fn set_virtual_1_slip(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
             });
@@ -27819,7 +26208,7 @@ impl RtSbInsVpt1VelNed2 {
     /// Sets the value of `Virtual_1_Heading`.
     #[inline(always)]
     pub fn set_virtual_1_heading(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
             });
@@ -27880,7 +26269,7 @@ impl RtSbInsVpt1VelNed2 {
     /// Sets the value of `Virtual_1_Vel_NED_D`.
     #[inline(always)]
     pub fn set_virtual_1_vel_ned_d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
             });
@@ -27947,15 +26336,6 @@ impl embedded_can::Frame for RtSbInsVpt1VelNed2 {
 pub struct RtSbInsVpt1VelNed1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt1VelNed1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9596d22).unwrap(),
@@ -28021,7 +26401,7 @@ impl RtSbInsVpt1VelNed1 {
     /// Sets the value of `Virtual_1_Vel_NED_E`.
     #[inline(always)]
     pub fn set_virtual_1_vel_ned_e(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
             });
@@ -28083,7 +26463,7 @@ impl RtSbInsVpt1VelNed1 {
     /// Sets the value of `Virtual_1_Vel_NED_N`.
     #[inline(always)]
     pub fn set_virtual_1_vel_ned_n(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
             });
@@ -28150,15 +26530,6 @@ impl embedded_can::Frame for RtSbInsVpt1VelNed1 {
 pub struct RtSbInsVpt1Offset {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVpt1Offset {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9596c22).unwrap(),
@@ -28224,7 +26595,7 @@ impl RtSbInsVpt1Offset {
     /// Sets the value of `Virtual_1_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_1_offset_z(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
             });
@@ -28281,7 +26652,7 @@ impl RtSbInsVpt1Offset {
     /// Sets the value of `Virtual_1_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_1_offset_y(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
             });
@@ -28338,7 +26709,7 @@ impl RtSbInsVpt1Offset {
     /// Sets the value of `Virtual_1_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_1_offset_x(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -32.768_f32 || 32.767_f32 < value {
+        if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
             });
@@ -28404,15 +26775,6 @@ impl embedded_can::Frame for RtSbInsVpt1Offset {
 pub struct RtSbInsSlip {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsSlip {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9588222).unwrap(),
@@ -28486,7 +26848,7 @@ impl RtSbInsSlip {
     /// Sets the value of `INS_Squat`.
     #[inline(always)]
     pub fn set_ins_squat(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -360_f32 || 360_f32 < value {
+        if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
             });
@@ -28537,7 +26899,7 @@ impl RtSbInsSlip {
     /// Sets the value of `Accuracy_INS_Squat`.
     #[inline(always)]
     pub fn set_accuracy_ins_squat(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
             });
@@ -28583,7 +26945,7 @@ impl RtSbInsSlip {
     /// Sets the value of `INS_Slip`.
     #[inline(always)]
     pub fn set_ins_slip(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -360_f32 || 360_f32 < value {
+        if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
             });
@@ -28634,7 +26996,7 @@ impl RtSbInsSlip {
     /// Sets the value of `Accuracy_INS_Slip`.
     #[inline(always)]
     pub fn set_accuracy_ins_slip(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
             });
@@ -28757,15 +27119,6 @@ impl embedded_can::Frame for RtSbInsSlip {
 pub struct RtSbInsVelEcef2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVelEcef2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9587f22).unwrap(),
@@ -28835,7 +27188,7 @@ impl RtSbInsVelEcef2 {
     /// Sets the value of `INS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_ins_vel_ecef_z(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
             });
@@ -28897,7 +27250,7 @@ impl RtSbInsVelEcef2 {
     /// Sets the value of `INS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_ins_vel_ecef_y(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
             });
@@ -29036,15 +27389,6 @@ impl embedded_can::Frame for RtSbInsVelEcef2 {
 pub struct RtSbInsVelEcef1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVelEcef1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9587e22).unwrap(),
@@ -29120,7 +27464,7 @@ impl RtSbInsVelEcef1 {
     /// Sets the value of `INS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_ins_vel_ecef_x(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
             });
@@ -29170,7 +27514,7 @@ impl RtSbInsVelEcef1 {
     /// Sets the value of `Accuracy_INS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_ecef_z(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
             });
@@ -29208,7 +27552,7 @@ impl RtSbInsVelEcef1 {
     /// Sets the value of `Accuracy_INS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_ecef_y(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
             });
@@ -29246,7 +27590,7 @@ impl RtSbInsVelEcef1 {
     /// Sets the value of `Accuracy_INS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_ecef_x(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
             });
@@ -29337,15 +27681,6 @@ impl embedded_can::Frame for RtSbInsVelEcef1 {
 pub struct RtSbInsVelNed2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVelNed2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9587d22).unwrap(),
@@ -29413,7 +27748,7 @@ impl RtSbInsVelNed2 {
     /// Sets the value of `INS_Vel_NED_D`.
     #[inline(always)]
     pub fn set_ins_vel_ned_d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed2::MESSAGE_ID,
             });
@@ -29463,7 +27798,7 @@ impl RtSbInsVelNed2 {
     /// Sets the value of `Accuracy_INS_Vel_D`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_d(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed2::MESSAGE_ID,
             });
@@ -29554,15 +27889,6 @@ impl embedded_can::Frame for RtSbInsVelNed2 {
 pub struct RtSbInsVelNed1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsVelNed1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9587c22).unwrap(),
@@ -29636,7 +27962,7 @@ impl RtSbInsVelNed1 {
     /// Sets the value of `INS_Vel_NED_E`.
     #[inline(always)]
     pub fn set_ins_vel_ned_e(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
             });
@@ -29698,7 +28024,7 @@ impl RtSbInsVelNed1 {
     /// Sets the value of `INS_Vel_NED_N`.
     #[inline(always)]
     pub fn set_ins_vel_ned_n(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
             });
@@ -29748,7 +28074,7 @@ impl RtSbInsVelNed1 {
     /// Sets the value of `Accuracy_INS_Vel_NE`.
     #[inline(always)]
     pub fn set_accuracy_ins_vel_ne(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
             });
@@ -29875,15 +28201,6 @@ impl embedded_can::Frame for RtSbInsVelNed1 {
 pub struct RtSbInsPosEcef2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsPosEcef2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9587122).unwrap(),
@@ -29947,7 +28264,7 @@ impl RtSbInsPosEcef2 {
     /// Sets the value of `INS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_ins_pos_ecef_z(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -10000000_f32 || 10000000_f32 < value {
+        if !(-10000000_f32..=10000000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
             });
@@ -30011,7 +28328,7 @@ impl RtSbInsPosEcef2 {
     /// Sets the value of `INS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_ins_pos_ecef_y(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -10000000_f32 || 10000000_f32 < value {
+        if !(-10000000_f32..=10000000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
             });
@@ -30079,15 +28396,6 @@ impl embedded_can::Frame for RtSbInsPosEcef2 {
 pub struct RtSbInsPosEcef1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsPosEcef1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9587022).unwrap(),
@@ -30168,7 +28476,7 @@ impl RtSbInsPosEcef1 {
     /// Sets the value of `INS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_ins_pos_ecef_x(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -10000000_f32 || 10000000_f32 < value {
+        if !(-10000000_f32..=10000000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
             });
@@ -30221,7 +28529,7 @@ impl RtSbInsPosEcef1 {
     /// Sets the value of `Accuracy_INS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_accuracy_ins_pos_ecef_z(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
             });
@@ -30261,7 +28569,7 @@ impl RtSbInsPosEcef1 {
     /// Sets the value of `Accuracy_INS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_accuracy_ins_pos_ecef_y(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
             });
@@ -30301,7 +28609,7 @@ impl RtSbInsPosEcef1 {
     /// Sets the value of `Accuracy_INS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_accuracy_ins_pos_ecef_x(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
             });
@@ -30464,15 +28772,6 @@ impl embedded_can::Frame for RtSbInsPosEcef1 {
 pub struct RtSbInsPosLlh2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsPosLlh2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9586f22).unwrap(),
@@ -30537,7 +28836,7 @@ impl RtSbInsPosLlh2 {
     /// Sets the value of `INS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_ins_pos_llh_altitude(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -1000_f32 || 100000_f32 < value {
+        if !(-1000_f32..=100000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
             });
@@ -30599,7 +28898,7 @@ impl RtSbInsPosLlh2 {
     /// Sets the value of `INS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_ins_pos_llh_longitude(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
             });
@@ -30667,15 +28966,6 @@ impl embedded_can::Frame for RtSbInsPosLlh2 {
 pub struct RtSbInsPosLlh1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsPosLlh1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9586e22).unwrap(),
@@ -30754,7 +29044,7 @@ impl RtSbInsPosLlh1 {
     /// Sets the value of `INS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_ins_pos_llh_latitude(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -90_f32 || 90_f32 < value {
+        if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
             });
@@ -30810,7 +29100,7 @@ impl RtSbInsPosLlh1 {
         &mut self,
         value: u8,
     ) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
             });
@@ -30853,7 +29143,7 @@ impl RtSbInsPosLlh1 {
         &mut self,
         value: u8,
     ) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
             });
@@ -30896,7 +29186,7 @@ impl RtSbInsPosLlh1 {
         &mut self,
         value: u8,
     ) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
             });
@@ -31068,15 +29358,6 @@ impl embedded_can::Frame for RtSbInsPosLlh1 {
 pub struct RtSbInsHeadingGradient2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsHeadingGradient2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9588122).unwrap(),
@@ -31150,7 +29431,7 @@ impl RtSbInsHeadingGradient2 {
     /// Sets the value of `INS_Gradient`.
     #[inline(always)]
     pub fn set_ins_gradient(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -90_f32 || 90_f32 < value {
+        if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
             });
@@ -31201,7 +29482,7 @@ impl RtSbInsHeadingGradient2 {
     /// Sets the value of `Accuracy_INS_Gradient`.
     #[inline(always)]
     pub fn set_accuracy_ins_gradient(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
             });
@@ -31245,7 +29526,7 @@ impl RtSbInsHeadingGradient2 {
     /// Sets the value of `INS_Heading_2`.
     #[inline(always)]
     pub fn set_ins_heading_2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 360_f32 < value {
+        if !(0_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
             });
@@ -31295,7 +29576,7 @@ impl RtSbInsHeadingGradient2 {
     /// Sets the value of `Accuracy_INS_Heading`.
     #[inline(always)]
     pub fn set_accuracy_ins_heading(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
             });
@@ -31422,15 +29703,6 @@ impl embedded_can::Frame for RtSbInsHeadingGradient2 {
 pub struct RtSbInsHeadingGradient {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsHeadingGradient {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9588022).unwrap(),
@@ -31504,7 +29776,7 @@ impl RtSbInsHeadingGradient {
     /// Sets the value of `INS_Gradient`.
     #[inline(always)]
     pub fn set_ins_gradient(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -90_f32 || 90_f32 < value {
+        if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
             });
@@ -31555,7 +29827,7 @@ impl RtSbInsHeadingGradient {
     /// Sets the value of `Accuracy_INS_Gradient`.
     #[inline(always)]
     pub fn set_accuracy_ins_gradient(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
             });
@@ -31601,7 +29873,7 @@ impl RtSbInsHeadingGradient {
     /// Sets the value of `INS_Heading`.
     #[inline(always)]
     pub fn set_ins_heading(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
             });
@@ -31652,7 +29924,7 @@ impl RtSbInsHeadingGradient {
     /// Sets the value of `Accuracy_INS_Heading`.
     #[inline(always)]
     pub fn set_accuracy_ins_heading(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
             });
@@ -31779,15 +30051,6 @@ impl embedded_can::Frame for RtSbInsHeadingGradient {
 pub struct RtSbInsStatus {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsStatus {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9586c22).unwrap(),
@@ -31847,7 +30110,7 @@ impl RtSbInsStatus {
         value: RtSbInsStatusInsStatus,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsStatus::MESSAGE_ID,
             });
@@ -31895,15 +30158,6 @@ impl embedded_can::Frame for RtSbInsStatus {
     }
 }
 /// Defined values for INS_Status
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbInsStatusInsStatus {
     Converged,
@@ -31929,15 +30183,6 @@ impl From<RtSbInsStatusInsStatus> for u8 {
 pub struct RtSbInsAttitude {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbInsAttitude {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9586d22).unwrap(),
@@ -32011,7 +30256,7 @@ impl RtSbInsAttitude {
     /// Sets the value of `Attitude_Roll`.
     #[inline(always)]
     pub fn set_attitude_roll(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -360_f32 || 360_f32 < value {
+        if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
             });
@@ -32066,7 +30311,7 @@ impl RtSbInsAttitude {
     /// Sets the value of `Attitude_Pitch`.
     #[inline(always)]
     pub fn set_attitude_pitch(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -360_f32 || 360_f32 < value {
+        if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
             });
@@ -32121,7 +30366,7 @@ impl RtSbInsAttitude {
     /// Sets the value of `Attitude_Yaw`.
     #[inline(always)]
     pub fn set_attitude_yaw(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -360_f32 || 360_f32 < value {
+        if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
             });
@@ -32170,7 +30415,7 @@ impl RtSbInsAttitude {
     /// Sets the value of `Accuracy_Attitude`.
     #[inline(always)]
     pub fn set_accuracy_attitude(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
             });
@@ -32353,15 +30598,6 @@ impl embedded_can::Frame for RtSbInsAttitude {
     }
 }
 /// Defined values for Validity_Roll
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbInsAttitudeValidityRoll {
     Valid,
@@ -32378,15 +30614,6 @@ impl From<RtSbInsAttitudeValidityRoll> for bool {
     }
 }
 /// Defined values for Validity_Pitch
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbInsAttitudeValidityPitch {
     Valid,
@@ -32403,15 +30630,6 @@ impl From<RtSbInsAttitudeValidityPitch> for bool {
     }
 }
 /// Defined values for Validity_Yaw
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbInsAttitudeValidityYaw {
     Valid,
@@ -32435,15 +30653,6 @@ impl From<RtSbInsAttitudeValidityYaw> for bool {
 pub struct RtSbOutputStatus {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbOutputStatus {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9576d22).unwrap(),
@@ -32521,7 +30730,7 @@ impl RtSbOutputStatus {
     /// Sets the value of `GPS_Time`.
     #[inline(always)]
     pub fn set_gps_time(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 604800_f32 < value {
+        if !(0_f32..=604800_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbOutputStatus::MESSAGE_ID,
             });
@@ -33024,15 +31233,6 @@ impl embedded_can::Frame for RtSbOutputStatus {
     }
 }
 /// Defined values for Status_Trigger
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbOutputStatusStatusTrigger {
     Active,
@@ -33049,15 +31249,6 @@ impl From<RtSbOutputStatusStatusTrigger> for bool {
     }
 }
 /// Defined values for Status_Serial_Output_2
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbOutputStatusStatusSerialOutput2 {
     Active,
@@ -33074,15 +31265,6 @@ impl From<RtSbOutputStatusStatusSerialOutput2> for bool {
     }
 }
 /// Defined values for Status_Serial_Output_1
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbOutputStatusStatusSerialOutput1 {
     Active,
@@ -33099,15 +31281,6 @@ impl From<RtSbOutputStatusStatusSerialOutput1> for bool {
     }
 }
 /// Defined values for Status_Pulse_Output
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbOutputStatusStatusPulseOutput {
     Active,
@@ -33124,15 +31297,6 @@ impl From<RtSbOutputStatusStatusPulseOutput> for bool {
     }
 }
 /// Defined values for Status_Analogue_4
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbOutputStatusStatusAnalogue4 {
     Active,
@@ -33149,15 +31313,6 @@ impl From<RtSbOutputStatusStatusAnalogue4> for bool {
     }
 }
 /// Defined values for Status_Analogue_3
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbOutputStatusStatusAnalogue3 {
     Active,
@@ -33174,15 +31329,6 @@ impl From<RtSbOutputStatusStatusAnalogue3> for bool {
     }
 }
 /// Defined values for Status_Analogue_2
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbOutputStatusStatusAnalogue2 {
     Active,
@@ -33199,15 +31345,6 @@ impl From<RtSbOutputStatusStatusAnalogue2> for bool {
     }
 }
 /// Defined values for Status_Analogue_1
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbOutputStatusStatusAnalogue1 {
     Active,
@@ -33231,15 +31368,6 @@ impl From<RtSbOutputStatusStatusAnalogue1> for bool {
 pub struct RtSbGpsHeadingGradient2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsHeadingGradient2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9568222).unwrap(),
@@ -33313,7 +31441,7 @@ impl RtSbGpsHeadingGradient2 {
     /// Sets the value of `GPS_Gradient`.
     #[inline(always)]
     pub fn set_gps_gradient(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -90_f32 || 90_f32 < value {
+        if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
             });
@@ -33364,7 +31492,7 @@ impl RtSbGpsHeadingGradient2 {
     /// Sets the value of `Accuracy_GPS_Gradient`.
     #[inline(always)]
     pub fn set_accuracy_gps_gradient(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
             });
@@ -33408,7 +31536,7 @@ impl RtSbGpsHeadingGradient2 {
     /// Sets the value of `GPS_Heading_2`.
     #[inline(always)]
     pub fn set_gps_heading_2(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 360_f32 < value {
+        if !(0_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
             });
@@ -33458,7 +31586,7 @@ impl RtSbGpsHeadingGradient2 {
     /// Sets the value of `Accuracy_GPS_Heading`.
     #[inline(always)]
     pub fn set_accuracy_gps_heading(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
             });
@@ -33587,15 +31715,6 @@ impl embedded_can::Frame for RtSbGpsHeadingGradient2 {
 pub struct RtSbCumulativeDistance2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbCumulativeDistance2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94a8d22).unwrap(),
@@ -33661,7 +31780,7 @@ impl RtSbCumulativeDistance2 {
     /// Sets the value of `Cumulative_Distance`.
     #[inline(always)]
     pub fn set_cumulative_distance(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 4294967_f32 < value {
+        if !(0_f32..=4294967_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
             });
@@ -33718,7 +31837,7 @@ impl RtSbCumulativeDistance2 {
     /// Sets the value of `Cumulative_Time`.
     #[inline(always)]
     pub fn set_cumulative_time(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 167772_f32 < value {
+        if !(0_f32..=167772_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
             });
@@ -33861,15 +31980,6 @@ impl embedded_can::Frame for RtSbCumulativeDistance2 {
 pub struct RtSbCumulativeDistance1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbCumulativeDistance1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94a8c22).unwrap(),
@@ -33935,7 +32045,7 @@ impl RtSbCumulativeDistance1 {
     /// Sets the value of `Cumulative_Distance`.
     #[inline(always)]
     pub fn set_cumulative_distance(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 4294967_f32 < value {
+        if !(0_f32..=4294967_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
             });
@@ -33992,7 +32102,7 @@ impl RtSbCumulativeDistance1 {
     /// Sets the value of `Cumulative_Time`.
     #[inline(always)]
     pub fn set_cumulative_time(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 167772_f32 < value {
+        if !(0_f32..=167772_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
             });
@@ -34133,15 +32243,6 @@ impl embedded_can::Frame for RtSbCumulativeDistance1 {
 pub struct RtSbTriggerTimestamp {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbTriggerTimestamp {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9576c22).unwrap(),
@@ -34216,7 +32317,7 @@ impl RtSbTriggerTimestamp {
     /// Sets the value of `GPS_High_Resolution_Time`.
     #[inline(always)]
     pub fn set_gps_high_resolution_time(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 604800_f32 < value {
+        if !(0_f32..=604800_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
             });
@@ -34300,7 +32401,7 @@ impl RtSbTriggerTimestamp {
     pub fn trigger_number(&self) -> u8 {
         let signal = self.raw[2] & 0x7f;
         let factor = 1;
-        u8::from(signal).saturating_mul(factor).saturating_add(1)
+        signal.saturating_mul(factor).saturating_add(1)
     }
     /// Returns the raw value of `Trigger_Number`.
     ///
@@ -34320,7 +32421,7 @@ impl RtSbTriggerTimestamp {
     /// Sets the value of `Trigger_Number`.
     #[inline(always)]
     pub fn set_trigger_number(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 128_u8 < value {
+        if !(0_u8..=128_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
             });
@@ -34333,7 +32434,6 @@ impl RtSbTriggerTimestamp {
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
             })?;
-        let value = value as u8;
         self.raw[2] = (self.raw[2] & 0x80) | (value & 0x7f);
         Ok(())
     }
@@ -34369,7 +32469,7 @@ impl RtSbTriggerTimestamp {
     /// Sets the value of `Accuracy_Trigger_Timestamp`.
     #[inline(always)]
     pub fn set_accuracy_trigger_timestamp(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
             });
@@ -34456,15 +32556,6 @@ impl embedded_can::Frame for RtSbTriggerTimestamp {
     }
 }
 /// Defined values for Trigger_Timestamp_Type
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbTriggerTimestampTriggerTimestampType {
     RisingEdge,
@@ -34488,15 +32579,6 @@ impl From<RtSbTriggerTimestampTriggerTimestampType> for bool {
 pub struct RtImu06GyroRates {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtImu06GyroRates {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94a6d21).unwrap(),
@@ -34572,7 +32654,7 @@ impl RtImu06GyroRates {
     /// Sets the value of `Gyro_Rate_Roll`.
     #[inline(always)]
     pub fn set_gyro_rate_roll(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -327_f32 || 327_f32 < value {
+        if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
             });
@@ -34629,7 +32711,7 @@ impl RtImu06GyroRates {
     /// Sets the value of `Gyro_Rate_Pitch`.
     #[inline(always)]
     pub fn set_gyro_rate_pitch(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -327_f32 || 327_f32 < value {
+        if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
             });
@@ -34686,7 +32768,7 @@ impl RtImu06GyroRates {
     /// Sets the value of `Gyro_Rate_Yaw`.
     #[inline(always)]
     pub fn set_gyro_rate_yaw(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -327_f32 || 327_f32 < value {
+        if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
             });
@@ -34737,7 +32819,7 @@ impl RtImu06GyroRates {
     /// Sets the value of `Accuracy_Gyro_Rates`.
     #[inline(always)]
     pub fn set_accuracy_gyro_rates(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
             });
@@ -34900,15 +32982,6 @@ impl embedded_can::Frame for RtImu06GyroRates {
 pub struct RtImu06Accel {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtImu06Accel {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94a6c21).unwrap(),
@@ -34984,7 +33057,7 @@ impl RtImu06Accel {
     /// Sets the value of `Accel_Vertical`.
     #[inline(always)]
     pub fn set_accel_vertical(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
             });
@@ -35041,7 +33114,7 @@ impl RtImu06Accel {
     /// Sets the value of `Accel_Lateral`.
     #[inline(always)]
     pub fn set_accel_lateral(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
             });
@@ -35098,7 +33171,7 @@ impl RtImu06Accel {
     /// Sets the value of `Accel_Longitudinal`.
     #[inline(always)]
     pub fn set_accel_longitudinal(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
             });
@@ -35149,7 +33222,7 @@ impl RtImu06Accel {
     /// Sets the value of `Accuracy_Accel`.
     #[inline(always)]
     pub fn set_accuracy_accel(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
             });
@@ -35315,15 +33388,6 @@ impl embedded_can::Frame for RtImu06Accel {
 pub struct RtSbSpeed {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbSpeed {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94a7c22).unwrap(),
@@ -35390,7 +33454,7 @@ impl RtSbSpeed {
     /// Sets the value of `Speed`.
     #[inline(always)]
     pub fn set_speed(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -20000_f32 || 20000_f32 < value {
+        if !(-20000_f32..=20000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbSpeed::MESSAGE_ID,
             });
@@ -35443,7 +33507,7 @@ impl RtSbSpeed {
     /// Sets the value of `Accuracy_Speed`.
     #[inline(always)]
     pub fn set_accuracy_speed(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbSpeed::MESSAGE_ID,
             });
@@ -35534,15 +33598,6 @@ impl embedded_can::Frame for RtSbSpeed {
 pub struct RtSbRtkSlip {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbRtkSlip {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9568d22).unwrap(),
@@ -35613,7 +33668,7 @@ impl RtSbRtkSlip {
     /// Sets the value of `RTK_Baseline`.
     #[inline(always)]
     pub fn set_rtk_baseline(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 65535_u16 < value {
+        if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
             });
@@ -35660,7 +33715,7 @@ impl RtSbRtkSlip {
     /// Sets the value of `RTK_Squat`.
     #[inline(always)]
     pub fn set_rtk_squat(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -360_f32 || 360_f32 < value {
+        if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
             });
@@ -35717,7 +33772,7 @@ impl RtSbRtkSlip {
     /// Sets the value of `RTK_Slip`.
     #[inline(always)]
     pub fn set_rtk_slip(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -360_f32 || 360_f32 < value {
+        if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
             });
@@ -35766,7 +33821,7 @@ impl RtSbRtkSlip {
     /// Sets the value of `Accuracy_RTK_Baseline`.
     #[inline(always)]
     pub fn set_accuracy_rtk_baseline(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
             });
@@ -35929,15 +33984,6 @@ impl embedded_can::Frame for RtSbRtkSlip {
 pub struct RtSbRtkAttitude {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbRtkAttitude {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9568c22).unwrap(),
@@ -36013,7 +34059,7 @@ impl RtSbRtkAttitude {
     /// Sets the value of `RTK_Attitude_Roll`.
     #[inline(always)]
     pub fn set_rtk_attitude_roll(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -90_f32 || 90_f32 < value {
+        if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
             });
@@ -36070,7 +34116,7 @@ impl RtSbRtkAttitude {
     /// Sets the value of `RTK_Attitude_Pitch`.
     #[inline(always)]
     pub fn set_rtk_attitude_pitch(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -90_f32 || 90_f32 < value {
+        if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
             });
@@ -36127,7 +34173,7 @@ impl RtSbRtkAttitude {
     /// Sets the value of `RTK_Attitude_Yaw`.
     #[inline(always)]
     pub fn set_rtk_attitude_yaw(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -360_f32 || 360_f32 < value {
+        if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
             });
@@ -36178,7 +34224,7 @@ impl RtSbRtkAttitude {
     /// Sets the value of `Accuracy_RTK_Attitude`.
     #[inline(always)]
     pub fn set_accuracy_rtk_attitude(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
             });
@@ -36341,15 +34387,6 @@ impl embedded_can::Frame for RtSbRtkAttitude {
 pub struct RtSbGpsMcycleLean {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsMcycleLean {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9569c22).unwrap(),
@@ -36419,7 +34456,7 @@ impl RtSbGpsMcycleLean {
     /// Sets the value of `GPS_Mcycle_Lean_Angle`.
     #[inline(always)]
     pub fn set_gps_mcycle_lean_angle(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -90_f32 || 90_f32 < value {
+        if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
             });
@@ -36476,7 +34513,7 @@ impl RtSbGpsMcycleLean {
     /// Sets the value of `GPS_Lateral_Accel`.
     #[inline(always)]
     pub fn set_gps_lateral_accel(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
             });
@@ -36527,7 +34564,7 @@ impl RtSbGpsMcycleLean {
     /// Sets the value of `Accuracy_GPS_Lateral_Accel`.
     #[inline(always)]
     pub fn set_accuracy_gps_lateral_accel(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
             });
@@ -36657,15 +34694,6 @@ impl embedded_can::Frame for RtSbGpsMcycleLean {
 pub struct RtSbGpsStatus {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsStatus {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9566c22).unwrap(),
@@ -36757,7 +34785,7 @@ impl RtSbGpsStatus {
         value: RtSbGpsStatusRtkStatus,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
@@ -36797,7 +34825,7 @@ impl RtSbGpsStatus {
     /// Sets the value of `GPS_nSv_RTK`.
     #[inline(always)]
     pub fn set_gps_n_sv_rtk(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 16_u8 < value {
+        if !(0_u8..=16_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
@@ -36837,7 +34865,7 @@ impl RtSbGpsStatus {
     /// Sets the value of `GPS_nSv_2`.
     #[inline(always)]
     pub fn set_gps_n_sv_2(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 16_u8 < value {
+        if !(0_u8..=16_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
@@ -36877,7 +34905,7 @@ impl RtSbGpsStatus {
     /// Sets the value of `GPS_nSv`.
     #[inline(always)]
     pub fn set_gps_n_sv(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 16_u8 < value {
+        if !(0_u8..=16_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
@@ -36915,7 +34943,7 @@ impl RtSbGpsStatus {
     /// Sets the value of `Firmware_Version_Minor`.
     #[inline(always)]
     pub fn set_firmware_version_minor(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
@@ -36956,7 +34984,7 @@ impl RtSbGpsStatus {
         &mut self,
         value: u8,
     ) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
@@ -36994,7 +35022,7 @@ impl RtSbGpsStatus {
     /// Sets the value of `Firmware_Version_Major`.
     #[inline(always)]
     pub fn set_firmware_version_major(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
@@ -37054,7 +35082,7 @@ impl RtSbGpsStatus {
         value: RtSbGpsStatusGpsStatus,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
             });
@@ -37102,15 +35130,6 @@ impl embedded_can::Frame for RtSbGpsStatus {
     }
 }
 /// Defined values for RTK_Status
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbGpsStatusRtkStatus {
     MultipleRtkSolutionsFound,
@@ -37133,15 +35152,6 @@ impl From<RtSbGpsStatusRtkStatus> for u8 {
     }
 }
 /// Defined values for GPS_Status
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum RtSbGpsStatusGpsStatus {
     LockCarrierSpeedAndPosition,
@@ -37181,15 +35191,6 @@ impl From<RtSbGpsStatusGpsStatus> for u8 {
 pub struct RtSbGpsPosEcef2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsPosEcef2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9567122).unwrap(),
@@ -37253,7 +35254,7 @@ impl RtSbGpsPosEcef2 {
     /// Sets the value of `GPS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_gps_pos_ecef_z(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -10000000_f32 || 10000000_f32 < value {
+        if !(-10000000_f32..=10000000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
             });
@@ -37317,7 +35318,7 @@ impl RtSbGpsPosEcef2 {
     /// Sets the value of `GPS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_gps_pos_ecef_y(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -10000000_f32 || 10000000_f32 < value {
+        if !(-10000000_f32..=10000000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
             });
@@ -37385,15 +35386,6 @@ impl embedded_can::Frame for RtSbGpsPosEcef2 {
 pub struct RtSbGpsPosEcef1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsPosEcef1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9567022).unwrap(),
@@ -37474,7 +35466,7 @@ impl RtSbGpsPosEcef1 {
     /// Sets the value of `GPS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_gps_pos_ecef_x(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -10000000_f32 || 10000000_f32 < value {
+        if !(-10000000_f32..=10000000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
             });
@@ -37527,7 +35519,7 @@ impl RtSbGpsPosEcef1 {
     /// Sets the value of `Accuracy_GPS_Pos_ECEF_Z`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_ecef_z(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
             });
@@ -37567,7 +35559,7 @@ impl RtSbGpsPosEcef1 {
     /// Sets the value of `Accuracy_GPS_Pos_ECEF_Y`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_ecef_y(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
             });
@@ -37607,7 +35599,7 @@ impl RtSbGpsPosEcef1 {
     /// Sets the value of `Accuracy_GPS_Pos_ECEF_X`.
     #[inline(always)]
     pub fn set_accuracy_gps_pos_ecef_x(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
             });
@@ -37770,15 +35762,6 @@ impl embedded_can::Frame for RtSbGpsPosEcef1 {
 pub struct RtSbGpsPosLlh2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsPosLlh2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9566f22).unwrap(),
@@ -37843,7 +35826,7 @@ impl RtSbGpsPosLlh2 {
     /// Sets the value of `GPS_Pos_LLH_Altitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_altitude(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -1000_f32 || 100000_f32 < value {
+        if !(-1000_f32..=100000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
             });
@@ -37905,7 +35888,7 @@ impl RtSbGpsPosLlh2 {
     /// Sets the value of `GPS_Pos_LLH_Longitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_longitude(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
             });
@@ -37973,15 +35956,6 @@ impl embedded_can::Frame for RtSbGpsPosLlh2 {
 pub struct RtSbGpsPosLlh1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsPosLlh1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9566e22).unwrap(),
@@ -38060,7 +36034,7 @@ impl RtSbGpsPosLlh1 {
     /// Sets the value of `GPS_Pos_LLH_Latitude`.
     #[inline(always)]
     pub fn set_gps_pos_llh_latitude(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -90_f32 || 90_f32 < value {
+        if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
             });
@@ -38116,7 +36090,7 @@ impl RtSbGpsPosLlh1 {
         &mut self,
         value: u8,
     ) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
             });
@@ -38159,7 +36133,7 @@ impl RtSbGpsPosLlh1 {
         &mut self,
         value: u8,
     ) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
             });
@@ -38202,7 +36176,7 @@ impl RtSbGpsPosLlh1 {
         &mut self,
         value: u8,
     ) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
             });
@@ -38374,15 +36348,6 @@ impl embedded_can::Frame for RtSbGpsPosLlh1 {
 pub struct RtSbGpsHeadingGradient {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsHeadingGradient {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9568122).unwrap(),
@@ -38456,7 +36421,7 @@ impl RtSbGpsHeadingGradient {
     /// Sets the value of `GPS_Gradient`.
     #[inline(always)]
     pub fn set_gps_gradient(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -90_f32 || 90_f32 < value {
+        if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
             });
@@ -38507,7 +36472,7 @@ impl RtSbGpsHeadingGradient {
     /// Sets the value of `Accuracy_GPS_Gradient`.
     #[inline(always)]
     pub fn set_accuracy_gps_gradient(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
             });
@@ -38553,7 +36518,7 @@ impl RtSbGpsHeadingGradient {
     /// Sets the value of `GPS_Heading`.
     #[inline(always)]
     pub fn set_gps_heading(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -180_f32 || 180_f32 < value {
+        if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
             });
@@ -38604,7 +36569,7 @@ impl RtSbGpsHeadingGradient {
     /// Sets the value of `Accuracy_GPS_Heading`.
     #[inline(always)]
     pub fn set_accuracy_gps_heading(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
             });
@@ -38731,15 +36696,6 @@ impl embedded_can::Frame for RtSbGpsHeadingGradient {
 pub struct RtSbGpsVelEcef2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsVelEcef2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9568022).unwrap(),
@@ -38809,7 +36765,7 @@ impl RtSbGpsVelEcef2 {
     /// Sets the value of `GPS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_gps_vel_ecef_z(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
             });
@@ -38871,7 +36827,7 @@ impl RtSbGpsVelEcef2 {
     /// Sets the value of `GPS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_gps_vel_ecef_y(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
             });
@@ -39010,15 +36966,6 @@ impl embedded_can::Frame for RtSbGpsVelEcef2 {
 pub struct RtSbGpsVelEcef1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsVelEcef1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9567f22).unwrap(),
@@ -39094,7 +37041,7 @@ impl RtSbGpsVelEcef1 {
     /// Sets the value of `GPS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_gps_vel_ecef_x(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
             });
@@ -39144,7 +37091,7 @@ impl RtSbGpsVelEcef1 {
     /// Sets the value of `Accuracy_GPS_Vel_ECEF_Z`.
     #[inline(always)]
     pub fn set_accuracy_gps_vel_ecef_z(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
             });
@@ -39182,7 +37129,7 @@ impl RtSbGpsVelEcef1 {
     /// Sets the value of `Accuracy_GPS_Vel_ECEF_Y`.
     #[inline(always)]
     pub fn set_accuracy_gps_vel_ecef_y(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
             });
@@ -39220,7 +37167,7 @@ impl RtSbGpsVelEcef1 {
     /// Sets the value of `Accuracy_GPS_Vel_ECEF_X`.
     #[inline(always)]
     pub fn set_accuracy_gps_vel_ecef_x(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
             });
@@ -39311,15 +37258,6 @@ impl embedded_can::Frame for RtSbGpsVelEcef1 {
 pub struct RtSbGpsVelNed2 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsVelNed2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9567e22).unwrap(),
@@ -39387,7 +37325,7 @@ impl RtSbGpsVelNed2 {
     /// Sets the value of `GPS_Vel_NED_D`.
     #[inline(always)]
     pub fn set_gps_vel_ned_d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed2::MESSAGE_ID,
             });
@@ -39437,7 +37375,7 @@ impl RtSbGpsVelNed2 {
     /// Sets the value of `Accuracy_GPS_Vel_D`.
     #[inline(always)]
     pub fn set_accuracy_gps_vel_d(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed2::MESSAGE_ID,
             });
@@ -39528,15 +37466,6 @@ impl embedded_can::Frame for RtSbGpsVelNed2 {
 pub struct RtSbGpsVelNed1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsVelNed1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9567d22).unwrap(),
@@ -39610,7 +37539,7 @@ impl RtSbGpsVelNed1 {
     /// Sets the value of `GPS_Vel_NED_E`.
     #[inline(always)]
     pub fn set_gps_vel_ned_e(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
             });
@@ -39672,7 +37601,7 @@ impl RtSbGpsVelNed1 {
     /// Sets the value of `GPS_Vel_NED_N`.
     #[inline(always)]
     pub fn set_gps_vel_ned_n(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -838_f32 || 838_f32 < value {
+        if !(-838_f32..=838_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
             });
@@ -39722,7 +37651,7 @@ impl RtSbGpsVelNed1 {
     /// Sets the value of `Accuracy_GPS_Vel_NE`.
     #[inline(always)]
     pub fn set_accuracy_gps_vel_ne(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
             });
@@ -39849,15 +37778,6 @@ impl embedded_can::Frame for RtSbGpsVelNed1 {
 pub struct RtSbGpsSpeed {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsSpeed {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9567c22).unwrap(),
@@ -39928,7 +37848,7 @@ impl RtSbGpsSpeed {
     /// Sets the value of `GPS_Speed_3D`.
     #[inline(always)]
     pub fn set_gps_speed_3d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 1675_f32 < value {
+        if !(0_f32..=1675_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
             });
@@ -39986,7 +37906,7 @@ impl RtSbGpsSpeed {
     /// Sets the value of `GPS_Speed_2D`.
     #[inline(always)]
     pub fn set_gps_speed_2d(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 1675_f32 < value {
+        if !(0_f32..=1675_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
             });
@@ -40037,7 +37957,7 @@ impl RtSbGpsSpeed {
     /// Sets the value of `Accuracy_GPS_Speed`.
     #[inline(always)]
     pub fn set_accuracy_gps_speed(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
             });
@@ -40164,15 +38084,6 @@ impl embedded_can::Frame for RtSbGpsSpeed {
 pub struct RtSbGpsTime {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGpsTime {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x9566d22).unwrap(),
@@ -40235,7 +38146,7 @@ impl RtSbGpsTime {
     /// Sets the value of `GPS_Week`.
     #[inline(always)]
     pub fn set_gps_week(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 65535_u16 < value {
+        if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
             });
@@ -40284,7 +38195,7 @@ impl RtSbGpsTime {
     /// Sets the value of `GPS_Time`.
     #[inline(always)]
     pub fn set_gps_time(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 604800_f32 < value {
+        if !(0_f32..=604800_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
             });
@@ -40334,7 +38245,7 @@ impl RtSbGpsTime {
     /// Sets the value of `Accuracy_GPS_Time`.
     #[inline(always)]
     pub fn set_accuracy_gps_time(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
             });
@@ -40461,15 +38372,6 @@ impl embedded_can::Frame for RtSbGpsTime {
 pub struct RtSbAccel {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbAccel {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94a6c22).unwrap(),
@@ -40545,7 +38447,7 @@ impl RtSbAccel {
     /// Sets the value of `Accel_Vertical`.
     #[inline(always)]
     pub fn set_accel_vertical(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
             });
@@ -40602,7 +38504,7 @@ impl RtSbAccel {
     /// Sets the value of `Accel_Lateral`.
     #[inline(always)]
     pub fn set_accel_lateral(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
             });
@@ -40659,7 +38561,7 @@ impl RtSbAccel {
     /// Sets the value of `Accel_Longitudinal`.
     #[inline(always)]
     pub fn set_accel_longitudinal(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -65_f32 || 65_f32 < value {
+        if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
             });
@@ -40710,7 +38612,7 @@ impl RtSbAccel {
     /// Sets the value of `Accuracy_Accel`.
     #[inline(always)]
     pub fn set_accuracy_accel(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 255_u8 < value {
+        if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
             });
@@ -40876,15 +38778,6 @@ impl embedded_can::Frame for RtSbAccel {
 pub struct RtSbGyroRates {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl RtSbGyroRates {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
         ExtendedId::new(0x94a6d22).unwrap(),
@@ -40960,7 +38853,7 @@ impl RtSbGyroRates {
     /// Sets the value of `Gyro_Rate_Roll`.
     #[inline(always)]
     pub fn set_gyro_rate_roll(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -327_f32 || 327_f32 < value {
+        if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
             });
@@ -41017,7 +38910,7 @@ impl RtSbGyroRates {
     /// Sets the value of `Gyro_Rate_Pitch`.
     #[inline(always)]
     pub fn set_gyro_rate_pitch(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -327_f32 || 327_f32 < value {
+        if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
             });
@@ -41074,7 +38967,7 @@ impl RtSbGyroRates {
     /// Sets the value of `Gyro_Rate_Yaw`.
     #[inline(always)]
     pub fn set_gyro_rate_yaw(&mut self, value: f32) -> Result<(), CanError> {
-        if value < -327_f32 || 327_f32 < value {
+        if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
             });
@@ -41125,7 +39018,7 @@ impl RtSbGyroRates {
     /// Sets the value of `Accuracy_Gyro_Rates`.
     #[inline(always)]
     pub fn set_accuracy_gyro_rates(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
             });

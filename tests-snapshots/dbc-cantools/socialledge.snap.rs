@@ -7,15 +7,6 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone)]
 pub enum Messages {
     /// DRIVER_HEARTBEAT
@@ -29,15 +20,6 @@ pub enum Messages {
     /// SENSOR_SONARS
     SensorSonars(SensorSonars),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl Messages {
     /// Read message from CAN frame
     #[inline(never)]
@@ -70,15 +52,6 @@ impl Messages {
 pub struct DriverHeartbeat {
     raw: [u8; 1],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl DriverHeartbeat {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x64).unwrap(),
@@ -145,7 +118,7 @@ impl DriverHeartbeat {
         value: DriverHeartbeatDriverHeartbeatCmd,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: DriverHeartbeat::MESSAGE_ID,
             });
@@ -193,15 +166,6 @@ impl embedded_can::Frame for DriverHeartbeat {
     }
 }
 /// Defined values for DRIVER_HEARTBEAT_cmd
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum DriverHeartbeatDriverHeartbeatCmd {
     DriverHeartbeatCmdReboot,
@@ -228,15 +192,6 @@ impl From<DriverHeartbeatDriverHeartbeatCmd> for u8 {
 pub struct IoDebug {
     raw: [u8; 4],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl IoDebug {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x1f4).unwrap(),
@@ -299,7 +254,7 @@ impl IoDebug {
     /// Sets the value of `IO_DEBUG_test_unsigned`.
     #[inline(always)]
     pub fn set_io_debug_test_unsigned(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IoDebug::MESSAGE_ID,
             });
@@ -348,7 +303,7 @@ impl IoDebug {
         value: IoDebugIoDebugTestEnum,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IoDebug::MESSAGE_ID,
             });
@@ -387,7 +342,7 @@ impl IoDebug {
     /// Sets the value of `IO_DEBUG_test_signed`.
     #[inline(always)]
     pub fn set_io_debug_test_signed(&mut self, value: i8) -> Result<(), CanError> {
-        if value < 0_i8 || 0_i8 < value {
+        if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IoDebug::MESSAGE_ID,
             });
@@ -429,7 +384,7 @@ impl IoDebug {
     /// Sets the value of `IO_DEBUG_test_float`.
     #[inline(always)]
     pub fn set_io_debug_test_float(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IoDebug::MESSAGE_ID,
             });
@@ -486,15 +441,6 @@ impl embedded_can::Frame for IoDebug {
     }
 }
 /// Defined values for IO_DEBUG_test_enum
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Clone, Copy, PartialEq)]
 pub enum IoDebugIoDebugTestEnum {
     IoDebugTest2EnumTwo,
@@ -519,15 +465,6 @@ impl From<IoDebugIoDebugTestEnum> for u8 {
 pub struct MotorCmd {
     raw: [u8; 1],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl MotorCmd {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x65).unwrap(),
@@ -561,8 +498,7 @@ impl MotorCmd {
     pub fn motor_cmd_steer(&self) -> i8 {
         let signal = ((self.raw[0] & 0x0f).cast_signed() << 4) >> 4;
         let factor = 1;
-        let signal = signal as i8;
-        i8::from(signal).saturating_mul(factor).saturating_sub(5)
+        signal.saturating_mul(factor).saturating_sub(5)
     }
     /// Returns the raw value of `MOTOR_CMD_steer`.
     ///
@@ -583,7 +519,7 @@ impl MotorCmd {
     /// Sets the value of `MOTOR_CMD_steer`.
     #[inline(always)]
     pub fn set_motor_cmd_steer(&mut self, value: i8) -> Result<(), CanError> {
-        if value < -5_i8 || 5_i8 < value {
+        if !(-5_i8..=5_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MotorCmd::MESSAGE_ID,
             });
@@ -596,7 +532,6 @@ impl MotorCmd {
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MotorCmd::MESSAGE_ID,
             })?;
-        let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
@@ -631,7 +566,7 @@ impl MotorCmd {
     /// Sets the value of `MOTOR_CMD_drive`.
     #[inline(always)]
     pub fn set_motor_cmd_drive(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 9_u8 < value {
+        if !(0_u8..=9_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MotorCmd::MESSAGE_ID,
             });
@@ -687,15 +622,6 @@ impl embedded_can::Frame for MotorCmd {
 pub struct MotorStatus {
     raw: [u8; 3],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl MotorStatus {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0x190).unwrap(),
@@ -786,7 +712,7 @@ impl MotorStatus {
     /// Sets the value of `MOTOR_STATUS_speed_kph`.
     #[inline(always)]
     pub fn set_motor_status_speed_kph(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MotorStatus::MESSAGE_ID,
             });
@@ -852,15 +778,6 @@ impl embedded_can::Frame for MotorStatus {
 pub struct SensorSonars {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl SensorSonars {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
         StandardId::new(0xc8).unwrap(),
@@ -936,10 +853,10 @@ impl SensorSonars {
                     }),
                 )
             }
-            multiplexor => {
+            index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: SensorSonars::MESSAGE_ID,
-                    multiplexor: multiplexor.into(),
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -947,7 +864,7 @@ impl SensorSonars {
     /// Sets the value of `SENSOR_SONARS_mux`.
     #[inline(always)]
     fn set_sensor_sonars_mux(&mut self, value: u8) -> Result<(), CanError> {
-        if value < 0_u8 || 0_u8 < value {
+        if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });
@@ -1010,7 +927,7 @@ impl SensorSonars {
     /// Sets the value of `SENSOR_SONARS_err_count`.
     #[inline(always)]
     pub fn set_sensor_sonars_err_count(&mut self, value: u16) -> Result<(), CanError> {
-        if value < 0_u16 || 0_u16 < value {
+        if !(0_u16..=0_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });
@@ -1059,41 +976,14 @@ impl embedded_can::Frame for SensorSonars {
     }
 }
 /// Defined values for multiplexed signal SENSOR_SONARS
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 pub enum SensorSonarsSensorSonarsMuxIndex {
     M0(SensorSonarsSensorSonarsMuxM0),
     M1(SensorSonarsSensorSonarsMuxM1),
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct SensorSonarsSensorSonarsMuxM0 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl SensorSonarsSensorSonarsMuxM0 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -1132,7 +1022,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// Sets the value of `SENSOR_SONARS_left`.
     #[inline(always)]
     pub fn set_sensor_sonars_left(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });
@@ -1184,7 +1074,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// Sets the value of `SENSOR_SONARS_middle`.
     #[inline(always)]
     pub fn set_sensor_sonars_middle(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });
@@ -1236,7 +1126,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// Sets the value of `SENSOR_SONARS_right`.
     #[inline(always)]
     pub fn set_sensor_sonars_right(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });
@@ -1288,7 +1178,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// Sets the value of `SENSOR_SONARS_rear`.
     #[inline(always)]
     pub fn set_sensor_sonars_rear(&mut self, value: f32) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });
@@ -1307,28 +1197,10 @@ impl SensorSonarsSensorSonarsMuxM0 {
         Ok(())
     }
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 #[derive(Default)]
 pub struct SensorSonarsSensorSonarsMuxM1 {
     raw: [u8; 8],
 }
-#[allow(
-    clippy::absurd_extreme_comparisons,
-    clippy::excessive_precision,
-    clippy::manual_range_contains,
-    clippy::unnecessary_cast,
-    clippy::useless_conversion,
-    unused_comparisons,
-    unused_variables,
-)]
 impl SensorSonarsSensorSonarsMuxM1 {
     pub fn new() -> Self {
         Self { raw: [0u8; 8] }
@@ -1370,7 +1242,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         &mut self,
         value: f32,
     ) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });
@@ -1425,7 +1297,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         &mut self,
         value: f32,
     ) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });
@@ -1480,7 +1352,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         &mut self,
         value: f32,
     ) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });
@@ -1535,7 +1407,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         &mut self,
         value: f32,
     ) -> Result<(), CanError> {
-        if value < 0_f32 || 0_f32 < value {
+        if !(0_f32..=0_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });

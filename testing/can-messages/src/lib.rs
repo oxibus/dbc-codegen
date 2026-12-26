@@ -4,3 +4,11 @@ mod messages {
 }
 
 pub use messages::*;
+
+pub mod no_messages {
+    include!(concat!(env!("OUT_DIR"), "/no_messages.rs"));
+}
+
+pub mod no_signals {
+    include!(concat!(env!("OUT_DIR"), "/no_signals.rs"));
+}
