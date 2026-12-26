@@ -1761,11 +1761,7 @@ impl Config<'_> {
         let typ = msg.type_name();
         writeln!(w, "impl<'a> Arbitrary<'a> for {typ} {{")?;
         {
-            let filtered_signals: Vec<&Signal> = msg
-                .signals
-                .iter()
-                .filter(|v| matches!(v.multiplexer_indicator, Plain | Multiplexor))
-                .collect();
+            let filtered_signals: Vec<&Signal> = arbitrary_signals(msg).collect();
             let mut w = PadAdapter::wrap(w);
             writeln!(
                 w,
@@ -1880,11 +1876,15 @@ impl core::fmt::Display for CanError {
 /// Whether `Arbitrary` implementations need to generate `f32` values.
 fn has_f32_arbitrary(dbc: &Dbc) -> bool {
     get_relevant_messages(dbc)
-        .flat_map(|msg| &msg.signals)
-        .any(|signal| {
-            matches!(signal.multiplexer_indicator, Plain | Multiplexor)
-                && ValType::from_signal(signal) == ValType::F32
-        })
+        .flat_map(arbitrary_signals)
+        .any(|signal| ValType::from_signal(signal) == ValType::F32)
+}
+
+/// The signals that `Arbitrary` implementations generate values for.
+fn arbitrary_signals(msg: &Message) -> impl Iterator<Item = &Signal> {
+    msg.signals
+        .iter()
+        .filter(|v| matches!(v.multiplexer_indicator, Plain | Multiplexor))
 }
 
 fn signal_to_arbitrary(signal: &Signal) -> Result<String> {
