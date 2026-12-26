@@ -289,9 +289,9 @@ error[E0422]: cannot find struct, variant or union type `ExtendedTypesS11M5` in 
      |                                               ^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named struct `ExtendedTypesS0M5` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1595:1
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1593:1
      |
-1595 | pub struct ExtendedTypesS0M5 {
+1593 | pub struct ExtendedTypesS0M5 {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
      |
@@ -323,31 +323,15 @@ error[E0425]: cannot find type `ExtendedTypesS11M5` in this scope
      |                                     ^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named struct `ExtendedTypesS0M5` defined here
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1595:1
+    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1593:1
      |
-1595 | pub struct ExtendedTypesS0M5 {
+1593 | pub struct ExtendedTypesS0M5 {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
      |
 1448 -     pub fn set_m5(&mut self, value: ExtendedTypesS11M5) -> Result<(), CanError> {
 1448 +     pub fn set_m5(&mut self, value: ExtendedTypesS0M5) -> Result<(), CanError> {
      |
-
-error: invalid suffix `i32` for float literal
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1306:30
-     |
-1306 |     pub const S9_MIN: i32 = -1.34_i32;
-     |                              ^^^^^^^^ invalid suffix `i32`
-     |
-     = help: valid suffixes are `f32` and `f64`
-
-error: invalid suffix `i32` for float literal
-    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:1647:21
-     |
-1647 |         if value < -1.34_i32 || 1235_i32 < value {
-     |                     ^^^^^^^^ invalid suffix `i32`
-     |
-     = help: valid suffixes are `f32` and `f64`
 
 error[E0592]: duplicate definitions with name `set_m0`
    --> tests-snapshots/dbc-cantools/multiplex_2_dumped.snap.rs:792:5

@@ -132,7 +132,13 @@ impl ExampleMessage {
         }
         let factor = -0.01_f32;
         let offset = 4100_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ExampleMessage::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[0] = (self.raw[0] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())

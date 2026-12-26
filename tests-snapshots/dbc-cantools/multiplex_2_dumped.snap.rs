@@ -1303,10 +1303,10 @@ impl ExtendedTypes {
         ExtendedId::new(0xc03fefe).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S9_MIN: i32 = -1.34_i32;
+    pub const S9_MIN: i32 = -1_i32;
     pub const S9_MAX: i32 = 1235_i32;
-    pub const S10_MIN: i32 = -340000000000000000000000000000000000000_i32;
-    pub const S10_MAX: i32 = 340000000000000000000000000000000000000_i32;
+    pub const S10_MIN: i32 = -2147483648_i32;
+    pub const S10_MAX: i32 = 2147483647_i32;
     pub const S0_MIN: i8 = 0_i8;
     pub const S0_MAX: i8 = 0_i8;
     pub const S11_MIN: u8 = 2_u8;
@@ -1567,9 +1567,7 @@ impl ExtendedTypesS0M0 {
     /// Sets the value of `S10`.
     #[inline(always)]
     pub fn set_s10(&mut self, value: i32) -> Result<(), CanError> {
-        if value < -340000000000000000000000000000000000000_i32
-            || 340000000000000000000000000000000000000_i32 < value
-        {
+        if value < -2147483648_i32 || 2147483647_i32 < value {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtendedTypes::MESSAGE_ID,
             });
@@ -1644,7 +1642,7 @@ impl ExtendedTypesS0M5 {
     /// Sets the value of `S9`.
     #[inline(always)]
     pub fn set_s9(&mut self, value: i32) -> Result<(), CanError> {
-        if value < -1.34_i32 || 1235_i32 < value {
+        if value < -1_i32 || 1235_i32 < value {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtendedTypes::MESSAGE_ID,
             });

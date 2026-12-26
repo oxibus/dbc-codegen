@@ -1425,8 +1425,8 @@ pub struct Message64 {
 impl Message64 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x2).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S64_MIN: i64 = -9223372036854780000_i64;
-    pub const S64_MAX: i64 = 9223372036854780000_i64;
+    pub const S64_MIN: i64 = -9223372036854775808_i64;
+    pub const S64_MAX: i64 = 9223372036854775807_i64;
     /// Constructs a new `Message64` message from values.
     pub fn new(s64: i64) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -1479,7 +1479,7 @@ impl Message64 {
     /// Sets the value of `s64`.
     #[inline(always)]
     pub fn set_s64(&mut self, value: i64) -> Result<(), CanError> {
-        if value < -9223372036854780000_i64 || 9223372036854780000_i64 < value {
+        if value < -9223372036854775808_i64 || 9223372036854775807_i64 < value {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message64::MESSAGE_ID,
             });

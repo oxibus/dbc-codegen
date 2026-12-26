@@ -8,7 +8,7 @@ fn generate(signal: &str) -> String {
         .dbc_content(&dbc)
         .build()
         .write(Vec::new())
-        .expect_err("unsupported signal size must fail");
+        .expect_err("unsupported signal must fail");
     format!("{err:#}")
 }
 
@@ -27,5 +27,22 @@ fn unsupported_signal_sizes() {
             "{err}"
         );
         assert!(err.contains("only 1 to 64 bits are supported"), "{err}");
+    }
+}
+
+#[test]
+fn scaling_overflow() {
+    for signal in [
+        // Only the raw value times the factor overflows
+        r#"SG_ Big : 0|64@1+ (13835058055282163712,-85070591730234615865843651857942052864) [0|0] """#,
+        r#"SG_ Big : 0|64@1+ (18446744073709551616,0) [0|0] """#,
+        r#"SG_ Big : 0|8@1+ (1,170141183460469231731687303715884105727) [0|0] """#,
+        r#"SG_ Big : 0|8@1- (1,-1.0E+300) [0|0] """#,
+    ] {
+        let err = generate(signal);
+        assert!(
+            err.contains("scaling signal `Big` of message `Msg` overflows a 128-bit integer"),
+            "{err}"
+        );
     }
 }

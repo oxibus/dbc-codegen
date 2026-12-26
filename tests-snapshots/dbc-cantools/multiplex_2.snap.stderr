@@ -121,22 +121,6 @@ help: a struct with a similar name exists
  809 +     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
      |
 
-error: invalid suffix `i32` for float literal
-    --> tests-snapshots/dbc-cantools/multiplex_2.snap.rs:1235:30
-     |
-1235 |     pub const S9_MIN: i32 = -1.34_i32;
-     |                              ^^^^^^^^ invalid suffix `i32`
-     |
-     = help: valid suffixes are `f32` and `f64`
-
-error: invalid suffix `i32` for float literal
-    --> tests-snapshots/dbc-cantools/multiplex_2.snap.rs:1515:21
-     |
-1515 |         if value < -1.34_i32 || 1235_i32 < value {
-     |                     ^^^^^^^^ invalid suffix `i32`
-     |
-     = help: valid suffixes are `f32` and `f64`
-
 error[E0592]: duplicate definitions with name `set_m0`
    --> tests-snapshots/dbc-cantools/multiplex_2.snap.rs:791:5
     |

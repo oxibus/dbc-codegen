@@ -358,7 +358,13 @@ impl IoDebug {
         }
         let factor = 0.5_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 256_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: IoDebug::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw[3] = value;
         Ok(())
     }
@@ -624,6 +630,7 @@ impl MotorCmd {
         let value = value
             .checked_add(5)
             .and_then(|v| v.checked_div(factor))
+            .filter(|v| (-8..=7).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MotorCmd::MESSAGE_ID,
             })?;
@@ -752,7 +759,13 @@ impl MotorStatus {
         }
         let factor = 0.001_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MotorStatus::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1126,7 +1139,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())
@@ -1172,7 +1191,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[3] = (self.raw[3] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[4] = (value >> 4).to_le_bytes()[0];
         Ok(())
@@ -1218,7 +1243,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[6] = (self.raw[6] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[7] = (value >> 4).to_le_bytes()[0];
         Ok(())
@@ -1264,7 +1295,13 @@ impl SensorSonarsSensorSonarsMuxM0 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (self.raw[6] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())
@@ -1340,7 +1377,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())
@@ -1389,7 +1432,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[3] = (self.raw[3] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[4] = (value >> 4).to_le_bytes()[0];
         Ok(())
@@ -1438,7 +1487,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[6] = (self.raw[6] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[7] = (value >> 4).to_le_bytes()[0];
         Ok(())
@@ -1487,7 +1542,13 @@ impl SensorSonarsSensorSonarsMuxM1 {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u16;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 4096_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: SensorSonars::MESSAGE_ID,
+            });
+        }
+        let value = value as u16;
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (self.raw[6] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         Ok(())

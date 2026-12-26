@@ -137,7 +137,13 @@ impl ExampleMessage {
         }
         let factor = 0.01_f32;
         let offset = 250_f32;
-        let value = ((value - offset) / factor) as i16;
+        let value = (value - offset) / factor;
+        if !(value > -2049_f32 && value < 2048_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ExampleMessage::MESSAGE_ID,
+            });
+        }
+        let value = value as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
         self.raw[1] = (value >> 3).to_le_bytes()[0];
@@ -186,7 +192,13 @@ impl ExampleMessage {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = ((value - offset) / factor) as u8;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 64_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ExampleMessage::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
         self.raw[0] = (self.raw[0] & 0x81) | ((value << 1) & 0x7e);
         Ok(())
     }
