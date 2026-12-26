@@ -252,10 +252,10 @@ fn single_bits() {
     )
     .unwrap();
     assert_eq!(m.raw(), &[0b10_1100]);
-    assert!(m.signed_inverted());
+    assert!(m.signed_inverted_phys_val());
     // The physical value is 1 or 2, so this is not an inverted bit
     assert!(m.signed_negated());
-    assert!(m.inverted());
+    assert!(m.inverted_phys_val());
     assert!(m.signed_bit());
     assert_eq!(m.signed_bit_raw_val(), -1);
     // Value descriptions list raw values
@@ -264,16 +264,16 @@ fn single_bits() {
     assert_eq!(m.signed_enum(), SingleBitsSignedEnum::On);
     assert!(bool::from(m.signed_enum()));
 
-    m.set_inverted(false).unwrap();
+    m.set_inverted_phys_val(false).unwrap();
     m.set_inverted_enum(SingleBitsInvertedEnum::Idle).unwrap();
     m.set_signed_bit(false).unwrap();
     m.set_signed_enum(SingleBitsSignedEnum::Off).unwrap();
-    m.set_signed_inverted(false).unwrap();
+    m.set_signed_inverted_phys_val(false).unwrap();
     m.set_signed_negated(false).unwrap();
     assert_eq!(m.raw(), &[0b01_0011]);
-    assert!(!m.signed_inverted());
+    assert!(!m.signed_inverted_phys_val());
     assert!(!m.signed_negated());
-    assert!(!m.inverted());
+    assert!(!m.inverted_phys_val());
     assert!(!m.signed_bit());
     assert_eq!(m.inverted_enum(), SingleBitsInvertedEnum::Idle);
     assert_eq!(m.signed_enum(), SingleBitsSignedEnum::Off);

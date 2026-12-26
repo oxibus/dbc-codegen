@@ -464,7 +464,8 @@ impl Config<'_> {
                 )?;
                 for signal in &msg.signals {
                     if matches!(signal.multiplexer_indicator, Plain | Multiplexor) {
-                        writeln!(w, "res.set_{0}({0})?;", signal.field_name())?;
+                        let accessor = accessor_name(dbc, msg, signal);
+                        writeln!(w, "res.set_{accessor}({})?;", signal.field_name())?;
                     }
                 }
                 writeln!(w, "Ok(res)")?;
@@ -531,9 +532,9 @@ impl Config<'_> {
         self.render_embedded_can_frame(w, msg)?;
 
         self.impl_debug
-            .fmt_cfg(&mut *w, |w| render_debug_impl(w, msg))?;
+            .fmt_cfg(&mut *w, |w| render_debug_impl(w, dbc, msg))?;
         self.impl_defmt
-            .fmt_cfg(&mut *w, |w| render_defmt_impl(w, msg))?;
+            .fmt_cfg(&mut *w, |w| render_defmt_impl(w, dbc, msg))?;
         self.impl_arbitrary
             .fmt_cfg(&mut *w, |w| self.render_arbitrary(w, dbc, msg))?;
 
@@ -940,7 +941,8 @@ impl Config<'_> {
             writeln!(w)?;
         } else {
             let typ = ValType::from_signal(signal);
-            writeln!(w, "pub fn {fn_name}(&self) -> {typ} {{")?;
+            let accessor = accessor_name(dbc, msg, signal);
+            writeln!(w, "pub fn {accessor}(&self) -> {typ} {{")?;
             {
                 let mut w = PadAdapter::wrap(w);
                 signal_from_payload(&mut w, signal, msg).context("signal from payload")?;
@@ -971,7 +973,7 @@ impl Config<'_> {
             "pub "
         };
 
-        let field = signal.field_name();
+        let accessor = accessor_name(dbc, msg, signal);
         let typ = ValType::from_signal(signal);
         let param_type = signal_pub_type(dbc, msg, signal);
         let is_enum_backed = param_type != typ.to_string();
@@ -980,7 +982,7 @@ impl Config<'_> {
         writeln!(w, "#[inline(always)]")?;
         writeln!(
             w,
-            "{visibility}fn set_{field}(&mut self, value: {param_type}) -> Result<(), CanError> {{",
+            "{visibility}fn set_{accessor}(&mut self, value: {param_type}) -> Result<(), CanError> {{",
         )?;
         {
             let mut w = PadAdapter::wrap(w);
@@ -1270,6 +1272,24 @@ fn le_start_end_bit(signal: &Signal, msg: &Message) -> Result<(u64, u64)> {
         "signal ends at {end_bit}, but message is only {msg_bits} bits",
     );
     Ok((start_bit, end_bit))
+}
+
+/// The name of the getter, and of the setter after `set_`.
+///
+/// Inverted bits have a `_phys_val` suffix, so that the name tells that the value is not the raw
+/// bit. Enums don't need it, because their named variants stand for raw values.
+fn accessor_name(dbc: &Dbc, msg: &Message, signal: &Signal) -> String {
+    let field = signal.field_name();
+    if is_inverted_bit(signal)
+        && signal.multiplexer_indicator != Multiplexor
+        && dbc
+            .value_descriptions_for_signal(msg.id, &signal.name)
+            .is_none()
+    {
+        format!("{field}_phys_val")
+    } else {
+        field
+    }
 }
 
 /// Public type of a signal as seen by `new()` and `set_*`. This is the
@@ -1638,7 +1658,7 @@ impl embedded_can::Frame for {0} {{
     }
 }
 
-fn render_debug_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
+fn render_debug_impl(w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
     let typ = msg.type_name();
     writeln!(w, r"impl core::fmt::Debug for {typ} {{")?;
     {
@@ -1657,7 +1677,9 @@ fn render_debug_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
                     let mut w = PadAdapter::wrap(&mut w);
                     for signal in &msg.signals {
                         if signal.multiplexer_indicator == Plain {
-                            writeln!(w, r#".field("{0}", &self.{0}())"#, signal.field_name())?;
+                            let field = signal.field_name();
+                            let accessor = accessor_name(dbc, msg, signal);
+                            writeln!(w, r#".field("{field}", &self.{accessor}())"#)?;
                         }
                     }
                 }
@@ -1677,7 +1699,7 @@ fn render_debug_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
     Ok(())
 }
 
-fn render_defmt_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
+fn render_defmt_impl(w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
     let typ = msg.type_name();
     writeln!(w, r"impl defmt::Format for {typ} {{")?;
     {
@@ -1700,7 +1722,7 @@ fn render_defmt_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
 
                 for signal in &msg.signals {
                     if signal.multiplexer_indicator == Plain {
-                        writeln!(w, "self.{}(),", signal.field_name())?;
+                        writeln!(w, "self.{}(),", accessor_name(dbc, msg, signal))?;
                     }
                 }
                 writeln!(w, r");")?;
