@@ -133,17 +133,20 @@ Config::builder()
 Every generated file has its own `CanError` type. Use `error_type_path` to share the one from another file, so that all errors have the same type:
 
 ```rust,no_run
+use std::fs::read_to_string;
 use dbc_codegen::Config;
 
-let dbc_file = "";
-// `powertrain.rs` was generated without this option, and is included as `mod powertrain`
-Config::builder()
-    .dbc_name("body.dbc")
-    .dbc_content(dbc_file)
+let powertrain = read_to_string("powertrain.dbc").unwrap();
+let body = read_to_string("body.dbc").unwrap();
+
+// Defines `CanError`. Include this file as `mod powertrain`.
+Config::builder().dbc_name("powertrain.dbc").dbc_content(&powertrain)
+    .build().write_to_file("powertrain.rs").unwrap();
+
+// Uses `CanError` from `powertrain.rs` instead of defining its own.
+Config::builder().dbc_name("body.dbc").dbc_content(&body)
     .error_type_path("crate::powertrain::CanError")
-    .build()
-    .generate()
-    .unwrap();
+    .build().write_to_file("body.rs").unwrap();
 ```
 
 ### Attribute-driven constants
