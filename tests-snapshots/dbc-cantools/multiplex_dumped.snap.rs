@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Message1
     Message1(Message1),
@@ -160,11 +160,12 @@ impl embedded_can::Frame for Message1 {
     }
 }
 /// Defined values for multiplexed signal Message1
+#[derive(Clone, Copy)]
 pub enum Message1MultiplexorIndex {
     M8(Message1MultiplexorM8),
     M24(Message1MultiplexorM24),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Message1MultiplexorM8 {
     raw: [u8; 8],
 }
@@ -309,7 +310,7 @@ impl Message1MultiplexorM8 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Message1MultiplexorM24 {
     raw: [u8; 8],
 }

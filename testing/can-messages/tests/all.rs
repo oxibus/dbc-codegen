@@ -4,10 +4,10 @@
 use arbitrary::{Arbitrary as _, Unstructured};
 use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargeOffsets, LargerIntsWithOffsets,
-    MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
-    NarrowPhysicalTypes, NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals,
-    ScaledSignalsState, SingleBits, SingleBitsInvertedEnum, SingleBitsSignedEnum,
-    TruncatedBeSignal, TruncatedLeSignal, no_signals,
+    Messages, MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex,
+    MultiplexTestMultiplexorM0, NarrowPhysicalTypes, NegativeFactorTest, RangesWiderThanSignals,
+    RoundedLimits, ScaledSignals, ScaledSignalsState, SingleBits, SingleBitsInvertedEnum,
+    SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal, no_signals,
 };
 use embedded_can::{ExtendedId, Id, StandardId};
 
@@ -106,6 +106,15 @@ fn pack_unpack_message_containing_multiplexed_signals() {
     } else {
         panic!("Invalid multiplexor value");
     }
+}
+
+#[test]
+fn messages_and_multiplexed_types_are_copy() {
+    fn assert_copy<T: Copy>() {}
+    assert_copy::<Messages>();
+    assert_copy::<MultiplexTest>();
+    assert_copy::<MultiplexTestMultiplexorIndex>();
+    assert_copy::<MultiplexTestMultiplexorM0>();
 }
 
 #[test]

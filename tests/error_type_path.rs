@@ -24,7 +24,7 @@ fn error_type_is_imported() {
     #[allow(unused_imports)]
     use crate::powertrain::CanError as CanError;
     /// All messages
-    #[derive(Clone)]
+    #[derive(Clone, Copy)]
     pub enum Messages {}
     impl Messages {
         /// Read message from CAN frame
