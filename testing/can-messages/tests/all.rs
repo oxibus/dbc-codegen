@@ -6,7 +6,7 @@ use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargeOffsets, LargerIntsWithOffsets,
     MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
     NarrowPhysicalTypes, NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals,
-    ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal,
+    ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal, no_signals,
 };
 use embedded_can::{ExtendedId, Id, StandardId};
 
@@ -376,4 +376,15 @@ fn test_message_size() {
 
     let m = Foo::new(0.0, 0.0).unwrap();
     assert_eq!(m.raw().len(), Foo::MESSAGE_SIZE);
+}
+
+/// `no_signals` uses the error type of the main module.
+#[test]
+fn shared_error_type() {
+    fn parse(payload: &[u8]) -> Result<(), CanError> {
+        Foo::try_from([0; 4].as_slice())?;
+        no_signals::NoSignals::try_from(payload)?;
+        Ok(())
+    }
+    assert_eq!(parse(&[0; 99]), Err(CanError::InvalidPayloadSize));
 }
