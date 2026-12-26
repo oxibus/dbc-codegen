@@ -24,7 +24,7 @@ use can_dbc::ByteOrder::{BigEndian, LittleEndian};
 use can_dbc::MultiplexIndicator::{
     MultiplexedSignal, Multiplexor, MultiplexorAndMultiplexedSignal, Plain,
 };
-use can_dbc::ValueType::Signed;
+use can_dbc::ValueType::{Signed, Unsigned};
 use can_dbc::{
     AttributeValue, AttributeValueForRelationType, Dbc, Message, MessageId, Signal, ValDescription,
     ValueDescription,
@@ -1128,6 +1128,9 @@ impl Config<'_> {
         writeln!(w, "impl From<{type_name}> for {signal_ty} {{")?;
         {
             let match_on_raw_type = match ValType::from_signal(signal) {
+                ValType::Bool if is_inverted_bit(signal) => |x: i64| format!("{}", x == 0),
+                // The raw value of a set signed bit is -1
+                ValType::Bool if signal.value_type == Signed => |x: i64| format!("{}", x != 0),
                 ValType::Bool => |x: i64| format!("{}", x == 1),
                 ValType::F32 => |x: i64| format!("{x}_f32"),
                 _ => |x: i64| format!("{x}"),
@@ -1271,14 +1274,27 @@ fn is_unscaled(signal: &Signal) -> bool {
     signal.factor == 1.0 && signal.offset == 0.0
 }
 
+/// Whether the signal is a single bit with the opposite physical value: `1 - raw`.
+/// Any other scaling of a single bit is ignored, because its physical type is `bool`.
+#[allow(clippy::float_cmp)]
+fn is_inverted_bit(signal: &Signal) -> bool {
+    signal.size == 1 && signal.factor == -1.0 && signal.offset == 1.0
+}
+
 fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
+    let field = signal.field_name();
+    if signal.size == 1 {
+        let is_set = match (is_inverted_bit(signal), signal.value_type) {
+            (true, _) => "== 0",
+            // The only bit is the sign, so the raw value is -1
+            (false, Signed) => "!= 0",
+            (false, Unsigned) => "== 1",
+        };
+        writeln!(w, "self.{field}_raw_val() {is_set}")?;
+        return Ok(());
+    }
     if is_unscaled(signal) {
-        let field = signal.field_name();
-        if signal.size == 1 {
-            writeln!(w, "self.{field}_raw_val() == 1")?;
-        } else {
-            writeln!(w, "self.{field}_raw_val()")?;
-        }
+        writeln!(w, "self.{field}_raw_val()")?;
         return Ok(());
     }
 
@@ -1291,16 +1307,13 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
 
     let typ = ValType::from_signal(signal);
     match typ {
-        ValType::Bool => {
-            writeln!(w, "signal == 1")?;
-        }
         ValType::F32 => {
             // Scaling is always done on floats
             writeln!(w, "let factor = {}_f32;", to_f32(signal.factor))?;
             writeln!(w, "let offset = {}_f32;", to_f32(signal.offset))?;
             writeln!(w, "(signal as f32) * factor + offset")?;
         }
-        _ => {
+        ValType::Bool | ValType::UnsignedInt(_) | ValType::SignedInt(_) => {
             let calc = get_scaling_type(signal).context("scaling type")?;
             let (factor, offset) = get_int_scaling(signal).context("integer scaling")?;
             writeln!(w, "let factor = {factor};")?;
@@ -1363,7 +1376,8 @@ fn signal_to_payload(
     match typ {
         ValType::Bool => {
             // Map boolean to byte so we can pack it
-            writeln!(w, "let value = value as u8;")?;
+            let not = if is_inverted_bit(signal) { "!" } else { "" };
+            writeln!(w, "let value = {not}value as u8;")?;
         }
         ValType::F32 => {
             // Fractions are dropped, so values less than 1 out of range still fit. If `f32` cannot
