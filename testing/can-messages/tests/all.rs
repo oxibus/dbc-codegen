@@ -2,8 +2,10 @@
 
 #[cfg(feature = "arb")]
 use arbitrary::{Arbitrary as _, Unstructured};
+#[cfg(feature = "arb")]
+use can_messages::WideFloats;
 use can_messages::{
-    Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, InexactFactors, LargeOffsets,
+    Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, IeeeFloats, InexactFactors, LargeOffsets,
     LargerIntsWithOffsets, MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex,
     MultiplexTestMultiplexorM0, NarrowPhysicalTypes, NegativeFactorTest, RangesWiderThanSignals,
     RoundedLimits, ScaledSignals, ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal,
@@ -358,6 +360,33 @@ fn scaled_values_are_rounded_to_the_nearest_raw_value() {
     assert_eq!(m.tenth_raw_val(), -2);
 }
 
+#[test]
+fn ieee_floats() {
+    let mut m = IeeeFloats::new(1.5, -0.1, 11.0).unwrap();
+    assert_eq!((m.single(), m.double(), m.scaled()), (1.5, -0.1, 11.0));
+    assert_eq!(m.single_raw_val(), 1.5_f32.to_bits().cast_signed());
+    assert_eq!(m.raw()[8..16], (-0.1_f64).to_be_bytes());
+    assert_eq!(m.raw()[16..20], 2.0_f32.to_le_bytes());
+
+    // Without limits, all values are valid
+    m.set_single(f32::NAN).unwrap();
+    assert!(m.single().is_nan());
+    m.set_double(f64::MAX).unwrap();
+    assert_eq!(m.double(), f64::MAX);
+    assert_eq!(IeeeFloats::DOUBLE_MIN, f64::MIN);
+
+    assert_eq!(IeeeFloats::SCALED_MAX, 100.0);
+    for value in [100.5, f32::NAN] {
+        assert_eq!(
+            m.set_scaled(value),
+            Err(CanError::ParameterOutOfRange {
+                message_id: IeeeFloats::MESSAGE_ID
+            })
+        );
+    }
+    assert_eq!(m.scaled(), 11.0);
+}
+
 /// Only values that fit into the signals are generated, even if the DBC ranges are wider.
 #[test]
 #[cfg(feature = "arb")]
@@ -365,6 +394,8 @@ fn arbitrary_values_fit_into_signals() {
     for byte in 0..=u8::MAX {
         let bytes = [byte; 64];
         RangesWiderThanSignals::arbitrary(&mut Unstructured::new(&bytes)).unwrap();
+        IeeeFloats::arbitrary(&mut Unstructured::new(&bytes)).unwrap();
+        WideFloats::arbitrary(&mut Unstructured::new(&bytes)).unwrap();
     }
 }
 

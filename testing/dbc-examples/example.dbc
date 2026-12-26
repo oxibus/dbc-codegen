@@ -88,6 +88,15 @@ BO_ 1361 InexactFactors: 8 Sit
  SG_ Tenth : 16|20@1- (0.1,-3.7) [0|0] "" Vector__XXX
  SG_ Degrees : 36|28@1- (1.0E-007,0) [0|0] "" Vector__XXX
 
+BO_ 1373 WideFloats: 12 Sit
+ SG_ Single : 0|32@1- (1,0) [-3.4E+038|3.4E+038] "" Vector__XXX
+ SG_ Double : 32|64@1- (1,0) [-1.7E+308|1.7E+308] "" Vector__XXX
+
+BO_ 1362 IeeeFloats: 24 Sit
+ SG_ Single : 4|32@1- (1,0) [0|0] "" Vector__XXX
+ SG_ Double : 71|64@0- (1,0) [0|0] "" Vector__XXX
+ SG_ Scaled : 128|32@1+ (0.5,10) [-100|100] "" Vector__XXX
+
 BO_ 1338 LargerIntsWithOffsets: 8 Sit
  SG_ Twelve : 0|12@1+ (1,-1000) [-1000|3000] "" XXX
  SG_ Sixteen : 12|16@1+ (1,-1000) [-1000|64535] "" XXX
@@ -109,3 +118,10 @@ VAL_ 512 Type 0 "0Off" 1 "1On";
 VAL_ 768 _4DRIVE 0 "OFF" 1 "2WD" 2 "4WD" 3 "ALL";
 VAL_ 1028 OneFloat 3 "Dolor" 5 "Other";
 VAL_ 1345 State -1 "Invalid" 0 "Off" 1 "On";
+VAL_ 1362 Single 0 "Zero";
+
+SIG_VALTYPE_ 1362 Single : 1;
+SIG_VALTYPE_ 1362 Double : 2;
+SIG_VALTYPE_ 1362 Scaled : 1;
+SIG_VALTYPE_ 1373 Single : 1;
+SIG_VALTYPE_ 1373 Double : 2;

@@ -1066,10 +1066,10 @@ impl ExtendedTypes {
         ExtendedId::new(0xc03fefe).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S9_MIN: i32 = -1_i32;
-    pub const S9_MAX: i32 = 1235_i32;
-    pub const S10_MIN: i32 = -2147483648_i32;
-    pub const S10_MAX: i32 = 2147483647_i32;
+    pub const S9_MIN: f32 = -1.34_f32;
+    pub const S9_MAX: f32 = 1235_f32;
+    pub const S10_MIN: f32 = -340000000000000000000000000000000000000_f32;
+    pub const S10_MAX: f32 = 340000000000000000000000000000000000000_f32;
     pub const S0_MIN: i8 = -8_i8;
     pub const S0_MAX: i8 = 7_i8;
     pub const S11_MIN: u8 = 2_u8;
@@ -1276,8 +1276,11 @@ impl ExtendedTypesS0M0 {
     /// - Factor: 1
     /// - Offset: 0
     #[inline(always)]
-    pub fn s10(&self) -> i32 {
-        self.s10_raw_val()
+    pub fn s10(&self) -> f32 {
+        f32::from_bits(
+            u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+                | (u32::from(self.raw[4]) << 16) | (u32::from(self.raw[5]) << 24),
+        )
     }
     /// Returns the raw value of `S10`.
     ///
@@ -1302,13 +1305,15 @@ impl ExtendedTypesS0M0 {
     }
     /// Sets the value of `S10`.
     #[inline(always)]
-    pub fn set_s10(&mut self, value: i32) -> Result<(), CanError> {
-        if !(-2147483648_i32..=2147483647_i32).contains(&value) {
+    pub fn set_s10(&mut self, value: f32) -> Result<(), CanError> {
+        if !(-340000000000000000000000000000000000000_f32..=340000000000000000000000000000000000000_f32)
+            .contains(&value)
+        {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtendedTypes::MESSAGE_ID,
             });
         }
-        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        let value = value.to_bits();
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         self.raw[4] = (value >> 16).to_le_bytes()[0];
@@ -1333,8 +1338,11 @@ impl ExtendedTypesS0M5 {
     /// - Factor: 1
     /// - Offset: 0
     #[inline(always)]
-    pub fn s9(&self) -> i32 {
-        self.s9_raw_val()
+    pub fn s9(&self) -> f32 {
+        f32::from_bits(
+            u32::from(self.raw[3]) | (u32::from(self.raw[4]) << 8)
+                | (u32::from(self.raw[5]) << 16) | (u32::from(self.raw[6]) << 24),
+        )
     }
     /// Returns the raw value of `S9`.
     ///
@@ -1359,13 +1367,13 @@ impl ExtendedTypesS0M5 {
     }
     /// Sets the value of `S9`.
     #[inline(always)]
-    pub fn set_s9(&mut self, value: i32) -> Result<(), CanError> {
-        if !(-1_i32..=1235_i32).contains(&value) {
+    pub fn set_s9(&mut self, value: f32) -> Result<(), CanError> {
+        if !(-1.34_f32..=1235_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtendedTypes::MESSAGE_ID,
             });
         }
-        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        let value = value.to_bits();
         self.raw[3] = value.to_le_bytes()[0];
         self.raw[4] = (value >> 8).to_le_bytes()[0];
         self.raw[5] = (value >> 16).to_le_bytes()[0];

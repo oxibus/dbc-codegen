@@ -236,9 +236,8 @@ fn sorted<T: PartialOrd>(a: T, b: T) -> (T, T) {
     if b < a { (b, a) } else { (a, b) }
 }
 
-/// The minimum and maximum of a signal, as numbers that are valid literals of its physical type.
-pub(crate) fn get_signal_limits(signal: &Signal) -> Option<(String, String)> {
-    let typ = ValType::from_signal(signal);
+/// The minimum and maximum of a signal, as numbers that are valid literals of its physical type `typ`.
+pub(crate) fn get_signal_limits(signal: &Signal, typ: ValType) -> Option<(String, String)> {
     Some(if let Some((min, max)) = get_int_limits(signal, typ) {
         (min.to_string(), max.to_string())
     } else {
@@ -417,12 +416,12 @@ mod tests {
     fn test_get_signal_limits() {
         let limits = |size, min: &str, max: &str| {
             let (min, max) = (min.parse().unwrap(), max.parse().unwrap());
-            let (min, max) = get_signal_limits(&Signal {
+            let signal = Signal {
                 min,
                 max,
                 ..signal(Signed, size, 1, 0)
-            })
-            .unwrap();
+            };
+            let (min, max) = get_signal_limits(&signal, ValType::from_signal(&signal)).unwrap();
             format!("{min}..={max}")
         };
         assert_eq!(limits(8, "-5", "5"), "-5..=5");
@@ -441,7 +440,7 @@ mod tests {
             ..signal(Signed, 8, 1, 0)
         };
         assert_eq!(
-            get_signal_limits(&swapped),
+            get_signal_limits(&swapped, F32),
             Some(("-0.5".into(), "0.5".into()))
         );
         // Without limits, the signal can have any value that fits into its bits
