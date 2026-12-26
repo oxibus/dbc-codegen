@@ -179,8 +179,8 @@ impl ExampleMessage {
     ///
     /// Enable signal comment
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: "-"
     /// - Receivers: Vector__XXX
     #[inline(always)]

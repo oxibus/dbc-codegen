@@ -516,9 +516,9 @@ impl LimitsCmd {
     pub const COUNTER_CMD2_MIN: u8 = 0_u8;
     pub const COUNTER_CMD2_MAX: u8 = 15_u8;
     pub const VELOCITY_LIMIT_MIN: u16 = 0_u16;
-    pub const VELOCITY_LIMIT_MAX: u16 = 0_u16;
+    pub const VELOCITY_LIMIT_MAX: u16 = 65535_u16;
     pub const ACCEL_LIMIT_MIN: u16 = 0_u16;
-    pub const ACCEL_LIMIT_MAX: u16 = 0_u16;
+    pub const ACCEL_LIMIT_MAX: u16 = 65535_u16;
     /// Constructs a new `LimitsCmd` message from values.
     pub fn new(
         crc8_cmd2: u8,
@@ -615,8 +615,8 @@ impl LimitsCmd {
     }
     /// Returns the value of `VelocityLimit`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Actuator
     /// - Factor: 1
@@ -644,19 +644,14 @@ impl LimitsCmd {
     /// Sets the value of `VelocityLimit`.
     #[inline(always)]
     pub fn set_velocity_limit(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: LimitsCmd::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `AccelLimit`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Actuator
     /// - Factor: 1
@@ -684,11 +679,6 @@ impl LimitsCmd {
     /// Sets the value of `AccelLimit`.
     #[inline(always)]
     pub fn set_accel_limit(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: LimitsCmd::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())

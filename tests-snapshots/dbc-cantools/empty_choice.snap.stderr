@@ -1,7 +1,7 @@
 error: literal out of range for `i8`
-   --> tests-snapshots/dbc-cantools/empty_choice.snap.rs:263:59
+   --> tests-snapshots/dbc-cantools/empty_choice.snap.rs:248:59
     |
-263 |             ExampleMessageNonEmptyChoice::NotAvailable => 255,
+248 |             ExampleMessageNonEmptyChoice::NotAvailable => 255,
     |                                                           ^^^
     |
     = note: the literal `255` does not fit into the type `i8` whose range is `-128..=127`
@@ -9,9 +9,9 @@ error: literal out of range for `i8`
     = note: `#[deny(overflowing_literals)]` on by default
 
 error: literal out of range for `i8`
-   --> tests-snapshots/dbc-cantools/empty_choice.snap.rs:264:52
+   --> tests-snapshots/dbc-cantools/empty_choice.snap.rs:249:52
     |
-264 |             ExampleMessageNonEmptyChoice::Error => 254,
+249 |             ExampleMessageNonEmptyChoice::Error => 254,
     |                                                    ^^^
     |
     = note: the literal `254` does not fit into the type `i8` whose range is `-128..=127`

@@ -59,7 +59,7 @@ impl DriverHeartbeat {
     pub const MESSAGE_SIZE: usize = 1;
     pub const MESSAGE_CYCLE_TIME_MS: u32 = 1000;
     pub const DRIVER_HEARTBEAT_CMD_MIN: u8 = 0_u8;
-    pub const DRIVER_HEARTBEAT_CMD_MAX: u8 = 0_u8;
+    pub const DRIVER_HEARTBEAT_CMD_MAX: u8 = 255_u8;
     /// Constructs a new `DRIVER_HEARTBEAT` message from values.
     pub fn new(
         driver_heartbeat_cmd: DriverHeartbeatDriverHeartbeatCmd,
@@ -74,8 +74,8 @@ impl DriverHeartbeat {
     }
     /// Returns the value of `DRIVER_HEARTBEAT_cmd`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: SENSOR, MOTOR
     #[inline(always)]
@@ -118,11 +118,6 @@ impl DriverHeartbeat {
         value: DriverHeartbeatDriverHeartbeatCmd,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: DriverHeartbeat::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value;
         Ok(())
     }
@@ -199,13 +194,13 @@ impl IoDebug {
     pub const MESSAGE_SIZE: usize = 4;
     pub const MESSAGE_CYCLE_TIME_MS: u32 = 100;
     pub const IO_DEBUG_TEST_ENUM_MIN: u8 = 0_u8;
-    pub const IO_DEBUG_TEST_ENUM_MAX: u8 = 0_u8;
+    pub const IO_DEBUG_TEST_ENUM_MAX: u8 = 255_u8;
     pub const IO_DEBUG_TEST_FLOAT_MIN: f32 = 0_f32;
-    pub const IO_DEBUG_TEST_FLOAT_MAX: f32 = 0_f32;
-    pub const IO_DEBUG_TEST_SIGNED_MIN: i8 = 0_i8;
-    pub const IO_DEBUG_TEST_SIGNED_MAX: i8 = 0_i8;
+    pub const IO_DEBUG_TEST_FLOAT_MAX: f32 = 127.5_f32;
+    pub const IO_DEBUG_TEST_SIGNED_MIN: i8 = -128_i8;
+    pub const IO_DEBUG_TEST_SIGNED_MAX: i8 = 127_i8;
     pub const IO_DEBUG_TEST_UNSIGNED_MIN: u8 = 0_u8;
-    pub const IO_DEBUG_TEST_UNSIGNED_MAX: u8 = 0_u8;
+    pub const IO_DEBUG_TEST_UNSIGNED_MAX: u8 = 255_u8;
     /// Constructs a new `IO_DEBUG` message from values.
     pub fn new(
         io_debug_test_enum: IoDebugIoDebugTestEnum,
@@ -226,8 +221,8 @@ impl IoDebug {
     }
     /// Returns the value of `IO_DEBUG_test_enum`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     #[inline(always)]
@@ -265,18 +260,13 @@ impl IoDebug {
         value: IoDebugIoDebugTestEnum,
     ) -> Result<(), CanError> {
         let value = u8::from(value);
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: IoDebug::MESSAGE_ID,
-            });
-        }
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `IO_DEBUG_test_float`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 0.5
@@ -306,11 +296,6 @@ impl IoDebug {
     /// Sets the value of `IO_DEBUG_test_float`.
     #[inline(always)]
     pub fn set_io_debug_test_float(&mut self, value: f32) -> Result<(), CanError> {
-        if !(0_f32..=0_f32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: IoDebug::MESSAGE_ID,
-            });
-        }
         let factor = 0.5_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
@@ -325,8 +310,8 @@ impl IoDebug {
     }
     /// Returns the value of `IO_DEBUG_test_signed`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 1
@@ -354,19 +339,14 @@ impl IoDebug {
     /// Sets the value of `IO_DEBUG_test_signed`.
     #[inline(always)]
     pub fn set_io_debug_test_signed(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: IoDebug::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `IO_DEBUG_test_unsigned`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 1
@@ -393,11 +373,6 @@ impl IoDebug {
     /// Sets the value of `IO_DEBUG_test_unsigned`.
     #[inline(always)]
     pub fn set_io_debug_test_unsigned(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: IoDebug::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value;
         Ok(())
     }
@@ -629,7 +604,7 @@ impl MotorStatus {
     pub const MESSAGE_SIZE: usize = 3;
     pub const MESSAGE_CYCLE_TIME_MS: u32 = 100;
     pub const MOTOR_STATUS_SPEED_KPH_MIN: f32 = 0_f32;
-    pub const MOTOR_STATUS_SPEED_KPH_MAX: f32 = 0_f32;
+    pub const MOTOR_STATUS_SPEED_KPH_MAX: f32 = 65.535_f32;
     /// Constructs a new `MOTOR_STATUS` message from values.
     pub fn new(
         motor_status_speed_kph: f32,
@@ -646,8 +621,8 @@ impl MotorStatus {
     }
     /// Returns the value of `MOTOR_STATUS_speed_kph`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: "kph"
     /// - Receivers: DRIVER, IO
     /// - Factor: 0.001
@@ -678,11 +653,6 @@ impl MotorStatus {
     /// Sets the value of `MOTOR_STATUS_speed_kph`.
     #[inline(always)]
     pub fn set_motor_status_speed_kph(&mut self, value: f32) -> Result<(), CanError> {
-        if !(0_f32..=0_f32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MotorStatus::MESSAGE_ID,
-            });
-        }
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
@@ -698,8 +668,8 @@ impl MotorStatus {
     }
     /// Returns the value of `MOTOR_STATUS_wheel_error`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 1
@@ -785,25 +755,25 @@ impl SensorSonars {
     pub const MESSAGE_SIZE: usize = 8;
     pub const MESSAGE_CYCLE_TIME_MS: u32 = 100;
     pub const SENSOR_SONARS_ERR_COUNT_MIN: u16 = 0_u16;
-    pub const SENSOR_SONARS_ERR_COUNT_MAX: u16 = 0_u16;
+    pub const SENSOR_SONARS_ERR_COUNT_MAX: u16 = 4095_u16;
     pub const SENSOR_SONARS_LEFT_MIN: f32 = 0_f32;
-    pub const SENSOR_SONARS_LEFT_MAX: f32 = 0_f32;
+    pub const SENSOR_SONARS_LEFT_MAX: f32 = 409.5_f32;
     pub const SENSOR_SONARS_MIDDLE_MIN: f32 = 0_f32;
-    pub const SENSOR_SONARS_MIDDLE_MAX: f32 = 0_f32;
+    pub const SENSOR_SONARS_MIDDLE_MAX: f32 = 409.5_f32;
     pub const SENSOR_SONARS_MUX_MIN: u8 = 0_u8;
-    pub const SENSOR_SONARS_MUX_MAX: u8 = 0_u8;
+    pub const SENSOR_SONARS_MUX_MAX: u8 = 15_u8;
     pub const SENSOR_SONARS_NO_FILT_LEFT_MIN: f32 = 0_f32;
-    pub const SENSOR_SONARS_NO_FILT_LEFT_MAX: f32 = 0_f32;
+    pub const SENSOR_SONARS_NO_FILT_LEFT_MAX: f32 = 409.5_f32;
     pub const SENSOR_SONARS_NO_FILT_MIDDLE_MIN: f32 = 0_f32;
-    pub const SENSOR_SONARS_NO_FILT_MIDDLE_MAX: f32 = 0_f32;
+    pub const SENSOR_SONARS_NO_FILT_MIDDLE_MAX: f32 = 409.5_f32;
     pub const SENSOR_SONARS_NO_FILT_REAR_MIN: f32 = 0_f32;
-    pub const SENSOR_SONARS_NO_FILT_REAR_MAX: f32 = 0_f32;
+    pub const SENSOR_SONARS_NO_FILT_REAR_MAX: f32 = 409.5_f32;
     pub const SENSOR_SONARS_NO_FILT_RIGHT_MIN: f32 = 0_f32;
-    pub const SENSOR_SONARS_NO_FILT_RIGHT_MAX: f32 = 0_f32;
+    pub const SENSOR_SONARS_NO_FILT_RIGHT_MAX: f32 = 409.5_f32;
     pub const SENSOR_SONARS_REAR_MIN: f32 = 0_f32;
-    pub const SENSOR_SONARS_REAR_MAX: f32 = 0_f32;
+    pub const SENSOR_SONARS_REAR_MAX: f32 = 409.5_f32;
     pub const SENSOR_SONARS_RIGHT_MIN: f32 = 0_f32;
-    pub const SENSOR_SONARS_RIGHT_MAX: f32 = 0_f32;
+    pub const SENSOR_SONARS_RIGHT_MAX: f32 = 409.5_f32;
     /// Constructs a new `SENSOR_SONARS` message from values.
     pub fn new(
         sensor_sonars_err_count: u16,
@@ -820,8 +790,8 @@ impl SensorSonars {
     }
     /// Returns the value of `SENSOR_SONARS_err_count`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 1
@@ -849,7 +819,7 @@ impl SensorSonars {
     /// Sets the value of `SENSOR_SONARS_err_count`.
     #[inline(always)]
     pub fn set_sensor_sonars_err_count(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
+        if !(0..=4095).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });
@@ -904,7 +874,7 @@ impl SensorSonars {
     /// Sets the value of `SENSOR_SONARS_mux`.
     #[inline(always)]
     fn set_sensor_sonars_mux(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
+        if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
             });
@@ -990,8 +960,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
     }
     /// Returns the value of `SENSOR_SONARS_left`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 0.1
@@ -1022,11 +992,6 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// Sets the value of `SENSOR_SONARS_left`.
     #[inline(always)]
     pub fn set_sensor_sonars_left(&mut self, value: f32) -> Result<(), CanError> {
-        if !(0_f32..=0_f32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SensorSonars::MESSAGE_ID,
-            });
-        }
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
@@ -1042,8 +1007,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
     }
     /// Returns the value of `SENSOR_SONARS_middle`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 0.1
@@ -1074,11 +1039,6 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// Sets the value of `SENSOR_SONARS_middle`.
     #[inline(always)]
     pub fn set_sensor_sonars_middle(&mut self, value: f32) -> Result<(), CanError> {
-        if !(0_f32..=0_f32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SensorSonars::MESSAGE_ID,
-            });
-        }
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
@@ -1094,8 +1054,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
     }
     /// Returns the value of `SENSOR_SONARS_rear`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 0.1
@@ -1126,11 +1086,6 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// Sets the value of `SENSOR_SONARS_rear`.
     #[inline(always)]
     pub fn set_sensor_sonars_rear(&mut self, value: f32) -> Result<(), CanError> {
-        if !(0_f32..=0_f32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SensorSonars::MESSAGE_ID,
-            });
-        }
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
@@ -1146,8 +1101,8 @@ impl SensorSonarsSensorSonarsMuxM0 {
     }
     /// Returns the value of `SENSOR_SONARS_right`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 0.1
@@ -1178,11 +1133,6 @@ impl SensorSonarsSensorSonarsMuxM0 {
     /// Sets the value of `SENSOR_SONARS_right`.
     #[inline(always)]
     pub fn set_sensor_sonars_right(&mut self, value: f32) -> Result<(), CanError> {
-        if !(0_f32..=0_f32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SensorSonars::MESSAGE_ID,
-            });
-        }
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
@@ -1207,8 +1157,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_left`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 0.1
@@ -1242,11 +1192,6 @@ impl SensorSonarsSensorSonarsMuxM1 {
         &mut self,
         value: f32,
     ) -> Result<(), CanError> {
-        if !(0_f32..=0_f32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SensorSonars::MESSAGE_ID,
-            });
-        }
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
@@ -1262,8 +1207,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_middle`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 0.1
@@ -1297,11 +1242,6 @@ impl SensorSonarsSensorSonarsMuxM1 {
         &mut self,
         value: f32,
     ) -> Result<(), CanError> {
-        if !(0_f32..=0_f32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SensorSonars::MESSAGE_ID,
-            });
-        }
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
@@ -1317,8 +1257,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_rear`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 0.1
@@ -1352,11 +1292,6 @@ impl SensorSonarsSensorSonarsMuxM1 {
         &mut self,
         value: f32,
     ) -> Result<(), CanError> {
-        if !(0_f32..=0_f32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SensorSonars::MESSAGE_ID,
-            });
-        }
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
@@ -1372,8 +1307,8 @@ impl SensorSonarsSensorSonarsMuxM1 {
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_right`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 0.1
@@ -1407,11 +1342,6 @@ impl SensorSonarsSensorSonarsMuxM1 {
         &mut self,
         value: f32,
     ) -> Result<(), CanError> {
-        if !(0_f32..=0_f32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SensorSonars::MESSAGE_ID,
-            });
-        }
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;

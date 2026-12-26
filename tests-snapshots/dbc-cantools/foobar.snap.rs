@@ -426,8 +426,8 @@ impl Bar {
         ExtendedId::new(0x12332).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 4;
-    pub const BINARY32_MIN: i32 = 0_i32;
-    pub const BINARY32_MAX: i32 = 0_i32;
+    pub const BINARY32_MIN: i32 = -2147483648_i32;
+    pub const BINARY32_MAX: i32 = 2147483647_i32;
     /// Constructs a new `Bar` message from values.
     pub fn new(binary32: i32) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 4] };
@@ -440,8 +440,8 @@ impl Bar {
     }
     /// Returns the value of `Binary32`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: FUM
     /// - Factor: 1
@@ -474,11 +474,6 @@ impl Bar {
     /// Sets the value of `Binary32`.
     #[inline(always)]
     pub fn set_binary32(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Bar::MESSAGE_ID,
-            });
-        }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -540,9 +535,9 @@ impl CanFd {
     );
     pub const MESSAGE_SIZE: usize = 64;
     pub const FIE_MIN: u64 = 0_u64;
-    pub const FIE_MAX: u64 = 0_u64;
+    pub const FIE_MAX: u64 = 18446744073709551615_u64;
     pub const FAS_MIN: u64 = 0_u64;
-    pub const FAS_MAX: u64 = 0_u64;
+    pub const FAS_MAX: u64 = 18446744073709551615_u64;
     /// Constructs a new `CanFd` message from values.
     pub fn new(fie: u64, fas: u64) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 64] };
@@ -556,8 +551,8 @@ impl CanFd {
     }
     /// Returns the value of `Fie`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: FUM
     /// - Factor: 1
@@ -594,11 +589,6 @@ impl CanFd {
     /// Sets the value of `Fie`.
     #[inline(always)]
     pub fn set_fie(&mut self, value: u64) -> Result<(), CanError> {
-        if !(0_u64..=0_u64).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: CanFd::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         self.raw[2] = (value >> 16).to_le_bytes()[0];
@@ -611,8 +601,8 @@ impl CanFd {
     }
     /// Returns the value of `Fas`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -649,11 +639,6 @@ impl CanFd {
     /// Sets the value of `Fas`.
     #[inline(always)]
     pub fn set_fas(&mut self, value: u64) -> Result<(), CanError> {
-        if !(0_u64..=0_u64).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: CanFd::MESSAGE_ID,
-            });
-        }
         self.raw[8] = value.to_le_bytes()[0];
         self.raw[9] = (value >> 8).to_le_bytes()[0];
         self.raw[10] = (value >> 16).to_le_bytes()[0];

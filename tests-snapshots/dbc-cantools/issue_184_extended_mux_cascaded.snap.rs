@@ -36,16 +36,16 @@ pub struct ExtMuxCascaded {
 impl ExtMuxCascaded {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(ExtendedId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const MUXED_B_1_MIN: i8 = 0_i8;
-    pub const MUXED_B_1_MAX: i8 = 0_i8;
-    pub const MUXED_B_0_MIN: i8 = 0_i8;
-    pub const MUXED_B_0_MAX: i8 = 0_i8;
-    pub const MUXED_A_2_MUX_B_MIN: i8 = 0_i8;
-    pub const MUXED_A_2_MUX_B_MAX: i8 = 0_i8;
-    pub const MUXED_A_1_MIN: i8 = 0_i8;
-    pub const MUXED_A_1_MAX: i8 = 0_i8;
-    pub const MUX_A_MIN: i8 = 0_i8;
-    pub const MUX_A_MAX: i8 = 0_i8;
+    pub const MUXED_B_1_MIN: i8 = -128_i8;
+    pub const MUXED_B_1_MAX: i8 = 127_i8;
+    pub const MUXED_B_0_MIN: i8 = -128_i8;
+    pub const MUXED_B_0_MAX: i8 = 127_i8;
+    pub const MUXED_A_2_MUX_B_MIN: i8 = -128_i8;
+    pub const MUXED_A_2_MUX_B_MAX: i8 = 127_i8;
+    pub const MUXED_A_1_MIN: i8 = -128_i8;
+    pub const MUXED_A_1_MAX: i8 = 127_i8;
+    pub const MUX_A_MIN: i8 = -128_i8;
+    pub const MUX_A_MAX: i8 = 127_i8;
     /// Constructs a new `ext_MUX_cascaded` message from values.
     pub fn new(mux_a: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -101,11 +101,6 @@ impl ExtMuxCascaded {
     /// Sets the value of `MUX_A`.
     #[inline(always)]
     fn set_mux_a(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxCascaded::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -182,8 +177,8 @@ impl ExtMuxCascadedMuxAM0 {
     }
     /// Returns the value of `muxed_B_0`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -211,11 +206,6 @@ impl ExtMuxCascadedMuxAM0 {
     /// Sets the value of `muxed_B_0`.
     #[inline(always)]
     pub fn set_muxed_b_0(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxCascaded::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
@@ -231,8 +221,8 @@ impl ExtMuxCascadedMuxAM1 {
     }
     /// Returns the value of `muxed_B_1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -260,19 +250,14 @@ impl ExtMuxCascadedMuxAM1 {
     /// Sets the value of `muxed_B_1`.
     #[inline(always)]
     pub fn set_muxed_b_1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxCascaded::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `muxed_A_1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -300,11 +285,6 @@ impl ExtMuxCascadedMuxAM1 {
     /// Sets the value of `muxed_A_1`.
     #[inline(always)]
     pub fn set_muxed_a_1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxCascaded::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())

@@ -47,12 +47,12 @@ impl Shared {
         ExtendedId::new(0xc02fefe).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S2_MIN: i8 = 0_i8;
-    pub const S2_MAX: i8 = 0_i8;
-    pub const S1_MIN: i8 = 0_i8;
-    pub const S1_MAX: i8 = 0_i8;
-    pub const S0_MIN: i8 = 0_i8;
-    pub const S0_MAX: i8 = 0_i8;
+    pub const S2_MIN: i8 = -128_i8;
+    pub const S2_MAX: i8 = 127_i8;
+    pub const S1_MIN: i8 = -8_i8;
+    pub const S1_MAX: i8 = 7_i8;
+    pub const S0_MIN: i8 = -8_i8;
+    pub const S0_MAX: i8 = 7_i8;
     /// Constructs a new `Shared` message from values.
     pub fn new(s0: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -96,7 +96,7 @@ impl Shared {
     /// Sets the value of `S0`.
     #[inline(always)]
     fn set_s0(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Shared::MESSAGE_ID,
             });
@@ -177,8 +177,8 @@ impl SharedS0M1 {
     }
     /// Returns the value of `S1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -206,7 +206,7 @@ impl SharedS0M1 {
     /// Sets the value of `S1`.
     #[inline(always)]
     pub fn set_s1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Shared::MESSAGE_ID,
             });
@@ -226,8 +226,8 @@ impl SharedS0M2 {
     }
     /// Returns the value of `S2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -255,11 +255,6 @@ impl SharedS0M2 {
     /// Sets the value of `S2`.
     #[inline(always)]
     pub fn set_s2(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Shared::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
@@ -278,12 +273,12 @@ impl Normal {
         ExtendedId::new(0xc01fefe).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S2_MIN: i8 = 0_i8;
-    pub const S2_MAX: i8 = 0_i8;
-    pub const S1_MIN: i8 = 0_i8;
-    pub const S1_MAX: i8 = 0_i8;
-    pub const S0_MIN: i8 = 0_i8;
-    pub const S0_MAX: i8 = 0_i8;
+    pub const S2_MIN: i8 = -128_i8;
+    pub const S2_MAX: i8 = 127_i8;
+    pub const S1_MIN: i8 = -8_i8;
+    pub const S1_MAX: i8 = 7_i8;
+    pub const S0_MIN: i8 = -8_i8;
+    pub const S0_MAX: i8 = 7_i8;
     /// Constructs a new `Normal` message from values.
     pub fn new(s0: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -327,7 +322,7 @@ impl Normal {
     /// Sets the value of `S0`.
     #[inline(always)]
     fn set_s0(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Normal::MESSAGE_ID,
             });
@@ -408,8 +403,8 @@ impl NormalS0M0 {
     }
     /// Returns the value of `S1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -437,7 +432,7 @@ impl NormalS0M0 {
     /// Sets the value of `S1`.
     #[inline(always)]
     pub fn set_s1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Normal::MESSAGE_ID,
             });
@@ -457,8 +452,8 @@ impl NormalS0M1 {
     }
     /// Returns the value of `S2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -486,11 +481,6 @@ impl NormalS0M1 {
     /// Sets the value of `S2`.
     #[inline(always)]
     pub fn set_s2(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Normal::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
@@ -509,24 +499,24 @@ impl Extended {
         ExtendedId::new(0xc00fefe).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S8_MIN: i8 = 0_i8;
-    pub const S8_MAX: i8 = 0_i8;
-    pub const S7_MIN: i32 = 0_i32;
-    pub const S7_MAX: i32 = 0_i32;
-    pub const S6_MIN: i8 = 0_i8;
-    pub const S6_MAX: i8 = 0_i8;
-    pub const S5_MIN: i32 = 0_i32;
-    pub const S5_MAX: i32 = 0_i32;
-    pub const S4_MIN: i32 = 0_i32;
-    pub const S4_MAX: i32 = 0_i32;
-    pub const S3_MIN: i16 = 0_i16;
-    pub const S3_MAX: i16 = 0_i16;
-    pub const S2_MIN: i8 = 0_i8;
-    pub const S2_MAX: i8 = 0_i8;
-    pub const S1_MIN: i8 = 0_i8;
-    pub const S1_MAX: i8 = 0_i8;
-    pub const S0_MIN: i8 = 0_i8;
-    pub const S0_MAX: i8 = 0_i8;
+    pub const S8_MIN: i8 = -128_i8;
+    pub const S8_MAX: i8 = 127_i8;
+    pub const S7_MIN: i32 = -8388608_i32;
+    pub const S7_MAX: i32 = 8388607_i32;
+    pub const S6_MIN: i8 = -128_i8;
+    pub const S6_MAX: i8 = 127_i8;
+    pub const S5_MIN: i32 = -134217728_i32;
+    pub const S5_MAX: i32 = 134217727_i32;
+    pub const S4_MIN: i32 = -8388608_i32;
+    pub const S4_MAX: i32 = 8388607_i32;
+    pub const S3_MIN: i16 = -32768_i16;
+    pub const S3_MAX: i16 = 32767_i16;
+    pub const S2_MIN: i8 = -128_i8;
+    pub const S2_MAX: i8 = 127_i8;
+    pub const S1_MIN: i8 = -8_i8;
+    pub const S1_MAX: i8 = 7_i8;
+    pub const S0_MIN: i8 = -8_i8;
+    pub const S0_MAX: i8 = 7_i8;
     /// Constructs a new `Extended` message from values.
     pub fn new(s6: i8, s0: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -572,11 +562,6 @@ impl Extended {
     /// Sets the value of `S6`.
     #[inline(always)]
     fn set_s6(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Extended::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value;
         Ok(())
@@ -642,7 +627,7 @@ impl Extended {
     /// Sets the value of `S0`.
     #[inline(always)]
     fn set_s0(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -733,8 +718,8 @@ impl ExtendedS6M0 {
     }
     /// Returns the value of `S3`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -763,11 +748,6 @@ impl ExtendedS6M0 {
     /// Sets the value of `S3`.
     #[inline(always)]
     pub fn set_s3(&mut self, value: i16) -> Result<(), CanError> {
-        if !(0_i16..=0_i16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Extended::MESSAGE_ID,
-            });
-        }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -775,8 +755,8 @@ impl ExtendedS6M0 {
     }
     /// Returns the value of `S2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -804,11 +784,6 @@ impl ExtendedS6M0 {
     /// Sets the value of `S2`.
     #[inline(always)]
     pub fn set_s2(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Extended::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
@@ -824,8 +799,8 @@ impl ExtendedS6M1 {
     }
     /// Returns the value of `S7`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -857,7 +832,7 @@ impl ExtendedS6M1 {
     /// Sets the value of `S7`.
     #[inline(always)]
     pub fn set_s7(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
+        if !(-8388608..=8388607).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -870,8 +845,8 @@ impl ExtendedS6M1 {
     }
     /// Returns the value of `S5`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -904,7 +879,7 @@ impl ExtendedS6M1 {
     /// Sets the value of `S5`.
     #[inline(always)]
     pub fn set_s5(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
+        if !(-134217728..=134217727).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -927,8 +902,8 @@ impl ExtendedS6M2 {
     }
     /// Returns the value of `S8`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -956,19 +931,14 @@ impl ExtendedS6M2 {
     /// Sets the value of `S8`.
     #[inline(always)]
     pub fn set_s8(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Extended::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `S4`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1000,7 +970,7 @@ impl ExtendedS6M2 {
     /// Sets the value of `S4`.
     #[inline(always)]
     pub fn set_s4(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
+        if !(-8388608..=8388607).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -1029,8 +999,8 @@ impl ExtendedTypes {
     pub const S9_MAX: i32 = 1235_i32;
     pub const S10_MIN: i32 = -2147483648_i32;
     pub const S10_MAX: i32 = 2147483647_i32;
-    pub const S0_MIN: i8 = 0_i8;
-    pub const S0_MAX: i8 = 0_i8;
+    pub const S0_MIN: i8 = -8_i8;
+    pub const S0_MAX: i8 = 7_i8;
     pub const S11_MIN: u8 = 2_u8;
     pub const S11_MAX: u8 = 6_u8;
     /// Constructs a new `ExtendedTypes` message from values.

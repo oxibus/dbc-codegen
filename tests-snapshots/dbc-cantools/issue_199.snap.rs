@@ -99,8 +99,8 @@ impl DriverDoorStatus {
     }
     /// Returns the value of `DriverDoorOpened`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
@@ -214,15 +214,15 @@ impl Chime {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 5;
     pub const CHIME_TYPE_MIN: u8 = 0_u8;
-    pub const CHIME_TYPE_MAX: u8 = 0_u8;
+    pub const CHIME_TYPE_MAX: u8 = 255_u8;
     pub const CHIME_REPEAT_MIN: u8 = 0_u8;
-    pub const CHIME_REPEAT_MAX: u8 = 0_u8;
+    pub const CHIME_REPEAT_MAX: u8 = 255_u8;
     pub const CHIME_DURATION_MIN: u8 = 0_u8;
-    pub const CHIME_DURATION_MAX: u8 = 0_u8;
+    pub const CHIME_DURATION_MAX: u8 = 255_u8;
     pub const CHIME_BYTE5_MIN: u8 = 0_u8;
-    pub const CHIME_BYTE5_MAX: u8 = 0_u8;
+    pub const CHIME_BYTE5_MAX: u8 = 255_u8;
     pub const CHIME_BYTE4_MIN: u8 = 0_u8;
-    pub const CHIME_BYTE4_MAX: u8 = 0_u8;
+    pub const CHIME_BYTE4_MAX: u8 = 255_u8;
     /// Constructs a new `Chime` message from values.
     pub fn new(
         chime_type: u8,
@@ -245,8 +245,8 @@ impl Chime {
     }
     /// Returns the value of `ChimeType`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -273,18 +273,13 @@ impl Chime {
     /// Sets the value of `ChimeType`.
     #[inline(always)]
     pub fn set_chime_type(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Chime::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `ChimeRepeat`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -311,18 +306,13 @@ impl Chime {
     /// Sets the value of `ChimeRepeat`.
     #[inline(always)]
     pub fn set_chime_repeat(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Chime::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `ChimeDuration`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -349,18 +339,13 @@ impl Chime {
     /// Sets the value of `ChimeDuration`.
     #[inline(always)]
     pub fn set_chime_duration(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Chime::MESSAGE_ID,
-            });
-        }
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `ChimeByte5`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -387,18 +372,13 @@ impl Chime {
     /// Sets the value of `ChimeByte5`.
     #[inline(always)]
     pub fn set_chime_byte5(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Chime::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `ChimeByte4`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -425,11 +405,6 @@ impl Chime {
     /// Sets the value of `ChimeByte4`.
     #[inline(always)]
     pub fn set_chime_byte4(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Chime::MESSAGE_ID,
-            });
-        }
         self.raw[3] = value;
         Ok(())
     }
@@ -520,8 +495,8 @@ impl BlinkerStatus {
     }
     /// Returns the value of `RightBlinker`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
@@ -565,8 +540,8 @@ impl BlinkerStatus {
     }
     /// Returns the value of `LeftBlinker`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
@@ -610,8 +585,8 @@ impl BlinkerStatus {
     }
     /// Returns the value of `BlinkerLight`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
@@ -1074,8 +1049,8 @@ impl GasPedalRegenCruise {
     }
     /// Returns the value of `CruiseControlActive`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     #[inline(always)]

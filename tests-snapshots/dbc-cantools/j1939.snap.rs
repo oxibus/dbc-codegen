@@ -40,8 +40,8 @@ impl Message1 {
         ExtendedId::new(0x15340201).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SIGNAL1_MIN: i8 = 0_i8;
-    pub const SIGNAL1_MAX: i8 = 0_i8;
+    pub const SIGNAL1_MIN: i8 = -128_i8;
+    pub const SIGNAL1_MAX: i8 = 127_i8;
     /// Constructs a new `Message1` message from values.
     pub fn new(signal1: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -54,8 +54,8 @@ impl Message1 {
     }
     /// Returns the value of `Signal1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Node2
     /// - Factor: 1
@@ -83,11 +83,6 @@ impl Message1 {
     /// Sets the value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message1::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -145,8 +140,8 @@ impl Message2 {
         ExtendedId::new(0x15f01002).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SIGNAL2_MIN: i8 = 0_i8;
-    pub const SIGNAL2_MAX: i8 = 0_i8;
+    pub const SIGNAL2_MIN: i8 = -128_i8;
+    pub const SIGNAL2_MAX: i8 = 127_i8;
     /// Constructs a new `Message2` message from values.
     pub fn new(signal2: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -159,8 +154,8 @@ impl Message2 {
     }
     /// Returns the value of `Signal2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Node1
     /// - Factor: 1
@@ -188,11 +183,6 @@ impl Message2 {
     /// Sets the value of `Signal2`.
     #[inline(always)]
     pub fn set_signal2(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message2::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())

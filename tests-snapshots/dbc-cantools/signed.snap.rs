@@ -78,22 +78,22 @@ pub struct Message378910 {
 impl Message378910 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0xa).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S3BIG_MIN: i8 = 0_i8;
-    pub const S3BIG_MAX: i8 = 0_i8;
-    pub const S3_MIN: i8 = 0_i8;
-    pub const S3_MAX: i8 = 0_i8;
-    pub const S10BIG_MIN: i16 = 0_i16;
-    pub const S10BIG_MAX: i16 = 0_i16;
-    pub const S8BIG_MIN: i8 = 0_i8;
-    pub const S8BIG_MAX: i8 = 0_i8;
-    pub const S7BIG_MIN: i8 = 0_i8;
-    pub const S7BIG_MAX: i8 = 0_i8;
-    pub const S9_MIN: i16 = 0_i16;
-    pub const S9_MAX: i16 = 0_i16;
-    pub const S8_MIN: i8 = 0_i8;
-    pub const S8_MAX: i8 = 0_i8;
-    pub const S7_MIN: i8 = 0_i8;
-    pub const S7_MAX: i8 = 0_i8;
+    pub const S3BIG_MIN: i8 = -4_i8;
+    pub const S3BIG_MAX: i8 = 3_i8;
+    pub const S3_MIN: i8 = -4_i8;
+    pub const S3_MAX: i8 = 3_i8;
+    pub const S10BIG_MIN: i16 = -512_i16;
+    pub const S10BIG_MAX: i16 = 511_i16;
+    pub const S8BIG_MIN: i8 = -128_i8;
+    pub const S8BIG_MAX: i8 = 127_i8;
+    pub const S7BIG_MIN: i8 = -64_i8;
+    pub const S7BIG_MAX: i8 = 63_i8;
+    pub const S9_MIN: i16 = -256_i16;
+    pub const S9_MAX: i16 = 255_i16;
+    pub const S8_MIN: i8 = -128_i8;
+    pub const S8_MAX: i8 = 127_i8;
+    pub const S7_MIN: i8 = -64_i8;
+    pub const S7_MAX: i8 = 63_i8;
     /// Constructs a new `Message378910` message from values.
     pub fn new(
         s3big: i8,
@@ -122,8 +122,8 @@ impl Message378910 {
     }
     /// Returns the value of `s3big`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -151,7 +151,7 @@ impl Message378910 {
     /// Sets the value of `s3big`.
     #[inline(always)]
     pub fn set_s3big(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-4..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
             });
@@ -162,8 +162,8 @@ impl Message378910 {
     }
     /// Returns the value of `s3`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -191,7 +191,7 @@ impl Message378910 {
     /// Sets the value of `s3`.
     #[inline(always)]
     pub fn set_s3(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-4..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
             });
@@ -202,8 +202,8 @@ impl Message378910 {
     }
     /// Returns the value of `s10big`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -235,7 +235,7 @@ impl Message378910 {
     /// Sets the value of `s10big`.
     #[inline(always)]
     pub fn set_s10big(&mut self, value: i16) -> Result<(), CanError> {
-        if !(0_i16..=0_i16).contains(&value) {
+        if !(-512..=511).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
             });
@@ -248,8 +248,8 @@ impl Message378910 {
     }
     /// Returns the value of `s8big`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -278,11 +278,6 @@ impl Message378910 {
     /// Sets the value of `s8big`.
     #[inline(always)]
     pub fn set_s8big(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message378910::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 7) & 0x01);
         self.raw[1] = (self.raw[1] & 0x01) | ((value << 1) & 0xfe);
@@ -290,8 +285,8 @@ impl Message378910 {
     }
     /// Returns the value of `s7big`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -319,7 +314,7 @@ impl Message378910 {
     /// Sets the value of `s7big`.
     #[inline(always)]
     pub fn set_s7big(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-64..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
             });
@@ -330,8 +325,8 @@ impl Message378910 {
     }
     /// Returns the value of `s9`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -361,7 +356,7 @@ impl Message378910 {
     /// Sets the value of `s9`.
     #[inline(always)]
     pub fn set_s9(&mut self, value: i16) -> Result<(), CanError> {
-        if !(0_i16..=0_i16).contains(&value) {
+        if !(-256..=255).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
             });
@@ -373,8 +368,8 @@ impl Message378910 {
     }
     /// Returns the value of `s8`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -403,11 +398,6 @@ impl Message378910 {
     /// Sets the value of `s8`.
     #[inline(always)]
     pub fn set_s8(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message378910::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[3] = (self.raw[3] & 0x03) | ((value << 2) & 0xfc);
         self.raw[4] = (self.raw[4] & 0xfc) | ((value >> 6) & 0x03);
@@ -415,8 +405,8 @@ impl Message378910 {
     }
     /// Returns the value of `s7`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -444,7 +434,7 @@ impl Message378910 {
     /// Sets the value of `s7`.
     #[inline(always)]
     pub fn set_s7(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-64..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
             });
@@ -503,8 +493,8 @@ pub struct Message63big1 {
 impl Message63big1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x9).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S63BIG_MIN: i64 = 0_i64;
-    pub const S63BIG_MAX: i64 = 0_i64;
+    pub const S63BIG_MIN: i64 = -4611686018427387904_i64;
+    pub const S63BIG_MAX: i64 = 4611686018427387903_i64;
     /// Constructs a new `Message63big_1` message from values.
     pub fn new(s63big: i64) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -517,8 +507,8 @@ impl Message63big1 {
     }
     /// Returns the value of `s63big`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -557,7 +547,7 @@ impl Message63big1 {
     /// Sets the value of `s63big`.
     #[inline(always)]
     pub fn set_s63big(&mut self, value: i64) -> Result<(), CanError> {
-        if !(0_i64..=0_i64).contains(&value) {
+        if !(-4611686018427387904..=4611686018427387903).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message63big1::MESSAGE_ID,
             });
@@ -623,8 +613,8 @@ pub struct Message631 {
 impl Message631 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x8).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S63_MIN: i64 = 0_i64;
-    pub const S63_MAX: i64 = 0_i64;
+    pub const S63_MIN: i64 = -4611686018427387904_i64;
+    pub const S63_MAX: i64 = 4611686018427387903_i64;
     /// Constructs a new `Message63_1` message from values.
     pub fn new(s63: i64) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -637,8 +627,8 @@ impl Message631 {
     }
     /// Returns the value of `s63`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -677,7 +667,7 @@ impl Message631 {
     /// Sets the value of `s63`.
     #[inline(always)]
     pub fn set_s63(&mut self, value: i64) -> Result<(), CanError> {
-        if !(0_i64..=0_i64).contains(&value) {
+        if !(-4611686018427387904..=4611686018427387903).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message631::MESSAGE_ID,
             });
@@ -743,8 +733,8 @@ pub struct Message63big {
 impl Message63big {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x7).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S63BIG_MIN: i64 = 0_i64;
-    pub const S63BIG_MAX: i64 = 0_i64;
+    pub const S63BIG_MIN: i64 = -4611686018427387904_i64;
+    pub const S63BIG_MAX: i64 = 4611686018427387903_i64;
     /// Constructs a new `Message63big` message from values.
     pub fn new(s63big: i64) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -757,8 +747,8 @@ impl Message63big {
     }
     /// Returns the value of `s63big`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -797,7 +787,7 @@ impl Message63big {
     /// Sets the value of `s63big`.
     #[inline(always)]
     pub fn set_s63big(&mut self, value: i64) -> Result<(), CanError> {
-        if !(0_i64..=0_i64).contains(&value) {
+        if !(-4611686018427387904..=4611686018427387903).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message63big::MESSAGE_ID,
             });
@@ -863,8 +853,8 @@ pub struct Message63 {
 impl Message63 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x6).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S63_MIN: i64 = 0_i64;
-    pub const S63_MAX: i64 = 0_i64;
+    pub const S63_MIN: i64 = -4611686018427387904_i64;
+    pub const S63_MAX: i64 = 4611686018427387903_i64;
     /// Constructs a new `Message63` message from values.
     pub fn new(s63: i64) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -877,8 +867,8 @@ impl Message63 {
     }
     /// Returns the value of `s63`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -917,7 +907,7 @@ impl Message63 {
     /// Sets the value of `s63`.
     #[inline(always)]
     pub fn set_s63(&mut self, value: i64) -> Result<(), CanError> {
-        if !(0_i64..=0_i64).contains(&value) {
+        if !(-4611686018427387904..=4611686018427387903).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message63::MESSAGE_ID,
             });
@@ -983,8 +973,8 @@ pub struct Message32big {
 impl Message32big {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x5).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S32BIG_MIN: i32 = 0_i32;
-    pub const S32BIG_MAX: i32 = 0_i32;
+    pub const S32BIG_MIN: i32 = -2147483648_i32;
+    pub const S32BIG_MAX: i32 = 2147483647_i32;
     /// Constructs a new `Message32big` message from values.
     pub fn new(s32big: i32) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -997,8 +987,8 @@ impl Message32big {
     }
     /// Returns the value of `s32big`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1031,11 +1021,6 @@ impl Message32big {
     /// Sets the value of `s32big`.
     #[inline(always)]
     pub fn set_s32big(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message32big::MESSAGE_ID,
-            });
-        }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (value >> 24).to_le_bytes()[0];
         self.raw[1] = (value >> 16).to_le_bytes()[0];
@@ -1093,8 +1078,8 @@ pub struct Message33big {
 impl Message33big {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x4).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S33BIG_MIN: i64 = 0_i64;
-    pub const S33BIG_MAX: i64 = 0_i64;
+    pub const S33BIG_MIN: i64 = -4294967296_i64;
+    pub const S33BIG_MAX: i64 = 4294967295_i64;
     /// Constructs a new `Message33big` message from values.
     pub fn new(s33big: i64) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -1107,8 +1092,8 @@ impl Message33big {
     }
     /// Returns the value of `s33big`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1143,7 +1128,7 @@ impl Message33big {
     /// Sets the value of `s33big`.
     #[inline(always)]
     pub fn set_s33big(&mut self, value: i64) -> Result<(), CanError> {
-        if !(0_i64..=0_i64).contains(&value) {
+        if !(-4294967296..=4294967295).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message33big::MESSAGE_ID,
             });
@@ -1206,8 +1191,8 @@ pub struct Message64big {
 impl Message64big {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x3).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S64BIG_MIN: i64 = 0_i64;
-    pub const S64BIG_MAX: i64 = 0_i64;
+    pub const S64BIG_MIN: i64 = -9223372036854775808_i64;
+    pub const S64BIG_MAX: i64 = 9223372036854775807_i64;
     /// Constructs a new `Message64big` message from values.
     pub fn new(s64big: i64) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -1220,8 +1205,8 @@ impl Message64big {
     }
     /// Returns the value of `s64big`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1260,11 +1245,6 @@ impl Message64big {
     /// Sets the value of `s64big`.
     #[inline(always)]
     pub fn set_s64big(&mut self, value: i64) -> Result<(), CanError> {
-        if !(0_i64..=0_i64).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message64big::MESSAGE_ID,
-            });
-        }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (value >> 56).to_le_bytes()[0];
         self.raw[1] = (value >> 48).to_le_bytes()[0];
@@ -1559,8 +1539,8 @@ pub struct Message32 {
 impl Message32 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S32_MIN: i32 = 0_i32;
-    pub const S32_MAX: i32 = 0_i32;
+    pub const S32_MIN: i32 = -2147483648_i32;
+    pub const S32_MAX: i32 = 2147483647_i32;
     /// Constructs a new `Message32` message from values.
     pub fn new(s32: i32) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -1573,8 +1553,8 @@ impl Message32 {
     }
     /// Returns the value of `s32`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1607,11 +1587,6 @@ impl Message32 {
     /// Sets the value of `s32`.
     #[inline(always)]
     pub fn set_s32(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message32::MESSAGE_ID,
-            });
-        }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];

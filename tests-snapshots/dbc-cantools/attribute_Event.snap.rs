@@ -40,8 +40,8 @@ impl Inv2EventMsg1 {
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const MESSAGE_CYCLE_TIME_MS: u32 = 0;
-    pub const THE_SIGNAL_MIN: i8 = 0_i8;
-    pub const THE_SIGNAL_MAX: i8 = 0_i8;
+    pub const THE_SIGNAL_MIN: i8 = -128_i8;
+    pub const THE_SIGNAL_MAX: i8 = 127_i8;
     /// Constructs a new `INV2EventMsg1` message from values.
     pub fn new(the_signal: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -54,8 +54,8 @@ impl Inv2EventMsg1 {
     }
     /// Returns the value of `TheSignal`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -83,11 +83,6 @@ impl Inv2EventMsg1 {
     /// Sets the value of `TheSignal`.
     #[inline(always)]
     pub fn set_the_signal(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Inv2EventMsg1::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())

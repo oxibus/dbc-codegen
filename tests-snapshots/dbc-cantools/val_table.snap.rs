@@ -34,8 +34,8 @@ pub struct Message1 {
 impl Message1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SIGNAL1_MIN: i8 = 0_i8;
-    pub const SIGNAL1_MAX: i8 = 0_i8;
+    pub const SIGNAL1_MIN: i8 = -128_i8;
+    pub const SIGNAL1_MAX: i8 = 127_i8;
     /// Constructs a new `Message1` message from values.
     pub fn new(signal1: Message1Signal1) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -48,8 +48,8 @@ impl Message1 {
     }
     /// Returns the value of `Signal1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -85,11 +85,6 @@ impl Message1 {
     #[inline(always)]
     pub fn set_signal1(&mut self, value: Message1Signal1) -> Result<(), CanError> {
         let value = i8::from(value);
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message1::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())

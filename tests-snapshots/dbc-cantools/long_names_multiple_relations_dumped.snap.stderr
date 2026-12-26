@@ -10,12 +10,12 @@ error[E0428]: the name `MsgCaseTest` is defined multiple times
    = note: `MsgCaseTest` must be defined only once in the type namespace of this enum
 
 error[E0428]: the name `MsgCaseTest` is defined multiple times
-   --> tests-snapshots/dbc-cantools/long_names_multiple_relations_dumped.snap.rs:598:1
+   --> tests-snapshots/dbc-cantools/long_names_multiple_relations_dumped.snap.rs:583:1
     |
-539 | pub struct MsgCaseTest {
+524 | pub struct MsgCaseTest {
     | ---------------------- previous definition of the type `MsgCaseTest` here
 ...
-598 | pub struct MsgCaseTest {
+583 | pub struct MsgCaseTest {
     | ^^^^^^^^^^^^^^^^^^^^^^ `MsgCaseTest` redefined here
     |
     = note: `MsgCaseTest` must be defined only once in the type namespace of this module

@@ -110,7 +110,10 @@ The generator config has the following flags that control what code gets generat
 - `impl_arbitrary`: enables implementation of [`Arbitrary`](https://docs.rs/arbitrary/1.0.0/arbitrary/trait.Arbitrary.html) trait.
   Also requires you to add `arbitrary` crate (version 1.x) as a dependency of the crate.
 - `impl_error`: Implements `core::error::Error` for `CanError`. This makes it easy to use crates like `anyhow` for error handling.
-- `check_ranges`: adds range checks in signal setters. (Enabled by default)
+- `check_ranges`: checks values against the DBC minimum and maximum in signal setters. (Enabled by default)
+  A range of `[0|0]` means that the DBC file does not specify the limits.
+  Setters always reject values that do not fit into the bits of the signal.
+  Getters and `from_can_message` never check the range, because messages often use values outside of it, e.g. for "not available".
 
 These implementations can be enabled, disabled, or placed behind feature guards, like so:
 

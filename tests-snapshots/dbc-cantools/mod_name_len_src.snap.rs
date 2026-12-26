@@ -40,7 +40,7 @@ impl MsgWillBeShortened345678912 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
     pub const SIG_WILL_BE_SHORTENED_3456789_12_MIN: u8 = 0_u8;
-    pub const SIG_WILL_BE_SHORTENED_3456789_12_MAX: u8 = 0_u8;
+    pub const SIG_WILL_BE_SHORTENED_3456789_12_MAX: u8 = 255_u8;
     /// Constructs a new `Msg_will_be_shortened_3456789_12` message from values.
     pub fn new(sig_will_be_shortened_3456789_12: u8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -53,8 +53,8 @@ impl MsgWillBeShortened345678912 {
     }
     /// Returns the value of `Sig_will_be_shortened_3456789_12`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min: Not specified
+    /// - Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -85,11 +85,6 @@ impl MsgWillBeShortened345678912 {
         &mut self,
         value: u8,
     ) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MsgWillBeShortened345678912::MESSAGE_ID,
-            });
-        }
         self.raw[0] = (self.raw[0] & 0x01) | ((value << 1) & 0xfe);
         self.raw[1] = (self.raw[1] & 0xfe) | ((value >> 7) & 0x01);
         Ok(())
