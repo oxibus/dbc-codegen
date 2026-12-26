@@ -257,10 +257,22 @@ error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `CruiseButtons2::MESSAGE_ID` failed here
 
 note: erroneous constant encountered
+   --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:663:15
+    |
+663 |         match Self::MESSAGE_ID {
+    |               ^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:672:9
     |
 672 |         Self::MESSAGE_ID
     |         ^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
+   --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:943:15
+    |
+943 |         match Self::MESSAGE_ID {
+    |               ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:952:9
@@ -279,6 +291,12 @@ note: erroneous constant encountered
      |
 1198 |                 message_id: GasPedalRegenCruise::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1225:15
+     |
+1225 |         match Self::MESSAGE_ID {
+     |               ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1234:9
@@ -335,10 +353,22 @@ note: erroneous constant encountered
      |                             ^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1670:15
+     |
+1670 |         match Self::MESSAGE_ID {
+     |               ^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1679:9
      |
 1679 |         Self::MESSAGE_ID
      |         ^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1962:15
+     |
+1962 |         match Self::MESSAGE_ID {
+     |               ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:1971:9
@@ -351,6 +381,12 @@ note: erroneous constant encountered
      |
 2050 |                 message_id: CruiseButtons2::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2077:15
+     |
+2077 |         match Self::MESSAGE_ID {
+     |               ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
     --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2086:9

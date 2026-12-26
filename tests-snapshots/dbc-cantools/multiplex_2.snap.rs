@@ -144,7 +144,7 @@ impl embedded_can::Frame for Shared {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -375,7 +375,7 @@ impl embedded_can::Frame for Normal {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -699,7 +699,7 @@ impl embedded_can::Frame for Extended {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
@@ -1134,7 +1134,7 @@ impl embedded_can::Frame for ExtendedTypes {
         unimplemented!()
     }
     fn is_extended(&self) -> bool {
-        match self.id() {
+        match Self::MESSAGE_ID {
             Id::Standard(_) => false,
             Id::Extended(_) => true,
         }
