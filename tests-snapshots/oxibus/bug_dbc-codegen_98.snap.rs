@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Test_input
     TestInput(TestInput),
@@ -223,13 +223,14 @@ impl From<TestInputTestInputMux> for u8 {
     }
 }
 /// Defined values for multiplexed signal Test_input
+#[derive(Clone, Copy)]
 pub enum TestInputTestInputMuxIndex {
     M0(TestInputTestInputMuxM0),
     M1(TestInputTestInputMuxM1),
     M2(TestInputTestInputMuxM2),
     M3(TestInputTestInputMuxM3),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct TestInputTestInputMuxM0 {
     raw: [u8; 8],
 }
@@ -278,7 +279,7 @@ impl TestInputTestInputMuxM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct TestInputTestInputMuxM1 {
     raw: [u8; 8],
 }
@@ -327,7 +328,7 @@ impl TestInputTestInputMuxM1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct TestInputTestInputMuxM2 {
     raw: [u8; 8],
 }
@@ -376,7 +377,7 @@ impl TestInputTestInputMuxM2 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct TestInputTestInputMuxM3 {
     raw: [u8; 8],
 }
@@ -620,13 +621,14 @@ impl From<TestOutputTestOutputMux> for u8 {
     }
 }
 /// Defined values for multiplexed signal Test_output
+#[derive(Clone, Copy)]
 pub enum TestOutputTestOutputMuxIndex {
     M0(TestOutputTestOutputMuxM0),
     M1(TestOutputTestOutputMuxM1),
     M2(TestOutputTestOutputMuxM2),
     M3(TestOutputTestOutputMuxM3),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct TestOutputTestOutputMuxM0 {
     raw: [u8; 8],
 }
@@ -675,7 +677,7 @@ impl TestOutputTestOutputMuxM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct TestOutputTestOutputMuxM1 {
     raw: [u8; 8],
 }
@@ -724,7 +726,7 @@ impl TestOutputTestOutputMuxM1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct TestOutputTestOutputMuxM2 {
     raw: [u8; 8],
 }
@@ -773,7 +775,7 @@ impl TestOutputTestOutputMuxM2 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct TestOutputTestOutputMuxM3 {
     raw: [u8; 8],
 }

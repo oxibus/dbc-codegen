@@ -76,6 +76,14 @@ BO_ 1349 LargeOffsets: 6 Sit
  SG_ Wide : 8|8@1+ (1,18446744073709551616) [0|36893488147419103232] "" Vector__XXX
  SG_ WideNegated : 16|32@1- (-4294967297,9223372036854775808) [0|36893488147419103232] "" Vector__XXX
 
+BO_ 1363 SingleBits: 1 Sit
+ SG_ Inverted : 0|1@1+ (-1,1) [0|1] "" Vector__XXX
+ SG_ InvertedEnum : 1|1@1+ (-1,1) [0|1] "" Vector__XXX
+ SG_ SignedBit : 2|1@1- (1,0) [-1|0] "" Vector__XXX
+ SG_ SignedEnum : 3|1@1- (1,0) [-1|0] "" Vector__XXX
+ SG_ SignedInverted : 4|1@1- (1,1) [0|1] "" Vector__XXX
+ SG_ SignedNegated : 5|1@1- (-1,1) [1|2] "" Vector__XXX
+
 BO_ 1338 LargerIntsWithOffsets: 8 Sit
  SG_ Twelve : 0|12@1+ (1,-1000) [-1000|3000] "" XXX
  SG_ Sixteen : 12|16@1+ (1,-1000) [-1000|64535] "" XXX
@@ -116,6 +124,24 @@ BO_ 1372 WithoutMultiplexor: 2 Sit
  SG_ M0 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
  SG_ New m0 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
 
+BO_ 1375 PhysValClash: 1 Sit
+ SG_ Value : 0|1@1+ (-1,1) [0|1] "" Vector__XXX
+ SG_ Value_phys_val : 1|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1374 RepeatedClash: 2 Sit
+ SG_ Raw : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Raw : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1376 RepeatedEnum: 2 Sit
+ SG_ Selector M : 0|8@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Flag m0 : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Flag m1 : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+
+BO_ 1377 RepeatedInverted: 1 Sit
+ SG_ Value : 0|1@1+ (-1,1) [0|1] "" Vector__XXX
+ SG_ Value : 1|1@1+ (-1,1) [0|1] "" Vector__XXX
+ SG_ set_Value_2_phys_val : 2|1@1+ (1,0) [0|1] "" Vector__XXX
+
 BO_ 203 _4MultiplexedNameClash: 4 SENSOR
  SG_ M0 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
  SG_ Selector M : 8|8@1+ (1,0) [0|1] "" Vector__XXX
@@ -148,3 +174,8 @@ VAL_ 1345 State -1 "Invalid" 0 "Off" 1 "On";
 VAL_ 1364 State 0 "Off" 1 "On";
 VAL_ 1369 VALUE 1 "OfUpper";
 VAL_ 1369 VALUE_2 2 "OfNumbered";
+VAL_ 1374 Raw 1 "OfFirst";
+VAL_ 1376 Flag 0 "Off" 1 "On";
+VAL_ 1377 Value 0 "Active" 1 "Idle";
+VAL_ 1363 InvertedEnum 0 "Active" 1 "Idle";
+VAL_ 1363 SignedEnum -1 "On" 0 "Off";

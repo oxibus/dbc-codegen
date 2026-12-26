@@ -25,7 +25,7 @@ use can_dbc::ByteOrder::{BigEndian, LittleEndian};
 use can_dbc::MultiplexIndicator::{
     MultiplexedSignal, Multiplexor, MultiplexorAndMultiplexedSignal, Plain,
 };
-use can_dbc::ValueType::Signed;
+use can_dbc::ValueType::{Signed, Unsigned};
 use can_dbc::{
     AttributeValue, AttributeValueForRelationType, Dbc, Message, MessageId, Signal, ValDescription,
     ValueDescription,
@@ -81,6 +81,12 @@ pub struct Config<'a> {
     /// Optional: `impl core::error::Error` for the generated `CanError` type. Default: `Never`.
     #[builder(default)]
     pub impl_error: FeatureConfig<'a>,
+
+    /// Optional: Path of a `CanError` type that was generated from another DBC file, e.g. `crate::powertrain::CanError`.
+    /// It is used instead of generating a new one, so that all messages have the same error type.
+    /// This ignores [`Self::impl_error`]. Default: `None`.
+    #[builder(default, setter(strip_option))]
+    pub error_type_path: Option<&'a str>,
 
     /// Optional: Generate `embedded_can::Frame` impl for each frame. Default: `Always`
     #[builder(default = FeatureConfig::Always)]
@@ -195,6 +201,13 @@ impl Config<'_> {
     /// Write Rust structs matching DBC input description to `out` buffer
     fn codegen(&self, out: impl Write) -> Result<()> {
         self.validate_attribute_structs()?;
+        if let Some(path) = self.error_type_path {
+            ensure!(
+                // Generic arguments are not possible in imports
+                is_valid_type_path(path) && !path.contains('<'),
+                "error_type_path: {path:?} is not a valid Rust type path"
+            );
+        }
         let mut dbc = Dbc::try_from(self.dbc_content).map_err(|e| {
             let msg = "Could not parse dbc file";
             if self.debug_prints {
@@ -233,6 +246,11 @@ impl Config<'_> {
             })?;
         }
 
+        if let Some(path) = self.error_type_path {
+            writeln!(w, "#[allow(unused_imports)]")?;
+            writeln!(w, "use {path} as CanError;")?;
+        }
+
         self.impl_serde.fmt_cfg(&mut w, |w| {
             writeln!(w, "use serde::{{Serialize, Deserialize}};")
         })?;
@@ -240,7 +258,9 @@ impl Config<'_> {
         writeln!(w)?;
         self.render_dbc(&mut w, &dbc)?;
         writeln!(w)?;
-        self.render_error(&mut w)?;
+        if self.error_type_path.is_none() {
+            self.render_error(&mut w)?;
+        }
         if has_f32_arbitrary(&dbc) {
             self.render_arbitrary_helpers(&mut w)?;
         }
@@ -282,7 +302,7 @@ impl Config<'_> {
     fn render_root_enum(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
         writeln!(w, "/// All messages")?;
         self.write_allow_dead_code(w)?;
-        writeln!(w, "#[derive(Clone)]")?;
+        writeln!(w, "#[derive(Clone, Copy)]")?;
         self.impl_debug.fmt_attr(w, "derive(Debug)")?;
         self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
         self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
@@ -446,7 +466,8 @@ impl Config<'_> {
                 )?;
                 for signal in &msg.signals {
                     if matches!(signal.multiplexer_indicator, Plain | Multiplexor) {
-                        writeln!(w, "res.set_{0}({0})?;", signal.field_name())?;
+                        let accessor = accessor_name(dbc, msg, signal);
+                        writeln!(w, "res.set_{accessor}({})?;", signal.field_name())?;
                     }
                 }
                 writeln!(w, "Ok(res)")?;
@@ -513,9 +534,9 @@ impl Config<'_> {
         self.render_embedded_can_frame(w, msg)?;
 
         self.impl_debug
-            .fmt_cfg(&mut *w, |w| render_debug_impl(w, msg))?;
+            .fmt_cfg(&mut *w, |w| render_debug_impl(w, dbc, msg))?;
         self.impl_defmt
-            .fmt_cfg(&mut *w, |w| render_defmt_impl(w, msg))?;
+            .fmt_cfg(&mut *w, |w| render_defmt_impl(w, dbc, msg))?;
         self.impl_arbitrary
             .fmt_cfg(&mut *w, |w| self.render_arbitrary(w, dbc, msg))?;
 
@@ -922,7 +943,8 @@ impl Config<'_> {
             writeln!(w)?;
         } else {
             let typ = ValType::from_signal(signal);
-            writeln!(w, "pub fn {fn_name}(&self) -> {typ} {{")?;
+            let accessor = accessor_name(dbc, msg, signal);
+            writeln!(w, "pub fn {accessor}(&self) -> {typ} {{")?;
             {
                 let mut w = PadAdapter::wrap(w);
                 signal_from_payload(&mut w, signal, msg).context("signal from payload")?;
@@ -953,7 +975,7 @@ impl Config<'_> {
             "pub "
         };
 
-        let field = signal.field_name();
+        let accessor = accessor_name(dbc, msg, signal);
         let typ = ValType::from_signal(signal);
         let param_type = signal_pub_type(dbc, msg, signal);
         let is_enum_backed = param_type != typ.to_string();
@@ -962,7 +984,7 @@ impl Config<'_> {
         writeln!(w, "#[inline(always)]")?;
         writeln!(
             w,
-            "{visibility}fn set_{field}(&mut self, value: {param_type}) -> Result<(), CanError> {{",
+            "{visibility}fn set_{accessor}(&mut self, value: {param_type}) -> Result<(), CanError> {{",
         )?;
         {
             let mut w = PadAdapter::wrap(w);
@@ -1130,6 +1152,9 @@ impl Config<'_> {
         writeln!(w, "impl From<{type_name}> for {signal_ty} {{")?;
         {
             let match_on_raw_type = match ValType::from_signal(signal) {
+                ValType::Bool if is_inverted_bit(signal) => |x: i64| format!("{}", x == 0),
+                // The raw value of a set signed bit is -1
+                ValType::Bool if signal.value_type == Signed => |x: i64| format!("{}", x != 0),
                 ValType::Bool => |x: i64| format!("{}", x == 1),
                 ValType::F32 => |x: i64| format!("{x}_f32"),
                 _ => |x: i64| format!("{x}"),
@@ -1251,6 +1276,27 @@ fn le_start_end_bit(signal: &Signal, msg: &Message) -> Result<(u64, u64)> {
     Ok((start_bit, end_bit))
 }
 
+/// The name of the getter, and of the setter after `set_`.
+///
+/// Inverted bits have a `_phys_val` suffix, so that the name tells that the value is not the raw
+/// bit. Enums don't need it, because their named variants stand for raw values.
+fn accessor_name(dbc: &Dbc, msg: &Message, signal: &Signal) -> String {
+    let has_enum = dbc
+        .value_descriptions_for_signal(msg.id, &signal.name)
+        .is_some();
+    accessor_name_for(signal, has_enum)
+}
+
+/// Same as [`accessor_name`], for a signal with a name that is not in the DBC file.
+fn accessor_name_for(signal: &Signal, has_enum: bool) -> String {
+    let field = signal.field_name();
+    if is_inverted_bit(signal) && signal.multiplexer_indicator != Multiplexor && !has_enum {
+        format!("{field}_phys_val")
+    } else {
+        field
+    }
+}
+
 /// Public type of a signal as seen by `new()` and `set_*`. This is the
 /// enum when the signal has one (and isn't the multiplexor selector), otherwise
 /// it is the raw primitive type.
@@ -1273,14 +1319,33 @@ fn is_unscaled(signal: &Signal) -> bool {
     signal.factor == 1.0 && signal.offset == 0.0
 }
 
+/// Whether the signal is a single bit with a physical value of 0 if it is set, and 1 if it is not.
+/// Any other scaling of a single bit is ignored, because its physical type is `bool`.
+#[allow(clippy::float_cmp)]
+fn is_inverted_bit(signal: &Signal) -> bool {
+    // The raw value of a set signed bit is -1
+    let factor = if signal.value_type == Signed {
+        1.0
+    } else {
+        -1.0
+    };
+    signal.size == 1 && signal.factor == factor && signal.offset == 1.0
+}
+
 fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
+    let field = signal.field_name();
+    if signal.size == 1 {
+        let is_set = match (is_inverted_bit(signal), signal.value_type) {
+            (true, _) => "== 0",
+            // The only bit is the sign, so the raw value is -1
+            (false, Signed) => "!= 0",
+            (false, Unsigned) => "== 1",
+        };
+        writeln!(w, "self.{field}_raw_val() {is_set}")?;
+        return Ok(());
+    }
     if is_unscaled(signal) {
-        let field = signal.field_name();
-        if signal.size == 1 {
-            writeln!(w, "self.{field}_raw_val() == 1")?;
-        } else {
-            writeln!(w, "self.{field}_raw_val()")?;
-        }
+        writeln!(w, "self.{field}_raw_val()")?;
         return Ok(());
     }
 
@@ -1293,16 +1358,13 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
 
     let typ = ValType::from_signal(signal);
     match typ {
-        ValType::Bool => {
-            writeln!(w, "signal == 1")?;
-        }
         ValType::F32 => {
             // Scaling is always done on floats
             writeln!(w, "let factor = {}_f32;", to_f32(signal.factor))?;
             writeln!(w, "let offset = {}_f32;", to_f32(signal.offset))?;
             writeln!(w, "(signal as f32) * factor + offset")?;
         }
-        _ => {
+        ValType::Bool | ValType::UnsignedInt(_) | ValType::SignedInt(_) => {
             let calc = get_scaling_type(signal).context("scaling type")?;
             let (factor, offset) = get_int_scaling(signal).context("integer scaling")?;
             writeln!(w, "let factor = {factor};")?;
@@ -1365,7 +1427,8 @@ fn signal_to_payload(
     match typ {
         ValType::Bool => {
             // Map boolean to byte so we can pack it
-            writeln!(w, "let value = value as u8;")?;
+            let not = if is_inverted_bit(signal) { "!" } else { "" };
+            writeln!(w, "let value = {not}value as u8;")?;
         }
         ValType::F32 => {
             // Fractions are dropped, so values less than 1 out of range still fit. If `f32` cannot
@@ -1600,7 +1663,7 @@ impl embedded_can::Frame for {0} {{
     }
 }
 
-fn render_debug_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
+fn render_debug_impl(w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
     let typ = msg.type_name();
     writeln!(w, r"impl core::fmt::Debug for {typ} {{")?;
     {
@@ -1619,7 +1682,9 @@ fn render_debug_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
                     let mut w = PadAdapter::wrap(&mut w);
                     for signal in &msg.signals {
                         if signal.multiplexer_indicator == Plain {
-                            writeln!(w, r#".field("{0}", &self.{0}())"#, signal.field_name())?;
+                            let field = signal.field_name();
+                            let accessor = accessor_name(dbc, msg, signal);
+                            writeln!(w, r#".field("{field}", &self.{accessor}())"#)?;
                         }
                     }
                 }
@@ -1639,7 +1704,7 @@ fn render_debug_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
     Ok(())
 }
 
-fn render_defmt_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
+fn render_defmt_impl(w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
     let typ = msg.type_name();
     writeln!(w, r"impl defmt::Format for {typ} {{")?;
     {
@@ -1662,7 +1727,7 @@ fn render_defmt_impl(w: &mut impl Write, msg: &Message) -> Result<()> {
 
                 for signal in &msg.signals {
                     if signal.multiplexer_indicator == Plain {
-                        writeln!(w, "self.{}(),", signal.field_name())?;
+                        writeln!(w, "self.{}(),", accessor_name(dbc, msg, signal))?;
                     }
                 }
                 writeln!(w, r");")?;
@@ -1702,6 +1767,7 @@ impl Config<'_> {
         writeln!(w, "/// Defined values for multiplexed signal {}", msg.name)?;
         self.write_allow_dead_code(w)?;
 
+        writeln!(w, "#[derive(Clone, Copy)]")?;
         self.impl_debug.fmt_attr(w, "derive(Debug)")?;
         self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
         self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
@@ -1734,7 +1800,7 @@ impl Config<'_> {
             self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
             self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
             self.impl_serde.fmt_attr(w, "derive(Deserialize)")?;
-            writeln!(w, r"#[derive(Default)]")?;
+            writeln!(w, "#[derive(Clone, Copy, Default)]")?;
             writeln!(w, "pub struct {struct_name} {{ raw: [u8; {}] }}", msg.size)?;
             writeln!(w)?;
 

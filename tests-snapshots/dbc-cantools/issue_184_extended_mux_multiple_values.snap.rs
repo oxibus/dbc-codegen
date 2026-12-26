@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// ext_MUX_multiple_values
     ExtMuxMultipleValues(ExtMuxMultipleValues),
@@ -182,12 +182,13 @@ impl embedded_can::Frame for ExtMuxMultipleValues {
     }
 }
 /// Defined values for multiplexed signal ext_MUX_multiple_values
+#[derive(Clone, Copy)]
 pub enum ExtMuxMultipleValuesMuxIndex {
     M0(ExtMuxMultipleValuesMuxM0),
     M1(ExtMuxMultipleValuesMuxM1),
     M2(ExtMuxMultipleValuesMuxM2),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxMultipleValuesMuxM0 {
     raw: [u8; 8],
 }
@@ -236,7 +237,7 @@ impl ExtMuxMultipleValuesMuxM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxMultipleValuesMuxM1 {
     raw: [u8; 8],
 }
@@ -285,7 +286,7 @@ impl ExtMuxMultipleValuesMuxM1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxMultipleValuesMuxM2 {
     raw: [u8; 8],
 }

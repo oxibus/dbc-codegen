@@ -11,12 +11,12 @@ use can_dbc::MultiplexIndicator::{
 use can_dbc::{AttributeValueForRelationType, Comment, Dbc, Message, Signal, ValueDescription};
 use heck::ToSnakeCase as _;
 
-use crate::message_ignored;
 use crate::signal_type::ValType;
 use crate::utils::{
     MessageExt, SignalExt, enum_name, multiplex_enum_name, multiplexed_enum_variant_name,
     multiplexed_enum_variant_wrapper_name,
 };
+use crate::{accessor_name_for, message_ignored};
 
 /// Types that the generated code defines, imports, or uses from the prelude.
 const RESERVED_TYPES: &[&str] = &[
@@ -116,7 +116,12 @@ fn rename_signals(dbc: &mut Dbc, msg_index: usize, used: &mut Names) {
     }
 
     for (signal_index, original) in msg.signals.iter().enumerate() {
-        let has_enum = dbc
+        // If the DBC file repeats a name, all references belong to the first signal. The others use
+        // the same enum, unless they get a new name.
+        let is_first = msg.signals[..signal_index]
+            .iter()
+            .all(|v| v.name != original.name);
+        let has_descriptions = dbc
             .value_descriptions_for_signal(msg.id, &original.name)
             .is_some();
         let mut signal = original.clone();
@@ -125,21 +130,18 @@ fn rename_signals(dbc: &mut Dbc, msg_index: usize, used: &mut Names) {
             if signal.name != original.name && originals.contains(&signal.field_name()) {
                 continue;
             }
-            let names = signal_names(msg_index, &msg, &signal, has_enum, &indexes);
+            let has_enum = has_descriptions && (is_first || signal.name == original.name);
+            let mut names = signal_names(msg_index, &msg, &signal, has_enum, &indexes);
+            if has_enum && is_first {
+                names.push((Scope::Types, enum_name(&msg, &signal)));
+            }
             if names.iter().all(|v| !used.contains(v)) {
                 used.extend(names);
                 break;
             }
         }
         if signal.name != original.name {
-            // If the DBC file repeats a name, all references belong to the first signal
-            if msg
-                .signals
-                .iter()
-                .filter(|v| v.name == original.name)
-                .count()
-                == 1
-            {
+            if is_first {
                 rename_signal_references(dbc, &msg, &original.name, &signal.name);
             }
             describe_renamed_signal(dbc, &msg, &original.name, &signal.name);
@@ -164,7 +166,7 @@ fn wrapper_method(switch_index: u64) -> String {
     multiplexed_enum_variant_wrapper_name(switch_index).to_snake_case()
 }
 
-/// All names generated for a signal that depend on the signal's name.
+/// All names generated for a signal that depend on the signal's name, except for its enum.
 fn signal_names(
     msg_index: usize,
     msg: &Message,
@@ -175,9 +177,6 @@ fn signal_names(
     let field = signal.field_name();
     let mut names = Vec::new();
 
-    if has_enum {
-        names.push((Scope::Types, enum_name(msg, signal)));
-    }
     if let Ok(name) = multiplex_enum_name(msg, signal) {
         names.push((Scope::Types, name));
         names.extend(
@@ -195,9 +194,10 @@ fn signal_names(
         }
     }
 
+    let accessor = accessor_name_for(signal, has_enum);
     let mut methods = vec![
         format!("{field}_raw_val"),
-        format!("set_{field}"),
+        format!("set_{accessor}"),
         format!("set_{field}_raw_val"),
     ];
     let multiplexed_index = match signal.multiplexer_indicator {
@@ -210,7 +210,7 @@ fn signal_names(
             if has_enum {
                 methods.push(format!("{field}_phys_val"));
             }
-            methods.push(field);
+            methods.push(accessor);
             multiplexed_index(signal)
         }
         // No methods are generated for these signals
