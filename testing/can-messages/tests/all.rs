@@ -3,13 +3,14 @@
 #[cfg(feature = "arb")]
 use arbitrary::{Arbitrary as _, Unstructured};
 use can_messages::{
-    Amet, Bar, BarFour, BarThree, BarType, BoolMultiplexor, BoolMultiplexorMuxIndex,
-    BoolMultiplexorMuxM1, CanError, ClashingNames, FloatScaledMultiplexor,
-    FloatScaledMultiplexorMuxM9, Foo, IntScaledMultiplexor, IntScaledMultiplexorMuxM1,
-    LargeOffsets, LargerIntsWithOffsets, MsgExtendedId, MultiplexTest,
+    Amet, Bar, BarFour, BarThree, BarType, BigEndianMultiplexor, BigEndianMultiplexorMuxM291,
+    BoolMultiplexor, BoolMultiplexorMuxIndex, BoolMultiplexorMuxM1, CanError, ClashingNames,
+    ExtendedMultiplexor, ExtendedMultiplexorMuxIndex, ExtendedMultiplexorMuxM0,
+    FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, IntScaledMultiplexor,
+    IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, MsgExtendedId, MultiplexTest,
     MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, NarrowPhysicalTypes,
     NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals, ScaledSignalsState,
-    TruncatedBeSignal, TruncatedLeSignal,
+    SignedMultiplexor, SignedMultiplexorMuxM7, TruncatedBeSignal, TruncatedLeSignal,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
@@ -149,6 +150,50 @@ fn multiplexor_indexes_are_raw_values() {
     let mut m = FloatScaledMultiplexor::try_from([0, 0].as_slice()).unwrap();
     m.set_m9(FloatScaledMultiplexorMuxM9::new()).unwrap();
     assert_eq!(m.raw(), &[9, 0]);
+}
+
+#[test]
+fn multiplexor_layouts() {
+    let mut m = BigEndianMultiplexor::try_from([0, 0x0f, 0].as_slice()).unwrap();
+    let mut a = BigEndianMultiplexorMuxM291::new();
+    a.set_a(7).unwrap();
+    m.set_m291(a).unwrap();
+    assert_eq!((m.mux_raw_val(), m.raw()), (0x123, &[0x12, 0x3f, 7]));
+    assert!(m.mux_multiplexed().is_ok());
+    let mut m = BigEndianMultiplexor::new(4095).unwrap();
+    assert_eq!(
+        m.mux_multiplexed().err(),
+        Some(CanError::InvalidMultiplexor {
+            message_id: BigEndianMultiplexor::MESSAGE_ID,
+            multiplexor: 4095,
+        })
+    );
+
+    let mut m = SignedMultiplexor::new(0).unwrap();
+    m.set_m7(SignedMultiplexorMuxM7::new()).unwrap();
+    assert_eq!((m.mux_raw_val(), m.raw()), (7, &[7, 0]));
+    assert!(m.mux_multiplexed().is_ok());
+    let mut m = SignedMultiplexor::new(-1).unwrap();
+    assert_eq!(
+        m.mux_multiplexed().err(),
+        Some(CanError::InvalidMultiplexor {
+            message_id: SignedMultiplexor::MESSAGE_ID,
+            multiplexor: u16::MAX,
+        }),
+        "negative values do not fit into the error"
+    );
+}
+
+/// The index 10 belongs to the nested multiplexor, so it does not have to fit into the main one.
+#[test]
+fn extended_multiplexor() {
+    let mut m = ExtendedMultiplexor::new(3).unwrap();
+    let mut a = ExtendedMultiplexorMuxM0::new();
+    a.set_a(7).unwrap();
+    m.set_m0(a).unwrap();
+    assert_eq!(m.raw(), &[0, 7, 0, 0]);
+    let ExtendedMultiplexorMuxIndex::M0(a) = m.mux_multiplexed().unwrap();
+    assert_eq!(a.a(), 7);
 }
 
 /// Signals with the names of variables and trait methods that the generated code uses.

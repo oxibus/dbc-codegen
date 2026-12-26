@@ -1038,28 +1038,7 @@ impl Config<'_> {
             "pub fn {field}_multiplexed(&mut self) -> Result<{typ}, CanError> {{"
         )?;
 
-        let multiplexer_indexes: BTreeSet<u64> = msg
-            .signals
-            .iter()
-            .filter_map(|s| {
-                if let MultiplexedSignal(index) = &s.multiplexer_indicator {
-                    Some(index)
-                } else {
-                    None
-                }
-            })
-            .copied()
-            .collect();
-
-        let (low, high) = get_signal_raw_range(signal).context("raw range")?;
-        for idx in &multiplexer_indexes {
-            ensure!(
-                (low..=high).contains(&i128::from(*idx)),
-                "multiplexor `{}` of message `{}` cannot have the value {idx}",
-                signal.name,
-                msg.name,
-            );
-        }
+        let multiplexed_signals = multiplexed_signals(msg, signal)?;
 
         {
             let mut w = PadAdapter::wrap(w);
@@ -1067,7 +1046,7 @@ impl Config<'_> {
 
             {
                 let mut w = PadAdapter::wrap(&mut w);
-                for idx in &multiplexer_indexes {
+                for idx in multiplexed_signals.keys() {
                     writeln!(
                         w,
                         "{idx} => Ok({enum_name}::{multiplexed_wrapper_name}({multiplexed_name}{{ raw: self.raw }})),",
@@ -1094,8 +1073,8 @@ impl Config<'_> {
 
         self.render_set_signal(w, signal, dbc, msg)?;
 
-        for switch_index in multiplexer_indexes {
-            render_set_signal_multiplexer(w, signal, msg, switch_index)?;
+        for switch_index in multiplexed_signals.keys() {
+            render_set_signal_multiplexer(w, signal, msg, *switch_index)?;
         }
 
         Ok(())
@@ -1176,6 +1155,37 @@ impl Config<'_> {
         writeln!(w)?;
         Ok(())
     }
+}
+
+/// The signals selected by each raw value of the multiplexor.
+fn multiplexed_signals<'a>(
+    msg: &'a Message,
+    multiplexor: &Signal,
+) -> Result<BTreeMap<u64, Vec<&'a Signal>>> {
+    let (low, high) = get_signal_raw_range(multiplexor).context("raw range")?;
+    // Extended multiplexing (`SG_MUL_VAL_`) is not supported yet, so all indexes are taken as values
+    // of the main multiplexor. If one does not fit, it must belong to another one, e.g. `m1M`.
+    let is_extended = msg
+        .signals
+        .iter()
+        .any(|s| matches!(s.multiplexer_indicator, MultiplexorAndMultiplexedSignal(_)));
+
+    let mut result: BTreeMap<u64, Vec<&Signal>> = BTreeMap::new();
+    for signal in &msg.signals {
+        if let MultiplexedSignal(index) = signal.multiplexer_indicator {
+            if (low..=high).contains(&i128::from(index)) {
+                result.entry(index).or_default().push(signal);
+            } else {
+                ensure!(
+                    is_extended,
+                    "multiplexor `{}` of message `{}` cannot have the value {index}",
+                    multiplexor.name,
+                    msg.name,
+                );
+            }
+        }
+    }
+    Ok(result)
 }
 
 fn render_set_signal_multiplexer(
@@ -1706,15 +1716,7 @@ impl Config<'_> {
             multiplexor_signal.name,
         );
 
-        let mut multiplexed_signals = BTreeMap::new();
-        for signal in &msg.signals {
-            if let MultiplexedSignal(switch_index) = signal.multiplexer_indicator {
-                multiplexed_signals
-                    .entry(switch_index)
-                    .and_modify(|v: &mut Vec<&Signal>| v.push(signal))
-                    .or_insert_with(|| vec![&signal]);
-            }
-        }
+        let multiplexed_signals = multiplexed_signals(msg, multiplexor_signal)?;
 
         writeln!(w, "/// Defined values for multiplexed signal {}", msg.name)?;
         self.write_allow_dead_code(w)?;

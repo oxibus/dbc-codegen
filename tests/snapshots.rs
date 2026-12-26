@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::{env, fs};
 
 use can_dbc::decode_cp1252;
-use dbc_codegen::Config;
+use dbc_codegen::{Config, FeatureConfig};
 use insta::{assert_binary_snapshot, assert_debug_snapshot, with_settings};
 use test_each_file::test_each_path;
 use walkdir::WalkDir;
@@ -177,6 +177,26 @@ fn create_content(test: &Test, path: &Path) -> anyhow::Result<String> {
             v += "\n\n#[allow(dead_code)]\nfn main() {}\n";
             v
         })
+}
+
+/// Fixtures use the default configuration, so this covers the optional parts of the generated code.
+/// `can-messages` compiles and runs the same code, except for `serde`.
+#[test]
+fn all_features() {
+    let dbc = fs::read_to_string("testing/dbc-examples/example.dbc").unwrap();
+    let code = Config::builder()
+        .dbc_name("example.dbc")
+        .dbc_content(&dbc)
+        .impl_debug(FeatureConfig::Always)
+        .impl_defmt(FeatureConfig::Gated("defmt"))
+        .impl_arbitrary(FeatureConfig::Gated("arb"))
+        .impl_serde(FeatureConfig::Gated("serde"))
+        .impl_error(FeatureConfig::Gated("std"))
+        .check_ranges(FeatureConfig::Gated("range_checks"))
+        .build()
+        .generate()
+        .unwrap();
+    assert_binary_snapshot!("all_features.rs", code.into_bytes());
 }
 
 static BAD_TESTS: &[&str] = &[
