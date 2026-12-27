@@ -100,7 +100,7 @@ impl Foo {
         let factor = 0.01_f32;
         let offset = 250_f32;
         let value = (value - offset) / factor;
-        if !(value > -2049_f32 && value < 2048_f32) {
+        if !(value > -2048.5_f32 && value < 2047.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
                 signal: "Foo",
@@ -226,7 +226,7 @@ impl Bar {
         let factor = 0.01_f32;
         let offset = 250_f32;
         let value = (value - offset) / factor;
-        if !(value > -2049_f32 && value < 2048_f32) {
+        if !(value > -2048.5_f32 && value < 2047.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
                 signal: "Foo",

@@ -369,7 +369,7 @@ impl Message3 {
         let factor = 0.001_f32;
         let offset = -0.125_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 256_f32) {
+        if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message3::MESSAGE_ID,
                 signal: "Signal3",

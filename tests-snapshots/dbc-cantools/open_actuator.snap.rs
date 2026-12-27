@@ -329,7 +329,7 @@ impl ControlCmd {
         let factor = 0.0154286_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
                 signal: "PositionCmd_64",
@@ -381,7 +381,7 @@ impl ControlCmd {
     /// Sets the value of `TorqueCommand_8`.
     #[inline(always)]
     pub fn set_torque_command_8(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-8_f32..=8_f32).contains(&value) {
+        if !(-8.000015_f32..=8.000015_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
                 signal: "TorqueCommand_8",
@@ -390,7 +390,7 @@ impl ControlCmd {
         let factor = 0.0166667_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -513_f32 && value < 512_f32) {
+        if !(value > -512.5_f32 && value < 511.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
                 signal: "TorqueCommand_8",
@@ -452,7 +452,7 @@ impl ControlCmd {
         let factor = 0.186666_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 64_f32) {
+        if !(value > -0.5_f32 && value < 63.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
                 signal: "TorqueCloseLoopMax_32",
@@ -914,7 +914,7 @@ impl ControlStatus {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -513_f32 && value < 512_f32) {
+        if !(value > -512.5_f32 && value < 511.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
                 signal: "TorqueActual",
@@ -969,7 +969,7 @@ impl ControlStatus {
         let factor = 0.125_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 64_f32) {
+        if !(value > -0.5_f32 && value < 63.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
                 signal: "TorqueCloseLoopActual",
@@ -1385,7 +1385,7 @@ impl TorqueSensorData {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -2049_f32 && value < 2048_f32) {
+        if !(value > -2048.5_f32 && value < 2047.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TorqueSensorData::MESSAGE_ID,
                 signal: "TorqueSense",

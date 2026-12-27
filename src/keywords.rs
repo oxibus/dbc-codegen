@@ -11,6 +11,12 @@ pub fn is_keyword(x: &str) -> bool {
     KEYWORDS.contains(&x.to_lowercase().as_str())
 }
 
+/// Whether a generated name is a keyword, which depends on the case: `gen` is one, but `Gen` is not.
+pub fn is_generated_keyword(name: &str) -> bool {
+    // Reserved since the 2024 edition. Not in the list to keep existing names like `Gen`
+    name == "gen" || KEYWORDS.contains(&name)
+}
+
 #[test]
 fn value_is_a_keyword() {
     assert!(is_keyword("type"));

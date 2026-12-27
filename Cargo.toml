@@ -23,19 +23,20 @@ features = ["std"]
 std = []
 
 [dependencies]
-anyhow = "1.0.101"
-can-dbc = "11.0.0"
-heck = "0.5.0"
-prettyplease = "0.3.0"
-quote = "1.0.45"
-syn = "3.0.6"
-typed-builder = "0.23.0"
+anyhow.workspace = true
+can-dbc.workspace = true
+heck.workspace = true
+prettyplease.workspace = true
+quote.workspace = true
+syn.workspace = true
+typed-builder.workspace = true
+unicode-ident.workspace = true
 
 [dev-dependencies]
-embedded-can = "0.4.1"
-insta = "1.48.0"
-test_each_file = "0.3.6"
-trybuild = "1.0.115"
+embedded-can.workspace = true
+insta.workspace = true
+test_each_file.workspace = true
+trybuild.workspace = true
 
 [lints.rust]
 unsafe_code = "forbid"
@@ -67,3 +68,30 @@ members = [
     "testing/rust-integration",
 ]
 default-members = ["."]
+
+[workspace.dependencies]
+anyhow = "1.0.101"
+approx = "0.7"
+arbitrary = "1.4"
+bindgen = "0.73.2"
+bitvec = { version = "1.0", default-features = false }
+can-dbc = "12.0.0"
+can-messages = { path = "testing/can-messages" }
+cc = "1.2"
+clap = "4.6"
+dbc-codegen = { version = "0.4", path = "." }
+defmt = "1.1.1"
+embedded-can = "0.4.1"
+exitcode = "1.1.2"
+heck = "0.5.0"
+insta = "1.48.0"
+prettyplease = "0.3.0"
+quote = "1.0.45"
+serde = { version = "1.0.229", default-features = false }
+serde_bytes = { version = "0.11.19", default-features = false }
+serde_json = "1.0.157"
+syn = "3.0.6"
+test_each_file = "0.3.6"
+trybuild = "1.0.115"
+typed-builder = "0.23.0"
+unicode-ident = "1.0.24"

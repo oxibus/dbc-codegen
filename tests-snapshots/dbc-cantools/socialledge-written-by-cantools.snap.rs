@@ -406,7 +406,7 @@ impl IoDebug {
         let factor = 0.5_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 256_f32) {
+        if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IoDebug::MESSAGE_ID,
                 signal: "IO_DEBUG_test_float",
@@ -732,7 +732,7 @@ impl MotorStatus {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MotorStatus::MESSAGE_ID,
                 signal: "MOTOR_STATUS_speed_kph",
@@ -1054,7 +1054,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 4096_f32) {
+        if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
                 signal: "SENSOR_SONARS_left",
@@ -1102,7 +1102,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 4096_f32) {
+        if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
                 signal: "SENSOR_SONARS_middle",
@@ -1150,7 +1150,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 4096_f32) {
+        if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
                 signal: "SENSOR_SONARS_right",
@@ -1198,7 +1198,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 4096_f32) {
+        if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
                 signal: "SENSOR_SONARS_rear",
@@ -1263,7 +1263,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 4096_f32) {
+        if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
                 signal: "SENSOR_SONARS_no_filt_left",
@@ -1314,7 +1314,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 4096_f32) {
+        if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
                 signal: "SENSOR_SONARS_no_filt_middle",
@@ -1365,7 +1365,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 4096_f32) {
+        if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
                 signal: "SENSOR_SONARS_no_filt_right",
@@ -1416,7 +1416,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 4096_f32) {
+        if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
                 signal: "SENSOR_SONARS_no_filt_rear",

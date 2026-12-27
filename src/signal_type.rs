@@ -117,11 +117,10 @@ pub(crate) fn get_signal_raw_range(signal: &Signal) -> Option<(i128, i128)> {
 
 /// The raw value that a value description refers to, or `None` if it does not fit into the signal's bits.
 /// Files often list the bits of a negative value as an unsigned number, or `-1` for all bits of an unsigned signal.
-pub(crate) fn get_described_raw_value(signal: &Signal, described: i64) -> Option<i128> {
+pub(crate) fn get_described_raw_value(signal: &Signal, value: i128) -> Option<i128> {
     let (low, high) = get_signal_raw_range(signal)?;
     let count = high.checked_sub(low)?.checked_add(1)?;
     let signed_low = count.checked_div(-2)?;
-    let value = i128::from(described);
     if !(signed_low..count).contains(&value) {
         return None;
     }
@@ -278,6 +277,37 @@ impl ValType {
     }
 }
 
+/// How far a DBC limit can be from a raw value to stand for it, in raw units. Files often round the
+/// limits, e.g. 511.992 for 511.9921875.
+const LIMIT_TOLERANCE: f64 = 0.1;
+
+/// Like [`get_signal_limits`], but includes the values that the getter returns at the limits.
+/// They can be slightly out of range, e.g. 62.300003 for 1023 * 0.1 - 40, and must be valid for the setter.
+pub(crate) fn get_setter_limits(signal: &Signal, typ: ValType) -> Option<(String, String)> {
+    if !matches!(typ, F32 | F64) {
+        return get_signal_limits(signal, typ);
+    }
+    let (min, max) = get_float_limits(signal)?;
+    let (low, high) = get_signal_raw_range(signal)?;
+    let getter_value = |limit: f64| {
+        let exact = (limit - signal.offset) / signal.factor;
+        let raw = exact.round();
+        if (raw - exact).abs() > LIMIT_TOLERANCE {
+            return limit;
+        }
+        let raw = (raw as i128).clamp(low, high);
+        // The same calculation as in the generated code
+        if typ == F32 {
+            f64::from(raw as f32 * signal.factor as f32 + signal.offset as f32)
+        } else {
+            raw as f64 * signal.factor + signal.offset
+        }
+    };
+    let min = min.min(getter_value(min));
+    let max = max.max(getter_value(max));
+    Some((typ.float_digits(min), typ.float_digits(max)))
+}
+
 /// Like [`get_signal_limits`], but without the values that do not fit into the bits of the signal.
 /// The result is never an empty range, even if none of the values fit.
 pub(crate) fn get_settable_limits(signal: &Signal) -> Option<(String, String)> {
@@ -337,10 +367,42 @@ fn is_float_signal(signal: &Signal) -> bool {
     !is_integer(signal.offset) || !is_integer(signal.factor)
 }
 
+/// Whether the signal has no scaling applied, i.e. its raw and physical values are identical.
+/// The float comparison to exact values is intentional.
+#[allow(clippy::float_cmp)]
+pub(crate) fn is_unscaled(signal: &Signal) -> bool {
+    signal.factor == 1.0 && signal.offset == 0.0
+}
+
+/// Whether the signal is a single bit with a physical value of 0 if it is set, and 1 if it is not.
+pub(crate) fn is_inverted_bit(signal: &Signal) -> bool {
+    get_bit_values(signal) == Some((1.0, 0.0))
+}
+
+/// Whether the signal is a single bit that is either true or false. A set signed bit is -1.
+fn is_bool(signal: &Signal) -> bool {
+    match get_bit_values(signal) {
+        Some((0.0, 1.0) | (1.0, 0.0)) => true,
+        // A factor of zero makes no sense, so the scaling is ignored
+        Some(_) => is_unscaled(signal) || signal.factor == 0.0,
+        None => false,
+    }
+}
+
+/// The physical values of a single bit if it is not set, and if it is.
+fn get_bit_values(signal: &Signal) -> Option<(f64, f64)> {
+    let set = if signal.value_type == Signed {
+        -1.0
+    } else {
+        1.0
+    };
+    (signal.size == 1).then_some((signal.offset, set * signal.factor + signal.offset))
+}
+
 impl ValType {
     /// Get the Rust type for a signal, or `None` if its values cannot be represented.
     pub(crate) fn try_from_signal(signal: &Signal) -> Option<Self> {
-        if signal.size == 1 {
+        if is_bool(signal) {
             Some(Bool)
         } else if is_float_signal(signal) {
             // If there is any scaling needed, go for float
@@ -424,7 +486,9 @@ mod tests {
         assert_eq!(raw(Unsigned, 1, -1), Some(1));
         assert_eq!(raw(Signed, 1, 1), Some(-1));
         assert_eq!(raw(Unsigned, 64, -1), Some(u64::MAX.into()));
-        assert_eq!(raw(Signed, 64, i64::MIN), Some(i64::MIN.into()));
+        assert_eq!(raw(Unsigned, 64, u64::MAX.into()), Some(u64::MAX.into()));
+        assert_eq!(raw(Signed, 64, u64::MAX.into()), Some(-1));
+        assert_eq!(raw(Signed, 64, i64::MIN.into()), Some(i64::MIN.into()));
     }
 
     #[test]

@@ -88,6 +88,7 @@ impl Bremse33 {
         StandardId::new(0x343).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const WHLSPEED_FL_MIN: f32 = 0_f32;
     pub const WHLSPEED_FL_MAX: f32 = 100_f32;
     pub const WHLSPEED_FR_MIN: f32 = 0_f32;
@@ -159,7 +160,7 @@ impl Bremse33 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
                 signal: "whlspeed_FL",
@@ -215,7 +216,7 @@ impl Bremse33 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
                 signal: "whlspeed_FR",
@@ -271,7 +272,7 @@ impl Bremse33 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
                 signal: "whlspeed_RL",
@@ -327,7 +328,7 @@ impl Bremse33 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
                 signal: "whlspeed_RR",
@@ -391,6 +392,7 @@ impl Bremse10 {
         StandardId::new(0x140).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     /// Constructs a new `BREMSE_10` message from values.
     pub fn new() -> Result<Self, CanError> {
         let res = Self { raw: [0x00; 8] };
@@ -453,6 +455,7 @@ impl Bremse11 {
         StandardId::new(0x141).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     /// Constructs a new `BREMSE_11` message from values.
     pub fn new() -> Result<Self, CanError> {
         let res = Self { raw: [0x00; 8] };
@@ -515,6 +518,7 @@ impl Bremse12 {
         StandardId::new(0x142).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     /// Constructs a new `BREMSE_12` message from values.
     pub fn new() -> Result<Self, CanError> {
         let res = Self { raw: [0x00; 8] };
@@ -577,6 +581,7 @@ impl Bremse13 {
         StandardId::new(0x143).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     /// Constructs a new `BREMSE_13` message from values.
     pub fn new() -> Result<Self, CanError> {
         let res = Self { raw: [0x00; 8] };
@@ -639,6 +644,7 @@ impl DrsRxId0 {
         StandardId::new(0x75).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     /// Constructs a new `DRS_RX_ID0` message from values.
     pub fn new() -> Result<Self, CanError> {
         let res = Self { raw: [0x00; 8] };
@@ -701,6 +707,7 @@ impl Mm510Tx1 {
         StandardId::new(0x70).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const YAW_RATE_MIN: f32 = -163.84_f32;
     pub const YAW_RATE_MAX: f32 = 163.83_f32;
     pub const AY1_MIN: f32 = -4.1768_f32;
@@ -761,7 +768,7 @@ impl Mm510Tx1 {
         let factor = 0.005_f32;
         let offset = -163.84_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx1::MESSAGE_ID,
                 signal: "Yaw_Rate",
@@ -817,7 +824,7 @@ impl Mm510Tx1 {
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx1::MESSAGE_ID,
                 signal: "AY1",
@@ -881,6 +888,7 @@ impl Mm510Tx2 {
         StandardId::new(0x80).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const ROLL_RATE_MIN: f32 = -163.84_f32;
     pub const ROLL_RATE_MAX: f32 = 163.835_f32;
     pub const AX1_MIN: f32 = -4.1768_f32;
@@ -941,7 +949,7 @@ impl Mm510Tx2 {
         let factor = 0.005_f32;
         let offset = -163.84_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx2::MESSAGE_ID,
                 signal: "Roll_Rate",
@@ -997,7 +1005,7 @@ impl Mm510Tx2 {
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx2::MESSAGE_ID,
                 signal: "AX1",
@@ -1061,6 +1069,7 @@ impl Mm510Tx3 {
         StandardId::new(0x576).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const AZ_MIN: f32 = -4.1768_f32;
     pub const AZ_MAX: f32 = 4.1765_f32;
     /// Constructs a new `MM5_10_TX3` message from values.
@@ -1118,7 +1127,7 @@ impl Mm510Tx3 {
         let factor = 0.000127465_f32;
         let offset = -4.1768_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx3::MESSAGE_ID,
                 signal: "AZ",
@@ -1182,6 +1191,7 @@ impl Bremse2 {
         StandardId::new(0x24a).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const WHLSPEED_FL_BREMSE2_MIN: f32 = 0_f32;
     pub const WHLSPEED_FL_BREMSE2_MAX: f32 = 100_f32;
     pub const WHLSPEED_FR_BREMSE2_MIN: f32 = 0_f32;
@@ -1253,7 +1263,7 @@ impl Bremse2 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
                 signal: "whlspeed_FL_Bremse2",
@@ -1309,7 +1319,7 @@ impl Bremse2 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
                 signal: "whlspeed_FR_Bremse2",
@@ -1365,7 +1375,7 @@ impl Bremse2 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
                 signal: "whlspeed_RL_Bremse2",
@@ -1421,7 +1431,7 @@ impl Bremse2 {
         let factor = 0.015625_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
                 signal: "whlspeed_RR_Bremse2",
@@ -1484,6 +1494,7 @@ impl AbsSwitch {
         StandardId::new(0x24c).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const ABS_SWITCHPOSITION_MIN: u8 = 0_u8;
     pub const ABS_SWITCHPOSITION_MAX: u8 = 11_u8;
     /// Constructs a new `ABS_Switch` message from values.
@@ -1590,6 +1601,7 @@ impl Bremse30 {
         StandardId::new(0x340).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     /// Constructs a new `BREMSE_30` message from values.
     pub fn new() -> Result<Self, CanError> {
         let res = Self { raw: [0x00; 8] };
@@ -1652,6 +1664,7 @@ impl Bremse31 {
         StandardId::new(0x341).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const IDLE_TIME_MIN: u16 = 0_u16;
     pub const IDLE_TIME_MAX: u16 = 65535_u16;
     /// Constructs a new `BREMSE_31` message from values.
@@ -1751,6 +1764,7 @@ impl Bremse32 {
         StandardId::new(0x342).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const ACC_FA_MIN: f32 = 0_f32;
     pub const ACC_FA_MAX: f32 = 10_f32;
     pub const ACC_RA_MIN: f32 = 0_f32;
@@ -1829,7 +1843,7 @@ impl Bremse32 {
         let factor = 0.05_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 256_f32) {
+        if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
                 signal: "acc_FA",
@@ -1883,7 +1897,7 @@ impl Bremse32 {
         let factor = 0.05_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 256_f32) {
+        if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
                 signal: "acc_RA",
@@ -2142,6 +2156,7 @@ impl Bremse51 {
         StandardId::new(0x541).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const AX1_ABS_INT_MIN: f32 = -4.1768_f32;
     pub const AX1_ABS_INT_MAX: f32 = 4.17367_f32;
     pub const AY1_ABS_INT_MIN: f32 = -4.1768_f32;
@@ -2217,7 +2232,7 @@ impl Bremse51 {
         let factor = 0.00012742_f32;
         let offset = -4.1768_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
                 signal: "AX1_ABS_int",
@@ -2273,7 +2288,7 @@ impl Bremse51 {
         let factor = 0.00012742_f32;
         let offset = -4.1768_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
                 signal: "AY1_ABS_int",
@@ -2462,6 +2477,7 @@ impl Bremse52 {
         StandardId::new(0x542).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const MPLX_SW_INFO_MIN: u8 = 0_u8;
     pub const MPLX_SW_INFO_MAX: u8 = 255_u8;
     pub const SW_VERSION_HIGH_UPPER_MIN: u8 = 0_u8;
@@ -4418,6 +4434,7 @@ impl Bremse50 {
         StandardId::new(0x560).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const BRAKE_BAL_AT50_MIN: f32 = 0_f32;
     pub const BRAKE_BAL_AT50_MAX: f32 = 100_f32;
     pub const BRAKE_BAL_AT50_ADVICE_MIN: u8 = 0_u8;
@@ -4489,7 +4506,7 @@ impl Bremse50 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
                 signal: "Brake_bal_at50",
@@ -4586,7 +4603,7 @@ impl Bremse50 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
                 signal: "Brake_bal_pct",
@@ -4691,6 +4708,7 @@ impl Bremse53 {
         StandardId::new(0x5c0).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 10;
     pub const SWITCH_POSITION_MIN: u8 = 1_u8;
     pub const SWITCH_POSITION_MAX: u8 = 12_u8;
     pub const P_FA_MIN: f32 = -42.5_f32;
@@ -4847,7 +4865,7 @@ impl Bremse53 {
         let factor = 0.01526_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
                 signal: "P_FA",
@@ -5667,7 +5685,7 @@ impl Bremse53 {
         let factor = 0.01526_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
                 signal: "P_RA",

@@ -94,7 +94,7 @@ mod messages {
 ```
 
 Signals with a fractional factor or offset use `f32`, or `f64` if `f32` cannot represent all of their values.
-Their setters round to the nearest raw value.
+Setters of scaled signals round to the nearest raw value, and halves away from zero.
 Signals listed in `SIG_VALTYPE_` contain IEEE 754 floats, and also use `f32` or `f64`. Value descriptions of these signals are ignored.
 
 You will most likely want to interact with the generated `Messages` enum, and call `Messages::from_can_message(id, &payload)`.
@@ -335,6 +335,7 @@ Signals with value descriptions (`VAL_`) use a generated enum in `new()`, getter
 * A negative value of an unsigned signal, or a too large one of a signed signal, stands for the value with the same bits. For example, `-1` means that all bits are set.
 * If a value has several descriptions, the first one is used.
 * `Other` holds the physical value of anything without a description. If a value is described as `Other`, its variant is named `XOther`.
+* The sign of a number is a part of the name: `+5V` is `Plus5v`, and `-5V` is `Minus5v`.
 * If several values have the same description, its variant holds the raw value, e.g. `Reserved(u8)`. Setting it to a value without this description is an error.
 * Converting the enum with `From` returns the physical value.
 

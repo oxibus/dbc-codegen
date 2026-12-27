@@ -1213,7 +1213,7 @@ impl RtSbInsVelBodyAxes {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
                 signal: "INS_Vel_Sideways_2D",
@@ -1278,7 +1278,7 @@ impl RtSbInsVelBodyAxes {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
                 signal: "INS_Vel_Forwards_2D",
@@ -1533,7 +1533,7 @@ impl RtDl1mk3Speed {
         let factor = 0.00001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Speed::MESSAGE_ID,
                 signal: "Speed",
@@ -1791,7 +1791,7 @@ impl RtDl1mk3GpsTime {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 4294967296_f64) {
+        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
                 signal: "GPS_Time",
@@ -2035,7 +2035,7 @@ impl RtDl1mk3GpsPosLlh2 {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
                 signal: "GPS_Pos_LLH_Altitude",
@@ -2099,7 +2099,7 @@ impl RtDl1mk3GpsPosLlh2 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
                 signal: "GPS_Pos_LLH_Longitude",
@@ -2247,7 +2247,7 @@ impl RtDl1mk3GpsPosLlh1 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
                 signal: "GPS_Pos_LLH_Latitude",
@@ -2636,7 +2636,7 @@ impl RtDl1mk3GpsSpeed {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
                 signal: "GPS_Speed_3D",
@@ -2697,7 +2697,7 @@ impl RtDl1mk3GpsSpeed {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
                 signal: "GPS_Speed_2D",
@@ -2925,7 +2925,7 @@ impl RtIrTempTemp7 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp7::MESSAGE_ID,
                 signal: "IR_Temperature_7",
@@ -3053,7 +3053,7 @@ impl RtIrTempTempRr2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
                 signal: "IR_Temperature_32",
@@ -3103,7 +3103,7 @@ impl RtIrTempTempRr2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
                 signal: "IR_Temperature_31",
@@ -3153,7 +3153,7 @@ impl RtIrTempTempRr2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
                 signal: "IR_Temperature_30",
@@ -3203,7 +3203,7 @@ impl RtIrTempTempRr2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
                 signal: "IR_Temperature_29",
@@ -3331,7 +3331,7 @@ impl RtIrTempTempRl2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
                 signal: "IR_Temperature_24",
@@ -3381,7 +3381,7 @@ impl RtIrTempTempRl2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
                 signal: "IR_Temperature_23",
@@ -3431,7 +3431,7 @@ impl RtIrTempTempRl2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
                 signal: "IR_Temperature_22",
@@ -3481,7 +3481,7 @@ impl RtIrTempTempRl2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
                 signal: "IR_Temperature_21",
@@ -3609,7 +3609,7 @@ impl RtIrTempTempFr2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
                 signal: "IR_Temperature_16",
@@ -3659,7 +3659,7 @@ impl RtIrTempTempFr2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
                 signal: "IR_Temperature_15",
@@ -3709,7 +3709,7 @@ impl RtIrTempTempFr2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
                 signal: "IR_Temperature_14",
@@ -3759,7 +3759,7 @@ impl RtIrTempTempFr2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
                 signal: "IR_Temperature_13",
@@ -3887,7 +3887,7 @@ impl RtIrTempTempFl2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
                 signal: "IR_Temperature_8",
@@ -3937,7 +3937,7 @@ impl RtIrTempTempFl2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
                 signal: "IR_Temperature_7",
@@ -3987,7 +3987,7 @@ impl RtIrTempTempFl2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
                 signal: "IR_Temperature_6",
@@ -4037,7 +4037,7 @@ impl RtIrTempTempFl2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
                 signal: "IR_Temperature_5",
@@ -4165,7 +4165,7 @@ impl RtIrTempTempRr1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
                 signal: "IR_Temperature_28",
@@ -4215,7 +4215,7 @@ impl RtIrTempTempRr1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
                 signal: "IR_Temperature_27",
@@ -4265,7 +4265,7 @@ impl RtIrTempTempRr1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
                 signal: "IR_Temperature_26",
@@ -4315,7 +4315,7 @@ impl RtIrTempTempRr1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
                 signal: "IR_Temperature_25",
@@ -4443,7 +4443,7 @@ impl RtIrTempTempRl1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
                 signal: "IR_Temperature_20",
@@ -4493,7 +4493,7 @@ impl RtIrTempTempRl1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
                 signal: "IR_Temperature_19",
@@ -4543,7 +4543,7 @@ impl RtIrTempTempRl1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
                 signal: "IR_Temperature_18",
@@ -4593,7 +4593,7 @@ impl RtIrTempTempRl1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
                 signal: "IR_Temperature_17",
@@ -4721,7 +4721,7 @@ impl RtIrTempTempFr1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
                 signal: "IR_Temperature_12",
@@ -4771,7 +4771,7 @@ impl RtIrTempTempFr1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
                 signal: "IR_Temperature_11",
@@ -4821,7 +4821,7 @@ impl RtIrTempTempFr1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
                 signal: "IR_Temperature_10",
@@ -4871,7 +4871,7 @@ impl RtIrTempTempFr1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
                 signal: "IR_Temperature_9",
@@ -4999,7 +4999,7 @@ impl RtIrTempTempFl1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
                 signal: "IR_Temperature_4",
@@ -5049,7 +5049,7 @@ impl RtIrTempTempFl1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
                 signal: "IR_Temperature_3",
@@ -5099,7 +5099,7 @@ impl RtIrTempTempFl1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
                 signal: "IR_Temperature_2",
@@ -5149,7 +5149,7 @@ impl RtIrTempTempFl1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
                 signal: "IR_Temperature_1",
@@ -5263,7 +5263,7 @@ impl RtIrTempTemp32 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp32::MESSAGE_ID,
                 signal: "IR_Temperature_32",
@@ -5377,7 +5377,7 @@ impl RtIrTempTemp31 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp31::MESSAGE_ID,
                 signal: "IR_Temperature_31",
@@ -5491,7 +5491,7 @@ impl RtIrTempTemp30 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp30::MESSAGE_ID,
                 signal: "IR_Temperature_30",
@@ -5605,7 +5605,7 @@ impl RtIrTempTemp29 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp29::MESSAGE_ID,
                 signal: "IR_Temperature_29",
@@ -5719,7 +5719,7 @@ impl RtIrTempTemp28 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp28::MESSAGE_ID,
                 signal: "IR_Temperature_28",
@@ -5833,7 +5833,7 @@ impl RtIrTempTemp27 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp27::MESSAGE_ID,
                 signal: "IR_Temperature_27",
@@ -5947,7 +5947,7 @@ impl RtIrTempTemp26 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp26::MESSAGE_ID,
                 signal: "IR_Temperature_26",
@@ -6061,7 +6061,7 @@ impl RtIrTempTemp25 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp25::MESSAGE_ID,
                 signal: "IR_Temperature_25",
@@ -6175,7 +6175,7 @@ impl RtIrTempTemp24 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp24::MESSAGE_ID,
                 signal: "IR_Temperature_24",
@@ -6289,7 +6289,7 @@ impl RtIrTempTemp22 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp22::MESSAGE_ID,
                 signal: "IR_Temperature_22",
@@ -6403,7 +6403,7 @@ impl RtIrTempTemp23 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp23::MESSAGE_ID,
                 signal: "IR_Temperature_23",
@@ -6517,7 +6517,7 @@ impl RtIrTempTemp21 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp21::MESSAGE_ID,
                 signal: "IR_Temperature_21",
@@ -6631,7 +6631,7 @@ impl RtIrTempTemp20 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp20::MESSAGE_ID,
                 signal: "IR_Temperature_20",
@@ -6745,7 +6745,7 @@ impl RtIrTempTemp19 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp19::MESSAGE_ID,
                 signal: "IR_Temperature_19",
@@ -6859,7 +6859,7 @@ impl RtIrTempTemp18 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp18::MESSAGE_ID,
                 signal: "IR_Temperature_18",
@@ -6973,7 +6973,7 @@ impl RtIrTempTemp16 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp16::MESSAGE_ID,
                 signal: "IR_Temperature_16",
@@ -7087,7 +7087,7 @@ impl RtIrTempTemp15 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp15::MESSAGE_ID,
                 signal: "IR_Temperature_15",
@@ -7201,7 +7201,7 @@ impl RtIrTempTemp14 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp14::MESSAGE_ID,
                 signal: "IR_Temperature_14",
@@ -7315,7 +7315,7 @@ impl RtIrTempTemp13 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp13::MESSAGE_ID,
                 signal: "IR_Temperature_13",
@@ -7429,7 +7429,7 @@ impl RtIrTempTemp12 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp12::MESSAGE_ID,
                 signal: "IR_Temperature_12",
@@ -7543,7 +7543,7 @@ impl RtIrTempTemp11 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp11::MESSAGE_ID,
                 signal: "IR_Temperature_11",
@@ -7657,7 +7657,7 @@ impl RtIrTempTemp10 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp10::MESSAGE_ID,
                 signal: "IR_Temperature_10",
@@ -7771,7 +7771,7 @@ impl RtIrTempTemp8 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp8::MESSAGE_ID,
                 signal: "IR_Temperature_8",
@@ -7885,7 +7885,7 @@ impl RtIrTempTemp9 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp9::MESSAGE_ID,
                 signal: "IR_Temperature_9",
@@ -7999,7 +7999,7 @@ impl RtIrTempTemp17 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp17::MESSAGE_ID,
                 signal: "IR_Temperature_17",
@@ -8113,7 +8113,7 @@ impl RtIrTempTemp6 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp6::MESSAGE_ID,
                 signal: "IR_Temperature_6",
@@ -8227,7 +8227,7 @@ impl RtIrTempTemp5 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp5::MESSAGE_ID,
                 signal: "IR_Temperature_5",
@@ -8341,7 +8341,7 @@ impl RtIrTempTemp4 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp4::MESSAGE_ID,
                 signal: "IR_Temperature_4",
@@ -8455,7 +8455,7 @@ impl RtIrTempTemp3 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp3::MESSAGE_ID,
                 signal: "IR_Temperature_3",
@@ -8569,7 +8569,7 @@ impl RtIrTempTemp2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp2::MESSAGE_ID,
                 signal: "IR_Temperature_2",
@@ -8683,7 +8683,7 @@ impl RtIrTempTemp1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp1::MESSAGE_ID,
                 signal: "IR_Temperature_1",
@@ -8808,7 +8808,7 @@ impl RtSbTrigFinalCondition {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigFinalCondition::MESSAGE_ID,
                 signal: "Final_Speed",
@@ -9064,7 +9064,7 @@ impl RtSbTrigInitialCondition {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
                 signal: "Initial_Heading",
@@ -9124,7 +9124,7 @@ impl RtSbTrigInitialCondition {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
                 signal: "Initial_Speed",
@@ -9325,7 +9325,7 @@ impl RtSbTrigDirectDist {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 4294967296_f64) {
+        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
                 signal: "Path_Distance_2D",
@@ -9387,7 +9387,7 @@ impl RtSbTrigDirectDist {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 4294967296_f64) {
+        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
                 signal: "Direct_Distance",
@@ -9522,7 +9522,7 @@ impl RtSbTrigForwardDist {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
                 signal: "Deviation_Distance",
@@ -9588,7 +9588,7 @@ impl RtSbTrigForwardDist {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
                 signal: "Forward_Distance",
@@ -9715,7 +9715,7 @@ impl RtSbTrigPathDist {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 4294967296_f64) {
+        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigPathDist::MESSAGE_ID,
                 signal: "Path_Distance_3D",
@@ -9856,7 +9856,7 @@ impl RtSbTrigAccel {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
                 signal: "Triggered_Time",
@@ -9916,7 +9916,7 @@ impl RtSbTrigAccel {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
                 signal: "Average_Accel",
@@ -9975,7 +9975,7 @@ impl RtSbTrigAccel {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
                 signal: "MFDD",
@@ -11574,7 +11574,7 @@ impl RtDl1mk3Freq4 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq4::MESSAGE_ID,
                 signal: "Frequency_4",
@@ -11685,7 +11685,7 @@ impl RtDl1mk3Freq3 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq3::MESSAGE_ID,
                 signal: "Frequency_3",
@@ -11796,7 +11796,7 @@ impl RtDl1mk3Freq2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq2::MESSAGE_ID,
                 signal: "Frequency_2",
@@ -11907,7 +11907,7 @@ impl RtDl1mk3Misc3 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc3::MESSAGE_ID,
                 signal: "Misc_3",
@@ -12018,7 +12018,7 @@ impl RtDl1mk3Misc2 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc2::MESSAGE_ID,
                 signal: "Misc_2",
@@ -12129,7 +12129,7 @@ impl RtDl1mk3Misc1 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc1::MESSAGE_ID,
                 signal: "Misc_1",
@@ -12240,7 +12240,7 @@ impl RtDl1mk3Aux31 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux31::MESSAGE_ID,
                 signal: "AUX_31",
@@ -12351,7 +12351,7 @@ impl RtDl1mk3Aux30 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux30::MESSAGE_ID,
                 signal: "AUX_30",
@@ -12462,7 +12462,7 @@ impl RtDl1mk3Aux29 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux29::MESSAGE_ID,
                 signal: "AUX_29",
@@ -12573,7 +12573,7 @@ impl RtDl1mk3Aux28 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux28::MESSAGE_ID,
                 signal: "AUX_28",
@@ -12684,7 +12684,7 @@ impl RtDl1mk3Aux27 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux27::MESSAGE_ID,
                 signal: "AUX_27",
@@ -12795,7 +12795,7 @@ impl RtDl1mk3Aux26 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux26::MESSAGE_ID,
                 signal: "AUX_26",
@@ -12906,7 +12906,7 @@ impl RtDl1mk3Aux25 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux25::MESSAGE_ID,
                 signal: "AUX_25",
@@ -13017,7 +13017,7 @@ impl RtDl1mk3Aux24 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux24::MESSAGE_ID,
                 signal: "AUX_24",
@@ -13128,7 +13128,7 @@ impl RtDl1mk3Aux23 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux23::MESSAGE_ID,
                 signal: "AUX_23",
@@ -13238,7 +13238,10 @@ impl RtDl1mk3Aux22 {
         let factor = 10;
         let value = value
             .checked_sub(0)
-            .and_then(|v| v.checked_div(factor))
+            .map(|v| {
+                let round = (v % factor) >= 5;
+                v / factor + u32::from(round)
+            })
             .filter(|v| (0..=65535).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux22::MESSAGE_ID,
@@ -13349,7 +13352,7 @@ impl RtDl1mk3Aux21 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux21::MESSAGE_ID,
                 signal: "AUX_21",
@@ -13460,7 +13463,7 @@ impl RtDl1mk3Aux20 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux20::MESSAGE_ID,
                 signal: "AUX_20",
@@ -13571,7 +13574,7 @@ impl RtDl1mk3Aux19 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux19::MESSAGE_ID,
                 signal: "AUX_19",
@@ -13682,7 +13685,7 @@ impl RtDl1mk3Aux18 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux18::MESSAGE_ID,
                 signal: "AUX_18",
@@ -13793,7 +13796,7 @@ impl RtDl1mk3Aux17 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux17::MESSAGE_ID,
                 signal: "AUX_17",
@@ -13904,7 +13907,7 @@ impl RtDl1mk3Aux16 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux16::MESSAGE_ID,
                 signal: "AUX_16",
@@ -14015,7 +14018,7 @@ impl RtDl1mk3Aux15 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux15::MESSAGE_ID,
                 signal: "AUX_15",
@@ -14126,7 +14129,7 @@ impl RtDl1mk3Aux14 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux14::MESSAGE_ID,
                 signal: "AUX_14",
@@ -14237,7 +14240,7 @@ impl RtDl1mk3Aux13 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux13::MESSAGE_ID,
                 signal: "AUX_13",
@@ -14348,7 +14351,7 @@ impl RtDl1mk3Aux12 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux12::MESSAGE_ID,
                 signal: "AUX_12",
@@ -14459,7 +14462,7 @@ impl RtDl1mk3Aux11 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux11::MESSAGE_ID,
                 signal: "AUX_11",
@@ -14570,7 +14573,7 @@ impl RtDl1mk3Aux9 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux9::MESSAGE_ID,
                 signal: "AUX_9",
@@ -14681,7 +14684,7 @@ impl RtDl1mk3Aux10 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux10::MESSAGE_ID,
                 signal: "AUX_10",
@@ -14792,7 +14795,7 @@ impl RtDl1mk3Aux8 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux8::MESSAGE_ID,
                 signal: "AUX_8",
@@ -14903,7 +14906,7 @@ impl RtDl1mk3Aux7 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux7::MESSAGE_ID,
                 signal: "AUX_7",
@@ -15014,7 +15017,7 @@ impl RtDl1mk3Aux6 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux6::MESSAGE_ID,
                 signal: "AUX_6",
@@ -15125,7 +15128,7 @@ impl RtDl1mk3Aux5 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux5::MESSAGE_ID,
                 signal: "AUX_5",
@@ -15236,7 +15239,7 @@ impl RtDl1mk3Aux4 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux4::MESSAGE_ID,
                 signal: "AUX_4",
@@ -15347,7 +15350,7 @@ impl RtDl1mk3Aux3 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux3::MESSAGE_ID,
                 signal: "AUX_3",
@@ -15458,7 +15461,7 @@ impl RtDl1mk3Aux2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux2::MESSAGE_ID,
                 signal: "AUX_2",
@@ -15569,7 +15572,7 @@ impl RtDl1mk3Aux1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux1::MESSAGE_ID,
                 signal: "AUX_1",
@@ -15683,7 +15686,7 @@ impl RtDl1mk3Pressure5 {
         let factor = 0.1_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure5::MESSAGE_ID,
                 signal: "Pressure_5",
@@ -15799,7 +15802,7 @@ impl RtDl1mk3Pressure4 {
         let factor = 0.1_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure4::MESSAGE_ID,
                 signal: "Pressure_4",
@@ -15915,7 +15918,7 @@ impl RtDl1mk3Pressure3 {
         let factor = 0.1_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure3::MESSAGE_ID,
                 signal: "Pressure_3",
@@ -16031,7 +16034,7 @@ impl RtDl1mk3Pressure2 {
         let factor = 0.1_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure2::MESSAGE_ID,
                 signal: "Pressure_2",
@@ -16147,7 +16150,7 @@ impl RtDl1mk3Pressure1 {
         let factor = 0.1_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure1::MESSAGE_ID,
                 signal: "Pressure_1",
@@ -16262,7 +16265,7 @@ impl RtDl1mk3Angle3 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle3::MESSAGE_ID,
                 signal: "Angle_3",
@@ -16376,7 +16379,7 @@ impl RtDl1mk3Angle2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle2::MESSAGE_ID,
                 signal: "Angle_2",
@@ -16490,7 +16493,7 @@ impl RtDl1mk3Angle1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle1::MESSAGE_ID,
                 signal: "Angle_1",
@@ -16604,7 +16607,7 @@ impl RtDl1mk3Temp25 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp25::MESSAGE_ID,
                 signal: "Temperature_25",
@@ -16718,7 +16721,7 @@ impl RtDl1mk3Temp24 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp24::MESSAGE_ID,
                 signal: "Temperature_24",
@@ -16832,7 +16835,7 @@ impl RtDl1mk3Temp23 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp23::MESSAGE_ID,
                 signal: "Temperature_23",
@@ -16946,7 +16949,7 @@ impl RtDl1mk3Temp22 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp22::MESSAGE_ID,
                 signal: "Temperature_22",
@@ -17060,7 +17063,7 @@ impl RtDl1mk3Temp21 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp21::MESSAGE_ID,
                 signal: "Temperature_21",
@@ -17174,7 +17177,7 @@ impl RtDl1mk3Temp20 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp20::MESSAGE_ID,
                 signal: "Temperature_20",
@@ -17288,7 +17291,7 @@ impl RtDl1mk3Temp19 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp19::MESSAGE_ID,
                 signal: "Temperature_19",
@@ -17402,7 +17405,7 @@ impl RtDl1mk3Temp18 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp18::MESSAGE_ID,
                 signal: "Temperature_18",
@@ -17516,7 +17519,7 @@ impl RtDl1mk3Temp17 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp17::MESSAGE_ID,
                 signal: "Temperature_17",
@@ -17630,7 +17633,7 @@ impl RtDl1mk3Temp16 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp16::MESSAGE_ID,
                 signal: "Temperature_16",
@@ -17744,7 +17747,7 @@ impl RtDl1mk3Temp15 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp15::MESSAGE_ID,
                 signal: "Temperature_15",
@@ -17858,7 +17861,7 @@ impl RtDl1mk3Temp14 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp14::MESSAGE_ID,
                 signal: "Temperature_14",
@@ -17972,7 +17975,7 @@ impl RtDl1mk3Temp13 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp13::MESSAGE_ID,
                 signal: "Temperature_13",
@@ -18086,7 +18089,7 @@ impl RtDl1mk3Temp12 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp12::MESSAGE_ID,
                 signal: "Temperature_12",
@@ -18200,7 +18203,7 @@ impl RtDl1mk3Temp11 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp11::MESSAGE_ID,
                 signal: "Temperature_11",
@@ -18314,7 +18317,7 @@ impl RtDl1mk3Temp10 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp10::MESSAGE_ID,
                 signal: "Temperature_10",
@@ -18428,7 +18431,7 @@ impl RtDl1mk3Temp9 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp9::MESSAGE_ID,
                 signal: "Temperature_9",
@@ -18542,7 +18545,7 @@ impl RtDl1mk3Temp8 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp8::MESSAGE_ID,
                 signal: "Temperature_8",
@@ -18656,7 +18659,7 @@ impl RtDl1mk3Temp7 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp7::MESSAGE_ID,
                 signal: "Temperature_7",
@@ -18770,7 +18773,7 @@ impl RtDl1mk3Temp6 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp6::MESSAGE_ID,
                 signal: "Temperature_6",
@@ -18884,7 +18887,7 @@ impl RtDl1mk3Temp5 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp5::MESSAGE_ID,
                 signal: "Temperature_5",
@@ -18998,7 +19001,7 @@ impl RtDl1mk3Temp4 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp4::MESSAGE_ID,
                 signal: "Temperature_4",
@@ -19112,7 +19115,7 @@ impl RtDl1mk3Temp3 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp3::MESSAGE_ID,
                 signal: "Temperature_3",
@@ -19226,7 +19229,7 @@ impl RtDl1mk3Temp2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp2::MESSAGE_ID,
                 signal: "Temperature_2",
@@ -19340,7 +19343,7 @@ impl RtDl1mk3Temp1 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp1::MESSAGE_ID,
                 signal: "Temperature_1",
@@ -19452,7 +19455,7 @@ impl RtDl1mk3Analog32 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog32::MESSAGE_ID,
                 signal: "Analog_32",
@@ -19563,7 +19566,7 @@ impl RtDl1mk3Analog31 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog31::MESSAGE_ID,
                 signal: "Analog_31",
@@ -19674,7 +19677,7 @@ impl RtDl1mk3Analog30 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog30::MESSAGE_ID,
                 signal: "Analog_30",
@@ -19785,7 +19788,7 @@ impl RtDl1mk3Analog29 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog29::MESSAGE_ID,
                 signal: "Analog_29",
@@ -19896,7 +19899,7 @@ impl RtDl1mk3Analog28 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog28::MESSAGE_ID,
                 signal: "Analog_28",
@@ -20007,7 +20010,7 @@ impl RtDl1mk3Analog27 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog27::MESSAGE_ID,
                 signal: "Analog_27",
@@ -20118,7 +20121,7 @@ impl RtDl1mk3Analog26 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog26::MESSAGE_ID,
                 signal: "Analog_26",
@@ -20229,7 +20232,7 @@ impl RtDl1mk3Analog25 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog25::MESSAGE_ID,
                 signal: "Analog_25",
@@ -20340,7 +20343,7 @@ impl RtDl1mk3Analog15 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog15::MESSAGE_ID,
                 signal: "Analog_15",
@@ -20451,7 +20454,7 @@ impl RtDl1mk3Analog14 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog14::MESSAGE_ID,
                 signal: "Analog_14",
@@ -20562,7 +20565,7 @@ impl RtDl1mk3Analog17 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog17::MESSAGE_ID,
                 signal: "Analog_17",
@@ -20673,7 +20676,7 @@ impl RtDl1mk3Analog24 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog24::MESSAGE_ID,
                 signal: "Analog_24",
@@ -20784,7 +20787,7 @@ impl RtDl1mk3Analog23 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog23::MESSAGE_ID,
                 signal: "Analog_23",
@@ -20895,7 +20898,7 @@ impl RtDl1mk3Analog22 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog22::MESSAGE_ID,
                 signal: "Analog_22",
@@ -21006,7 +21009,7 @@ impl RtDl1mk3Analog21 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog21::MESSAGE_ID,
                 signal: "Analog_21",
@@ -21117,7 +21120,7 @@ impl RtDl1mk3Analog20 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog20::MESSAGE_ID,
                 signal: "Analog_20",
@@ -21228,7 +21231,7 @@ impl RtDl1mk3Analog19 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog19::MESSAGE_ID,
                 signal: "Analog_19",
@@ -21339,7 +21342,7 @@ impl RtDl1mk3Analog16 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog16::MESSAGE_ID,
                 signal: "Analog_16",
@@ -21450,7 +21453,7 @@ impl RtDl1mk3Analog18 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog18::MESSAGE_ID,
                 signal: "Analog_18",
@@ -21561,7 +21564,7 @@ impl RtDl1mk3Analog12 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog12::MESSAGE_ID,
                 signal: "Analog_12",
@@ -21672,7 +21675,7 @@ impl RtDl1mk3Analog11 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog11::MESSAGE_ID,
                 signal: "Analog_11",
@@ -21783,7 +21786,7 @@ impl RtDl1mk3Analog10 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog10::MESSAGE_ID,
                 signal: "Analog_10",
@@ -21894,7 +21897,7 @@ impl RtDl1mk3Analog9 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog9::MESSAGE_ID,
                 signal: "Analog_9",
@@ -22005,7 +22008,7 @@ impl RtDl1mk3Analog8 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog8::MESSAGE_ID,
                 signal: "Analog_8",
@@ -22116,7 +22119,7 @@ impl RtDl1mk3Analog7 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog7::MESSAGE_ID,
                 signal: "Analog_7",
@@ -22227,7 +22230,7 @@ impl RtDl1mk3Analog6 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog6::MESSAGE_ID,
                 signal: "Analog_6",
@@ -22338,7 +22341,7 @@ impl RtDl1mk3Analog5 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog5::MESSAGE_ID,
                 signal: "Analog_5",
@@ -22449,7 +22452,7 @@ impl RtDl1mk3Analog4 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog4::MESSAGE_ID,
                 signal: "Analog_4",
@@ -22560,7 +22563,7 @@ impl RtDl1mk3Analog3 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog3::MESSAGE_ID,
                 signal: "Analog_3",
@@ -22671,7 +22674,7 @@ impl RtDl1mk3Analog2 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog2::MESSAGE_ID,
                 signal: "Analog_2",
@@ -22782,7 +22785,7 @@ impl RtDl1mk3Analog1 {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog1::MESSAGE_ID,
                 signal: "Analog_1",
@@ -22924,7 +22927,7 @@ impl RtDl1mk3Accel {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
                 signal: "Accel_Vertical",
@@ -22983,7 +22986,7 @@ impl RtDl1mk3Accel {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
                 signal: "Accel_Lateral",
@@ -23042,7 +23045,7 @@ impl RtDl1mk3Accel {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
                 signal: "Accel_Longitudinal",
@@ -23324,7 +23327,7 @@ impl RtSbInsVpt4VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
                 signal: "Virtual_4_Slip",
@@ -23383,7 +23386,7 @@ impl RtSbInsVpt4VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
                 signal: "Virtual_4_Heading",
@@ -23446,7 +23449,7 @@ impl RtSbInsVpt4VelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
                 signal: "Virtual_4_Vel_NED_D",
@@ -23581,7 +23584,7 @@ impl RtSbInsVpt4VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
                 signal: "Virtual_4_Vel_NED_E",
@@ -23646,7 +23649,7 @@ impl RtSbInsVpt4VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
                 signal: "Virtual_4_Vel_NED_N",
@@ -23772,7 +23775,7 @@ impl RtSbInsVpt4Offset {
     /// Sets the value of `Virtual_4_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_4_offset_z(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
                 signal: "Virtual_4_Offset_Z",
@@ -23781,7 +23784,7 @@ impl RtSbInsVpt4Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
                 signal: "Virtual_4_Offset_Z",
@@ -23831,7 +23834,7 @@ impl RtSbInsVpt4Offset {
     /// Sets the value of `Virtual_4_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_4_offset_y(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
                 signal: "Virtual_4_Offset_Y",
@@ -23840,7 +23843,7 @@ impl RtSbInsVpt4Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
                 signal: "Virtual_4_Offset_Y",
@@ -23890,7 +23893,7 @@ impl RtSbInsVpt4Offset {
     /// Sets the value of `Virtual_4_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_4_offset_x(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
                 signal: "Virtual_4_Offset_X",
@@ -23899,7 +23902,7 @@ impl RtSbInsVpt4Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
                 signal: "Virtual_4_Offset_X",
@@ -24032,7 +24035,7 @@ impl RtSbInsVpt3VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
                 signal: "Virtual_3_Slip",
@@ -24091,7 +24094,7 @@ impl RtSbInsVpt3VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
                 signal: "Virtual_3_Heading",
@@ -24154,7 +24157,7 @@ impl RtSbInsVpt3VelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
                 signal: "Virtual_3_Vel_NED_D",
@@ -24289,7 +24292,7 @@ impl RtSbInsVpt3VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
                 signal: "Virtual_3_Vel_NED_E",
@@ -24354,7 +24357,7 @@ impl RtSbInsVpt3VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
                 signal: "Virtual_3_Vel_NED_N",
@@ -24480,7 +24483,7 @@ impl RtSbInsVpt3Offset {
     /// Sets the value of `Virtual_3_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_3_offset_z(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
                 signal: "Virtual_3_Offset_Z",
@@ -24489,7 +24492,7 @@ impl RtSbInsVpt3Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
                 signal: "Virtual_3_Offset_Z",
@@ -24539,7 +24542,7 @@ impl RtSbInsVpt3Offset {
     /// Sets the value of `Virtual_3_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_3_offset_y(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
                 signal: "Virtual_3_Offset_Y",
@@ -24548,7 +24551,7 @@ impl RtSbInsVpt3Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
                 signal: "Virtual_3_Offset_Y",
@@ -24598,7 +24601,7 @@ impl RtSbInsVpt3Offset {
     /// Sets the value of `Virtual_3_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_3_offset_x(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
                 signal: "Virtual_3_Offset_X",
@@ -24607,7 +24610,7 @@ impl RtSbInsVpt3Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
                 signal: "Virtual_3_Offset_X",
@@ -24740,7 +24743,7 @@ impl RtSbInsVpt2VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
                 signal: "Virtual_2_Slip",
@@ -24799,7 +24802,7 @@ impl RtSbInsVpt2VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
                 signal: "Virtual_2_Heading",
@@ -24862,7 +24865,7 @@ impl RtSbInsVpt2VelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
                 signal: "Virtual_2_Vel_NED_D",
@@ -24997,7 +25000,7 @@ impl RtSbInsVpt2VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
                 signal: "Virtual_2_Vel_NED_E",
@@ -25062,7 +25065,7 @@ impl RtSbInsVpt2VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
                 signal: "Virtual_2_Vel_NED_N",
@@ -25188,7 +25191,7 @@ impl RtSbInsVpt2Offset {
     /// Sets the value of `Virtual_2_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_2_offset_z(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
                 signal: "Virtual_2_Offset_Z",
@@ -25197,7 +25200,7 @@ impl RtSbInsVpt2Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
                 signal: "Virtual_2_Offset_Z",
@@ -25247,7 +25250,7 @@ impl RtSbInsVpt2Offset {
     /// Sets the value of `Virtual_2_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_2_offset_y(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
                 signal: "Virtual_2_Offset_Y",
@@ -25256,7 +25259,7 @@ impl RtSbInsVpt2Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
                 signal: "Virtual_2_Offset_Y",
@@ -25306,7 +25309,7 @@ impl RtSbInsVpt2Offset {
     /// Sets the value of `Virtual_2_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_2_offset_x(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
                 signal: "Virtual_2_Offset_X",
@@ -25315,7 +25318,7 @@ impl RtSbInsVpt2Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
                 signal: "Virtual_2_Offset_X",
@@ -25448,7 +25451,7 @@ impl RtSbInsVpt1VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
                 signal: "Virtual_1_Slip",
@@ -25507,7 +25510,7 @@ impl RtSbInsVpt1VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
                 signal: "Virtual_1_Heading",
@@ -25570,7 +25573,7 @@ impl RtSbInsVpt1VelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
                 signal: "Virtual_1_Vel_NED_D",
@@ -25705,7 +25708,7 @@ impl RtSbInsVpt1VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
                 signal: "Virtual_1_Vel_NED_E",
@@ -25770,7 +25773,7 @@ impl RtSbInsVpt1VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
                 signal: "Virtual_1_Vel_NED_N",
@@ -25896,7 +25899,7 @@ impl RtSbInsVpt1Offset {
     /// Sets the value of `Virtual_1_Offset_Z`.
     #[inline(always)]
     pub fn set_virtual_1_offset_z(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
                 signal: "Virtual_1_Offset_Z",
@@ -25905,7 +25908,7 @@ impl RtSbInsVpt1Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
                 signal: "Virtual_1_Offset_Z",
@@ -25955,7 +25958,7 @@ impl RtSbInsVpt1Offset {
     /// Sets the value of `Virtual_1_Offset_Y`.
     #[inline(always)]
     pub fn set_virtual_1_offset_y(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
                 signal: "Virtual_1_Offset_Y",
@@ -25964,7 +25967,7 @@ impl RtSbInsVpt1Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
                 signal: "Virtual_1_Offset_Y",
@@ -26014,7 +26017,7 @@ impl RtSbInsVpt1Offset {
     /// Sets the value of `Virtual_1_Offset_X`.
     #[inline(always)]
     pub fn set_virtual_1_offset_x(&mut self, value: f32) -> Result<(), CanError> {
-        if !(-32.768_f32..=32.767_f32).contains(&value) {
+        if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
                 signal: "Virtual_1_Offset_X",
@@ -26023,7 +26026,7 @@ impl RtSbInsVpt1Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
                 signal: "Virtual_1_Offset_X",
@@ -26164,7 +26167,7 @@ impl RtSbInsSlip {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
                 signal: "INS_Squat",
@@ -26264,7 +26267,7 @@ impl RtSbInsSlip {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
                 signal: "INS_Slip",
@@ -26510,7 +26513,7 @@ impl RtSbInsVelEcef2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
                 signal: "INS_Vel_ECEF_Z",
@@ -26575,7 +26578,7 @@ impl RtSbInsVelEcef2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
                 signal: "INS_Vel_ECEF_Y",
@@ -26792,7 +26795,7 @@ impl RtSbInsVelEcef1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
                 signal: "INS_Vel_ECEF_X",
@@ -27082,7 +27085,7 @@ impl RtSbInsVelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed2::MESSAGE_ID,
                 signal: "INS_Vel_NED_D",
@@ -27300,7 +27303,7 @@ impl RtSbInsVelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
                 signal: "INS_Vel_NED_E",
@@ -27365,7 +27368,7 @@ impl RtSbInsVelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
                 signal: "INS_Vel_NED_N",
@@ -27609,7 +27612,7 @@ impl RtSbInsPosEcef2 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
                 signal: "INS_Pos_ECEF_Z",
@@ -27675,7 +27678,7 @@ impl RtSbInsPosEcef2 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
                 signal: "INS_Pos_ECEF_Y",
@@ -27825,7 +27828,7 @@ impl RtSbInsPosEcef1 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
                 signal: "INS_Pos_ECEF_X",
@@ -28190,7 +28193,7 @@ impl RtSbInsPosLlh2 {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
                 signal: "INS_Pos_LLH_Altitude",
@@ -28254,7 +28257,7 @@ impl RtSbInsPosLlh2 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
                 signal: "INS_Pos_LLH_Longitude",
@@ -28402,7 +28405,7 @@ impl RtSbInsPosLlh1 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
                 signal: "INS_Pos_LLH_Latitude",
@@ -28794,7 +28797,7 @@ impl RtSbInsHeadingGradient2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
                 signal: "INS_Gradient",
@@ -28892,7 +28895,7 @@ impl RtSbInsHeadingGradient2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
                 signal: "INS_Heading_2",
@@ -29145,7 +29148,7 @@ impl RtSbInsHeadingGradient {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
                 signal: "INS_Gradient",
@@ -29245,7 +29248,7 @@ impl RtSbInsHeadingGradient {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
                 signal: "INS_Heading",
@@ -29646,7 +29649,7 @@ impl RtSbInsAttitude {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
                 signal: "Attitude_Roll",
@@ -29703,7 +29706,7 @@ impl RtSbInsAttitude {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
                 signal: "Attitude_Pitch",
@@ -29760,7 +29763,7 @@ impl RtSbInsAttitude {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
                 signal: "Attitude_Yaw",
@@ -30168,7 +30171,7 @@ impl RtSbOutputStatus {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 4294967296_f64) {
+        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbOutputStatus::MESSAGE_ID,
                 signal: "GPS_Time",
@@ -31041,7 +31044,7 @@ impl RtSbGpsHeadingGradient2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
                 signal: "GPS_Gradient",
@@ -31139,7 +31142,7 @@ impl RtSbGpsHeadingGradient2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
                 signal: "GPS_Heading_2",
@@ -31386,7 +31389,7 @@ impl RtSbCumulativeDistance2 {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 4294967296_f64) {
+        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
                 signal: "Cumulative_Distance",
@@ -31445,7 +31448,7 @@ impl RtSbCumulativeDistance2 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
                 signal: "Cumulative_Time",
@@ -31654,7 +31657,7 @@ impl RtSbCumulativeDistance1 {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 4294967296_f64) {
+        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
                 signal: "Cumulative_Distance",
@@ -31713,7 +31716,7 @@ impl RtSbCumulativeDistance1 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
                 signal: "Cumulative_Time",
@@ -31929,7 +31932,7 @@ impl RtSbTriggerTimestamp {
         let factor = 0.000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 1099511627776_f64) {
+        if !(value > -0.5_f64 && value < 1099511627775.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
                 signal: "GPS_High_Resolution_Time",
@@ -32293,7 +32296,7 @@ impl RtImu06GyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
                 signal: "Gyro_Rate_Roll",
@@ -32352,7 +32355,7 @@ impl RtImu06GyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
                 signal: "Gyro_Rate_Pitch",
@@ -32411,7 +32414,7 @@ impl RtImu06GyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
                 signal: "Gyro_Rate_Yaw",
@@ -32696,7 +32699,7 @@ impl RtImu06Accel {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
                 signal: "Accel_Vertical",
@@ -32755,7 +32758,7 @@ impl RtImu06Accel {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
                 signal: "Accel_Lateral",
@@ -32814,7 +32817,7 @@ impl RtImu06Accel {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
                 signal: "Accel_Longitudinal",
@@ -33097,7 +33100,7 @@ impl RtSbSpeed {
         let factor = 0.00001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbSpeed::MESSAGE_ID,
                 signal: "Speed",
@@ -33361,7 +33364,7 @@ impl RtSbRtkSlip {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
                 signal: "RTK_Squat",
@@ -33420,7 +33423,7 @@ impl RtSbRtkSlip {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
                 signal: "RTK_Slip",
@@ -33710,7 +33713,7 @@ impl RtSbRtkAttitude {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
                 signal: "RTK_Attitude_Roll",
@@ -33769,7 +33772,7 @@ impl RtSbRtkAttitude {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
                 signal: "RTK_Attitude_Pitch",
@@ -33828,7 +33831,7 @@ impl RtSbRtkAttitude {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
                 signal: "RTK_Attitude_Yaw",
@@ -34114,7 +34117,7 @@ impl RtSbGpsMcycleLean {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
                 signal: "GPS_Mcycle_Lean_Angle",
@@ -34173,7 +34176,7 @@ impl RtSbGpsMcycleLean {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
                 signal: "GPS_Lateral_Accel",
@@ -34986,7 +34989,7 @@ impl RtSbGpsPosEcef2 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
                 signal: "GPS_Pos_ECEF_Z",
@@ -35052,7 +35055,7 @@ impl RtSbGpsPosEcef2 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
                 signal: "GPS_Pos_ECEF_Y",
@@ -35202,7 +35205,7 @@ impl RtSbGpsPosEcef1 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
                 signal: "GPS_Pos_ECEF_X",
@@ -35567,7 +35570,7 @@ impl RtSbGpsPosLlh2 {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
                 signal: "GPS_Pos_LLH_Altitude",
@@ -35631,7 +35634,7 @@ impl RtSbGpsPosLlh2 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
                 signal: "GPS_Pos_LLH_Longitude",
@@ -35779,7 +35782,7 @@ impl RtSbGpsPosLlh1 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
                 signal: "GPS_Pos_LLH_Latitude",
@@ -36171,7 +36174,7 @@ impl RtSbGpsHeadingGradient {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
                 signal: "GPS_Gradient",
@@ -36271,7 +36274,7 @@ impl RtSbGpsHeadingGradient {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
                 signal: "GPS_Heading",
@@ -36521,7 +36524,7 @@ impl RtSbGpsVelEcef2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
                 signal: "GPS_Vel_ECEF_Z",
@@ -36586,7 +36589,7 @@ impl RtSbGpsVelEcef2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
                 signal: "GPS_Vel_ECEF_Y",
@@ -36803,7 +36806,7 @@ impl RtSbGpsVelEcef1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
                 signal: "GPS_Vel_ECEF_X",
@@ -37093,7 +37096,7 @@ impl RtSbGpsVelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed2::MESSAGE_ID,
                 signal: "GPS_Vel_NED_D",
@@ -37311,7 +37314,7 @@ impl RtSbGpsVelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
                 signal: "GPS_Vel_NED_E",
@@ -37376,7 +37379,7 @@ impl RtSbGpsVelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388609_f64 && value < 8388608_f64) {
+        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
                 signal: "GPS_Vel_NED_N",
@@ -37627,7 +37630,7 @@ impl RtSbGpsSpeed {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
                 signal: "GPS_Speed_3D",
@@ -37688,7 +37691,7 @@ impl RtSbGpsSpeed {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 16777216_f64) {
+        if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
                 signal: "GPS_Speed_2D",
@@ -37982,7 +37985,7 @@ impl RtSbGpsTime {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -1_f64 && value < 4294967296_f64) {
+        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
                 signal: "GPS_Time",
@@ -38237,7 +38240,7 @@ impl RtSbAccel {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
                 signal: "Accel_Vertical",
@@ -38296,7 +38299,7 @@ impl RtSbAccel {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
                 signal: "Accel_Lateral",
@@ -38355,7 +38358,7 @@ impl RtSbAccel {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
                 signal: "Accel_Longitudinal",
@@ -38647,7 +38650,7 @@ impl RtSbGyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
                 signal: "Gyro_Rate_Roll",
@@ -38706,7 +38709,7 @@ impl RtSbGyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
                 signal: "Gyro_Rate_Pitch",
@@ -38765,7 +38768,7 @@ impl RtSbGyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
                 signal: "Gyro_Rate_Yaw",

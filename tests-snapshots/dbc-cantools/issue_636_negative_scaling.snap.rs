@@ -119,7 +119,7 @@ impl ExampleMessage {
         let factor = -0.01_f32;
         let offset = 4100_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 4096_f32) {
+        if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
                 signal: "Temperature",

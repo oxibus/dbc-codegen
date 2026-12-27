@@ -15,8 +15,9 @@ mod pad;
 mod signal_type;
 mod utils;
 
-use std::collections::{BTreeMap, BTreeSet};
-use std::fs::OpenOptions;
+use std::collections::hash_map::Entry;
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::fs;
 use std::io::{BufWriter, Write};
 use std::path::Path;
 
@@ -38,8 +39,8 @@ pub use crate::feature_config::FeatureConfig;
 use crate::pad::PadAdapter;
 use crate::signal_type::{
     F64_EXACT_BITS, IntSize, ValType, get_described_raw_value, get_float_bits, get_int_limits,
-    get_int_scaling, get_scaling_type, get_settable_limits, get_signal_limits,
-    get_signal_raw_range, has_limits,
+    get_int_scaling, get_scaling_type, get_settable_limits, get_setter_limits, get_signal_limits,
+    get_signal_raw_range, has_limits, is_inverted_bit, is_unscaled,
 };
 use crate::utils::{
     MessageExt as _, SignalExt as _, enum_name, is_screaming_snake_case, is_valid_ident,
@@ -216,6 +217,11 @@ impl Config<'_> {
         if self.debug_prints {
             eprintln!("{dbc:#?}");
         }
+        // DBC internal message containing signals unassigned to any real message
+        dbc.messages.retain(|v| {
+            v.id != MessageId::IndependentSignals && v.name != "VECTOR__INDEPENDENT_SIG_MSG"
+        });
+        check_unique_ids(&dbc)?;
         remove_float_descriptions(&mut dbc);
         names::make_names_unique(&mut dbc);
         let mut w = BufWriter::new(out);
@@ -238,7 +244,7 @@ impl Config<'_> {
         writeln!(w, "#[allow(unused_imports)]")?;
         writeln!(w, "use embedded_can::{{Id, StandardId, ExtendedId}};")?;
 
-        if get_relevant_messages(&dbc).next().is_some() {
+        if !dbc.messages.is_empty() {
             self.impl_arbitrary.fmt_cfg(&mut w, |w| {
                 writeln!(w, "use arbitrary::{{Arbitrary, Unstructured}};")
             })?;
@@ -266,7 +272,7 @@ impl Config<'_> {
     }
 
     fn render_dbc(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
-        for msg in get_relevant_messages(dbc) {
+        for msg in &dbc.messages {
             for signal in &msg.signals {
                 // Checked before any `ValType::from_signal`, which cannot represent such sizes.
                 ensure!(
@@ -275,6 +281,12 @@ impl Config<'_> {
                     signal.name,
                     msg.name,
                     signal.size,
+                );
+                ensure!(
+                    signal.factor.is_finite() && signal.offset.is_finite(),
+                    "factor or offset of signal `{}` of message `{}` is too large",
+                    signal.name,
+                    msg.name,
                 );
                 ensure!(
                     ValType::try_from_signal(signal).is_some(),
@@ -295,7 +307,7 @@ impl Config<'_> {
         }
         self.render_root_enum(w, dbc)?;
 
-        for msg in get_relevant_messages(dbc) {
+        for msg in &dbc.messages {
             self.render_message(w, msg, dbc)
                 .with_context(|| format!("write message `{}`", msg.name))?;
             writeln!(w)?;
@@ -315,7 +327,7 @@ impl Config<'_> {
         writeln!(w, "pub enum Messages {{")?;
         {
             let mut w = PadAdapter::wrap(w);
-            for msg in get_relevant_messages(dbc) {
+            for msg in &dbc.messages {
                 writeln!(w, "/// {}", msg.name)?;
                 writeln!(w, "{0}({0}),", msg.type_name())?;
             }
@@ -329,8 +341,7 @@ impl Config<'_> {
             let mut w = PadAdapter::wrap(w);
             writeln!(w, "/// Read message from CAN frame")?;
             writeln!(w, "#[inline(never)]")?;
-            let messages: Vec<_> = get_relevant_messages(dbc).collect();
-            let payload = if messages.is_empty() {
+            let payload = if dbc.messages.is_empty() {
                 "_payload"
             } else {
                 "payload"
@@ -342,14 +353,14 @@ impl Config<'_> {
 
             {
                 let mut w = PadAdapter::wrap(&mut w);
-                if messages.is_empty() {
+                if dbc.messages.is_empty() {
                     writeln!(w, "Err(CanError::UnknownMessageId(id))")?;
                 } else {
                     writeln!(w)?;
                     writeln!(w, "let res = match id {{")?;
                     {
                         let mut w = PadAdapter::wrap(&mut w);
-                        for msg in messages {
+                        for msg in &dbc.messages {
                             writeln!(
                                 w,
                                 "{0}::MESSAGE_ID => Messages::{0}({0}::try_from(payload)?),",
@@ -373,22 +384,27 @@ impl Config<'_> {
 
     fn render_message(&self, w: &mut impl Write, msg: &Message, dbc: &Dbc) -> Result<()> {
         check_multiplexing(dbc, msg)?;
+        let (id_doc, id_expr) = match msg.id {
+            MessageId::Standard(id) => (
+                format!("Standard ID: {id} (0x{id:x})"),
+                format!("Id::Standard(StandardId::new({id:#x}).unwrap())"),
+            ),
+            MessageId::Extended(id) => (
+                format!("Extended ID: {id} (0x{id:x})"),
+                format!("Id::Extended(ExtendedId::new({id:#x}).unwrap())"),
+            ),
+            MessageId::IndependentSignals => bail!("message `{}` has no CAN ID", msg.name),
+        };
 
         writeln!(w, "/// {}", msg.name)?;
         writeln!(w, "///")?;
-        match msg.id {
-            MessageId::Standard(id) => writeln!(w, "/// - Standard ID: {id} (0x{id:x})"),
-            MessageId::Extended(id) => writeln!(w, "/// - Extended ID: {id} (0x{id:x})"),
-        }?;
+        writeln!(w, "/// - {id_doc}")?;
         writeln!(w, "/// - Size: {} bytes", msg.size)?;
         if let Some(transmitter) = &msg.transmitter {
             writeln!(w, "/// - Transmitter: {transmitter}")?;
         }
         if let Some(comment) = dbc.message_comment(msg.id) {
-            writeln!(w, "///")?;
-            for line in comment.trim().lines() {
-                writeln!(w, "/// {line}")?;
-            }
+            render_comment(w, comment)?;
         }
         writeln!(w, "#[derive(Clone, Copy)]")?;
         self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
@@ -408,16 +424,7 @@ impl Config<'_> {
         {
             let mut w = PadAdapter::wrap(w);
 
-            writeln!(
-                w,
-                "pub const MESSAGE_ID: embedded_can::Id = {};",
-                match msg.id {
-                    MessageId::Standard(id) =>
-                        format!("Id::Standard(StandardId::new({id:#x}).unwrap())"),
-                    MessageId::Extended(id) =>
-                        format!("Id::Extended(ExtendedId::new({id:#x}).unwrap())"),
-                }
-            )?;
+            writeln!(w, "pub const MESSAGE_ID: embedded_can::Id = {id_expr};")?;
             writeln!(w)?;
 
             writeln!(w, "pub const MESSAGE_SIZE: usize = {};", msg.size)?;
@@ -554,6 +561,8 @@ impl Config<'_> {
         self.impl_arbitrary
             .fmt_cfg(&mut *w, |w| self.render_arbitrary(w, dbc, msg))?;
 
+        // Files can repeat the descriptions, and the getters and setters use the first ones
+        let mut described = HashSet::new();
         let enums_for_this_message = dbc.value_descriptions.iter().filter_map(|x| {
             if let ValueDescription::Signal {
                 message_id,
@@ -561,7 +570,7 @@ impl Config<'_> {
                 value_descriptions,
             } = x
             {
-                if *message_id != msg.id {
+                if *message_id != msg.id || !described.insert(name) {
                     return None;
                 }
                 dbc.signal_by_name(*message_id, name)
@@ -684,7 +693,9 @@ impl Config<'_> {
         // that colliding const names are rejected here instead of producing code
         // that fails to build. Using a BTree to ensure deterministic output.
         let mut used: BTreeSet<String> = BTreeSet::new();
-        used.insert("MESSAGE_ID".to_string());
+        for name in ["MESSAGE_ID", "MESSAGE_SIZE", "MESSAGE_CYCLE_TIME_MS"] {
+            used.insert(name.to_string());
+        }
         for signal in &msg.signals {
             if ValType::from_signal(signal) != ValType::Bool {
                 let sig = signal.field_name().to_uppercase();
@@ -862,8 +873,7 @@ impl Config<'_> {
         Ok(())
     }
 
-    /// Emit the cycle time as a constant for messages that have an assigned
-    /// `GenMsgCycleTime` (`BA_`) attribute.
+    /// Emit the cycle time as a constant for messages that have one.
     fn render_cycle_time(w: &mut impl Write, msg: &Message, dbc: &Dbc) -> Result<()> {
         let Some(ms) = message_cycle_time_ms(dbc, msg.id) else {
             return Ok(());
@@ -884,10 +894,7 @@ impl Config<'_> {
         let kind = value_kind(&accessor, &fn_name);
         writeln!(w, "/// Returns the {kind} of `{}`.", signal.name)?;
         if let Some(comment) = dbc.signal_comment(msg.id, &signal.name) {
-            writeln!(w, "///")?;
-            for line in comment.trim().lines() {
-                writeln!(w, "/// {line}")?;
-            }
+            render_comment(w, comment)?;
         }
         writeln!(w, "///")?;
         if has_limits(signal) {
@@ -1055,7 +1062,7 @@ impl Config<'_> {
     ) -> Result<()> {
         let physical_typ = physical_type(dbc, msg, signal);
         // Without limits, `signal_to_payload` still checks that the value fits into the signal
-        let has_check = signal.size != 1 && has_limits(signal);
+        let has_check = physical_typ != ValType::Bool && has_limits(signal);
         if has_check {
             if let FeatureConfig::Gated(gate) = self.check_ranges {
                 writeln!(w, r"#[cfg(feature = {gate:?})]")?;
@@ -1063,7 +1070,12 @@ impl Config<'_> {
 
             if let FeatureConfig::Gated(..) | FeatureConfig::Always = self.check_ranges {
                 let typ = physical_typ;
-                let (min, max) = get_signal_limits(signal, typ).context("signal limits")?;
+                let (min, max) = if is_ieee_float(dbc, msg, signal) {
+                    get_signal_limits(signal, typ)
+                } else {
+                    get_setter_limits(signal, typ)
+                }
+                .context("signal limits")?;
                 writeln!(w, "if !({min}_{typ}..={max}_{typ}).contains(&value) {{")?;
 
                 {
@@ -1170,7 +1182,16 @@ impl Config<'_> {
         writeln!(w, "pub enum {type_name} {{")?;
         {
             let mut w = PadAdapter::wrap(w);
-            for EnumVariant { name, values } in &variants {
+            for EnumVariant {
+                name,
+                description,
+                is_renamed,
+                values,
+            } in &variants
+            {
+                if *is_renamed {
+                    writeln!(w, "/// Renamed from {description:?} to avoid a name clash.")?;
+                }
                 match values {
                     DescribedValues::Single(_) => writeln!(w, "{name},")?,
                     DescribedValues::Several(_) => {
@@ -1209,7 +1230,7 @@ impl Config<'_> {
                 writeln!(w, "{assign}match val {{")?;
                 {
                     let mut w = PadAdapter::wrap(&mut w);
-                    for EnumVariant { name, values } in &variants {
+                    for EnumVariant { name, values, .. } in &variants {
                         match values {
                             DescribedValues::Single(value) => {
                                 let literal = if is_bool {
@@ -1616,29 +1637,9 @@ fn signal_variants<'a>(
     dbc.value_descriptions_for_signal(msg.id, &signal.name)
 }
 
-/// Whether the signal has no scaling applied, i.e. its raw and physical values are identical.
-/// The float comparison to exact values is intentional.
-#[allow(clippy::float_cmp)]
-fn is_unscaled(signal: &Signal) -> bool {
-    signal.factor == 1.0 && signal.offset == 0.0
-}
-
-/// Whether the signal is a single bit with a physical value of 0 if it is set, and 1 if it is not.
-/// Any other scaling of a single bit is ignored, because its physical type is `bool`.
-#[allow(clippy::float_cmp)]
-fn is_inverted_bit(signal: &Signal) -> bool {
-    // The raw value of a set signed bit is -1
-    let factor = if signal.value_type == Signed {
-        1.0
-    } else {
-        -1.0
-    };
-    signal.size == 1 && signal.factor == factor && signal.offset == 1.0
-}
-
 fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
     let field = signal.field_name();
-    if signal.size == 1 {
+    if ValType::from_signal(signal) == ValType::Bool {
         let is_set = match (is_inverted_bit(signal), signal.value_type) {
             (true, _) => "== 0",
             // The only bit is the sign, so the raw value is -1
@@ -1741,11 +1742,11 @@ fn signal_to_payload(
             writeln!(w, "let value = {not}value as u8;")?;
         }
         ValType::F32 | ValType::F64 => {
-            // Values less than 1 out of range still fit after rounding and clamping. If `f64` cannot
-            // represent all raw values together with the offset, this needs a bigger margin.
+            // Values less than 0.5 out of range still fit after rounding. If `f64` cannot represent
+            // all raw values together with the offset, this needs a bigger margin.
             let float_bits = get_float_bits(signal).context("raw range")?;
             let margin = (float_bits - F64_EXACT_BITS)
-                .clamp(0.0, MAX_EXTRA_BITS)
+                .clamp(-1.0, MAX_EXTRA_BITS)
                 .exp2();
             let above = typ.float_literal(low as f64 - margin);
             let below = typ.float_literal(high as f64 + margin);
@@ -1807,8 +1808,24 @@ fn signal_to_payload(
                 "let value = value.checked_{op}({})",
                 offset.unsigned_abs()
             )?;
-            // Dividing the minimum value by -1 overflows
-            writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
+            if factor.unsigned_abs() <= 1 {
+                // Dividing the minimum value by -1 overflows
+                writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
+            } else {
+                // Round to the nearest raw value, and halves away from zero, like for floats
+                let half = factor.unsigned_abs().div_ceil(2);
+                let is_signed = matches!(calc, ValType::SignedInt(_));
+                let (abs, sign) = if is_signed {
+                    (".unsigned_abs()", " * v.signum()")
+                } else {
+                    ("", "")
+                };
+                let op = if factor < 0 { "-" } else { "+" };
+                writeln!(w, "    .map(|v| {{")?;
+                writeln!(w, "        let round = (v % factor){abs} >= {half};")?;
+                writeln!(w, "        v / factor {op} {calc}::from(round){sign}")?;
+                writeln!(w, "    }})")?;
+            }
             writeln!(w, "    .filter(|v| ({low}..={high}).contains(v))")?;
             writeln!(w, "    .ok_or({err})?;")?;
             if calc != raw_typ {
@@ -1889,8 +1906,11 @@ fn render_raw_accessors(w: &mut impl Write, signal: &Signal, msg: &Message) -> R
 }
 
 /// Enum variant with the raw values that have its description.
-struct EnumVariant {
+struct EnumVariant<'a> {
     name: String,
+    description: &'a str,
+    /// The name has a number, because another description results in the same name.
+    is_renamed: bool,
     values: DescribedValues,
 }
 
@@ -1924,10 +1944,12 @@ fn any_of_pattern(values: &BTreeSet<i128>) -> String {
     format!("({})", values.join(" | "))
 }
 
-/// Group the described values by the name of their variant.
+/// Group the described values by their description, ignoring differences in case, spaces and
+/// underscores that do not matter for the name of the variant.
 /// Skips values that the signal cannot have, and all but the first description of the same value.
-fn enum_variants(descriptions: &[ValDescription], signal: &Signal) -> Vec<EnumVariant> {
+fn enum_variants<'a>(descriptions: &'a [ValDescription], signal: &Signal) -> Vec<EnumVariant<'a>> {
     let mut seen_values = BTreeSet::new();
+    let mut indexes: HashMap<_, usize> = HashMap::new();
     let mut variants: Vec<EnumVariant> = Vec::new();
     for description in descriptions {
         let Some(value) = get_described_raw_value(signal, description.id) else {
@@ -1936,14 +1958,44 @@ fn enum_variants(descriptions: &[ValDescription], signal: &Signal) -> Vec<EnumVa
         if !seen_values.insert(value) {
             continue;
         }
-        let name = value_variant_name(&description.description);
-        if let Some(variant) = variants.iter_mut().find(|v| v.name == name) {
-            variant.values.insert(value);
-        } else {
-            variants.push(EnumVariant {
-                name,
-                values: DescribedValues::Single(value),
-            });
+        let description = description.description.as_str();
+        let name = value_variant_name(description);
+        let words = description
+            .replace(|c: char| c.is_whitespace() || c == '_', "")
+            .to_lowercase();
+        match indexes.entry((name.clone(), words)) {
+            Entry::Occupied(index) => variants[*index.get()].values.insert(value),
+            Entry::Vacant(entry) => {
+                entry.insert(variants.len());
+                variants.push(EnumVariant {
+                    name,
+                    description,
+                    is_renamed: false,
+                    values: DescribedValues::Single(value),
+                });
+            }
+        }
+    }
+
+    // Rust names have no symbols, so e.g. `Mode` and `Mode*` need a number. It must not result in
+    // the name of another variant.
+    let mut used: HashSet<String> = variants.iter().map(|v| v.name.clone()).collect();
+    let mut numbers = HashMap::new();
+    for variant in &mut variants {
+        let numbers = match numbers.entry(variant.name.clone()) {
+            Entry::Occupied(entry) => entry.into_mut(),
+            Entry::Vacant(entry) => {
+                // The first variant with this name keeps it
+                entry.insert(2_u64..);
+                continue;
+            }
+        };
+        let name = numbers
+            .map(|v| value_variant_name(&format!("{}_{v}", variant.description)))
+            .find(|v| used.insert(v.clone()));
+        if let Some(name) = name {
+            variant.name = name;
+            variant.is_renamed = true;
         }
     }
     variants
@@ -1995,6 +2047,16 @@ impl embedded_can::Frame for {0} {{
             )
         })
     }
+}
+
+/// Add the comment of a DBC file to the documentation.
+fn render_comment(w: &mut impl Write, comment: &str) -> Result<()> {
+    writeln!(w, "///")?;
+    // Unlike `lines()`, Rust does not allow a single `\r` in documentation
+    for line in comment.trim().lines().flat_map(|v| v.split('\r')) {
+        writeln!(w, "/// {line}")?;
+    }
+    Ok(())
 }
 
 fn render_debug_impl(w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
@@ -2288,7 +2350,8 @@ impl core::fmt::Display for CanError {
 
     fn render_arbitrary_helpers(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
         let is_used = |typ| {
-            get_relevant_messages(dbc)
+            dbc.messages
+                .iter()
                 .flat_map(|msg| arbitrary_signals(msg).map(move |signal| (msg, signal)))
                 .filter(|(msg, signal)| has_limits(signal) || !is_ieee_float(dbc, msg, signal))
                 .any(|(msg, signal)| physical_type(dbc, msg, signal) == typ)
@@ -2360,16 +2423,23 @@ fn signal_to_arbitrary(dbc: &Dbc, msg: &Message, signal: &Signal) -> Result<Stri
     })
 }
 
-fn get_relevant_messages(dbc: &Dbc) -> impl Iterator<Item = &Message> {
-    dbc.messages.iter().filter(|v| !message_ignored(v))
+/// Fail if several messages have the same ID, because only the first one could ever be received.
+fn check_unique_ids(dbc: &Dbc) -> Result<()> {
+    let mut names = HashMap::new();
+    for msg in &dbc.messages {
+        if let Some(first) = names.insert(msg.id, &msg.name) {
+            bail!(
+                "messages `{first}` and `{}` have the same ID {:#x}",
+                msg.name,
+                msg.id.raw(),
+            );
+        }
+    }
+    Ok(())
 }
 
-fn message_ignored(message: &Message) -> bool {
-    // DBC internal message containing signals unassigned to any real message
-    message.name == "VECTOR__INDEPENDENT_SIG_MSG"
-}
-
-/// Fail if the message has several multiplexors, because the generated code would miss some signals.
+/// Fail if the message has several multiplexors, or multiplexed signals without one, because the
+/// generated code would miss some signals.
 fn check_multiplexing(dbc: &Dbc, msg: &Message) -> Result<()> {
     let is_main = |s: &&Signal| s.multiplexer_indicator == Multiplexor;
     let multiplexor = msg.signals.iter().find(is_main).map(|s| &s.name);
@@ -2382,6 +2452,17 @@ fn check_multiplexing(dbc: &Dbc, msg: &Message) -> Result<()> {
         bail!(
             "extended multiplexing is not supported: signal `{}` is an additional multiplexor",
             additional.name,
+        );
+    }
+    if multiplexor.is_none()
+        && let Some(signal) = msg
+            .signals
+            .iter()
+            .find(|s| matches!(s.multiplexer_indicator, MultiplexedSignal(_)))
+    {
+        bail!(
+            "signal `{}` is multiplexed, but the message has no multiplexor",
+            signal.name,
         );
     }
     for mux in dbc
@@ -2499,13 +2580,22 @@ fn attr_value_literal(value: &AttributeValue) -> String {
     }
 }
 
-/// Cycle time in milliseconds from an assigned `GenMsgCycleTime` (`BA_`)
-/// attribute, if it is present and a non-negative integer that fits within a `u32`.
+/// Cycle time in milliseconds from the `GenMsgCycleTime` attribute (`BA_`) or its default value
+/// (`BA_DEF_DEF_`), if it is a non-negative integer that fits within a `u32`.
 fn message_cycle_time_ms(dbc: &Dbc, id: MessageId) -> Option<u32> {
-    match dbc.message_attribute(id, "GenMsgCycleTime")? {
+    let to_ms = |value: &AttributeValue| match value {
         AttributeValue::Uint(v) => u32::try_from(*v).ok(),
         AttributeValue::Int(v) => u32::try_from(*v).ok(),
         AttributeValue::Double(_) | AttributeValue::String(_) => None,
+    };
+    let name = "GenMsgCycleTime";
+    match dbc.message_attribute(id, name) {
+        Some(value) => to_ms(value),
+        // Most files have a default of 0, which means that messages are not cyclic
+        None => dbc
+            .attribute_default(name)
+            .and_then(to_ms)
+            .filter(|v| *v > 0),
     }
 }
 
@@ -2531,13 +2621,10 @@ impl Config<'_> {
 
     /// Generate Rust structs matching DBC input description and write to file at `path`
     pub fn write_to_file<P: AsRef<Path>>(self, path: P) -> Result<()> {
-        let file = OpenOptions::new()
-            .write(true)
-            .truncate(true)
-            .create(true)
-            .open(path.as_ref())?;
-
-        self.write(file)
+        let path = path.as_ref();
+        // Generate everything first to keep the existing file in case of an error
+        let code = self.generate()?;
+        fs::write(path, code).with_context(|| format!("could not write `{}`", path.display()))
     }
 
     /// Initial value of all payload bytes in new messages.
