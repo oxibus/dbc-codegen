@@ -432,7 +432,10 @@ impl CanMessage {
         let factor = 100;
         let value = value
             .checked_sub(0)
-            .and_then(|v| v.checked_div(factor))
+            .map(|v| {
+                let round = (v % factor) >= 50;
+                v / factor + u64::from(round)
+            })
             .filter(|v| (0..=4294967295).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: CanMessage::MESSAGE_ID,

@@ -39,7 +39,7 @@ pub use crate::feature_config::FeatureConfig;
 use crate::pad::PadAdapter;
 use crate::signal_type::{
     F64_EXACT_BITS, IntSize, ValType, get_described_raw_value, get_float_bits, get_int_limits,
-    get_int_scaling, get_scaling_type, get_settable_limits, get_signal_limits,
+    get_int_scaling, get_scaling_type, get_settable_limits, get_setter_limits, get_signal_limits,
     get_signal_raw_range, has_limits, is_inverted_bit, is_unscaled,
 };
 use crate::utils::{
@@ -1070,7 +1070,12 @@ impl Config<'_> {
 
             if let FeatureConfig::Gated(..) | FeatureConfig::Always = self.check_ranges {
                 let typ = physical_typ;
-                let (min, max) = get_signal_limits(signal, typ).context("signal limits")?;
+                let (min, max) = if is_ieee_float(dbc, msg, signal) {
+                    get_signal_limits(signal, typ)
+                } else {
+                    get_setter_limits(signal, typ)
+                }
+                .context("signal limits")?;
                 writeln!(w, "if !({min}_{typ}..={max}_{typ}).contains(&value) {{")?;
 
                 {
@@ -1737,11 +1742,11 @@ fn signal_to_payload(
             writeln!(w, "let value = {not}value as u8;")?;
         }
         ValType::F32 | ValType::F64 => {
-            // Values less than 1 out of range still fit after rounding and clamping. If `f64` cannot
-            // represent all raw values together with the offset, this needs a bigger margin.
+            // Values less than 0.5 out of range still fit after rounding. If `f64` cannot represent
+            // all raw values together with the offset, this needs a bigger margin.
             let float_bits = get_float_bits(signal).context("raw range")?;
             let margin = (float_bits - F64_EXACT_BITS)
-                .clamp(0.0, MAX_EXTRA_BITS)
+                .clamp(-1.0, MAX_EXTRA_BITS)
                 .exp2();
             let above = typ.float_literal(low as f64 - margin);
             let below = typ.float_literal(high as f64 + margin);
@@ -1803,8 +1808,24 @@ fn signal_to_payload(
                 "let value = value.checked_{op}({})",
                 offset.unsigned_abs()
             )?;
-            // Dividing the minimum value by -1 overflows
-            writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
+            if factor.unsigned_abs() <= 1 {
+                // Dividing the minimum value by -1 overflows
+                writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
+            } else {
+                // Round to the nearest raw value, and halves away from zero, like for floats
+                let half = factor.unsigned_abs().div_ceil(2);
+                let is_signed = matches!(calc, ValType::SignedInt(_));
+                let (abs, sign) = if is_signed {
+                    (".unsigned_abs()", " * v.signum()")
+                } else {
+                    ("", "")
+                };
+                let op = if factor < 0 { "-" } else { "+" };
+                writeln!(w, "    .map(|v| {{")?;
+                writeln!(w, "        let round = (v % factor){abs} >= {half};")?;
+                writeln!(w, "        v / factor {op} {calc}::from(round){sign}")?;
+                writeln!(w, "    }})")?;
+            }
             writeln!(w, "    .filter(|v| ({low}..={high}).contains(v))")?;
             writeln!(w, "    .ok_or({err})?;")?;
             if calc != raw_typ {

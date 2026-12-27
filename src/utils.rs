@@ -159,11 +159,12 @@ pub fn is_valid_type_path(s: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
+    use heck::{ToPascalCase, ToSnakeCase};
+
     use super::{
         is_screaming_snake_case, is_valid_ident, is_valid_type_path, sanitize_name,
         value_variant_name,
     };
-    use heck::{ToPascalCase, ToSnakeCase};
 
     #[test]
     fn sanitized_names() {
