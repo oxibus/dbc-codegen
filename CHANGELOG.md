@@ -7,66 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Upgrading
-
-See [signal values](https://github.com/oxibus/dbc-codegen#signal-values) for all accessors of a signal.
-Changes marked with ⚠️ are **not** reported by the compiler.
-
-**Generated code** needs Rust 1.87 or later, and no longer needs the `bitvec` dependency or imports its prelude.
-It has no `#[allow(...)]` lists anymore, so [allow stricter lints](https://github.com/oxibus/dbc-codegen#project-setup) on your module if needed.
-
-**Inverted bits**, i.e. single bits with a physical value of `0` if set and `1` if not, now use the physical value instead of the raw bit:
-
-- Without value descriptions, `foo()` and `set_foo()` are now `foo_phys_val()` and `set_foo_phys_val()`. Remove your own inversion, or use `foo_raw_val()` to keep the raw bit.
-- ⚠️ `new()` stores the opposite bit for the same argument. Check the arguments of all parameters named `*_phys_val`.
-- ⚠️ The same applies to `bool::from(<enum>)` and the value in `<enum>::Other(bool)` of inverted bits.
-- ⚠️ `Debug` and `defmt` output shows the physical value under the same name.
-
-**Other signed single bits:** ⚠️ return `true` if the bit is set. It was always `false` before.
-
-**Enums** of signals with value descriptions:
-
-- `_Other` is now `Other`. If a value is described as `Other`, first rename that variant to `XOther`.
-- ⚠️ If the signal has a factor or offset, `set_foo(<enum>)` and `new()` now store the described raw value. They used the raw value as the physical one before, so remove any workaround.
-- ⚠️ Converting the enum with `From` returns the physical value for all variants. Replace code like `set_foo_raw_val(u8::from(Foo::On))` with `set_foo(Foo::On)`.
-- ⚠️ Described values are accepted even if they are outside of the DBC range.
-- ⚠️ Variants for several values, e.g. `Reserved(u8)`, hold the raw value and use its type. Setting one to a value without this description is an error.
-- Descriptions of values that do not fit into the signal have no variant.
-
-**Numbers:**
-
-- ⚠️ Setters of signals with a fractional factor or offset round to the nearest raw value instead of dropping the fraction.
-- ⚠️ Setters return an error if the value does not fit into the signal. They stored a wrong value before.
-- ⚠️ Limits of `[0|0]` mean that there are none, so setters accept all values that fit into the signal. Their `*_MIN` and `*_MAX` constants are no longer 0.
-- Signals with a fractional factor or offset use `f64` if `f32` is not precise enough, e.g. if they have more than 21 bits.
-- ⚠️ Signals listed in `SIG_VALTYPE_` are read and written as IEEE 754 floats instead of integers. They use `f32` or `f64`, and have no enum. The compiler does not report this if they used that type before.
-
-**Multiplexed signals:**
-
-- ⚠️ `set_m0()`, `set_m1()`, etc. replace the multiplexed signals instead of combining them with the current ones. Set all signals in one value, or change the one returned by `foo_multiplexed()`.
-- ⚠️ With `padding_bit_value(true)`, new multiplexed values start with all bits set, same as messages.
-- ⚠️ If the multiplexor has a factor or offset, these setters now store the index as the raw value.
-- ⚠️ With `impl_serde`, multiplexed types use `serde_bytes`, which can change binary formats. JSON stays the same.
-- The enum has more variants if `SG_MUL_VAL_` lists a signal for several values.
-
-**These DBC files are now an error** when generating the code:
-
-- Messages with several or nested multiplexors
-- Multiplexed signals with an index that the multiplexor cannot have
-- Signals with reversed ranges, over 256 values, or no possible value in `SG_MUL_VAL_`
-- Signals of 0 or more than 64 bits
-- Float signals with a wrong size, or used as a multiplexor
-
-**From 0.3**, these changes of 0.4 also apply:
-
-- ⚠️ Do not simply rename `foo_raw()` to `foo_raw_val()`. The old value was scaled, and the new one is not:
-  - Use `foo()`, or `foo_phys_val()` if the signal has value descriptions.
-  - `foo_raw()` of an inverted bit was the raw bit. Use `foo_raw_val() != 0`, because `foo_phys_val()` is the opposite.
-  - Multiplexors only have `foo_raw_val()`. Apply the factor and offset yourself if there are any.
-- `new()` and `set_foo()` use the enum if the signal has value descriptions. Use `set_foo_phys_val()` to set a number.
-- `foo()` of a multiplexor is now `foo_multiplexed()`.
-- ⚠️ Setters always check the DBC range, not only with the `range_checked` feature. Use `check_ranges(FeatureConfig::Gated("range_checked"))` to keep the feature.
-
 ## [0.4.0](https://github.com/oxibus/dbc-codegen/compare/v0.3.0...v0.4.0) - 2026-09-22
 
 ### Added
