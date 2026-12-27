@@ -22,13 +22,18 @@ struct Cli {
     debug: bool,
 }
 
-/// Read a DBC file. Many tools save them as Windows-1252 instead of UTF-8.
+/// Read a DBC file as UTF-8, or as the obsolete Windows-1252 with a warning.
+/// The warning matters because any file can be decoded as Windows-1252, even if it has another encoding.
 fn read_dbc(path: &Path) -> io::Result<String> {
-    let bytes = std::fs::read(path)?;
-    String::from_utf8(bytes).or_else(|e| {
-        decode_cp1252(e.as_bytes())
+    String::from_utf8(std::fs::read(path)?).or_else(|e| {
+        let decoded = decode_cp1252(e.as_bytes())
             .map(Cow::into_owned)
-            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, e))
+            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, e))?;
+        eprintln!(
+            "warning: `{}` is not UTF-8, reading it as Windows-1252. Convert it to UTF-8 to avoid wrong characters.",
+            path.display()
+        );
+        Ok(decoded)
     })
 }
 

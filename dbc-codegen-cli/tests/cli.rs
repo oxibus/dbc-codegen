@@ -30,20 +30,25 @@ fn encodings_and_errors() {
     let dir = Path::new(env!("CARGO_TARGET_TMPDIR")).join("encodings_and_errors");
     fs::create_dir_all(&dir).unwrap();
     let generated = || fs::read_to_string(dir.join("messages.rs")).unwrap();
+    let stderr = |output: &Output| String::from_utf8_lossy(&output.stderr).into_owned();
 
-    assert!(run(&dir, DBC.as_bytes()).status.success());
+    let output = run(&dir, DBC.as_bytes());
+    assert!(output.status.success());
+    assert_eq!(stderr(&output), "");
     let expected = generated();
     assert!(expected.contains("°C"));
 
-    // The same file in Windows-1252, where all of its characters are a single byte
+    // The same file in Windows-1252, where all of its characters are a single byte, also works, with a warning
     fs::remove_file(dir.join("messages.rs")).unwrap();
     let cp1252: Vec<u8> = DBC.chars().map(|c| u8::try_from(c).unwrap()).collect();
-    assert!(run(&dir, &cp1252).status.success());
+    let output = run(&dir, &cp1252);
+    assert!(output.status.success());
+    assert!(stderr(&output).contains("is not UTF-8, reading it as Windows-1252"));
     assert_eq!(generated(), expected);
 
     // An error keeps the previous code
     let output = run(&dir, b"invalid");
     assert!(!output.status.success());
-    assert!(String::from_utf8_lossy(&output.stderr).contains("could not convert"));
+    assert!(stderr(&output).contains("could not convert"));
     assert_eq!(generated(), expected);
 }

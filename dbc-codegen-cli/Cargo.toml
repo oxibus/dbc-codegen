@@ -20,7 +20,7 @@ path = "src/main.rs"
 doc = false
 
 [dependencies]
-can-dbc = "11.0.0"
-clap = { version = "4.6", features = ["derive"] }
-dbc-codegen = { version = "0.4", path = ".." }
-exitcode = "1.1.2"
+can-dbc.workspace = true
+clap = { workspace = true, features = ["derive"] }
+dbc-codegen.workspace = true
+exitcode.workspace = true
