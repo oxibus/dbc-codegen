@@ -278,6 +278,37 @@ impl ValType {
     }
 }
 
+/// How far a DBC limit can be from a raw value to stand for it, in raw units. Files often round the
+/// limits, e.g. 511.992 for 511.9921875.
+const LIMIT_TOLERANCE: f64 = 0.1;
+
+/// Like [`get_signal_limits`], but includes the values that the getter returns at the limits.
+/// They can be slightly out of range, e.g. 62.300003 for 1023 * 0.1 - 40, and must be valid for the setter.
+pub(crate) fn get_setter_limits(signal: &Signal, typ: ValType) -> Option<(String, String)> {
+    if !matches!(typ, F32 | F64) {
+        return get_signal_limits(signal, typ);
+    }
+    let (min, max) = get_float_limits(signal)?;
+    let (low, high) = get_signal_raw_range(signal)?;
+    let getter_value = |limit: f64| {
+        let exact = (limit - signal.offset) / signal.factor;
+        let raw = exact.round();
+        if (raw - exact).abs() > LIMIT_TOLERANCE {
+            return limit;
+        }
+        let raw = (raw as i128).clamp(low, high);
+        // The same calculation as in the generated code
+        if typ == F32 {
+            f64::from(raw as f32 * signal.factor as f32 + signal.offset as f32)
+        } else {
+            raw as f64 * signal.factor + signal.offset
+        }
+    };
+    let min = min.min(getter_value(min));
+    let max = max.max(getter_value(max));
+    Some((typ.float_digits(min), typ.float_digits(max)))
+}
+
 /// Like [`get_signal_limits`], but without the values that do not fit into the bits of the signal.
 /// The result is never an empty range, even if none of the values fit.
 pub(crate) fn get_settable_limits(signal: &Signal) -> Option<(String, String)> {

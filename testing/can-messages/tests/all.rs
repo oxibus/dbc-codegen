@@ -9,7 +9,7 @@ use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, BigEndianMultiplexor, BigEndianMultiplexorMuxM291,
     BoolMultiplexor, BoolMultiplexorMuxIndex, BoolMultiplexorMuxM1, CanError, ClashingNames, Dolor,
     DolorOneFloat, FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, Halves, IeeeFloats,
-    InexactFactors, IntScaledMultiplexor, IntScaledMultiplexorMuxM1, LargeOffsets,
+    InexactFactors, InexactLimits, IntScaledMultiplexor, IntScaledMultiplexorMuxM1, LargeOffsets,
     LargerIntsWithOffsets, Messages, MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex,
     MultiplexTestMultiplexorM0, MultiplexedBigEndian, MultiplexedBigEndianSelectorM0,
     MultiplexedBigEndianSelectorM1, MultiplexedCanFd, MultiplexedCanFdSelectorM1, MultiplexedEnum,
@@ -22,8 +22,8 @@ use can_messages::{
     RangesWiderThanSignals, RepeatedClash, RepeatedClashRaw2, RepeatedEnumFlag,
     RepeatedEnumSelectorM0, RepeatedEnumSelectorM1, RepeatedInverted, RepeatedInvertedValue,
     Result2, RoundedLimits, ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble, ScaledEnumsHalf,
-    ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth, ScaledFloats, ScaledSignals,
-    ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits,
+    ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth, ScaledFloats, ScaledIntegers,
+    ScaledSignals, ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits,
     SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal,
     UnspecifiedLimits, UnusualEnums, UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated,
     UnusualEnumsUndescribed, UnusualEnumsWide, WithoutMultiplexor, X4multiplexedNameClash,
@@ -743,8 +743,9 @@ fn setters_reject_values_not_fitting_the_signal() {
 
     m.set_half(-1024.0).unwrap();
     assert_eq!(m.half(), -1024.0);
-    // Rounding up would not fit
-    m.set_half(1023.9).unwrap();
+    // The nearest raw value must fit
+    m.set_half(1023.7).unwrap();
+    assert_eq!(m.set_half(1023.75), err);
     assert_eq!(m.set_half(1024.0), err);
     assert_eq!(m.set_half(-1024.5), err);
     assert_eq!(m.set_half(f32::NAN), err);
@@ -870,6 +871,61 @@ fn ieee_float_scaling_overflow_is_an_error() {
     assert_eq!(m.half(), 1.5);
     m.set_half(f32::INFINITY).unwrap();
     assert_eq!(m.half(), f32::INFINITY);
+}
+
+/// The getters return e.g. 62.300003 for the maximum of 62.3.
+#[test]
+fn setters_accept_the_values_of_getters_at_the_limits() {
+    let mut m = InexactLimits::try_from([0; 8].as_slice()).unwrap();
+    for raw in [0, 1, 1022, 1023] {
+        m.set_tenth_raw_val(raw);
+        m.set_tenth(m.tenth()).unwrap();
+        m.set_negated_raw_val(raw);
+        m.set_negated(m.negated()).unwrap();
+        assert_eq!((m.tenth_raw_val(), m.negated_raw_val()), (raw, raw));
+    }
+    m.set_rounded_raw_val(u16::MAX);
+    m.set_rounded(m.rounded()).unwrap();
+    assert_eq!(m.rounded_raw_val(), u16::MAX);
+
+    let err = Err(CanError::ParameterOutOfRange {
+        message_id: InexactLimits::MESSAGE_ID,
+    });
+    assert_eq!(m.set_tenth(62.32), err);
+    assert_eq!(m.set_negated(-39.98), err);
+    assert_eq!(m.set_rounded(511.993), err);
+    // Limits between two raw values do not include them
+    m.set_limited(0.3).unwrap();
+    assert_eq!(m.set_limited(0.2), err);
+}
+
+#[test]
+fn scaled_integers_are_rounded_to_the_nearest_raw_value() {
+    let err = Err(CanError::ParameterOutOfRange {
+        message_id: ScaledIntegers::MESSAGE_ID,
+    });
+    let mut m = ScaledIntegers::try_from([0; 4].as_slice()).unwrap();
+    for (value, raw) in [(14, 1), (15, 2), (19, 2), (2554, 255)] {
+        m.set_tens(value).unwrap();
+        assert_eq!(m.tens_raw_val(), raw, "{value}");
+    }
+    assert_eq!(m.set_tens(2555), err);
+    for (value, raw) in [(9, 0), (0, 1), (-9, 1), (-10, 2), (-14, 2)] {
+        m.set_negated(value).unwrap();
+        assert_eq!(m.negated_raw_val(), raw, "{value}");
+    }
+    assert_eq!(m.set_negated(10), err);
+    for (value, raw) in [(-5, -2), (-4, -1), (-1, 0), (1, 0), (4, 1), (5, 2)] {
+        m.set_thirds(value).unwrap();
+        assert_eq!(m.thirds_raw_val(), raw, "{value}");
+    }
+    // Rounding must not overflow at the limits of the type
+    for raw in i8::MIN..=i8::MAX {
+        let half = if raw < 0 { 128 } else { 0 };
+        m.set_full(i16::from(raw) * 256 + half).unwrap();
+        assert_eq!(m.full_raw_val(), raw);
+    }
+    assert_eq!(m.set_full(i16::MAX), err);
 }
 
 /// Adding 0.5 before dropping the fraction would result in the next raw value for all of these.

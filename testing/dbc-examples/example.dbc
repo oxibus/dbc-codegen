@@ -115,6 +115,18 @@ BO_ 1361 InexactFactors: 8 Sit
  SG_ Tenth : 16|20@1- (0.1,-3.7) [0|0] "" Vector__XXX
  SG_ Degrees : 36|28@1- (1.0E-007,0) [0|0] "" Vector__XXX
 
+BO_ 1390 InexactLimits: 8 Sit
+ SG_ Tenth : 0|10@1+ (0.1,-40) [-40|62.3] "" Vector__XXX
+ SG_ Negated : 10|10@1+ (-0.1,-40) [-142.3|-40] "" Vector__XXX
+ SG_ Rounded : 20|16@1+ (0.0078125,0) [0|511.992] "" Vector__XXX
+ SG_ Limited : 36|8@1+ (0.1,0) [0.25|10] "" Vector__XXX
+
+BO_ 1391 ScaledIntegers: 4 Sit
+ SG_ Tens : 0|8@1+ (10,0) [0|0] "" Vector__XXX
+ SG_ Negated : 8|8@1+ (-10,5) [0|0] "" Vector__XXX
+ SG_ Thirds : 16|8@1- (3,0) [0|0] "" Vector__XXX
+ SG_ Full : 24|8@1- (256,0) [0|0] "" Vector__XXX
+
 BO_ 1373 WideFloats: 12 Sit
  SG_ Single : 0|32@1- (1,0) [-3.4E+038|3.4E+038] "" Vector__XXX
  SG_ Double : 32|64@1- (1,0) [-1.7E+308|1.7E+308] "" Vector__XXX

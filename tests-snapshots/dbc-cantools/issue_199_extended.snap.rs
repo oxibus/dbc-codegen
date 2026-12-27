@@ -825,7 +825,7 @@ impl SteeringWheelAngle {
         let factor = 0.0625_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32769_f32 && value < 32768_f32) {
+        if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SteeringWheelAngle::MESSAGE_ID,
             });
@@ -1515,7 +1515,7 @@ impl WheelSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
@@ -1567,7 +1567,7 @@ impl WheelSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
@@ -1619,7 +1619,7 @@ impl WheelSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
@@ -1671,7 +1671,7 @@ impl WheelSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
@@ -1791,7 +1791,7 @@ impl VehicleSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
             });
@@ -1843,7 +1843,7 @@ impl VehicleSpeed {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -1_f32 && value < 65536_f32) {
+        if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
             });
