@@ -7,8 +7,7 @@
 //! an unintended loss of data.
 
 use std::collections::BTreeMap;
-use std::fmt::Display;
-use std::io::Write;
+use std::fmt::{Display, Write};
 
 use anyhow::{Context as _, Result};
 use can_dbc::ByteOrder;
@@ -291,9 +290,9 @@ mod tests {
     #[test]
     fn write_statements() {
         let write = |order, start, end, size| {
-            let mut out = Vec::new();
+            let mut out = String::new();
             write_stmts(&mut out, order, start, end, size).unwrap();
-            String::from_utf8(out).unwrap()
+            out
         };
         assert_eq!(write(LittleEndian, 8, 16, Size8), "self.raw[1] = value;\n");
         assert_eq!(

@@ -1,5 +1,4 @@
-use std::fmt::Display;
-use std::io::Write;
+use std::fmt::{Display, Write};
 
 use anyhow::{Error, Result};
 
@@ -31,8 +30,8 @@ impl FeatureConfig<'_> {
 
     pub(crate) fn fmt_cfg<W: Write, E: Into<Error>>(
         &self,
-        mut w: W,
-        f: impl FnOnce(W) -> Result<(), E>,
+        w: &mut W,
+        f: impl FnOnce(&mut W) -> Result<(), E>,
     ) -> Result<()> {
         match self {
             // If config is Never, return immediately without calling `f`
