@@ -153,6 +153,7 @@ impl Bremse33 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
+                signal: "whlspeed_FL",
             });
         }
         let factor = 0.015625_f32;
@@ -161,6 +162,7 @@ impl Bremse33 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
+                signal: "whlspeed_FL",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -207,6 +209,7 @@ impl Bremse33 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
+                signal: "whlspeed_FR",
             });
         }
         let factor = 0.015625_f32;
@@ -215,6 +218,7 @@ impl Bremse33 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
+                signal: "whlspeed_FR",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -261,6 +265,7 @@ impl Bremse33 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
+                signal: "whlspeed_RL",
             });
         }
         let factor = 0.015625_f32;
@@ -269,6 +274,7 @@ impl Bremse33 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
+                signal: "whlspeed_RL",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -315,6 +321,7 @@ impl Bremse33 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
+                signal: "whlspeed_RR",
             });
         }
         let factor = 0.015625_f32;
@@ -323,6 +330,7 @@ impl Bremse33 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse33::MESSAGE_ID,
+                signal: "whlspeed_RR",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -348,7 +356,7 @@ impl embedded_can::Frame for Bremse33 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -410,7 +418,7 @@ impl embedded_can::Frame for Bremse10 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -472,7 +480,7 @@ impl embedded_can::Frame for Bremse11 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -534,7 +542,7 @@ impl embedded_can::Frame for Bremse12 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -596,7 +604,7 @@ impl embedded_can::Frame for Bremse13 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -658,7 +666,7 @@ impl embedded_can::Frame for DrsRxId0 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -747,6 +755,7 @@ impl Mm510Tx1 {
         if !(-163.84_f32..=163.83_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx1::MESSAGE_ID,
+                signal: "Yaw_Rate",
             });
         }
         let factor = 0.005_f32;
@@ -755,6 +764,7 @@ impl Mm510Tx1 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx1::MESSAGE_ID,
+                signal: "Yaw_Rate",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -801,6 +811,7 @@ impl Mm510Tx1 {
         if !(-4.1768_f32..=4.1765_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx1::MESSAGE_ID,
+                signal: "AY1",
             });
         }
         let factor = 0.000127465_f32;
@@ -809,6 +820,7 @@ impl Mm510Tx1 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx1::MESSAGE_ID,
+                signal: "AY1",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -834,7 +846,7 @@ impl embedded_can::Frame for Mm510Tx1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -923,6 +935,7 @@ impl Mm510Tx2 {
         if !(-163.84_f32..=163.835_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx2::MESSAGE_ID,
+                signal: "Roll_Rate",
             });
         }
         let factor = 0.005_f32;
@@ -931,6 +944,7 @@ impl Mm510Tx2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx2::MESSAGE_ID,
+                signal: "Roll_Rate",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -977,6 +991,7 @@ impl Mm510Tx2 {
         if !(-4.1768_f32..=4.1765_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx2::MESSAGE_ID,
+                signal: "AX1",
             });
         }
         let factor = 0.000127465_f32;
@@ -985,6 +1000,7 @@ impl Mm510Tx2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx2::MESSAGE_ID,
+                signal: "AX1",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1010,7 +1026,7 @@ impl embedded_can::Frame for Mm510Tx2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1096,6 +1112,7 @@ impl Mm510Tx3 {
         if !(-4.1768_f32..=4.1765_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx3::MESSAGE_ID,
+                signal: "AZ",
             });
         }
         let factor = 0.000127465_f32;
@@ -1104,6 +1121,7 @@ impl Mm510Tx3 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Mm510Tx3::MESSAGE_ID,
+                signal: "AZ",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1129,7 +1147,7 @@ impl embedded_can::Frame for Mm510Tx3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1229,6 +1247,7 @@ impl Bremse2 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
+                signal: "whlspeed_FL_Bremse2",
             });
         }
         let factor = 0.015625_f32;
@@ -1237,6 +1256,7 @@ impl Bremse2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
+                signal: "whlspeed_FL_Bremse2",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1283,6 +1303,7 @@ impl Bremse2 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
+                signal: "whlspeed_FR_Bremse2",
             });
         }
         let factor = 0.015625_f32;
@@ -1291,6 +1312,7 @@ impl Bremse2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
+                signal: "whlspeed_FR_Bremse2",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1337,6 +1359,7 @@ impl Bremse2 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
+                signal: "whlspeed_RL_Bremse2",
             });
         }
         let factor = 0.015625_f32;
@@ -1345,6 +1368,7 @@ impl Bremse2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
+                signal: "whlspeed_RL_Bremse2",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1391,6 +1415,7 @@ impl Bremse2 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
+                signal: "whlspeed_RR_Bremse2",
             });
         }
         let factor = 0.015625_f32;
@@ -1399,6 +1424,7 @@ impl Bremse2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse2::MESSAGE_ID,
+                signal: "whlspeed_RR_Bremse2",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1424,7 +1450,7 @@ impl embedded_can::Frame for Bremse2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1505,6 +1531,7 @@ impl AbsSwitch {
         if !(0_u8..=11_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: AbsSwitch::MESSAGE_ID,
+                signal: "ABS_Switchposition",
             });
         }
         self.raw[0] = value;
@@ -1528,7 +1555,7 @@ impl embedded_can::Frame for AbsSwitch {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1590,7 +1617,7 @@ impl embedded_can::Frame for Bremse30 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1689,7 +1716,7 @@ impl embedded_can::Frame for Bremse31 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1796,6 +1823,7 @@ impl Bremse32 {
         if !(0_f32..=10_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
+                signal: "acc_FA",
             });
         }
         let factor = 0.05_f32;
@@ -1804,6 +1832,7 @@ impl Bremse32 {
         if !(value > -1_f32 && value < 256_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
+                signal: "acc_FA",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -1848,6 +1877,7 @@ impl Bremse32 {
         if !(0_f32..=10_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
+                signal: "acc_RA",
             });
         }
         let factor = 0.05_f32;
@@ -1856,6 +1886,7 @@ impl Bremse32 {
         if !(value > -1_f32 && value < 256_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
+                signal: "acc_RA",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -1905,6 +1936,7 @@ impl Bremse32 {
         if !(0_u8..=32_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
+                signal: "WheelQuality_FL",
             });
         }
         self.raw[4] = value;
@@ -1953,6 +1985,7 @@ impl Bremse32 {
         if !(0_u8..=32_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
+                signal: "WheelQuality_FR",
             });
         }
         self.raw[5] = value;
@@ -2001,6 +2034,7 @@ impl Bremse32 {
         if !(0_u8..=32_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
+                signal: "WheelQuality_RL",
             });
         }
         self.raw[6] = value;
@@ -2049,6 +2083,7 @@ impl Bremse32 {
         if !(0_u8..=32_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse32::MESSAGE_ID,
+                signal: "WheelQuality_RR",
             });
         }
         self.raw[7] = value;
@@ -2072,7 +2107,7 @@ impl embedded_can::Frame for Bremse32 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2176,6 +2211,7 @@ impl Bremse51 {
         if !(-4.1768_f32..=4.17367_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
+                signal: "AX1_ABS_int",
             });
         }
         let factor = 0.00012742_f32;
@@ -2184,6 +2220,7 @@ impl Bremse51 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
+                signal: "AX1_ABS_int",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -2230,6 +2267,7 @@ impl Bremse51 {
         if !(-4.1768_f32..=4.1765_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
+                signal: "AY1_ABS_int",
             });
         }
         let factor = 0.00012742_f32;
@@ -2238,6 +2276,7 @@ impl Bremse51 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
+                signal: "AY1_ABS_int",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -2280,6 +2319,7 @@ impl Bremse51 {
         if !(0_u8..=63_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
+                signal: "IF_variant",
             });
         }
         self.raw[6] = (self.raw[6] & 0xc0) | (value & 0x3f);
@@ -2321,6 +2361,7 @@ impl Bremse51 {
         if !(0_u8..=63_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
+                signal: "IF_revision",
             });
         }
         self.raw[6] = (self.raw[6] & 0x3f) | ((value << 6) & 0xc0);
@@ -2362,6 +2403,7 @@ impl Bremse51 {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse51::MESSAGE_ID,
+                signal: "IF_chksum",
             });
         }
         self.raw[7] = (self.raw[7] & 0x0f) | ((value << 4) & 0xf0);
@@ -2385,7 +2427,7 @@ impl embedded_can::Frame for Bremse51 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2525,9 +2567,7 @@ impl Bremse52 {
         self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `Mplx_SW_Info`.
-    pub fn mplx_sw_info_multiplexed(
-        &mut self,
-    ) -> Result<Bremse52MplxSwInfoIndex, CanError> {
+    pub fn mplx_sw_info_multiplexed(&self) -> Result<Bremse52MplxSwInfoIndex, CanError> {
         match self.mplx_sw_info_raw_val() {
             1 => {
                 Ok(
@@ -2592,6 +2632,7 @@ impl Bremse52 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Mplx_SW_Info",
             });
         }
         self.raw[0] = value;
@@ -2720,7 +2761,7 @@ impl embedded_can::Frame for Bremse52 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2800,6 +2841,7 @@ impl Bremse52MplxSwInfoM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "SW_version_High_upper",
             });
         }
         self.raw[1] = value;
@@ -2840,6 +2882,7 @@ impl Bremse52MplxSwInfoM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "SW_version_High_lower",
             });
         }
         self.raw[2] = value;
@@ -2880,6 +2923,7 @@ impl Bremse52MplxSwInfoM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "SW_version_Mid_upper",
             });
         }
         self.raw[3] = value;
@@ -2920,6 +2964,7 @@ impl Bremse52MplxSwInfoM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "SW_version_Mid_lower",
             });
         }
         self.raw[4] = value;
@@ -2960,6 +3005,7 @@ impl Bremse52MplxSwInfoM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "SW_version_Low_upper",
             });
         }
         self.raw[5] = value;
@@ -3000,6 +3046,7 @@ impl Bremse52MplxSwInfoM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "SW_version_Low_lower",
             });
         }
         self.raw[6] = value;
@@ -3052,6 +3099,7 @@ impl Bremse52MplxSwInfoM2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "BB_dig1",
             });
         }
         self.raw[1] = value;
@@ -3090,6 +3138,7 @@ impl Bremse52MplxSwInfoM2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "BB_dig2",
             });
         }
         self.raw[2] = value;
@@ -3128,6 +3177,7 @@ impl Bremse52MplxSwInfoM2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "BB_dig3",
             });
         }
         self.raw[3] = value;
@@ -3166,6 +3216,7 @@ impl Bremse52MplxSwInfoM2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "BB_dig4",
             });
         }
         self.raw[4] = value;
@@ -3204,6 +3255,7 @@ impl Bremse52MplxSwInfoM2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "BB_dig5",
             });
         }
         self.raw[5] = value;
@@ -3242,6 +3294,7 @@ impl Bremse52MplxSwInfoM2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "BB_dig6",
             });
         }
         self.raw[6] = value;
@@ -3280,6 +3333,7 @@ impl Bremse52MplxSwInfoM2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "BB_dig7",
             });
         }
         self.raw[7] = value;
@@ -3332,6 +3386,7 @@ impl Bremse52MplxSwInfoM3 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_01",
             });
         }
         self.raw[1] = value;
@@ -3370,6 +3425,7 @@ impl Bremse52MplxSwInfoM3 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_02",
             });
         }
         self.raw[2] = value;
@@ -3408,6 +3464,7 @@ impl Bremse52MplxSwInfoM3 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_03",
             });
         }
         self.raw[3] = value;
@@ -3446,6 +3503,7 @@ impl Bremse52MplxSwInfoM3 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_04",
             });
         }
         self.raw[4] = value;
@@ -3484,6 +3542,7 @@ impl Bremse52MplxSwInfoM3 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_05",
             });
         }
         self.raw[5] = value;
@@ -3522,6 +3581,7 @@ impl Bremse52MplxSwInfoM3 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_06",
             });
         }
         self.raw[6] = value;
@@ -3560,6 +3620,7 @@ impl Bremse52MplxSwInfoM3 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_07",
             });
         }
         self.raw[7] = value;
@@ -3612,6 +3673,7 @@ impl Bremse52MplxSwInfoM4 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_08",
             });
         }
         self.raw[1] = value;
@@ -3650,6 +3712,7 @@ impl Bremse52MplxSwInfoM4 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_09",
             });
         }
         self.raw[2] = value;
@@ -3688,6 +3751,7 @@ impl Bremse52MplxSwInfoM4 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_10",
             });
         }
         self.raw[3] = value;
@@ -3726,6 +3790,7 @@ impl Bremse52MplxSwInfoM4 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_11",
             });
         }
         self.raw[4] = value;
@@ -3764,6 +3829,7 @@ impl Bremse52MplxSwInfoM4 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_12",
             });
         }
         self.raw[5] = value;
@@ -3802,6 +3868,7 @@ impl Bremse52MplxSwInfoM4 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_13",
             });
         }
         self.raw[6] = value;
@@ -3840,6 +3907,7 @@ impl Bremse52MplxSwInfoM4 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_Id_14",
             });
         }
         self.raw[7] = value;
@@ -3894,6 +3962,7 @@ impl Bremse52MplxSwInfoM5 {
         if !(0_u8..=99_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_date_01",
             });
         }
         self.raw[1] = value;
@@ -3934,6 +4003,7 @@ impl Bremse52MplxSwInfoM5 {
         if !(1_u8..=12_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_date_02",
             });
         }
         self.raw[2] = value;
@@ -3974,6 +4044,7 @@ impl Bremse52MplxSwInfoM5 {
         if !(1_u8..=31_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_date_03",
             });
         }
         self.raw[3] = value;
@@ -4014,6 +4085,7 @@ impl Bremse52MplxSwInfoM5 {
         if !(0_u8..=24_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_date_04",
             });
         }
         self.raw[4] = value;
@@ -4054,6 +4126,7 @@ impl Bremse52MplxSwInfoM5 {
         if !(0_u8..=59_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_date_05",
             });
         }
         self.raw[5] = value;
@@ -4094,6 +4167,7 @@ impl Bremse52MplxSwInfoM5 {
         if !(0_u8..=59_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Appl_date_06",
             });
         }
         self.raw[6] = value;
@@ -4146,6 +4220,7 @@ impl Bremse52MplxSwInfoM6 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "SW_CAN_ident",
             });
         }
         self.raw[1] = value;
@@ -4198,6 +4273,7 @@ impl Bremse52MplxSwInfoM7 {
         if !(0_u8..=99_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "HU_date_year",
             });
         }
         self.raw[1] = value;
@@ -4236,6 +4312,7 @@ impl Bremse52MplxSwInfoM7 {
         if !(1_u8..=12_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "HU_date_month",
             });
         }
         self.raw[2] = value;
@@ -4274,6 +4351,7 @@ impl Bremse52MplxSwInfoM7 {
         if !(1_u8..=31_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "HU_date_day",
             });
         }
         self.raw[3] = value;
@@ -4316,6 +4394,7 @@ impl Bremse52MplxSwInfoM7 {
         if !(0_u32..=99999_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse52::MESSAGE_ID,
+                signal: "Ecu_serial",
             });
         }
         self.raw[4] = value.to_le_bytes()[0];
@@ -4404,6 +4483,7 @@ impl Bremse50 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
+                signal: "Brake_bal_at50",
             });
         }
         let factor = 0.1_f32;
@@ -4412,6 +4492,7 @@ impl Bremse50 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
+                signal: "Brake_bal_at50",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -4454,6 +4535,7 @@ impl Bremse50 {
         if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
+                signal: "Brake_bal_at50_advice",
             });
         }
         self.raw[4] = value;
@@ -4498,6 +4580,7 @@ impl Bremse50 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
+                signal: "Brake_bal_pct",
             });
         }
         let factor = 0.1_f32;
@@ -4506,6 +4589,7 @@ impl Bremse50 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
+                signal: "Brake_bal_pct",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -4548,6 +4632,7 @@ impl Bremse50 {
         if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse50::MESSAGE_ID,
+                signal: "Brake_bal_pct_advice",
             });
         }
         self.raw[7] = value;
@@ -4571,7 +4656,7 @@ impl embedded_can::Frame for Bremse50 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -4709,6 +4794,7 @@ impl Bremse53 {
         if !(1_u8..=12_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
+                signal: "SwitchPosition",
             });
         }
         self.raw[0] = value;
@@ -4755,6 +4841,7 @@ impl Bremse53 {
         if !(-42.5_f32..=425_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
+                signal: "P_FA",
             });
         }
         let factor = 0.01526_f32;
@@ -4763,6 +4850,7 @@ impl Bremse53 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
+                signal: "P_FA",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4840,6 +4928,7 @@ impl Bremse53 {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
+                signal: "Bremse_53_cnt",
             });
         }
         self.raw[3] = (self.raw[3] & 0xf3) | ((value << 2) & 0x0c);
@@ -5047,6 +5136,7 @@ impl Bremse53 {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
+                signal: "Diag_FL",
             });
         }
         self.raw[4] = (self.raw[4] & 0xfc) | (value & 0x03);
@@ -5110,6 +5200,7 @@ impl Bremse53 {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
+                signal: "Diag_FR",
             });
         }
         self.raw[4] = (self.raw[4] & 0xf3) | ((value << 2) & 0x0c);
@@ -5173,6 +5264,7 @@ impl Bremse53 {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
+                signal: "Diag_RL",
             });
         }
         self.raw[4] = (self.raw[4] & 0xcf) | ((value << 4) & 0x30);
@@ -5236,6 +5328,7 @@ impl Bremse53 {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
+                signal: "Diag_RR",
             });
         }
         self.raw[4] = (self.raw[4] & 0x3f) | ((value << 6) & 0xc0);
@@ -5521,6 +5614,7 @@ impl Bremse53 {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
+                signal: "ABS_fault_info",
             });
         }
         self.raw[5] = (self.raw[5] & 0x3f) | ((value << 6) & 0xc0);
@@ -5567,6 +5661,7 @@ impl Bremse53 {
         if !(-42.5_f32..=425_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
+                signal: "P_RA",
             });
         }
         let factor = 0.01526_f32;
@@ -5575,6 +5670,7 @@ impl Bremse53 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
+                signal: "P_RA",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5601,7 +5697,7 @@ impl embedded_can::Frame for Bremse53 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5726,6 +5822,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -5733,7 +5831,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {

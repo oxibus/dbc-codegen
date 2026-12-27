@@ -72,7 +72,7 @@ impl ExtMuxMultipleValues {
         self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `MUX`.
-    pub fn mux_multiplexed(&mut self) -> Result<ExtMuxMultipleValuesMuxIndex, CanError> {
+    pub fn mux_multiplexed(&self) -> Result<ExtMuxMultipleValuesMuxIndex, CanError> {
         match self.mux_raw_val() {
             0 => {
                 Ok(
@@ -119,7 +119,7 @@ impl ExtMuxMultipleValues {
             index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: ExtMuxMultipleValues::MESSAGE_ID,
-                    multiplexor: u16::try_from(index).unwrap_or(u16::MAX),
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -203,7 +203,7 @@ impl embedded_can::Frame for ExtMuxMultipleValues {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -531,6 +531,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -538,7 +540,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {

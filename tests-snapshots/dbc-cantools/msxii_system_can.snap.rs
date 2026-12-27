@@ -212,7 +212,7 @@ impl BatteryVt {
     }
     /// Selects the active multiplexed sub-message for `BATTERY_VT_INDEX`.
     pub fn battery_vt_index_multiplexed(
-        &mut self,
+        &self,
     ) -> Result<BatteryVtBatteryVtIndexIndex, CanError> {
         match self.battery_vt_index_raw_val() {
             0 => {
@@ -470,7 +470,7 @@ impl BatteryVt {
             index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: BatteryVt::MESSAGE_ID,
-                    multiplexor: index,
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -1010,7 +1010,7 @@ impl embedded_can::Frame for BatteryVt {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -4032,6 +4032,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -4039,7 +4041,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {

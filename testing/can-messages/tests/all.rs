@@ -26,8 +26,9 @@ use can_messages::{
     ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits,
     SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal,
     UnspecifiedLimits, UnusualEnums, UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated,
-    UnusualEnumsUndescribed, UnusualEnumsWide, WithoutMultiplexor, X4multiplexedNameClash,
-    X4multiplexedNameClashSelectorM0, X4multiplexedNameClashSelectorM1, no_signals,
+    UnusualEnumsUndescribed, UnusualEnumsWide, WideMultiplexor, WithoutMultiplexor,
+    X4multiplexedNameClash, X4multiplexedNameClashSelectorM0, X4multiplexedNameClashSelectorM1,
+    no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
@@ -37,7 +38,8 @@ fn check_range_value_error() {
     assert_eq!(
         result.unwrap_err(),
         CanError::ParameterOutOfRange {
-            message_id: Id::Standard(StandardId::new(512).unwrap())
+            message_id: Id::Standard(StandardId::new(512).unwrap()),
+            signal: "Four",
         }
     );
 }
@@ -164,7 +166,7 @@ fn multiplexor_indexes_are_raw_values() {
     let mut m = IntScaledMultiplexor::new(0).unwrap();
     m.set_m1(IntScaledMultiplexorMuxM1::new()).unwrap();
     assert_eq!((m.mux_raw_val(), m.raw()), (1, &[1, 0]));
-    let mut m = IntScaledMultiplexor::new(4).unwrap();
+    let m = IntScaledMultiplexor::new(4).unwrap();
     assert_eq!(
         m.mux_multiplexed().err(),
         Some(CanError::InvalidMultiplexor {
@@ -186,7 +188,7 @@ fn multiplexor_layouts() {
     m.set_m291(a).unwrap();
     assert_eq!((m.mux_raw_val(), m.raw()), (0x123, &[0x12, 0x3f, 7]));
     assert!(m.mux_multiplexed().is_ok());
-    let mut m = BigEndianMultiplexor::new(4095).unwrap();
+    let m = BigEndianMultiplexor::new(4095).unwrap();
     assert_eq!(
         m.mux_multiplexed().err(),
         Some(CanError::InvalidMultiplexor {
@@ -199,14 +201,22 @@ fn multiplexor_layouts() {
     m.set_m7(SignedMultiplexorMuxM7::new()).unwrap();
     assert_eq!((m.mux_raw_val(), m.raw()), (7, &[7, 0]));
     assert!(m.mux_multiplexed().is_ok());
-    let mut m = SignedMultiplexor::new(-1).unwrap();
+    let m = SignedMultiplexor::new(-1).unwrap();
     assert_eq!(
         m.mux_multiplexed().err(),
         Some(CanError::InvalidMultiplexor {
             message_id: SignedMultiplexor::MESSAGE_ID,
-            multiplexor: u16::MAX,
-        }),
-        "negative values do not fit into the error"
+            multiplexor: -1,
+        })
+    );
+
+    let m = WideMultiplexor::new(u32::MAX).unwrap();
+    assert_eq!(
+        m.mux_multiplexed().err(),
+        Some(CanError::InvalidMultiplexor {
+            message_id: WideMultiplexor::MESSAGE_ID,
+            multiplexor: u32::MAX.into(),
+        })
     );
 }
 
@@ -241,7 +251,7 @@ fn signal_multiplexed_by_several_values() {
     assert_eq!(m.raw(), &[3, 7, 0]);
 
     let shared = |raw: [u8; 3]| {
-        let mut m = MultiplexedRanges::try_from(raw.as_slice()).unwrap();
+        let m = MultiplexedRanges::try_from(raw.as_slice()).unwrap();
         match m.selector_multiplexed()? {
             MultiplexedRangesSelectorIndex::M1(v) => Ok((v.shared(), None)),
             MultiplexedRangesSelectorIndex::M3(v) => Ok((v.shared(), None)),
@@ -414,13 +424,15 @@ fn offset_integers() {
     assert_eq!(
         m.set_twelve(-2000),
         Err(CanError::ParameterOutOfRange {
-            message_id: Id::Standard(StandardId::new(1338).unwrap())
+            message_id: Id::Standard(StandardId::new(1338).unwrap()),
+            signal: "Twelve",
         })
     );
     assert_eq!(
         m.set_sixteen(65536),
         Err(CanError::ParameterOutOfRange {
-            message_id: Id::Standard(StandardId::new(1338).unwrap())
+            message_id: Id::Standard(StandardId::new(1338).unwrap()),
+            signal: "Sixteen",
         })
     );
 }
@@ -464,7 +476,8 @@ fn enum_setters_and_getters_are_symmetrical() {
     assert_eq!(
         bar.set_three(BarThree::Other(8)),
         Err(CanError::ParameterOutOfRange {
-            message_id: Id::Standard(StandardId::new(512).unwrap())
+            message_id: Id::Standard(StandardId::new(512).unwrap()),
+            signal: "Three",
         })
     );
 }
@@ -642,12 +655,15 @@ fn value_described_as_other() {
 /// Setting these would be read back as another variant.
 #[test]
 fn undescribed_values_of_duplicate_descriptions_are_an_error() {
-    let err = Err(CanError::ParameterOutOfRange {
-        message_id: ScaledEnums::MESSAGE_ID,
-    });
+    let err = |signal| {
+        Err(CanError::ParameterOutOfRange {
+            message_id: ScaledEnums::MESSAGE_ID,
+            signal,
+        })
+    };
     let mut m = ScaledEnums::try_from([9; 5].as_slice()).unwrap();
-    assert_eq!(m.set_tenth(ScaledEnumsTenth::Reserved(8)), err);
-    assert_eq!(m.set_double(ScaledEnumsDouble::Reserved(2)), err);
+    assert_eq!(m.set_tenth(ScaledEnumsTenth::Reserved(8)), err("Tenth"));
+    assert_eq!(m.set_double(ScaledEnumsDouble::Reserved(2)), err("Double"));
     assert_eq!(m.raw(), &[9; 5]);
 }
 
@@ -701,7 +717,8 @@ fn enum_physical_values() {
     assert_eq!(
         m.set_state_phys_val(64.0),
         Err(CanError::ParameterOutOfRange {
-            message_id: ScaledSignals::MESSAGE_ID
+            message_id: ScaledSignals::MESSAGE_ID,
+            signal: "State",
         })
     );
 
@@ -720,7 +737,8 @@ fn negative_factor_setter_overflow_is_an_error() {
     assert_eq!(
         m.set_negated(i16::MIN),
         Err(CanError::ParameterOutOfRange {
-            message_id: ScaledSignals::MESSAGE_ID
+            message_id: ScaledSignals::MESSAGE_ID,
+            signal: "Negated",
         })
     );
     assert_eq!(m.negated(), -255);
@@ -728,26 +746,29 @@ fn negative_factor_setter_overflow_is_an_error() {
 
 #[test]
 fn setters_reject_values_not_fitting_the_signal() {
-    let err = Err(CanError::ParameterOutOfRange {
-        message_id: RangesWiderThanSignals::MESSAGE_ID,
-    });
+    let err = |signal| {
+        Err(CanError::ParameterOutOfRange {
+            message_id: RangesWiderThanSignals::MESSAGE_ID,
+            signal,
+        })
+    };
     let mut m = RangesWiderThanSignals::try_from([0; 16].as_slice()).unwrap();
 
     m.set_plain(4095).unwrap();
-    assert_eq!(m.set_plain(4096), err);
+    assert_eq!(m.set_plain(4096), err("Plain"));
     assert_eq!(m.plain(), 4095);
 
     m.set_negated(-255).unwrap();
-    assert_eq!(m.set_negated(-256), err);
+    assert_eq!(m.set_negated(-256), err("Negated"));
     assert_eq!(m.negated(), -255);
 
     m.set_half(-1024.0).unwrap();
     assert_eq!(m.half(), -1024.0);
     // Rounding up would not fit
     m.set_half(1023.9).unwrap();
-    assert_eq!(m.set_half(1024.0), err);
-    assert_eq!(m.set_half(-1024.5), err);
-    assert_eq!(m.set_half(f32::NAN), err);
+    assert_eq!(m.set_half(1024.0), err("Half"));
+    assert_eq!(m.set_half(-1024.5), err("Half"));
+    assert_eq!(m.set_half(f32::NAN), err("Half"));
     assert_eq!(m.half(), 1023.5);
 
     // The maximum must not wrap around
@@ -849,7 +870,8 @@ fn ieee_floats() {
         assert_eq!(
             m.set_scaled(value),
             Err(CanError::ParameterOutOfRange {
-                message_id: IeeeFloats::MESSAGE_ID
+                message_id: IeeeFloats::MESSAGE_ID,
+                signal: "Scaled",
             })
         );
     }
@@ -864,7 +886,8 @@ fn ieee_float_scaling_overflow_is_an_error() {
     assert_eq!(
         m.set_half(3.0e38),
         Err(CanError::ParameterOutOfRange {
-            message_id: ScaledFloats::MESSAGE_ID
+            message_id: ScaledFloats::MESSAGE_ID,
+            signal: "Half",
         })
     );
     assert_eq!(m.half(), 1.5);
@@ -935,16 +958,19 @@ fn rounded_limits_are_clamped_to_the_type() {
 /// `[0|0]` means that there are no limits, so all values that fit into the signal are valid.
 #[test]
 fn unspecified_limits_only_reject_values_not_fitting_the_signal() {
-    let err = Err(CanError::ParameterOutOfRange {
-        message_id: UnspecifiedLimits::MESSAGE_ID,
-    });
+    let err = |signal| {
+        Err(CanError::ParameterOutOfRange {
+            message_id: UnspecifiedLimits::MESSAGE_ID,
+            signal,
+        })
+    };
     let mut m = UnspecifiedLimits::new(1, -2048, 500, -64.0).unwrap();
     assert_eq!(m.raw(), &[0x01, 0x80, 0xff, 0x80, 0, 0, 0, 0]);
     assert_eq!((m.twelve(), m.scaled(), m.half()), (-2048, 500, -64.0));
 
-    assert_eq!(m.set_twelve(2048), err);
-    assert_eq!(m.set_scaled(-12), err);
-    assert_eq!(m.set_half(64.0), err);
+    assert_eq!(m.set_twelve(2048), err("Twelve"));
+    assert_eq!(m.set_scaled(-12), err("Scaled"));
+    assert_eq!(m.set_half(64.0), err("Half"));
 
     assert_eq!(UnspecifiedLimits::TWELVE_MIN, -2048);
     assert_eq!(UnspecifiedLimits::SCALED_MAX, 500);
@@ -966,6 +992,11 @@ fn test_standard_id() {
         Foo::MESSAGE_ID,
         Id::Standard(StandardId::new(0x100).unwrap())
     );
+}
+
+#[test]
+fn remote_frames_are_not_supported() {
+    assert!(Foo::new_remote(Foo::MESSAGE_ID, 8).is_none());
 }
 
 #[test]

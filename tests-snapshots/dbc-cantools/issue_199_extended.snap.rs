@@ -186,7 +186,7 @@ impl embedded_can::Frame for DriverDoorStatus {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -446,7 +446,7 @@ impl embedded_can::Frame for Chime {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -683,7 +683,7 @@ impl embedded_can::Frame for BlinkerStatus {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -820,6 +820,7 @@ impl SteeringWheelAngle {
         if !(-540_f32..=540_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SteeringWheelAngle::MESSAGE_ID,
+                signal: "SteeringWheelAngle",
             });
         }
         let factor = 0.0625_f32;
@@ -828,6 +829,7 @@ impl SteeringWheelAngle {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SteeringWheelAngle::MESSAGE_ID,
+                signal: "SteeringWheelAngle",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -854,7 +856,7 @@ impl embedded_can::Frame for SteeringWheelAngle {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -957,6 +959,7 @@ impl GearShifter {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: GearShifter::MESSAGE_ID,
+                signal: "GearShifter",
             });
         }
         self.raw[2] = (self.raw[2] & 0xfc) | (value & 0x03);
@@ -980,7 +983,7 @@ impl embedded_can::Frame for GearShifter {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1190,6 +1193,7 @@ impl GasPedalRegenCruise {
         if !(0_u8..=254_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: GasPedalRegenCruise::MESSAGE_ID,
+                signal: "GasPedal",
             });
         }
         self.raw[5] = value;
@@ -1228,6 +1232,7 @@ impl GasPedalRegenCruise {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: GasPedalRegenCruise::MESSAGE_ID,
+                signal: "GearShifter2NotUsed",
             });
         }
         self.raw[6] = value;
@@ -1251,7 +1256,7 @@ impl embedded_can::Frame for GasPedalRegenCruise {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1351,6 +1356,7 @@ impl BrakePedal {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BrakePedal::MESSAGE_ID,
+                signal: "BrakeLevel",
             });
         }
         self.raw[0] = (self.raw[0] & 0xf9) | ((value << 1) & 0x06);
@@ -1389,6 +1395,7 @@ impl BrakePedal {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BrakePedal::MESSAGE_ID,
+                signal: "BrakeSensor",
             });
         }
         self.raw[1] = value;
@@ -1412,7 +1419,7 @@ impl embedded_can::Frame for BrakePedal {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1510,6 +1517,7 @@ impl WheelSpeed {
         if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
+                signal: "WheelSpeedFL",
             });
         }
         let factor = 0.01_f32;
@@ -1518,6 +1526,7 @@ impl WheelSpeed {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
+                signal: "WheelSpeedFL",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1562,6 +1571,7 @@ impl WheelSpeed {
         if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
+                signal: "WheelSpeedFR",
             });
         }
         let factor = 0.01_f32;
@@ -1570,6 +1580,7 @@ impl WheelSpeed {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
+                signal: "WheelSpeedFR",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1614,6 +1625,7 @@ impl WheelSpeed {
         if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
+                signal: "WheelSpeedRL",
             });
         }
         let factor = 0.01_f32;
@@ -1622,6 +1634,7 @@ impl WheelSpeed {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
+                signal: "WheelSpeedRL",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1666,6 +1679,7 @@ impl WheelSpeed {
         if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
+                signal: "WheelSpeedRR",
             });
         }
         let factor = 0.01_f32;
@@ -1674,6 +1688,7 @@ impl WheelSpeed {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
+                signal: "WheelSpeedRR",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1699,7 +1714,7 @@ impl embedded_can::Frame for WheelSpeed {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1786,6 +1801,7 @@ impl VehicleSpeed {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
+                signal: "VehicleSpeed1",
             });
         }
         let factor = 0.01_f32;
@@ -1794,6 +1810,7 @@ impl VehicleSpeed {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
+                signal: "VehicleSpeed1",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1838,6 +1855,7 @@ impl VehicleSpeed {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
+                signal: "VehicleSpeed2",
             });
         }
         let factor = 0.01_f32;
@@ -1846,6 +1864,7 @@ impl VehicleSpeed {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
+                signal: "VehicleSpeed2",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1871,7 +1890,7 @@ impl embedded_can::Frame for VehicleSpeed {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1980,11 +1999,13 @@ impl CruiseButtons {
         if !(0_u8..=12_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CruiseButtons::MESSAGE_ID,
+                signal: "CruiseButtons",
             });
         }
         if !(0..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CruiseButtons::MESSAGE_ID,
+                signal: "CruiseButtons",
             });
         }
         self.raw[0] = (self.raw[0] & 0xf1) | ((value << 1) & 0x0e);
@@ -2008,7 +2029,7 @@ impl embedded_can::Frame for CruiseButtons {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2128,6 +2149,7 @@ impl CruiseButtons2 {
             CruiseButtons2LkaGapButton::X(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: CruiseButtons2::MESSAGE_ID,
+                    signal: "LKAGapButton",
                 });
             }
             CruiseButtons2LkaGapButton::None => self.set_lka_gap_button_raw_val(0),
@@ -2141,6 +2163,7 @@ impl CruiseButtons2 {
         if !(0_u8..=2_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CruiseButtons2::MESSAGE_ID,
+                signal: "LKAGapButton",
             });
         }
         self.raw[0] = (self.raw[0] & 0xfc) | (value & 0x03);
@@ -2164,7 +2187,7 @@ impl embedded_can::Frame for CruiseButtons2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2212,6 +2235,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -2219,7 +2244,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {

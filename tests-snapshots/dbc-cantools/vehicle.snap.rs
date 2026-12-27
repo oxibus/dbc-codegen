@@ -1207,6 +1207,7 @@ impl RtSbInsVelBodyAxes {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
+                signal: "INS_Vel_Sideways_2D",
             });
         }
         let factor = 0.0001_f64;
@@ -1215,6 +1216,7 @@ impl RtSbInsVelBodyAxes {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
+                signal: "INS_Vel_Sideways_2D",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -1270,6 +1272,7 @@ impl RtSbInsVelBodyAxes {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
+                signal: "INS_Vel_Forwards_2D",
             });
         }
         let factor = 0.0001_f64;
@@ -1278,6 +1281,7 @@ impl RtSbInsVelBodyAxes {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
+                signal: "INS_Vel_Forwards_2D",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -1323,6 +1327,7 @@ impl RtSbInsVelBodyAxes {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
+                signal: "Accuracy_INS_Vel_Body",
             });
         }
         self.raw[1] = value;
@@ -1424,7 +1429,7 @@ impl embedded_can::Frame for RtSbInsVelBodyAxes {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1522,6 +1527,7 @@ impl RtDl1mk3Speed {
         if !(-20000_f64..=20000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Speed::MESSAGE_ID,
+                signal: "Speed",
             });
         }
         let factor = 0.00001_f64;
@@ -1530,6 +1536,7 @@ impl RtDl1mk3Speed {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Speed::MESSAGE_ID,
+                signal: "Speed",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -1575,6 +1582,7 @@ impl RtDl1mk3Speed {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Speed::MESSAGE_ID,
+                signal: "Accuracy_Speed",
             });
         }
         self.raw[1] = value;
@@ -1633,7 +1641,7 @@ impl embedded_can::Frame for RtDl1mk3Speed {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1727,6 +1735,7 @@ impl RtDl1mk3GpsTime {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
+                signal: "GPS_Week",
             });
         }
         self.raw[6] = value.to_le_bytes()[0];
@@ -1776,6 +1785,7 @@ impl RtDl1mk3GpsTime {
         if !(0_f64..=604800_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
+                signal: "GPS_Time",
             });
         }
         let factor = 0.001_f64;
@@ -1784,6 +1794,7 @@ impl RtDl1mk3GpsTime {
         if !(value > -1_f64 && value < 4294967296_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
+                signal: "GPS_Time",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -1826,6 +1837,7 @@ impl RtDl1mk3GpsTime {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
+                signal: "Accuracy_GPS_Time",
             });
         }
         self.raw[1] = value;
@@ -1921,7 +1933,7 @@ impl embedded_can::Frame for RtDl1mk3GpsTime {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2017,6 +2029,7 @@ impl RtDl1mk3GpsPosLlh2 {
         if !(-1000_f64..=100000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Altitude",
             });
         }
         let factor = 0.001_f64;
@@ -2025,6 +2038,7 @@ impl RtDl1mk3GpsPosLlh2 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Altitude",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -2079,6 +2093,7 @@ impl RtDl1mk3GpsPosLlh2 {
         if !(-180_f64..=180_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Longitude",
             });
         }
         let factor = 0.0000001_f64;
@@ -2087,6 +2102,7 @@ impl RtDl1mk3GpsPosLlh2 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Longitude",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -2115,7 +2131,7 @@ impl embedded_can::Frame for RtDl1mk3GpsPosLlh2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2225,6 +2241,7 @@ impl RtDl1mk3GpsPosLlh1 {
         if !(-90_f64..=90_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Latitude",
             });
         }
         let factor = 0.0000001_f64;
@@ -2233,6 +2250,7 @@ impl RtDl1mk3GpsPosLlh1 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Latitude",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -2281,6 +2299,7 @@ impl RtDl1mk3GpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Pos_LLH_Altitude",
             });
         }
         self.raw[3] = value;
@@ -2324,6 +2343,7 @@ impl RtDl1mk3GpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Pos_LLH_Longitude",
             });
         }
         self.raw[2] = value;
@@ -2367,6 +2387,7 @@ impl RtDl1mk3GpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Pos_LLH_Latitude",
             });
         }
         self.raw[1] = value;
@@ -2507,7 +2528,7 @@ impl embedded_can::Frame for RtDl1mk3GpsPosLlh1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2609,6 +2630,7 @@ impl RtDl1mk3GpsSpeed {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
+                signal: "GPS_Speed_3D",
             });
         }
         let factor = 0.0001_f64;
@@ -2617,6 +2639,7 @@ impl RtDl1mk3GpsSpeed {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
+                signal: "GPS_Speed_3D",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -2668,6 +2691,7 @@ impl RtDl1mk3GpsSpeed {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
+                signal: "GPS_Speed_2D",
             });
         }
         let factor = 0.0001_f64;
@@ -2676,6 +2700,7 @@ impl RtDl1mk3GpsSpeed {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
+                signal: "GPS_Speed_2D",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -2720,6 +2745,7 @@ impl RtDl1mk3GpsSpeed {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
+                signal: "Accuracy_GPS_Speed",
             });
         }
         self.raw[1] = value;
@@ -2815,7 +2841,7 @@ impl embedded_can::Frame for RtDl1mk3GpsSpeed {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2902,6 +2928,7 @@ impl RtIrTempTemp7 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp7::MESSAGE_ID,
+                signal: "IR_Temperature_7",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -2928,7 +2955,7 @@ impl embedded_can::Frame for RtIrTempTemp7 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -3029,6 +3056,7 @@ impl RtIrTempTempRr2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
+                signal: "IR_Temperature_32",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3078,6 +3106,7 @@ impl RtIrTempTempRr2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
+                signal: "IR_Temperature_31",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3127,6 +3156,7 @@ impl RtIrTempTempRr2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
+                signal: "IR_Temperature_30",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3176,6 +3206,7 @@ impl RtIrTempTempRr2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
+                signal: "IR_Temperature_29",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3202,7 +3233,7 @@ impl embedded_can::Frame for RtIrTempTempRr2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -3303,6 +3334,7 @@ impl RtIrTempTempRl2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
+                signal: "IR_Temperature_24",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3352,6 +3384,7 @@ impl RtIrTempTempRl2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
+                signal: "IR_Temperature_23",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3401,6 +3434,7 @@ impl RtIrTempTempRl2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
+                signal: "IR_Temperature_22",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3450,6 +3484,7 @@ impl RtIrTempTempRl2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
+                signal: "IR_Temperature_21",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3476,7 +3511,7 @@ impl embedded_can::Frame for RtIrTempTempRl2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -3577,6 +3612,7 @@ impl RtIrTempTempFr2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
+                signal: "IR_Temperature_16",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3626,6 +3662,7 @@ impl RtIrTempTempFr2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
+                signal: "IR_Temperature_15",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3675,6 +3712,7 @@ impl RtIrTempTempFr2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
+                signal: "IR_Temperature_14",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3724,6 +3762,7 @@ impl RtIrTempTempFr2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
+                signal: "IR_Temperature_13",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3750,7 +3789,7 @@ impl embedded_can::Frame for RtIrTempTempFr2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -3851,6 +3890,7 @@ impl RtIrTempTempFl2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
+                signal: "IR_Temperature_8",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3900,6 +3940,7 @@ impl RtIrTempTempFl2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
+                signal: "IR_Temperature_7",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3949,6 +3990,7 @@ impl RtIrTempTempFl2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
+                signal: "IR_Temperature_6",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3998,6 +4040,7 @@ impl RtIrTempTempFl2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
+                signal: "IR_Temperature_5",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4024,7 +4067,7 @@ impl embedded_can::Frame for RtIrTempTempFl2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -4125,6 +4168,7 @@ impl RtIrTempTempRr1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
+                signal: "IR_Temperature_28",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4174,6 +4218,7 @@ impl RtIrTempTempRr1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
+                signal: "IR_Temperature_27",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4223,6 +4268,7 @@ impl RtIrTempTempRr1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
+                signal: "IR_Temperature_26",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4272,6 +4318,7 @@ impl RtIrTempTempRr1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
+                signal: "IR_Temperature_25",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4298,7 +4345,7 @@ impl embedded_can::Frame for RtIrTempTempRr1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -4399,6 +4446,7 @@ impl RtIrTempTempRl1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
+                signal: "IR_Temperature_20",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4448,6 +4496,7 @@ impl RtIrTempTempRl1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
+                signal: "IR_Temperature_19",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4497,6 +4546,7 @@ impl RtIrTempTempRl1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
+                signal: "IR_Temperature_18",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4546,6 +4596,7 @@ impl RtIrTempTempRl1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
+                signal: "IR_Temperature_17",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4572,7 +4623,7 @@ impl embedded_can::Frame for RtIrTempTempRl1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -4673,6 +4724,7 @@ impl RtIrTempTempFr1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
+                signal: "IR_Temperature_12",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4722,6 +4774,7 @@ impl RtIrTempTempFr1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
+                signal: "IR_Temperature_11",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4771,6 +4824,7 @@ impl RtIrTempTempFr1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
+                signal: "IR_Temperature_10",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4820,6 +4874,7 @@ impl RtIrTempTempFr1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
+                signal: "IR_Temperature_9",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4846,7 +4901,7 @@ impl embedded_can::Frame for RtIrTempTempFr1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -4947,6 +5002,7 @@ impl RtIrTempTempFl1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
+                signal: "IR_Temperature_4",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4996,6 +5052,7 @@ impl RtIrTempTempFl1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
+                signal: "IR_Temperature_3",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5045,6 +5102,7 @@ impl RtIrTempTempFl1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
+                signal: "IR_Temperature_2",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5094,6 +5152,7 @@ impl RtIrTempTempFl1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
+                signal: "IR_Temperature_1",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5120,7 +5179,7 @@ impl embedded_can::Frame for RtIrTempTempFl1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5207,6 +5266,7 @@ impl RtIrTempTemp32 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp32::MESSAGE_ID,
+                signal: "IR_Temperature_32",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5233,7 +5293,7 @@ impl embedded_can::Frame for RtIrTempTemp32 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5320,6 +5380,7 @@ impl RtIrTempTemp31 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp31::MESSAGE_ID,
+                signal: "IR_Temperature_31",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5346,7 +5407,7 @@ impl embedded_can::Frame for RtIrTempTemp31 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5433,6 +5494,7 @@ impl RtIrTempTemp30 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp30::MESSAGE_ID,
+                signal: "IR_Temperature_30",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5459,7 +5521,7 @@ impl embedded_can::Frame for RtIrTempTemp30 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5546,6 +5608,7 @@ impl RtIrTempTemp29 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp29::MESSAGE_ID,
+                signal: "IR_Temperature_29",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5572,7 +5635,7 @@ impl embedded_can::Frame for RtIrTempTemp29 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5659,6 +5722,7 @@ impl RtIrTempTemp28 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp28::MESSAGE_ID,
+                signal: "IR_Temperature_28",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5685,7 +5749,7 @@ impl embedded_can::Frame for RtIrTempTemp28 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5772,6 +5836,7 @@ impl RtIrTempTemp27 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp27::MESSAGE_ID,
+                signal: "IR_Temperature_27",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5798,7 +5863,7 @@ impl embedded_can::Frame for RtIrTempTemp27 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5885,6 +5950,7 @@ impl RtIrTempTemp26 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp26::MESSAGE_ID,
+                signal: "IR_Temperature_26",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5911,7 +5977,7 @@ impl embedded_can::Frame for RtIrTempTemp26 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5998,6 +6064,7 @@ impl RtIrTempTemp25 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp25::MESSAGE_ID,
+                signal: "IR_Temperature_25",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6024,7 +6091,7 @@ impl embedded_can::Frame for RtIrTempTemp25 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -6111,6 +6178,7 @@ impl RtIrTempTemp24 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp24::MESSAGE_ID,
+                signal: "IR_Temperature_24",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6137,7 +6205,7 @@ impl embedded_can::Frame for RtIrTempTemp24 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -6224,6 +6292,7 @@ impl RtIrTempTemp22 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp22::MESSAGE_ID,
+                signal: "IR_Temperature_22",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6250,7 +6319,7 @@ impl embedded_can::Frame for RtIrTempTemp22 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -6337,6 +6406,7 @@ impl RtIrTempTemp23 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp23::MESSAGE_ID,
+                signal: "IR_Temperature_23",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6363,7 +6433,7 @@ impl embedded_can::Frame for RtIrTempTemp23 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -6450,6 +6520,7 @@ impl RtIrTempTemp21 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp21::MESSAGE_ID,
+                signal: "IR_Temperature_21",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6476,7 +6547,7 @@ impl embedded_can::Frame for RtIrTempTemp21 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -6563,6 +6634,7 @@ impl RtIrTempTemp20 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp20::MESSAGE_ID,
+                signal: "IR_Temperature_20",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6589,7 +6661,7 @@ impl embedded_can::Frame for RtIrTempTemp20 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -6676,6 +6748,7 @@ impl RtIrTempTemp19 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp19::MESSAGE_ID,
+                signal: "IR_Temperature_19",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6702,7 +6775,7 @@ impl embedded_can::Frame for RtIrTempTemp19 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -6789,6 +6862,7 @@ impl RtIrTempTemp18 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp18::MESSAGE_ID,
+                signal: "IR_Temperature_18",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6815,7 +6889,7 @@ impl embedded_can::Frame for RtIrTempTemp18 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -6902,6 +6976,7 @@ impl RtIrTempTemp16 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp16::MESSAGE_ID,
+                signal: "IR_Temperature_16",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6928,7 +7003,7 @@ impl embedded_can::Frame for RtIrTempTemp16 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7015,6 +7090,7 @@ impl RtIrTempTemp15 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp15::MESSAGE_ID,
+                signal: "IR_Temperature_15",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7041,7 +7117,7 @@ impl embedded_can::Frame for RtIrTempTemp15 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7128,6 +7204,7 @@ impl RtIrTempTemp14 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp14::MESSAGE_ID,
+                signal: "IR_Temperature_14",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7154,7 +7231,7 @@ impl embedded_can::Frame for RtIrTempTemp14 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7241,6 +7318,7 @@ impl RtIrTempTemp13 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp13::MESSAGE_ID,
+                signal: "IR_Temperature_13",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7267,7 +7345,7 @@ impl embedded_can::Frame for RtIrTempTemp13 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7354,6 +7432,7 @@ impl RtIrTempTemp12 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp12::MESSAGE_ID,
+                signal: "IR_Temperature_12",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7380,7 +7459,7 @@ impl embedded_can::Frame for RtIrTempTemp12 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7467,6 +7546,7 @@ impl RtIrTempTemp11 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp11::MESSAGE_ID,
+                signal: "IR_Temperature_11",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7493,7 +7573,7 @@ impl embedded_can::Frame for RtIrTempTemp11 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7580,6 +7660,7 @@ impl RtIrTempTemp10 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp10::MESSAGE_ID,
+                signal: "IR_Temperature_10",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7606,7 +7687,7 @@ impl embedded_can::Frame for RtIrTempTemp10 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7693,6 +7774,7 @@ impl RtIrTempTemp8 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp8::MESSAGE_ID,
+                signal: "IR_Temperature_8",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7719,7 +7801,7 @@ impl embedded_can::Frame for RtIrTempTemp8 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7806,6 +7888,7 @@ impl RtIrTempTemp9 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp9::MESSAGE_ID,
+                signal: "IR_Temperature_9",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7832,7 +7915,7 @@ impl embedded_can::Frame for RtIrTempTemp9 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7919,6 +8002,7 @@ impl RtIrTempTemp17 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp17::MESSAGE_ID,
+                signal: "IR_Temperature_17",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7945,7 +8029,7 @@ impl embedded_can::Frame for RtIrTempTemp17 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8032,6 +8116,7 @@ impl RtIrTempTemp6 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp6::MESSAGE_ID,
+                signal: "IR_Temperature_6",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8058,7 +8143,7 @@ impl embedded_can::Frame for RtIrTempTemp6 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8145,6 +8230,7 @@ impl RtIrTempTemp5 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp5::MESSAGE_ID,
+                signal: "IR_Temperature_5",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8171,7 +8257,7 @@ impl embedded_can::Frame for RtIrTempTemp5 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8258,6 +8344,7 @@ impl RtIrTempTemp4 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp4::MESSAGE_ID,
+                signal: "IR_Temperature_4",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8284,7 +8371,7 @@ impl embedded_can::Frame for RtIrTempTemp4 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8371,6 +8458,7 @@ impl RtIrTempTemp3 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp3::MESSAGE_ID,
+                signal: "IR_Temperature_3",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8397,7 +8485,7 @@ impl embedded_can::Frame for RtIrTempTemp3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8484,6 +8572,7 @@ impl RtIrTempTemp2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp2::MESSAGE_ID,
+                signal: "IR_Temperature_2",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8510,7 +8599,7 @@ impl embedded_can::Frame for RtIrTempTemp2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8597,6 +8686,7 @@ impl RtIrTempTemp1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp1::MESSAGE_ID,
+                signal: "IR_Temperature_1",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8623,7 +8713,7 @@ impl embedded_can::Frame for RtIrTempTemp1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8712,6 +8802,7 @@ impl RtSbTrigFinalCondition {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigFinalCondition::MESSAGE_ID,
+                signal: "Final_Speed",
             });
         }
         let factor = 0.0001_f64;
@@ -8720,6 +8811,7 @@ impl RtSbTrigFinalCondition {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigFinalCondition::MESSAGE_ID,
+                signal: "Final_Speed",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -8783,7 +8875,7 @@ impl embedded_can::Frame for RtSbTrigFinalCondition {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8880,6 +8972,7 @@ impl RtSbTrigInitialCondition {
         if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
+                signal: "MFDD_End_Threshold",
             });
         }
         self.raw[7] = value;
@@ -8918,6 +9011,7 @@ impl RtSbTrigInitialCondition {
         if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
+                signal: "MFDD_Start_Threshold",
             });
         }
         self.raw[6] = value;
@@ -8964,6 +9058,7 @@ impl RtSbTrigInitialCondition {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
+                signal: "Initial_Heading",
             });
         }
         let factor = 0.01_f32;
@@ -8972,6 +9067,7 @@ impl RtSbTrigInitialCondition {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
+                signal: "Initial_Heading",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -9022,6 +9118,7 @@ impl RtSbTrigInitialCondition {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
+                signal: "Initial_Speed",
             });
         }
         let factor = 0.0001_f64;
@@ -9030,6 +9127,7 @@ impl RtSbTrigInitialCondition {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
+                signal: "Initial_Speed",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -9129,7 +9227,7 @@ impl embedded_can::Frame for RtSbTrigInitialCondition {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -9221,6 +9319,7 @@ impl RtSbTrigDirectDist {
         if !(0_f64..=4294967_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
+                signal: "Path_Distance_2D",
             });
         }
         let factor = 0.001_f64;
@@ -9229,6 +9328,7 @@ impl RtSbTrigDirectDist {
         if !(value > -1_f64 && value < 4294967296_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
+                signal: "Path_Distance_2D",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -9281,6 +9381,7 @@ impl RtSbTrigDirectDist {
         if !(0_f64..=4294967_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
+                signal: "Direct_Distance",
             });
         }
         let factor = 0.001_f64;
@@ -9289,6 +9390,7 @@ impl RtSbTrigDirectDist {
         if !(value > -1_f64 && value < 4294967296_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
+                signal: "Direct_Distance",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -9316,7 +9418,7 @@ impl embedded_can::Frame for RtSbTrigDirectDist {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -9414,6 +9516,7 @@ impl RtSbTrigForwardDist {
         if !(-2147483.648_f64..=2147483.647_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
+                signal: "Deviation_Distance",
             });
         }
         let factor = 0.001_f64;
@@ -9422,6 +9525,7 @@ impl RtSbTrigForwardDist {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
+                signal: "Deviation_Distance",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -9478,6 +9582,7 @@ impl RtSbTrigForwardDist {
         if !(-2147483.648_f64..=2147483.647_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
+                signal: "Forward_Distance",
             });
         }
         let factor = 0.001_f64;
@@ -9486,6 +9591,7 @@ impl RtSbTrigForwardDist {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
+                signal: "Forward_Distance",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -9514,7 +9620,7 @@ impl embedded_can::Frame for RtSbTrigForwardDist {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -9603,6 +9709,7 @@ impl RtSbTrigPathDist {
         if !(0_f64..=4294967_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigPathDist::MESSAGE_ID,
+                signal: "Path_Distance_3D",
             });
         }
         let factor = 0.001_f64;
@@ -9611,6 +9718,7 @@ impl RtSbTrigPathDist {
         if !(value > -1_f64 && value < 4294967296_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigPathDist::MESSAGE_ID,
+                signal: "Path_Distance_3D",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -9638,7 +9746,7 @@ impl embedded_can::Frame for RtSbTrigPathDist {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -9742,6 +9850,7 @@ impl RtSbTrigAccel {
         if !(0_f64..=167772_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
+                signal: "Triggered_Time",
             });
         }
         let factor = 0.01_f64;
@@ -9750,6 +9859,7 @@ impl RtSbTrigAccel {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
+                signal: "Triggered_Time",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -9800,6 +9910,7 @@ impl RtSbTrigAccel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
+                signal: "Average_Accel",
             });
         }
         let factor = 0.001_f32;
@@ -9808,6 +9919,7 @@ impl RtSbTrigAccel {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
+                signal: "Average_Accel",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -9857,6 +9969,7 @@ impl RtSbTrigAccel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
+                signal: "MFDD",
             });
         }
         let factor = 0.001_f32;
@@ -9865,6 +9978,7 @@ impl RtSbTrigAccel {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
+                signal: "MFDD",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -9996,7 +10110,7 @@ impl embedded_can::Frame for RtSbTrigAccel {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -10077,6 +10191,7 @@ impl RtDl1mk3MeasureTime12 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime12::MESSAGE_ID,
+                signal: "Measured_Time_12",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10102,7 +10217,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime12 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -10183,6 +10298,7 @@ impl RtDl1mk3MeasureTime11 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime11::MESSAGE_ID,
+                signal: "Measured_Time_11",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10208,7 +10324,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime11 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -10289,6 +10405,7 @@ impl RtDl1mk3MeasureTime10 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime10::MESSAGE_ID,
+                signal: "Measured_Time_10",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10314,7 +10431,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime10 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -10395,6 +10512,7 @@ impl RtDl1mk3MeasureTime9 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime9::MESSAGE_ID,
+                signal: "Measured_Time_9",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10420,7 +10538,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime9 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -10501,6 +10619,7 @@ impl RtDl1mk3MeasureTime8 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime8::MESSAGE_ID,
+                signal: "Measured_Time_8",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10526,7 +10645,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime8 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -10607,6 +10726,7 @@ impl RtDl1mk3MeasureTime7 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime7::MESSAGE_ID,
+                signal: "Measured_Time_7",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10632,7 +10752,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime7 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -10713,6 +10833,7 @@ impl RtDl1mk3MeasureTime6 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime6::MESSAGE_ID,
+                signal: "Measured_Time_6",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10738,7 +10859,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime6 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -10819,6 +10940,7 @@ impl RtDl1mk3MeasureTime5 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime5::MESSAGE_ID,
+                signal: "Measured_Time_5",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10844,7 +10966,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime5 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -10925,6 +11047,7 @@ impl RtDl1mk3MeasureTime4 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime4::MESSAGE_ID,
+                signal: "Measured_Time_4",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10950,7 +11073,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime4 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11031,6 +11154,7 @@ impl RtDl1mk3MeasureTime3 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime3::MESSAGE_ID,
+                signal: "Measured_Time_3",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -11056,7 +11180,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11137,6 +11261,7 @@ impl RtDl1mk3MeasureTime2 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime2::MESSAGE_ID,
+                signal: "Measured_Time_2",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -11162,7 +11287,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11243,6 +11368,7 @@ impl RtDl1mk3MeasureTime1 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime1::MESSAGE_ID,
+                signal: "Measured_Time_1",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -11268,7 +11394,7 @@ impl embedded_can::Frame for RtDl1mk3MeasureTime1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11366,7 +11492,7 @@ impl embedded_can::Frame for RtDl1mk3Rpm {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11451,6 +11577,7 @@ impl RtDl1mk3Freq4 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq4::MESSAGE_ID,
+                signal: "Frequency_4",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -11476,7 +11603,7 @@ impl embedded_can::Frame for RtDl1mk3Freq4 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11561,6 +11688,7 @@ impl RtDl1mk3Freq3 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq3::MESSAGE_ID,
+                signal: "Frequency_3",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -11586,7 +11714,7 @@ impl embedded_can::Frame for RtDl1mk3Freq3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11671,6 +11799,7 @@ impl RtDl1mk3Freq2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq2::MESSAGE_ID,
+                signal: "Frequency_2",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -11696,7 +11825,7 @@ impl embedded_can::Frame for RtDl1mk3Freq2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11781,6 +11910,7 @@ impl RtDl1mk3Misc3 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc3::MESSAGE_ID,
+                signal: "Misc_3",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -11806,7 +11936,7 @@ impl embedded_can::Frame for RtDl1mk3Misc3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11891,6 +12021,7 @@ impl RtDl1mk3Misc2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc2::MESSAGE_ID,
+                signal: "Misc_2",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -11916,7 +12047,7 @@ impl embedded_can::Frame for RtDl1mk3Misc2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12001,6 +12132,7 @@ impl RtDl1mk3Misc1 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc1::MESSAGE_ID,
+                signal: "Misc_1",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12026,7 +12158,7 @@ impl embedded_can::Frame for RtDl1mk3Misc1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12111,6 +12243,7 @@ impl RtDl1mk3Aux31 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux31::MESSAGE_ID,
+                signal: "AUX_31",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12136,7 +12269,7 @@ impl embedded_can::Frame for RtDl1mk3Aux31 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12221,6 +12354,7 @@ impl RtDl1mk3Aux30 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux30::MESSAGE_ID,
+                signal: "AUX_30",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12246,7 +12380,7 @@ impl embedded_can::Frame for RtDl1mk3Aux30 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12331,6 +12465,7 @@ impl RtDl1mk3Aux29 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux29::MESSAGE_ID,
+                signal: "AUX_29",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12356,7 +12491,7 @@ impl embedded_can::Frame for RtDl1mk3Aux29 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12441,6 +12576,7 @@ impl RtDl1mk3Aux28 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux28::MESSAGE_ID,
+                signal: "AUX_28",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12466,7 +12602,7 @@ impl embedded_can::Frame for RtDl1mk3Aux28 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12551,6 +12687,7 @@ impl RtDl1mk3Aux27 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux27::MESSAGE_ID,
+                signal: "AUX_27",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12576,7 +12713,7 @@ impl embedded_can::Frame for RtDl1mk3Aux27 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12661,6 +12798,7 @@ impl RtDl1mk3Aux26 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux26::MESSAGE_ID,
+                signal: "AUX_26",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12686,7 +12824,7 @@ impl embedded_can::Frame for RtDl1mk3Aux26 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12771,6 +12909,7 @@ impl RtDl1mk3Aux25 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux25::MESSAGE_ID,
+                signal: "AUX_25",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12796,7 +12935,7 @@ impl embedded_can::Frame for RtDl1mk3Aux25 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12881,6 +13020,7 @@ impl RtDl1mk3Aux24 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux24::MESSAGE_ID,
+                signal: "AUX_24",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12906,7 +13046,7 @@ impl embedded_can::Frame for RtDl1mk3Aux24 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12991,6 +13131,7 @@ impl RtDl1mk3Aux23 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux23::MESSAGE_ID,
+                signal: "AUX_23",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13016,7 +13157,7 @@ impl embedded_can::Frame for RtDl1mk3Aux23 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13101,6 +13242,7 @@ impl RtDl1mk3Aux22 {
             .filter(|v| (0..=65535).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux22::MESSAGE_ID,
+                signal: "AUX_22",
             })?;
         let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
@@ -13125,7 +13267,7 @@ impl embedded_can::Frame for RtDl1mk3Aux22 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13210,6 +13352,7 @@ impl RtDl1mk3Aux21 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux21::MESSAGE_ID,
+                signal: "AUX_21",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13235,7 +13378,7 @@ impl embedded_can::Frame for RtDl1mk3Aux21 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13320,6 +13463,7 @@ impl RtDl1mk3Aux20 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux20::MESSAGE_ID,
+                signal: "AUX_20",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13345,7 +13489,7 @@ impl embedded_can::Frame for RtDl1mk3Aux20 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13430,6 +13574,7 @@ impl RtDl1mk3Aux19 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux19::MESSAGE_ID,
+                signal: "AUX_19",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13455,7 +13600,7 @@ impl embedded_can::Frame for RtDl1mk3Aux19 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13540,6 +13685,7 @@ impl RtDl1mk3Aux18 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux18::MESSAGE_ID,
+                signal: "AUX_18",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13565,7 +13711,7 @@ impl embedded_can::Frame for RtDl1mk3Aux18 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13650,6 +13796,7 @@ impl RtDl1mk3Aux17 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux17::MESSAGE_ID,
+                signal: "AUX_17",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13675,7 +13822,7 @@ impl embedded_can::Frame for RtDl1mk3Aux17 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13760,6 +13907,7 @@ impl RtDl1mk3Aux16 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux16::MESSAGE_ID,
+                signal: "AUX_16",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13785,7 +13933,7 @@ impl embedded_can::Frame for RtDl1mk3Aux16 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13870,6 +14018,7 @@ impl RtDl1mk3Aux15 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux15::MESSAGE_ID,
+                signal: "AUX_15",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13895,7 +14044,7 @@ impl embedded_can::Frame for RtDl1mk3Aux15 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13980,6 +14129,7 @@ impl RtDl1mk3Aux14 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux14::MESSAGE_ID,
+                signal: "AUX_14",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14005,7 +14155,7 @@ impl embedded_can::Frame for RtDl1mk3Aux14 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14090,6 +14240,7 @@ impl RtDl1mk3Aux13 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux13::MESSAGE_ID,
+                signal: "AUX_13",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14115,7 +14266,7 @@ impl embedded_can::Frame for RtDl1mk3Aux13 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14200,6 +14351,7 @@ impl RtDl1mk3Aux12 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux12::MESSAGE_ID,
+                signal: "AUX_12",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14225,7 +14377,7 @@ impl embedded_can::Frame for RtDl1mk3Aux12 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14310,6 +14462,7 @@ impl RtDl1mk3Aux11 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux11::MESSAGE_ID,
+                signal: "AUX_11",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14335,7 +14488,7 @@ impl embedded_can::Frame for RtDl1mk3Aux11 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14420,6 +14573,7 @@ impl RtDl1mk3Aux9 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux9::MESSAGE_ID,
+                signal: "AUX_9",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14445,7 +14599,7 @@ impl embedded_can::Frame for RtDl1mk3Aux9 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14530,6 +14684,7 @@ impl RtDl1mk3Aux10 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux10::MESSAGE_ID,
+                signal: "AUX_10",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14555,7 +14710,7 @@ impl embedded_can::Frame for RtDl1mk3Aux10 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14640,6 +14795,7 @@ impl RtDl1mk3Aux8 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux8::MESSAGE_ID,
+                signal: "AUX_8",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14665,7 +14821,7 @@ impl embedded_can::Frame for RtDl1mk3Aux8 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14750,6 +14906,7 @@ impl RtDl1mk3Aux7 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux7::MESSAGE_ID,
+                signal: "AUX_7",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14775,7 +14932,7 @@ impl embedded_can::Frame for RtDl1mk3Aux7 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14860,6 +15017,7 @@ impl RtDl1mk3Aux6 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux6::MESSAGE_ID,
+                signal: "AUX_6",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14885,7 +15043,7 @@ impl embedded_can::Frame for RtDl1mk3Aux6 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14970,6 +15128,7 @@ impl RtDl1mk3Aux5 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux5::MESSAGE_ID,
+                signal: "AUX_5",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14995,7 +15154,7 @@ impl embedded_can::Frame for RtDl1mk3Aux5 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15080,6 +15239,7 @@ impl RtDl1mk3Aux4 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux4::MESSAGE_ID,
+                signal: "AUX_4",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -15105,7 +15265,7 @@ impl embedded_can::Frame for RtDl1mk3Aux4 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15190,6 +15350,7 @@ impl RtDl1mk3Aux3 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux3::MESSAGE_ID,
+                signal: "AUX_3",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -15215,7 +15376,7 @@ impl embedded_can::Frame for RtDl1mk3Aux3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15300,6 +15461,7 @@ impl RtDl1mk3Aux2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux2::MESSAGE_ID,
+                signal: "AUX_2",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -15325,7 +15487,7 @@ impl embedded_can::Frame for RtDl1mk3Aux2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15410,6 +15572,7 @@ impl RtDl1mk3Aux1 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux1::MESSAGE_ID,
+                signal: "AUX_1",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -15435,7 +15598,7 @@ impl embedded_can::Frame for RtDl1mk3Aux1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15523,6 +15686,7 @@ impl RtDl1mk3Pressure5 {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure5::MESSAGE_ID,
+                signal: "Pressure_5",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -15550,7 +15714,7 @@ impl embedded_can::Frame for RtDl1mk3Pressure5 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15638,6 +15802,7 @@ impl RtDl1mk3Pressure4 {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure4::MESSAGE_ID,
+                signal: "Pressure_4",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -15665,7 +15830,7 @@ impl embedded_can::Frame for RtDl1mk3Pressure4 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15753,6 +15918,7 @@ impl RtDl1mk3Pressure3 {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure3::MESSAGE_ID,
+                signal: "Pressure_3",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -15780,7 +15946,7 @@ impl embedded_can::Frame for RtDl1mk3Pressure3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15868,6 +16034,7 @@ impl RtDl1mk3Pressure2 {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure2::MESSAGE_ID,
+                signal: "Pressure_2",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -15895,7 +16062,7 @@ impl embedded_can::Frame for RtDl1mk3Pressure2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15983,6 +16150,7 @@ impl RtDl1mk3Pressure1 {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure1::MESSAGE_ID,
+                signal: "Pressure_1",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -16010,7 +16178,7 @@ impl embedded_can::Frame for RtDl1mk3Pressure1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -16097,6 +16265,7 @@ impl RtDl1mk3Angle3 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle3::MESSAGE_ID,
+                signal: "Angle_3",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16123,7 +16292,7 @@ impl embedded_can::Frame for RtDl1mk3Angle3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -16210,6 +16379,7 @@ impl RtDl1mk3Angle2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle2::MESSAGE_ID,
+                signal: "Angle_2",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16236,7 +16406,7 @@ impl embedded_can::Frame for RtDl1mk3Angle2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -16323,6 +16493,7 @@ impl RtDl1mk3Angle1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle1::MESSAGE_ID,
+                signal: "Angle_1",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16349,7 +16520,7 @@ impl embedded_can::Frame for RtDl1mk3Angle1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -16436,6 +16607,7 @@ impl RtDl1mk3Temp25 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp25::MESSAGE_ID,
+                signal: "Temperature_25",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16462,7 +16634,7 @@ impl embedded_can::Frame for RtDl1mk3Temp25 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -16549,6 +16721,7 @@ impl RtDl1mk3Temp24 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp24::MESSAGE_ID,
+                signal: "Temperature_24",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16575,7 +16748,7 @@ impl embedded_can::Frame for RtDl1mk3Temp24 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -16662,6 +16835,7 @@ impl RtDl1mk3Temp23 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp23::MESSAGE_ID,
+                signal: "Temperature_23",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16688,7 +16862,7 @@ impl embedded_can::Frame for RtDl1mk3Temp23 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -16775,6 +16949,7 @@ impl RtDl1mk3Temp22 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp22::MESSAGE_ID,
+                signal: "Temperature_22",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16801,7 +16976,7 @@ impl embedded_can::Frame for RtDl1mk3Temp22 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -16888,6 +17063,7 @@ impl RtDl1mk3Temp21 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp21::MESSAGE_ID,
+                signal: "Temperature_21",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16914,7 +17090,7 @@ impl embedded_can::Frame for RtDl1mk3Temp21 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -17001,6 +17177,7 @@ impl RtDl1mk3Temp20 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp20::MESSAGE_ID,
+                signal: "Temperature_20",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17027,7 +17204,7 @@ impl embedded_can::Frame for RtDl1mk3Temp20 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -17114,6 +17291,7 @@ impl RtDl1mk3Temp19 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp19::MESSAGE_ID,
+                signal: "Temperature_19",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17140,7 +17318,7 @@ impl embedded_can::Frame for RtDl1mk3Temp19 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -17227,6 +17405,7 @@ impl RtDl1mk3Temp18 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp18::MESSAGE_ID,
+                signal: "Temperature_18",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17253,7 +17432,7 @@ impl embedded_can::Frame for RtDl1mk3Temp18 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -17340,6 +17519,7 @@ impl RtDl1mk3Temp17 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp17::MESSAGE_ID,
+                signal: "Temperature_17",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17366,7 +17546,7 @@ impl embedded_can::Frame for RtDl1mk3Temp17 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -17453,6 +17633,7 @@ impl RtDl1mk3Temp16 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp16::MESSAGE_ID,
+                signal: "Temperature_16",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17479,7 +17660,7 @@ impl embedded_can::Frame for RtDl1mk3Temp16 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -17566,6 +17747,7 @@ impl RtDl1mk3Temp15 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp15::MESSAGE_ID,
+                signal: "Temperature_15",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17592,7 +17774,7 @@ impl embedded_can::Frame for RtDl1mk3Temp15 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -17679,6 +17861,7 @@ impl RtDl1mk3Temp14 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp14::MESSAGE_ID,
+                signal: "Temperature_14",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17705,7 +17888,7 @@ impl embedded_can::Frame for RtDl1mk3Temp14 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -17792,6 +17975,7 @@ impl RtDl1mk3Temp13 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp13::MESSAGE_ID,
+                signal: "Temperature_13",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17818,7 +18002,7 @@ impl embedded_can::Frame for RtDl1mk3Temp13 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -17905,6 +18089,7 @@ impl RtDl1mk3Temp12 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp12::MESSAGE_ID,
+                signal: "Temperature_12",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17931,7 +18116,7 @@ impl embedded_can::Frame for RtDl1mk3Temp12 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -18018,6 +18203,7 @@ impl RtDl1mk3Temp11 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp11::MESSAGE_ID,
+                signal: "Temperature_11",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18044,7 +18230,7 @@ impl embedded_can::Frame for RtDl1mk3Temp11 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -18131,6 +18317,7 @@ impl RtDl1mk3Temp10 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp10::MESSAGE_ID,
+                signal: "Temperature_10",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18157,7 +18344,7 @@ impl embedded_can::Frame for RtDl1mk3Temp10 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -18244,6 +18431,7 @@ impl RtDl1mk3Temp9 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp9::MESSAGE_ID,
+                signal: "Temperature_9",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18270,7 +18458,7 @@ impl embedded_can::Frame for RtDl1mk3Temp9 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -18357,6 +18545,7 @@ impl RtDl1mk3Temp8 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp8::MESSAGE_ID,
+                signal: "Temperature_8",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18383,7 +18572,7 @@ impl embedded_can::Frame for RtDl1mk3Temp8 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -18470,6 +18659,7 @@ impl RtDl1mk3Temp7 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp7::MESSAGE_ID,
+                signal: "Temperature_7",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18496,7 +18686,7 @@ impl embedded_can::Frame for RtDl1mk3Temp7 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -18583,6 +18773,7 @@ impl RtDl1mk3Temp6 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp6::MESSAGE_ID,
+                signal: "Temperature_6",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18609,7 +18800,7 @@ impl embedded_can::Frame for RtDl1mk3Temp6 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -18696,6 +18887,7 @@ impl RtDl1mk3Temp5 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp5::MESSAGE_ID,
+                signal: "Temperature_5",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18722,7 +18914,7 @@ impl embedded_can::Frame for RtDl1mk3Temp5 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -18809,6 +19001,7 @@ impl RtDl1mk3Temp4 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp4::MESSAGE_ID,
+                signal: "Temperature_4",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18835,7 +19028,7 @@ impl embedded_can::Frame for RtDl1mk3Temp4 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -18922,6 +19115,7 @@ impl RtDl1mk3Temp3 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp3::MESSAGE_ID,
+                signal: "Temperature_3",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18948,7 +19142,7 @@ impl embedded_can::Frame for RtDl1mk3Temp3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -19035,6 +19229,7 @@ impl RtDl1mk3Temp2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp2::MESSAGE_ID,
+                signal: "Temperature_2",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -19061,7 +19256,7 @@ impl embedded_can::Frame for RtDl1mk3Temp2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -19148,6 +19343,7 @@ impl RtDl1mk3Temp1 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp1::MESSAGE_ID,
+                signal: "Temperature_1",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -19174,7 +19370,7 @@ impl embedded_can::Frame for RtDl1mk3Temp1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -19259,6 +19455,7 @@ impl RtDl1mk3Analog32 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog32::MESSAGE_ID,
+                signal: "Analog_32",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -19284,7 +19481,7 @@ impl embedded_can::Frame for RtDl1mk3Analog32 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -19369,6 +19566,7 @@ impl RtDl1mk3Analog31 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog31::MESSAGE_ID,
+                signal: "Analog_31",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -19394,7 +19592,7 @@ impl embedded_can::Frame for RtDl1mk3Analog31 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -19479,6 +19677,7 @@ impl RtDl1mk3Analog30 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog30::MESSAGE_ID,
+                signal: "Analog_30",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -19504,7 +19703,7 @@ impl embedded_can::Frame for RtDl1mk3Analog30 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -19589,6 +19788,7 @@ impl RtDl1mk3Analog29 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog29::MESSAGE_ID,
+                signal: "Analog_29",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -19614,7 +19814,7 @@ impl embedded_can::Frame for RtDl1mk3Analog29 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -19699,6 +19899,7 @@ impl RtDl1mk3Analog28 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog28::MESSAGE_ID,
+                signal: "Analog_28",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -19724,7 +19925,7 @@ impl embedded_can::Frame for RtDl1mk3Analog28 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -19809,6 +20010,7 @@ impl RtDl1mk3Analog27 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog27::MESSAGE_ID,
+                signal: "Analog_27",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -19834,7 +20036,7 @@ impl embedded_can::Frame for RtDl1mk3Analog27 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -19919,6 +20121,7 @@ impl RtDl1mk3Analog26 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog26::MESSAGE_ID,
+                signal: "Analog_26",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -19944,7 +20147,7 @@ impl embedded_can::Frame for RtDl1mk3Analog26 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -20029,6 +20232,7 @@ impl RtDl1mk3Analog25 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog25::MESSAGE_ID,
+                signal: "Analog_25",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20054,7 +20258,7 @@ impl embedded_can::Frame for RtDl1mk3Analog25 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -20139,6 +20343,7 @@ impl RtDl1mk3Analog15 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog15::MESSAGE_ID,
+                signal: "Analog_15",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20164,7 +20369,7 @@ impl embedded_can::Frame for RtDl1mk3Analog15 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -20249,6 +20454,7 @@ impl RtDl1mk3Analog14 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog14::MESSAGE_ID,
+                signal: "Analog_14",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20274,7 +20480,7 @@ impl embedded_can::Frame for RtDl1mk3Analog14 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -20359,6 +20565,7 @@ impl RtDl1mk3Analog17 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog17::MESSAGE_ID,
+                signal: "Analog_17",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20384,7 +20591,7 @@ impl embedded_can::Frame for RtDl1mk3Analog17 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -20469,6 +20676,7 @@ impl RtDl1mk3Analog24 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog24::MESSAGE_ID,
+                signal: "Analog_24",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20494,7 +20702,7 @@ impl embedded_can::Frame for RtDl1mk3Analog24 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -20579,6 +20787,7 @@ impl RtDl1mk3Analog23 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog23::MESSAGE_ID,
+                signal: "Analog_23",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20604,7 +20813,7 @@ impl embedded_can::Frame for RtDl1mk3Analog23 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -20689,6 +20898,7 @@ impl RtDl1mk3Analog22 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog22::MESSAGE_ID,
+                signal: "Analog_22",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20714,7 +20924,7 @@ impl embedded_can::Frame for RtDl1mk3Analog22 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -20799,6 +21009,7 @@ impl RtDl1mk3Analog21 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog21::MESSAGE_ID,
+                signal: "Analog_21",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20824,7 +21035,7 @@ impl embedded_can::Frame for RtDl1mk3Analog21 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -20909,6 +21120,7 @@ impl RtDl1mk3Analog20 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog20::MESSAGE_ID,
+                signal: "Analog_20",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20934,7 +21146,7 @@ impl embedded_can::Frame for RtDl1mk3Analog20 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -21019,6 +21231,7 @@ impl RtDl1mk3Analog19 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog19::MESSAGE_ID,
+                signal: "Analog_19",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21044,7 +21257,7 @@ impl embedded_can::Frame for RtDl1mk3Analog19 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -21129,6 +21342,7 @@ impl RtDl1mk3Analog16 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog16::MESSAGE_ID,
+                signal: "Analog_16",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21154,7 +21368,7 @@ impl embedded_can::Frame for RtDl1mk3Analog16 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -21239,6 +21453,7 @@ impl RtDl1mk3Analog18 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog18::MESSAGE_ID,
+                signal: "Analog_18",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21264,7 +21479,7 @@ impl embedded_can::Frame for RtDl1mk3Analog18 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -21349,6 +21564,7 @@ impl RtDl1mk3Analog12 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog12::MESSAGE_ID,
+                signal: "Analog_12",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21374,7 +21590,7 @@ impl embedded_can::Frame for RtDl1mk3Analog12 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -21459,6 +21675,7 @@ impl RtDl1mk3Analog11 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog11::MESSAGE_ID,
+                signal: "Analog_11",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21484,7 +21701,7 @@ impl embedded_can::Frame for RtDl1mk3Analog11 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -21569,6 +21786,7 @@ impl RtDl1mk3Analog10 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog10::MESSAGE_ID,
+                signal: "Analog_10",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21594,7 +21812,7 @@ impl embedded_can::Frame for RtDl1mk3Analog10 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -21679,6 +21897,7 @@ impl RtDl1mk3Analog9 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog9::MESSAGE_ID,
+                signal: "Analog_9",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21704,7 +21923,7 @@ impl embedded_can::Frame for RtDl1mk3Analog9 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -21789,6 +22008,7 @@ impl RtDl1mk3Analog8 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog8::MESSAGE_ID,
+                signal: "Analog_8",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21814,7 +22034,7 @@ impl embedded_can::Frame for RtDl1mk3Analog8 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -21899,6 +22119,7 @@ impl RtDl1mk3Analog7 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog7::MESSAGE_ID,
+                signal: "Analog_7",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21924,7 +22145,7 @@ impl embedded_can::Frame for RtDl1mk3Analog7 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -22009,6 +22230,7 @@ impl RtDl1mk3Analog6 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog6::MESSAGE_ID,
+                signal: "Analog_6",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22034,7 +22256,7 @@ impl embedded_can::Frame for RtDl1mk3Analog6 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -22119,6 +22341,7 @@ impl RtDl1mk3Analog5 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog5::MESSAGE_ID,
+                signal: "Analog_5",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22144,7 +22367,7 @@ impl embedded_can::Frame for RtDl1mk3Analog5 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -22229,6 +22452,7 @@ impl RtDl1mk3Analog4 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog4::MESSAGE_ID,
+                signal: "Analog_4",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22254,7 +22478,7 @@ impl embedded_can::Frame for RtDl1mk3Analog4 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -22339,6 +22563,7 @@ impl RtDl1mk3Analog3 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog3::MESSAGE_ID,
+                signal: "Analog_3",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22364,7 +22589,7 @@ impl embedded_can::Frame for RtDl1mk3Analog3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -22449,6 +22674,7 @@ impl RtDl1mk3Analog2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog2::MESSAGE_ID,
+                signal: "Analog_2",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22474,7 +22700,7 @@ impl embedded_can::Frame for RtDl1mk3Analog2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -22559,6 +22785,7 @@ impl RtDl1mk3Analog1 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog1::MESSAGE_ID,
+                signal: "Analog_1",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22584,7 +22811,7 @@ impl embedded_can::Frame for RtDl1mk3Analog1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -22691,6 +22918,7 @@ impl RtDl1mk3Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
+                signal: "Accel_Vertical",
             });
         }
         let factor = 0.001_f32;
@@ -22699,6 +22927,7 @@ impl RtDl1mk3Accel {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
+                signal: "Accel_Vertical",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -22748,6 +22977,7 @@ impl RtDl1mk3Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
+                signal: "Accel_Lateral",
             });
         }
         let factor = 0.001_f32;
@@ -22756,6 +22986,7 @@ impl RtDl1mk3Accel {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
+                signal: "Accel_Lateral",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -22805,6 +23036,7 @@ impl RtDl1mk3Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
+                signal: "Accel_Longitudinal",
             });
         }
         let factor = 0.001_f32;
@@ -22813,6 +23045,7 @@ impl RtDl1mk3Accel {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
+                signal: "Accel_Longitudinal",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -22856,6 +23089,7 @@ impl RtDl1mk3Accel {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
+                signal: "Accuracy_Accel",
             });
         }
         self.raw[1] = value;
@@ -22987,7 +23221,7 @@ impl embedded_can::Frame for RtDl1mk3Accel {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -23084,6 +23318,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
+                signal: "Virtual_4_Slip",
             });
         }
         let factor = 0.01_f32;
@@ -23092,6 +23327,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
+                signal: "Virtual_4_Slip",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23141,6 +23377,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
+                signal: "Virtual_4_Heading",
             });
         }
         let factor = 0.01_f32;
@@ -23149,6 +23386,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
+                signal: "Virtual_4_Heading",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23202,6 +23440,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
+                signal: "Virtual_4_Vel_NED_D",
             });
         }
         let factor = 0.0001_f64;
@@ -23210,6 +23449,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
+                signal: "Virtual_4_Vel_NED_D",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -23238,7 +23478,7 @@ impl embedded_can::Frame for RtSbInsVpt4VelNed2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -23335,6 +23575,7 @@ impl RtSbInsVpt4VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
+                signal: "Virtual_4_Vel_NED_E",
             });
         }
         let factor = 0.0001_f64;
@@ -23343,6 +23584,7 @@ impl RtSbInsVpt4VelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
+                signal: "Virtual_4_Vel_NED_E",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -23398,6 +23640,7 @@ impl RtSbInsVpt4VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
+                signal: "Virtual_4_Vel_NED_N",
             });
         }
         let factor = 0.0001_f64;
@@ -23406,6 +23649,7 @@ impl RtSbInsVpt4VelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
+                signal: "Virtual_4_Vel_NED_N",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -23434,7 +23678,7 @@ impl embedded_can::Frame for RtSbInsVpt4VelNed1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -23531,6 +23775,7 @@ impl RtSbInsVpt4Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
+                signal: "Virtual_4_Offset_Z",
             });
         }
         let factor = 0.001_f32;
@@ -23539,6 +23784,7 @@ impl RtSbInsVpt4Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
+                signal: "Virtual_4_Offset_Z",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23588,6 +23834,7 @@ impl RtSbInsVpt4Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
+                signal: "Virtual_4_Offset_Y",
             });
         }
         let factor = 0.001_f32;
@@ -23596,6 +23843,7 @@ impl RtSbInsVpt4Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
+                signal: "Virtual_4_Offset_Y",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23645,6 +23893,7 @@ impl RtSbInsVpt4Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
+                signal: "Virtual_4_Offset_X",
             });
         }
         let factor = 0.001_f32;
@@ -23653,6 +23902,7 @@ impl RtSbInsVpt4Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
+                signal: "Virtual_4_Offset_X",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23679,7 +23929,7 @@ impl embedded_can::Frame for RtSbInsVpt4Offset {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -23776,6 +24026,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
+                signal: "Virtual_3_Slip",
             });
         }
         let factor = 0.01_f32;
@@ -23784,6 +24035,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
+                signal: "Virtual_3_Slip",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23833,6 +24085,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
+                signal: "Virtual_3_Heading",
             });
         }
         let factor = 0.01_f32;
@@ -23841,6 +24094,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
+                signal: "Virtual_3_Heading",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23894,6 +24148,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
+                signal: "Virtual_3_Vel_NED_D",
             });
         }
         let factor = 0.0001_f64;
@@ -23902,6 +24157,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
+                signal: "Virtual_3_Vel_NED_D",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -23930,7 +24186,7 @@ impl embedded_can::Frame for RtSbInsVpt3VelNed2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -24027,6 +24283,7 @@ impl RtSbInsVpt3VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
+                signal: "Virtual_3_Vel_NED_E",
             });
         }
         let factor = 0.0001_f64;
@@ -24035,6 +24292,7 @@ impl RtSbInsVpt3VelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
+                signal: "Virtual_3_Vel_NED_E",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -24090,6 +24348,7 @@ impl RtSbInsVpt3VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
+                signal: "Virtual_3_Vel_NED_N",
             });
         }
         let factor = 0.0001_f64;
@@ -24098,6 +24357,7 @@ impl RtSbInsVpt3VelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
+                signal: "Virtual_3_Vel_NED_N",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -24126,7 +24386,7 @@ impl embedded_can::Frame for RtSbInsVpt3VelNed1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -24223,6 +24483,7 @@ impl RtSbInsVpt3Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
+                signal: "Virtual_3_Offset_Z",
             });
         }
         let factor = 0.001_f32;
@@ -24231,6 +24492,7 @@ impl RtSbInsVpt3Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
+                signal: "Virtual_3_Offset_Z",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24280,6 +24542,7 @@ impl RtSbInsVpt3Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
+                signal: "Virtual_3_Offset_Y",
             });
         }
         let factor = 0.001_f32;
@@ -24288,6 +24551,7 @@ impl RtSbInsVpt3Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
+                signal: "Virtual_3_Offset_Y",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24337,6 +24601,7 @@ impl RtSbInsVpt3Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
+                signal: "Virtual_3_Offset_X",
             });
         }
         let factor = 0.001_f32;
@@ -24345,6 +24610,7 @@ impl RtSbInsVpt3Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
+                signal: "Virtual_3_Offset_X",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24371,7 +24637,7 @@ impl embedded_can::Frame for RtSbInsVpt3Offset {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -24468,6 +24734,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
+                signal: "Virtual_2_Slip",
             });
         }
         let factor = 0.01_f32;
@@ -24476,6 +24743,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
+                signal: "Virtual_2_Slip",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24525,6 +24793,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
+                signal: "Virtual_2_Heading",
             });
         }
         let factor = 0.01_f32;
@@ -24533,6 +24802,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
+                signal: "Virtual_2_Heading",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24586,6 +24856,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
+                signal: "Virtual_2_Vel_NED_D",
             });
         }
         let factor = 0.0001_f64;
@@ -24594,6 +24865,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
+                signal: "Virtual_2_Vel_NED_D",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -24622,7 +24894,7 @@ impl embedded_can::Frame for RtSbInsVpt2VelNed2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -24719,6 +24991,7 @@ impl RtSbInsVpt2VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
+                signal: "Virtual_2_Vel_NED_E",
             });
         }
         let factor = 0.0001_f64;
@@ -24727,6 +25000,7 @@ impl RtSbInsVpt2VelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
+                signal: "Virtual_2_Vel_NED_E",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -24782,6 +25056,7 @@ impl RtSbInsVpt2VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
+                signal: "Virtual_2_Vel_NED_N",
             });
         }
         let factor = 0.0001_f64;
@@ -24790,6 +25065,7 @@ impl RtSbInsVpt2VelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
+                signal: "Virtual_2_Vel_NED_N",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -24818,7 +25094,7 @@ impl embedded_can::Frame for RtSbInsVpt2VelNed1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -24915,6 +25191,7 @@ impl RtSbInsVpt2Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
+                signal: "Virtual_2_Offset_Z",
             });
         }
         let factor = 0.001_f32;
@@ -24923,6 +25200,7 @@ impl RtSbInsVpt2Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
+                signal: "Virtual_2_Offset_Z",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24972,6 +25250,7 @@ impl RtSbInsVpt2Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
+                signal: "Virtual_2_Offset_Y",
             });
         }
         let factor = 0.001_f32;
@@ -24980,6 +25259,7 @@ impl RtSbInsVpt2Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
+                signal: "Virtual_2_Offset_Y",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25029,6 +25309,7 @@ impl RtSbInsVpt2Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
+                signal: "Virtual_2_Offset_X",
             });
         }
         let factor = 0.001_f32;
@@ -25037,6 +25318,7 @@ impl RtSbInsVpt2Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
+                signal: "Virtual_2_Offset_X",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25063,7 +25345,7 @@ impl embedded_can::Frame for RtSbInsVpt2Offset {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -25160,6 +25442,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
+                signal: "Virtual_1_Slip",
             });
         }
         let factor = 0.01_f32;
@@ -25168,6 +25451,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
+                signal: "Virtual_1_Slip",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25217,6 +25501,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
+                signal: "Virtual_1_Heading",
             });
         }
         let factor = 0.01_f32;
@@ -25225,6 +25510,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
+                signal: "Virtual_1_Heading",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25278,6 +25564,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
+                signal: "Virtual_1_Vel_NED_D",
             });
         }
         let factor = 0.0001_f64;
@@ -25286,6 +25573,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
+                signal: "Virtual_1_Vel_NED_D",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -25314,7 +25602,7 @@ impl embedded_can::Frame for RtSbInsVpt1VelNed2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -25411,6 +25699,7 @@ impl RtSbInsVpt1VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
+                signal: "Virtual_1_Vel_NED_E",
             });
         }
         let factor = 0.0001_f64;
@@ -25419,6 +25708,7 @@ impl RtSbInsVpt1VelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
+                signal: "Virtual_1_Vel_NED_E",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -25474,6 +25764,7 @@ impl RtSbInsVpt1VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
+                signal: "Virtual_1_Vel_NED_N",
             });
         }
         let factor = 0.0001_f64;
@@ -25482,6 +25773,7 @@ impl RtSbInsVpt1VelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
+                signal: "Virtual_1_Vel_NED_N",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -25510,7 +25802,7 @@ impl embedded_can::Frame for RtSbInsVpt1VelNed1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -25607,6 +25899,7 @@ impl RtSbInsVpt1Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
+                signal: "Virtual_1_Offset_Z",
             });
         }
         let factor = 0.001_f32;
@@ -25615,6 +25908,7 @@ impl RtSbInsVpt1Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
+                signal: "Virtual_1_Offset_Z",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25664,6 +25958,7 @@ impl RtSbInsVpt1Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
+                signal: "Virtual_1_Offset_Y",
             });
         }
         let factor = 0.001_f32;
@@ -25672,6 +25967,7 @@ impl RtSbInsVpt1Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
+                signal: "Virtual_1_Offset_Y",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25721,6 +26017,7 @@ impl RtSbInsVpt1Offset {
         if !(-32.768_f32..=32.767_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
+                signal: "Virtual_1_Offset_X",
             });
         }
         let factor = 0.001_f32;
@@ -25729,6 +26026,7 @@ impl RtSbInsVpt1Offset {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
+                signal: "Virtual_1_Offset_X",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25755,7 +26053,7 @@ impl embedded_can::Frame for RtSbInsVpt1Offset {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -25860,6 +26158,7 @@ impl RtSbInsSlip {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
+                signal: "INS_Squat",
             });
         }
         let factor = 0.01_f32;
@@ -25868,6 +26167,7 @@ impl RtSbInsSlip {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
+                signal: "INS_Squat",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25911,6 +26211,7 @@ impl RtSbInsSlip {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
+                signal: "Accuracy_INS_Squat",
             });
         }
         self.raw[4] = value;
@@ -25957,6 +26258,7 @@ impl RtSbInsSlip {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
+                signal: "INS_Slip",
             });
         }
         let factor = 0.01_f32;
@@ -25965,6 +26267,7 @@ impl RtSbInsSlip {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
+                signal: "INS_Slip",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -26008,6 +26311,7 @@ impl RtSbInsSlip {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
+                signal: "Accuracy_INS_Slip",
             });
         }
         self.raw[1] = value;
@@ -26099,7 +26403,7 @@ impl embedded_can::Frame for RtSbInsSlip {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -26200,6 +26504,7 @@ impl RtSbInsVelEcef2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
+                signal: "INS_Vel_ECEF_Z",
             });
         }
         let factor = 0.0001_f64;
@@ -26208,6 +26513,7 @@ impl RtSbInsVelEcef2 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
+                signal: "INS_Vel_ECEF_Z",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -26263,6 +26569,7 @@ impl RtSbInsVelEcef2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
+                signal: "INS_Vel_ECEF_Y",
             });
         }
         let factor = 0.0001_f64;
@@ -26271,6 +26578,7 @@ impl RtSbInsVelEcef2 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
+                signal: "INS_Vel_ECEF_Y",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -26371,7 +26679,7 @@ impl embedded_can::Frame for RtSbInsVelEcef2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -26478,6 +26786,7 @@ impl RtSbInsVelEcef1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
+                signal: "INS_Vel_ECEF_X",
             });
         }
         let factor = 0.0001_f64;
@@ -26486,6 +26795,7 @@ impl RtSbInsVelEcef1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
+                signal: "INS_Vel_ECEF_X",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -26529,6 +26839,7 @@ impl RtSbInsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
+                signal: "Accuracy_INS_Vel_ECEF_Z",
             });
         }
         self.raw[3] = value;
@@ -26567,6 +26878,7 @@ impl RtSbInsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
+                signal: "Accuracy_INS_Vel_ECEF_Y",
             });
         }
         self.raw[2] = value;
@@ -26605,6 +26917,7 @@ impl RtSbInsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
+                signal: "Accuracy_INS_Vel_ECEF_X",
             });
         }
         self.raw[1] = value;
@@ -26664,7 +26977,7 @@ impl embedded_can::Frame for RtSbInsVelEcef1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -26763,6 +27076,7 @@ impl RtSbInsVelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed2::MESSAGE_ID,
+                signal: "INS_Vel_NED_D",
             });
         }
         let factor = 0.0001_f64;
@@ -26771,6 +27085,7 @@ impl RtSbInsVelNed2 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed2::MESSAGE_ID,
+                signal: "INS_Vel_NED_D",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -26814,6 +27129,7 @@ impl RtSbInsVelNed2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed2::MESSAGE_ID,
+                signal: "Accuracy_INS_Vel_D",
             });
         }
         self.raw[1] = value;
@@ -26873,7 +27189,7 @@ impl embedded_can::Frame for RtSbInsVelNed2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -26978,6 +27294,7 @@ impl RtSbInsVelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
+                signal: "INS_Vel_NED_E",
             });
         }
         let factor = 0.0001_f64;
@@ -26986,6 +27303,7 @@ impl RtSbInsVelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
+                signal: "INS_Vel_NED_E",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27041,6 +27359,7 @@ impl RtSbInsVelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
+                signal: "INS_Vel_NED_N",
             });
         }
         let factor = 0.0001_f64;
@@ -27049,6 +27368,7 @@ impl RtSbInsVelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
+                signal: "INS_Vel_NED_N",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27092,6 +27412,7 @@ impl RtSbInsVelNed1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
+                signal: "Accuracy_INS_Vel_NE",
             });
         }
         self.raw[1] = value;
@@ -27187,7 +27508,7 @@ impl embedded_can::Frame for RtSbInsVelNed1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -27282,6 +27603,7 @@ impl RtSbInsPosEcef2 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
+                signal: "INS_Pos_ECEF_Z",
             });
         }
         let factor = 0.01_f64;
@@ -27290,6 +27612,7 @@ impl RtSbInsPosEcef2 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
+                signal: "INS_Pos_ECEF_Z",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27346,6 +27669,7 @@ impl RtSbInsPosEcef2 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
+                signal: "INS_Pos_ECEF_Y",
             });
         }
         let factor = 0.01_f64;
@@ -27354,6 +27678,7 @@ impl RtSbInsPosEcef2 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
+                signal: "INS_Pos_ECEF_Y",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27382,7 +27707,7 @@ impl embedded_can::Frame for RtSbInsPosEcef2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -27494,6 +27819,7 @@ impl RtSbInsPosEcef1 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
+                signal: "INS_Pos_ECEF_X",
             });
         }
         let factor = 0.01_f64;
@@ -27502,6 +27828,7 @@ impl RtSbInsPosEcef1 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
+                signal: "INS_Pos_ECEF_X",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27547,6 +27874,7 @@ impl RtSbInsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
+                signal: "Accuracy_INS_Pos_ECEF_Z",
             });
         }
         self.raw[3] = value;
@@ -27587,6 +27915,7 @@ impl RtSbInsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
+                signal: "Accuracy_INS_Pos_ECEF_Y",
             });
         }
         self.raw[2] = value;
@@ -27627,6 +27956,7 @@ impl RtSbInsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
+                signal: "Accuracy_INS_Pos_ECEF_X",
             });
         }
         self.raw[1] = value;
@@ -27758,7 +28088,7 @@ impl embedded_can::Frame for RtSbInsPosEcef1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -27854,6 +28184,7 @@ impl RtSbInsPosLlh2 {
         if !(-1000_f64..=100000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
+                signal: "INS_Pos_LLH_Altitude",
             });
         }
         let factor = 0.001_f64;
@@ -27862,6 +28193,7 @@ impl RtSbInsPosLlh2 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
+                signal: "INS_Pos_LLH_Altitude",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27916,6 +28248,7 @@ impl RtSbInsPosLlh2 {
         if !(-180_f64..=180_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
+                signal: "INS_Pos_LLH_Longitude",
             });
         }
         let factor = 0.0000001_f64;
@@ -27924,6 +28257,7 @@ impl RtSbInsPosLlh2 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
+                signal: "INS_Pos_LLH_Longitude",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27952,7 +28286,7 @@ impl embedded_can::Frame for RtSbInsPosLlh2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -28062,6 +28396,7 @@ impl RtSbInsPosLlh1 {
         if !(-90_f64..=90_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
+                signal: "INS_Pos_LLH_Latitude",
             });
         }
         let factor = 0.0000001_f64;
@@ -28070,6 +28405,7 @@ impl RtSbInsPosLlh1 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
+                signal: "INS_Pos_LLH_Latitude",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -28118,6 +28454,7 @@ impl RtSbInsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
+                signal: "Accuracy_INS_Pos_LLH_Altitude",
             });
         }
         self.raw[3] = value;
@@ -28161,6 +28498,7 @@ impl RtSbInsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
+                signal: "Accuracy_INS_Pos_LLH_Longitude",
             });
         }
         self.raw[2] = value;
@@ -28204,6 +28542,7 @@ impl RtSbInsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
+                signal: "Accuracy_INS_Pos_LLH_Latitude",
             });
         }
         self.raw[1] = value;
@@ -28344,7 +28683,7 @@ impl embedded_can::Frame for RtSbInsPosLlh1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -28449,6 +28788,7 @@ impl RtSbInsHeadingGradient2 {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
+                signal: "INS_Gradient",
             });
         }
         let factor = 0.01_f32;
@@ -28457,6 +28797,7 @@ impl RtSbInsHeadingGradient2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
+                signal: "INS_Gradient",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -28500,6 +28841,7 @@ impl RtSbInsHeadingGradient2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
+                signal: "Accuracy_INS_Gradient",
             });
         }
         self.raw[4] = value;
@@ -28544,6 +28886,7 @@ impl RtSbInsHeadingGradient2 {
         if !(0_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
+                signal: "INS_Heading_2",
             });
         }
         let factor = 0.01_f32;
@@ -28552,6 +28895,7 @@ impl RtSbInsHeadingGradient2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
+                signal: "INS_Heading_2",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -28594,6 +28938,7 @@ impl RtSbInsHeadingGradient2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
+                signal: "Accuracy_INS_Heading",
             });
         }
         self.raw[1] = value;
@@ -28689,7 +29034,7 @@ impl embedded_can::Frame for RtSbInsHeadingGradient2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -28794,6 +29139,7 @@ impl RtSbInsHeadingGradient {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
+                signal: "INS_Gradient",
             });
         }
         let factor = 0.01_f32;
@@ -28802,6 +29148,7 @@ impl RtSbInsHeadingGradient {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
+                signal: "INS_Gradient",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -28845,6 +29192,7 @@ impl RtSbInsHeadingGradient {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
+                signal: "Accuracy_INS_Gradient",
             });
         }
         self.raw[4] = value;
@@ -28891,6 +29239,7 @@ impl RtSbInsHeadingGradient {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
+                signal: "INS_Heading",
             });
         }
         let factor = 0.01_f32;
@@ -28899,6 +29248,7 @@ impl RtSbInsHeadingGradient {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
+                signal: "INS_Heading",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -28942,6 +29292,7 @@ impl RtSbInsHeadingGradient {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
+                signal: "Accuracy_INS_Heading",
             });
         }
         self.raw[1] = value;
@@ -29037,7 +29388,7 @@ impl embedded_can::Frame for RtSbInsHeadingGradient {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -29141,6 +29492,7 @@ impl RtSbInsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsStatus::MESSAGE_ID,
+                signal: "INS_Status",
             });
         }
         self.raw[0] = value;
@@ -29164,7 +29516,7 @@ impl embedded_can::Frame for RtSbInsStatus {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -29288,6 +29640,7 @@ impl RtSbInsAttitude {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
+                signal: "Attitude_Roll",
             });
         }
         let factor = 0.01_f32;
@@ -29296,6 +29649,7 @@ impl RtSbInsAttitude {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
+                signal: "Attitude_Roll",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -29343,6 +29697,7 @@ impl RtSbInsAttitude {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
+                signal: "Attitude_Pitch",
             });
         }
         let factor = 0.01_f32;
@@ -29351,6 +29706,7 @@ impl RtSbInsAttitude {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
+                signal: "Attitude_Pitch",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -29398,6 +29754,7 @@ impl RtSbInsAttitude {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
+                signal: "Attitude_Yaw",
             });
         }
         let factor = 0.01_f32;
@@ -29406,6 +29763,7 @@ impl RtSbInsAttitude {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
+                signal: "Attitude_Yaw",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -29447,6 +29805,7 @@ impl RtSbInsAttitude {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
+                signal: "Accuracy_Attitude",
             });
         }
         self.raw[1] = value;
@@ -29643,7 +30002,7 @@ impl embedded_can::Frame for RtSbInsAttitude {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -29803,6 +30162,7 @@ impl RtSbOutputStatus {
         if !(0_f64..=604800_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbOutputStatus::MESSAGE_ID,
+                signal: "GPS_Time",
             });
         }
         let factor = 0.001_f64;
@@ -29811,6 +30171,7 @@ impl RtSbOutputStatus {
         if !(value > -1_f64 && value < 4294967296_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbOutputStatus::MESSAGE_ID,
+                signal: "GPS_Time",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -30433,7 +30794,7 @@ impl embedded_can::Frame for RtSbOutputStatus {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -30674,6 +31035,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
+                signal: "GPS_Gradient",
             });
         }
         let factor = 0.01_f32;
@@ -30682,6 +31044,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
+                signal: "GPS_Gradient",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -30725,6 +31088,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
+                signal: "Accuracy_GPS_Gradient",
             });
         }
         self.raw[4] = value;
@@ -30769,6 +31133,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(0_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
+                signal: "GPS_Heading_2",
             });
         }
         let factor = 0.01_f32;
@@ -30777,6 +31142,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(value > -1_f32 && value < 65536_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
+                signal: "GPS_Heading_2",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -30819,6 +31185,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
+                signal: "Accuracy_GPS_Heading",
             });
         }
         self.raw[1] = value;
@@ -30914,7 +31281,7 @@ impl embedded_can::Frame for RtSbGpsHeadingGradient2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -31013,6 +31380,7 @@ impl RtSbCumulativeDistance2 {
         if !(0_f64..=4294967_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
+                signal: "Cumulative_Distance",
             });
         }
         let factor = 0.001_f64;
@@ -31021,6 +31389,7 @@ impl RtSbCumulativeDistance2 {
         if !(value > -1_f64 && value < 4294967296_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
+                signal: "Cumulative_Distance",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -31070,6 +31439,7 @@ impl RtSbCumulativeDistance2 {
         if !(0_f64..=167772_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
+                signal: "Cumulative_Time",
             });
         }
         let factor = 0.01_f64;
@@ -31078,6 +31448,7 @@ impl RtSbCumulativeDistance2 {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
+                signal: "Cumulative_Time",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -31178,7 +31549,7 @@ impl embedded_can::Frame for RtSbCumulativeDistance2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -31277,6 +31648,7 @@ impl RtSbCumulativeDistance1 {
         if !(0_f64..=4294967_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
+                signal: "Cumulative_Distance",
             });
         }
         let factor = 0.001_f64;
@@ -31285,6 +31657,7 @@ impl RtSbCumulativeDistance1 {
         if !(value > -1_f64 && value < 4294967296_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
+                signal: "Cumulative_Distance",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -31334,6 +31707,7 @@ impl RtSbCumulativeDistance1 {
         if !(0_f64..=167772_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
+                signal: "Cumulative_Time",
             });
         }
         let factor = 0.01_f64;
@@ -31342,6 +31716,7 @@ impl RtSbCumulativeDistance1 {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
+                signal: "Cumulative_Time",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -31442,7 +31817,7 @@ impl embedded_can::Frame for RtSbCumulativeDistance1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -31548,6 +31923,7 @@ impl RtSbTriggerTimestamp {
         if !(0_f64..=604800_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
+                signal: "GPS_High_Resolution_Time",
             });
         }
         let factor = 0.000001_f64;
@@ -31556,6 +31932,7 @@ impl RtSbTriggerTimestamp {
         if !(value > -1_f64 && value < 1099511627776_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
+                signal: "GPS_High_Resolution_Time",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u64;
@@ -31674,6 +32051,7 @@ impl RtSbTriggerTimestamp {
         if !(0_u8..=128_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
+                signal: "Trigger_Number",
             });
         }
         let factor = 1;
@@ -31683,6 +32061,7 @@ impl RtSbTriggerTimestamp {
             .filter(|v| (0..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
+                signal: "Trigger_Number",
             })?;
         self.raw[2] = (self.raw[2] & 0x80) | (value & 0x7f);
         Ok(())
@@ -31722,6 +32101,7 @@ impl RtSbTriggerTimestamp {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
+                signal: "Accuracy_Trigger_Timestamp",
             });
         }
         self.raw[1] = value;
@@ -31783,7 +32163,7 @@ impl embedded_can::Frame for RtSbTriggerTimestamp {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -31907,6 +32287,7 @@ impl RtImu06GyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Roll",
             });
         }
         let factor = 0.01_f32;
@@ -31915,6 +32296,7 @@ impl RtImu06GyroRates {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Roll",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -31964,6 +32346,7 @@ impl RtImu06GyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Pitch",
             });
         }
         let factor = 0.01_f32;
@@ -31972,6 +32355,7 @@ impl RtImu06GyroRates {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Pitch",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -32021,6 +32405,7 @@ impl RtImu06GyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Yaw",
             });
         }
         let factor = 0.01_f32;
@@ -32029,6 +32414,7 @@ impl RtImu06GyroRates {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Yaw",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -32197,7 +32583,7 @@ impl embedded_can::Frame for RtImu06GyroRates {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -32304,6 +32690,7 @@ impl RtImu06Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
+                signal: "Accel_Vertical",
             });
         }
         let factor = 0.001_f32;
@@ -32312,6 +32699,7 @@ impl RtImu06Accel {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
+                signal: "Accel_Vertical",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -32361,6 +32749,7 @@ impl RtImu06Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
+                signal: "Accel_Lateral",
             });
         }
         let factor = 0.001_f32;
@@ -32369,6 +32758,7 @@ impl RtImu06Accel {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
+                signal: "Accel_Lateral",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -32418,6 +32808,7 @@ impl RtImu06Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
+                signal: "Accel_Longitudinal",
             });
         }
         let factor = 0.001_f32;
@@ -32426,6 +32817,7 @@ impl RtImu06Accel {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
+                signal: "Accel_Longitudinal",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -32469,6 +32861,7 @@ impl RtImu06Accel {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
+                signal: "Accuracy_Accel",
             });
         }
         self.raw[1] = value;
@@ -32600,7 +32993,7 @@ impl embedded_can::Frame for RtImu06Accel {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -32698,6 +33091,7 @@ impl RtSbSpeed {
         if !(-20000_f64..=20000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbSpeed::MESSAGE_ID,
+                signal: "Speed",
             });
         }
         let factor = 0.00001_f64;
@@ -32706,6 +33100,7 @@ impl RtSbSpeed {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbSpeed::MESSAGE_ID,
+                signal: "Speed",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -32751,6 +33146,7 @@ impl RtSbSpeed {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbSpeed::MESSAGE_ID,
+                signal: "Accuracy_Speed",
             });
         }
         self.raw[1] = value;
@@ -32809,7 +33205,7 @@ impl embedded_can::Frame for RtSbSpeed {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -32911,6 +33307,7 @@ impl RtSbRtkSlip {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
+                signal: "RTK_Baseline",
             });
         }
         self.raw[6] = value.to_le_bytes()[0];
@@ -32958,6 +33355,7 @@ impl RtSbRtkSlip {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
+                signal: "RTK_Squat",
             });
         }
         let factor = 0.01_f32;
@@ -32966,6 +33364,7 @@ impl RtSbRtkSlip {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
+                signal: "RTK_Squat",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33015,6 +33414,7 @@ impl RtSbRtkSlip {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
+                signal: "RTK_Slip",
             });
         }
         let factor = 0.01_f32;
@@ -33023,6 +33423,7 @@ impl RtSbRtkSlip {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
+                signal: "RTK_Slip",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33064,6 +33465,7 @@ impl RtSbRtkSlip {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
+                signal: "Accuracy_RTK_Baseline",
             });
         }
         self.raw[1] = value;
@@ -33195,7 +33597,7 @@ impl embedded_can::Frame for RtSbRtkSlip {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -33302,6 +33704,7 @@ impl RtSbRtkAttitude {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
+                signal: "RTK_Attitude_Roll",
             });
         }
         let factor = 0.01_f32;
@@ -33310,6 +33713,7 @@ impl RtSbRtkAttitude {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
+                signal: "RTK_Attitude_Roll",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33359,6 +33763,7 @@ impl RtSbRtkAttitude {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
+                signal: "RTK_Attitude_Pitch",
             });
         }
         let factor = 0.01_f32;
@@ -33367,6 +33772,7 @@ impl RtSbRtkAttitude {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
+                signal: "RTK_Attitude_Pitch",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33416,6 +33822,7 @@ impl RtSbRtkAttitude {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
+                signal: "RTK_Attitude_Yaw",
             });
         }
         let factor = 0.01_f32;
@@ -33424,6 +33831,7 @@ impl RtSbRtkAttitude {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
+                signal: "RTK_Attitude_Yaw",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33467,6 +33875,7 @@ impl RtSbRtkAttitude {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
+                signal: "Accuracy_RTK_Attitude",
             });
         }
         self.raw[1] = value;
@@ -33598,7 +34007,7 @@ impl embedded_can::Frame for RtSbRtkAttitude {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -33699,6 +34108,7 @@ impl RtSbGpsMcycleLean {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
+                signal: "GPS_Mcycle_Lean_Angle",
             });
         }
         let factor = 0.01_f32;
@@ -33707,6 +34117,7 @@ impl RtSbGpsMcycleLean {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
+                signal: "GPS_Mcycle_Lean_Angle",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33756,6 +34167,7 @@ impl RtSbGpsMcycleLean {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
+                signal: "GPS_Lateral_Accel",
             });
         }
         let factor = 0.001_f32;
@@ -33764,6 +34176,7 @@ impl RtSbGpsMcycleLean {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
+                signal: "GPS_Lateral_Accel",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33807,6 +34220,7 @@ impl RtSbGpsMcycleLean {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
+                signal: "Accuracy_GPS_Lateral_Accel",
             });
         }
         self.raw[1] = value;
@@ -33905,7 +34319,7 @@ impl embedded_can::Frame for RtSbGpsMcycleLean {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -34049,6 +34463,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
+                signal: "RTK_Status",
             });
         }
         self.raw[7] = value;
@@ -34089,6 +34504,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=16_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
+                signal: "GPS_nSv_RTK",
             });
         }
         self.raw[6] = value;
@@ -34129,6 +34545,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=16_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
+                signal: "GPS_nSv_2",
             });
         }
         self.raw[5] = value;
@@ -34169,6 +34586,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=16_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
+                signal: "GPS_nSv",
             });
         }
         self.raw[4] = value;
@@ -34207,6 +34625,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
+                signal: "Firmware_Version_Minor",
             });
         }
         self.raw[3] = value;
@@ -34248,6 +34667,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
+                signal: "Firmware_Version_Intermediate",
             });
         }
         self.raw[2] = value;
@@ -34286,6 +34706,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
+                signal: "Firmware_Version_Major",
             });
         }
         self.raw[1] = value;
@@ -34356,6 +34777,7 @@ impl RtSbGpsStatus {
             RtSbGpsStatusGpsStatus::Unused(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: RtSbGpsStatus::MESSAGE_ID,
+                    signal: "GPS_Status",
                 });
             }
             RtSbGpsStatusGpsStatus::ExceededMaxSpeedOrAlt => {
@@ -34382,6 +34804,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
+                signal: "GPS_Status",
             });
         }
         self.raw[0] = value;
@@ -34405,7 +34828,7 @@ impl embedded_can::Frame for RtSbGpsStatus {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -34557,6 +34980,7 @@ impl RtSbGpsPosEcef2 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
+                signal: "GPS_Pos_ECEF_Z",
             });
         }
         let factor = 0.01_f64;
@@ -34565,6 +34989,7 @@ impl RtSbGpsPosEcef2 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
+                signal: "GPS_Pos_ECEF_Z",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -34621,6 +35046,7 @@ impl RtSbGpsPosEcef2 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
+                signal: "GPS_Pos_ECEF_Y",
             });
         }
         let factor = 0.01_f64;
@@ -34629,6 +35055,7 @@ impl RtSbGpsPosEcef2 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
+                signal: "GPS_Pos_ECEF_Y",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -34657,7 +35084,7 @@ impl embedded_can::Frame for RtSbGpsPosEcef2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -34769,6 +35196,7 @@ impl RtSbGpsPosEcef1 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
+                signal: "GPS_Pos_ECEF_X",
             });
         }
         let factor = 0.01_f64;
@@ -34777,6 +35205,7 @@ impl RtSbGpsPosEcef1 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
+                signal: "GPS_Pos_ECEF_X",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -34822,6 +35251,7 @@ impl RtSbGpsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Pos_ECEF_Z",
             });
         }
         self.raw[3] = value;
@@ -34862,6 +35292,7 @@ impl RtSbGpsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Pos_ECEF_Y",
             });
         }
         self.raw[2] = value;
@@ -34902,6 +35333,7 @@ impl RtSbGpsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Pos_ECEF_X",
             });
         }
         self.raw[1] = value;
@@ -35033,7 +35465,7 @@ impl embedded_can::Frame for RtSbGpsPosEcef1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -35129,6 +35561,7 @@ impl RtSbGpsPosLlh2 {
         if !(-1000_f64..=100000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Altitude",
             });
         }
         let factor = 0.001_f64;
@@ -35137,6 +35570,7 @@ impl RtSbGpsPosLlh2 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Altitude",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -35191,6 +35625,7 @@ impl RtSbGpsPosLlh2 {
         if !(-180_f64..=180_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Longitude",
             });
         }
         let factor = 0.0000001_f64;
@@ -35199,6 +35634,7 @@ impl RtSbGpsPosLlh2 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Longitude",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -35227,7 +35663,7 @@ impl embedded_can::Frame for RtSbGpsPosLlh2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -35337,6 +35773,7 @@ impl RtSbGpsPosLlh1 {
         if !(-90_f64..=90_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Latitude",
             });
         }
         let factor = 0.0000001_f64;
@@ -35345,6 +35782,7 @@ impl RtSbGpsPosLlh1 {
         if !(value > -2147483649_f64 && value < 2147483648_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
+                signal: "GPS_Pos_LLH_Latitude",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -35393,6 +35831,7 @@ impl RtSbGpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Pos_LLH_Altitude",
             });
         }
         self.raw[3] = value;
@@ -35436,6 +35875,7 @@ impl RtSbGpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Pos_LLH_Longitude",
             });
         }
         self.raw[2] = value;
@@ -35479,6 +35919,7 @@ impl RtSbGpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Pos_LLH_Latitude",
             });
         }
         self.raw[1] = value;
@@ -35619,7 +36060,7 @@ impl embedded_can::Frame for RtSbGpsPosLlh1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -35724,6 +36165,7 @@ impl RtSbGpsHeadingGradient {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
+                signal: "GPS_Gradient",
             });
         }
         let factor = 0.01_f32;
@@ -35732,6 +36174,7 @@ impl RtSbGpsHeadingGradient {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
+                signal: "GPS_Gradient",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -35775,6 +36218,7 @@ impl RtSbGpsHeadingGradient {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
+                signal: "Accuracy_GPS_Gradient",
             });
         }
         self.raw[4] = value;
@@ -35821,6 +36265,7 @@ impl RtSbGpsHeadingGradient {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
+                signal: "GPS_Heading",
             });
         }
         let factor = 0.01_f32;
@@ -35829,6 +36274,7 @@ impl RtSbGpsHeadingGradient {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
+                signal: "GPS_Heading",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -35872,6 +36318,7 @@ impl RtSbGpsHeadingGradient {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
+                signal: "Accuracy_GPS_Heading",
             });
         }
         self.raw[1] = value;
@@ -35967,7 +36414,7 @@ impl embedded_can::Frame for RtSbGpsHeadingGradient {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -36068,6 +36515,7 @@ impl RtSbGpsVelEcef2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
+                signal: "GPS_Vel_ECEF_Z",
             });
         }
         let factor = 0.0001_f64;
@@ -36076,6 +36524,7 @@ impl RtSbGpsVelEcef2 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
+                signal: "GPS_Vel_ECEF_Z",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -36131,6 +36580,7 @@ impl RtSbGpsVelEcef2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
+                signal: "GPS_Vel_ECEF_Y",
             });
         }
         let factor = 0.0001_f64;
@@ -36139,6 +36589,7 @@ impl RtSbGpsVelEcef2 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
+                signal: "GPS_Vel_ECEF_Y",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -36239,7 +36690,7 @@ impl embedded_can::Frame for RtSbGpsVelEcef2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -36346,6 +36797,7 @@ impl RtSbGpsVelEcef1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
+                signal: "GPS_Vel_ECEF_X",
             });
         }
         let factor = 0.0001_f64;
@@ -36354,6 +36806,7 @@ impl RtSbGpsVelEcef1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
+                signal: "GPS_Vel_ECEF_X",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -36397,6 +36850,7 @@ impl RtSbGpsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Vel_ECEF_Z",
             });
         }
         self.raw[3] = value;
@@ -36435,6 +36889,7 @@ impl RtSbGpsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Vel_ECEF_Y",
             });
         }
         self.raw[2] = value;
@@ -36473,6 +36928,7 @@ impl RtSbGpsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Vel_ECEF_X",
             });
         }
         self.raw[1] = value;
@@ -36532,7 +36988,7 @@ impl embedded_can::Frame for RtSbGpsVelEcef1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -36631,6 +37087,7 @@ impl RtSbGpsVelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed2::MESSAGE_ID,
+                signal: "GPS_Vel_NED_D",
             });
         }
         let factor = 0.0001_f64;
@@ -36639,6 +37096,7 @@ impl RtSbGpsVelNed2 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed2::MESSAGE_ID,
+                signal: "GPS_Vel_NED_D",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -36682,6 +37140,7 @@ impl RtSbGpsVelNed2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed2::MESSAGE_ID,
+                signal: "Accuracy_GPS_Vel_D",
             });
         }
         self.raw[1] = value;
@@ -36741,7 +37200,7 @@ impl embedded_can::Frame for RtSbGpsVelNed2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -36846,6 +37305,7 @@ impl RtSbGpsVelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
+                signal: "GPS_Vel_NED_E",
             });
         }
         let factor = 0.0001_f64;
@@ -36854,6 +37314,7 @@ impl RtSbGpsVelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
+                signal: "GPS_Vel_NED_E",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -36909,6 +37370,7 @@ impl RtSbGpsVelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
+                signal: "GPS_Vel_NED_N",
             });
         }
         let factor = 0.0001_f64;
@@ -36917,6 +37379,7 @@ impl RtSbGpsVelNed1 {
         if !(value > -8388609_f64 && value < 8388608_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
+                signal: "GPS_Vel_NED_N",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -36960,6 +37423,7 @@ impl RtSbGpsVelNed1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
+                signal: "Accuracy_GPS_Vel_NE",
             });
         }
         self.raw[1] = value;
@@ -37055,7 +37519,7 @@ impl embedded_can::Frame for RtSbGpsVelNed1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -37157,6 +37621,7 @@ impl RtSbGpsSpeed {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
+                signal: "GPS_Speed_3D",
             });
         }
         let factor = 0.0001_f64;
@@ -37165,6 +37630,7 @@ impl RtSbGpsSpeed {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
+                signal: "GPS_Speed_3D",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -37216,6 +37682,7 @@ impl RtSbGpsSpeed {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
+                signal: "GPS_Speed_2D",
             });
         }
         let factor = 0.0001_f64;
@@ -37224,6 +37691,7 @@ impl RtSbGpsSpeed {
         if !(value > -1_f64 && value < 16777216_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
+                signal: "GPS_Speed_2D",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -37268,6 +37736,7 @@ impl RtSbGpsSpeed {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
+                signal: "Accuracy_GPS_Speed",
             });
         }
         self.raw[1] = value;
@@ -37363,7 +37832,7 @@ impl embedded_can::Frame for RtSbGpsSpeed {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -37457,6 +37926,7 @@ impl RtSbGpsTime {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
+                signal: "GPS_Week",
             });
         }
         self.raw[6] = value.to_le_bytes()[0];
@@ -37506,6 +37976,7 @@ impl RtSbGpsTime {
         if !(0_f64..=604800_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
+                signal: "GPS_Time",
             });
         }
         let factor = 0.001_f64;
@@ -37514,6 +37985,7 @@ impl RtSbGpsTime {
         if !(value > -1_f64 && value < 4294967296_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
+                signal: "GPS_Time",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -37556,6 +38028,7 @@ impl RtSbGpsTime {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
+                signal: "Accuracy_GPS_Time",
             });
         }
         self.raw[1] = value;
@@ -37651,7 +38124,7 @@ impl embedded_can::Frame for RtSbGpsTime {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -37758,6 +38231,7 @@ impl RtSbAccel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
+                signal: "Accel_Vertical",
             });
         }
         let factor = 0.001_f32;
@@ -37766,6 +38240,7 @@ impl RtSbAccel {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
+                signal: "Accel_Vertical",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -37815,6 +38290,7 @@ impl RtSbAccel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
+                signal: "Accel_Lateral",
             });
         }
         let factor = 0.001_f32;
@@ -37823,6 +38299,7 @@ impl RtSbAccel {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
+                signal: "Accel_Lateral",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -37872,6 +38349,7 @@ impl RtSbAccel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
+                signal: "Accel_Longitudinal",
             });
         }
         let factor = 0.001_f32;
@@ -37880,6 +38358,7 @@ impl RtSbAccel {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
+                signal: "Accel_Longitudinal",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -37923,6 +38402,7 @@ impl RtSbAccel {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
+                signal: "Accuracy_Accel",
             });
         }
         self.raw[1] = value;
@@ -38054,7 +38534,7 @@ impl embedded_can::Frame for RtSbAccel {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -38161,6 +38641,7 @@ impl RtSbGyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Roll",
             });
         }
         let factor = 0.01_f32;
@@ -38169,6 +38650,7 @@ impl RtSbGyroRates {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Roll",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -38218,6 +38700,7 @@ impl RtSbGyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Pitch",
             });
         }
         let factor = 0.01_f32;
@@ -38226,6 +38709,7 @@ impl RtSbGyroRates {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Pitch",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -38275,6 +38759,7 @@ impl RtSbGyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Yaw",
             });
         }
         let factor = 0.01_f32;
@@ -38283,6 +38768,7 @@ impl RtSbGyroRates {
         if !(value > -32769_f32 && value < 32768_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
+                signal: "Gyro_Rate_Yaw",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -38451,7 +38937,7 @@ impl embedded_can::Frame for RtSbGyroRates {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -38481,6 +38967,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -38488,7 +38976,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {

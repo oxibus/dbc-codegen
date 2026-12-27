@@ -71,9 +71,7 @@ impl Message1 {
         self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
     }
     /// Selects the active multiplexed sub-message for `Multiplexor`.
-    pub fn multiplexor_multiplexed(
-        &mut self,
-    ) -> Result<Message1MultiplexorIndex, CanError> {
+    pub fn multiplexor_multiplexed(&self) -> Result<Message1MultiplexorIndex, CanError> {
         match self.multiplexor_raw_val() {
             8 => {
                 Ok(
@@ -110,6 +108,7 @@ impl Message1 {
         if !(0..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message1::MESSAGE_ID,
+                signal: "Multiplexor",
             });
         }
         self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
@@ -166,7 +165,7 @@ impl embedded_can::Frame for Message1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1001,9 +1000,7 @@ impl Message2 {
         self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
     }
     /// Selects the active multiplexed sub-message for `Multiplexor`.
-    pub fn multiplexor_multiplexed(
-        &mut self,
-    ) -> Result<Message2MultiplexorIndex, CanError> {
+    pub fn multiplexor_multiplexed(&self) -> Result<Message2MultiplexorIndex, CanError> {
         match self.multiplexor_raw_val() {
             8 => {
                 Ok(
@@ -1040,6 +1037,7 @@ impl Message2 {
         if !(0..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message2::MESSAGE_ID,
+                signal: "Multiplexor",
             });
         }
         self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
@@ -1096,7 +1094,7 @@ impl embedded_can::Frame for Message2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1856,9 +1854,7 @@ impl Message3 {
         self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
     }
     /// Selects the active multiplexed sub-message for `Multiplexor`.
-    pub fn multiplexor_multiplexed(
-        &mut self,
-    ) -> Result<Message3MultiplexorIndex, CanError> {
+    pub fn multiplexor_multiplexed(&self) -> Result<Message3MultiplexorIndex, CanError> {
         match self.multiplexor_raw_val() {
             8 => {
                 Ok(
@@ -1881,6 +1877,7 @@ impl Message3 {
         if !(0..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message3::MESSAGE_ID,
+                signal: "Multiplexor",
             });
         }
         self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
@@ -1914,7 +1911,7 @@ impl embedded_can::Frame for Message3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2095,6 +2092,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -2102,7 +2101,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {

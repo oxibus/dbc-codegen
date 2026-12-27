@@ -96,6 +96,7 @@ impl Foo {
             FooFoo::Reserved(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: Foo::MESSAGE_ID,
+                    signal: "Foo",
                 });
             }
             FooFoo::Unused2 => self.set_foo_raw_val(4),
@@ -103,6 +104,7 @@ impl Foo {
             FooFoo::Unused(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: Foo::MESSAGE_ID,
+                    signal: "Foo",
                 });
             }
             FooFoo::XÄ => self.set_foo_raw_val(1),
@@ -118,6 +120,7 @@ impl Foo {
         if !(-128_i8..=127_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
+                signal: "Foo",
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -142,7 +145,7 @@ impl embedded_can::Frame for Foo {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -199,6 +202,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -206,7 +211,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {

@@ -77,7 +77,7 @@ impl TestInput {
     }
     /// Selects the active multiplexed sub-message for `Test_input_Mux`.
     pub fn test_input_mux_multiplexed(
-        &mut self,
+        &self,
     ) -> Result<TestInputTestInputMuxIndex, CanError> {
         match self.test_input_mux_raw_val() {
             0 => {
@@ -122,6 +122,7 @@ impl TestInput {
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
+                signal: "Test_input_Mux",
             });
         }
         self.raw[7] = (self.raw[7] & 0xf0) | (value & 0x0f);
@@ -185,7 +186,7 @@ impl embedded_can::Frame for TestInput {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -282,6 +283,7 @@ impl TestInputTestInputMuxM0 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
+                signal: "Var1",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -336,6 +338,7 @@ impl TestInputTestInputMuxM1 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
+                signal: "Var2",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -390,6 +393,7 @@ impl TestInputTestInputMuxM2 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
+                signal: "Var3",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -444,6 +448,7 @@ impl TestInputTestInputMuxM3 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
+                signal: "Var4",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -500,7 +505,7 @@ impl TestOutput {
     }
     /// Selects the active multiplexed sub-message for `Test_output_Mux`.
     pub fn test_output_mux_multiplexed(
-        &mut self,
+        &self,
     ) -> Result<TestOutputTestOutputMuxIndex, CanError> {
         match self.test_output_mux_raw_val() {
             0 => {
@@ -545,6 +550,7 @@ impl TestOutput {
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
+                signal: "Test_output_Mux",
             });
         }
         self.raw[7] = (self.raw[7] & 0xf0) | (value & 0x0f);
@@ -608,7 +614,7 @@ impl embedded_can::Frame for TestOutput {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -705,6 +711,7 @@ impl TestOutputTestOutputMuxM0 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
+                signal: "Var5",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -759,6 +766,7 @@ impl TestOutputTestOutputMuxM1 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
+                signal: "Var6",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -813,6 +821,7 @@ impl TestOutputTestOutputMuxM2 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
+                signal: "Var7",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -867,6 +876,7 @@ impl TestOutputTestOutputMuxM3 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
+                signal: "Var8",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -883,6 +893,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -890,7 +902,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {
