@@ -12,15 +12,15 @@ serde = ["dep:serde", "dep:serde_bytes"]
 std = []
 
 [dependencies]
-arbitrary = { version = "1.4", optional = true }
-defmt = "1.1.1"
-embedded-can = "0.4.1"
-serde = { version = "1.0.229", default-features = false, features = ["derive"], optional = true }
-serde_bytes = { version = "0.11.19", default-features = false, optional = true }
+arbitrary = { workspace = true, optional = true }
+defmt.workspace = true
+embedded-can.workspace = true
+serde = { workspace = true, features = ["derive"], optional = true }
+serde_bytes = { workspace = true, optional = true }
 
 [build-dependencies]
-anyhow = "1.0.101"
-dbc-codegen = { path = "../.." }
+anyhow.workspace = true
+dbc-codegen.workspace = true
 
 [dev-dependencies]
-serde_json = "1.0.157"
+serde_json.workspace = true
