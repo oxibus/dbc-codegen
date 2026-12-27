@@ -117,11 +117,10 @@ pub(crate) fn get_signal_raw_range(signal: &Signal) -> Option<(i128, i128)> {
 
 /// The raw value that a value description refers to, or `None` if it does not fit into the signal's bits.
 /// Files often list the bits of a negative value as an unsigned number, or `-1` for all bits of an unsigned signal.
-pub(crate) fn get_described_raw_value(signal: &Signal, described: i64) -> Option<i128> {
+pub(crate) fn get_described_raw_value(signal: &Signal, value: i128) -> Option<i128> {
     let (low, high) = get_signal_raw_range(signal)?;
     let count = high.checked_sub(low)?.checked_add(1)?;
     let signed_low = count.checked_div(-2)?;
-    let value = i128::from(described);
     if !(signed_low..count).contains(&value) {
         return None;
     }
@@ -424,7 +423,9 @@ mod tests {
         assert_eq!(raw(Unsigned, 1, -1), Some(1));
         assert_eq!(raw(Signed, 1, 1), Some(-1));
         assert_eq!(raw(Unsigned, 64, -1), Some(u64::MAX.into()));
-        assert_eq!(raw(Signed, 64, i64::MIN), Some(i64::MIN.into()));
+        assert_eq!(raw(Unsigned, 64, u64::MAX.into()), Some(u64::MAX.into()));
+        assert_eq!(raw(Signed, 64, u64::MAX.into()), Some(-1));
+        assert_eq!(raw(Signed, 64, i64::MIN.into()), Some(i64::MIN.into()));
     }
 
     #[test]
