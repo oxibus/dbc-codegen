@@ -40,7 +40,7 @@ impl TestInput {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
     pub const TEST_INPUT_MUX_MIN: u8 = 0_u8;
-    pub const TEST_INPUT_MUX_MAX: u8 = 0_u8;
+    pub const TEST_INPUT_MUX_MAX: u8 = 15_u8;
     pub const VAR1_MIN: u16 = 0_u16;
     pub const VAR1_MAX: u16 = 65535_u16;
     pub const VAR2_MIN: u16 = 0_u16;
@@ -119,7 +119,7 @@ impl TestInput {
     /// Sets the value of `Test_input_Mux`.
     #[inline(always)]
     fn set_test_input_mux(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
+        if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
             });
@@ -439,7 +439,7 @@ impl TestOutput {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
     pub const TEST_OUTPUT_MUX_MIN: u8 = 0_u8;
-    pub const TEST_OUTPUT_MUX_MAX: u8 = 0_u8;
+    pub const TEST_OUTPUT_MUX_MAX: u8 = 15_u8;
     pub const VAR5_MIN: u16 = 0_u16;
     pub const VAR5_MAX: u16 = 65535_u16;
     pub const VAR6_MIN: u16 = 0_u16;
@@ -518,7 +518,7 @@ impl TestOutput {
     /// Sets the value of `Test_output_Mux`.
     #[inline(always)]
     fn set_test_output_mux(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
+        if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
             });

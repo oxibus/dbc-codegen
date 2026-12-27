@@ -38,18 +38,18 @@ pub struct ExtMuxIndepMultiplexors {
 impl ExtMuxIndepMultiplexors {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(ExtendedId::new(0x2).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const MUXED_B_1_MIN: i8 = 0_i8;
-    pub const MUXED_B_1_MAX: i8 = 0_i8;
-    pub const MUXED_B_2_MIN: i8 = 0_i8;
-    pub const MUXED_B_2_MAX: i8 = 0_i8;
-    pub const MUX_B_MIN: i8 = 0_i8;
-    pub const MUX_B_MAX: i8 = 0_i8;
-    pub const MUXED_A_0_MIN: i8 = 0_i8;
-    pub const MUXED_A_0_MAX: i8 = 0_i8;
-    pub const MUXED_A_1_MIN: i8 = 0_i8;
-    pub const MUXED_A_1_MAX: i8 = 0_i8;
-    pub const MUX_A_MIN: i8 = 0_i8;
-    pub const MUX_A_MAX: i8 = 0_i8;
+    pub const MUXED_B_1_MIN: i8 = -128_i8;
+    pub const MUXED_B_1_MAX: i8 = 127_i8;
+    pub const MUXED_B_2_MIN: i8 = -128_i8;
+    pub const MUXED_B_2_MAX: i8 = 127_i8;
+    pub const MUX_B_MIN: i8 = -128_i8;
+    pub const MUX_B_MAX: i8 = 127_i8;
+    pub const MUXED_A_0_MIN: i8 = -128_i8;
+    pub const MUXED_A_0_MAX: i8 = 127_i8;
+    pub const MUXED_A_1_MIN: i8 = -128_i8;
+    pub const MUXED_A_1_MAX: i8 = 127_i8;
+    pub const MUX_A_MIN: i8 = -128_i8;
+    pub const MUX_A_MAX: i8 = 127_i8;
     /// Constructs a new `ext_MUX_indep_multiplexors` message from values.
     pub fn new(mux_b: i8, mux_a: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -115,11 +115,6 @@ impl ExtMuxIndepMultiplexors {
     /// Sets the value of `MUX_B`.
     #[inline(always)]
     fn set_mux_b(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxIndepMultiplexors::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
@@ -214,11 +209,6 @@ impl ExtMuxIndepMultiplexors {
     /// Sets the value of `MUX_A`.
     #[inline(always)]
     fn set_mux_a(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxIndepMultiplexors::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -315,8 +305,7 @@ impl ExtMuxIndepMultiplexorsMuxBM0 {
     }
     /// Returns the value of `muxed_A_0`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -344,11 +333,6 @@ impl ExtMuxIndepMultiplexorsMuxBM0 {
     /// Sets the value of `muxed_A_0`.
     #[inline(always)]
     pub fn set_muxed_a_0(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxIndepMultiplexors::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
@@ -364,8 +348,7 @@ impl ExtMuxIndepMultiplexorsMuxBM1 {
     }
     /// Returns the value of `muxed_B_1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -393,19 +376,13 @@ impl ExtMuxIndepMultiplexorsMuxBM1 {
     /// Sets the value of `muxed_B_1`.
     #[inline(always)]
     pub fn set_muxed_b_1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxIndepMultiplexors::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `muxed_A_1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -433,11 +410,6 @@ impl ExtMuxIndepMultiplexorsMuxBM1 {
     /// Sets the value of `muxed_A_1`.
     #[inline(always)]
     pub fn set_muxed_a_1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxIndepMultiplexors::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
@@ -453,8 +425,7 @@ impl ExtMuxIndepMultiplexorsMuxBM2 {
     }
     /// Returns the value of `muxed_B_2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -482,11 +453,6 @@ impl ExtMuxIndepMultiplexorsMuxBM2 {
     /// Sets the value of `muxed_B_2`.
     #[inline(always)]
     pub fn set_muxed_b_2(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxIndepMultiplexors::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[3] = value;
         Ok(())

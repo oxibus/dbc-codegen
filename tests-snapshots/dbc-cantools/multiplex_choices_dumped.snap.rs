@@ -43,7 +43,7 @@ impl Message1 {
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const MULTIPLEXOR_MIN: u8 = 0_u8;
-    pub const MULTIPLEXOR_MAX: u8 = 0_u8;
+    pub const MULTIPLEXOR_MAX: u8 = 63_u8;
     /// Constructs a new `Message1` message from values.
     pub fn new(multiplexor: u8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -100,7 +100,7 @@ impl Message1 {
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     fn set_multiplexor(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
+        if !(0..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message1::MESSAGE_ID,
             });
@@ -217,8 +217,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_L`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -266,8 +265,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_G`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -300,8 +298,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_C`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -334,8 +331,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_J`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -377,8 +373,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_F`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -411,8 +406,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_H`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -445,8 +439,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_B`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -479,8 +472,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_D`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -513,8 +505,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_E`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -547,8 +538,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_K`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -581,8 +571,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_A`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -628,7 +617,7 @@ impl Message2 {
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const MULTIPLEXOR_MIN: u8 = 0_u8;
-    pub const MULTIPLEXOR_MAX: u8 = 0_u8;
+    pub const MULTIPLEXOR_MAX: u8 = 63_u8;
     /// Constructs a new `Message2` message from values.
     pub fn new(multiplexor: u8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -685,7 +674,7 @@ impl Message2 {
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     fn set_multiplexor(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
+        if !(0..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message2::MESSAGE_ID,
             });
@@ -787,8 +776,7 @@ impl Message2MultiplexorM8 {
     }
     /// Returns the value of `BIT_L`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -821,8 +809,7 @@ impl Message2MultiplexorM8 {
     }
     /// Returns the value of `BIT_G`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -855,8 +842,7 @@ impl Message2MultiplexorM8 {
     }
     /// Returns the value of `BIT_C`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -889,8 +875,7 @@ impl Message2MultiplexorM8 {
     }
     /// Returns the value of `BIT_J`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -932,8 +917,7 @@ impl Message2MultiplexorM24 {
     }
     /// Returns the value of `BIT_F`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -966,8 +950,7 @@ impl Message2MultiplexorM24 {
     }
     /// Returns the value of `BIT_H`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1000,8 +983,7 @@ impl Message2MultiplexorM24 {
     }
     /// Returns the value of `BIT_B`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1034,8 +1016,7 @@ impl Message2MultiplexorM24 {
     }
     /// Returns the value of `BIT_D`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1068,8 +1049,7 @@ impl Message2MultiplexorM24 {
     }
     /// Returns the value of `BIT_E`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1102,8 +1082,7 @@ impl Message2MultiplexorM24 {
     }
     /// Returns the value of `BIT_K`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1136,8 +1115,7 @@ impl Message2MultiplexorM24 {
     }
     /// Returns the value of `BIT_A`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1183,7 +1161,7 @@ impl Message3 {
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const MULTIPLEXOR_MIN: u8 = 0_u8;
-    pub const MULTIPLEXOR_MAX: u8 = 0_u8;
+    pub const MULTIPLEXOR_MAX: u8 = 63_u8;
     /// Constructs a new `Message3` message from values.
     pub fn new(multiplexor: u8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -1233,7 +1211,7 @@ impl Message3 {
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     fn set_multiplexor(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
+        if !(0..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message3::MESSAGE_ID,
             });
@@ -1304,8 +1282,7 @@ impl Message3MultiplexorM8 {
     }
     /// Returns the value of `BIT_L`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1338,8 +1315,7 @@ impl Message3MultiplexorM8 {
     }
     /// Returns the value of `BIT_G`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1372,8 +1348,7 @@ impl Message3MultiplexorM8 {
     }
     /// Returns the value of `BIT_C`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1406,8 +1381,7 @@ impl Message3MultiplexorM8 {
     }
     /// Returns the value of `BIT_J`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

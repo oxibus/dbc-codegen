@@ -52,8 +52,7 @@ impl TestMessage {
     }
     /// Returns the value of `SignalWithChoices`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]

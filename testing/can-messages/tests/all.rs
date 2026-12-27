@@ -17,9 +17,9 @@ use can_messages::{
     Result2, RoundedLimits, ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble, ScaledEnumsHalf,
     ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth, ScaledSignals, ScaledSignalsState,
     SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits, SingleBitsInvertedEnum,
-    SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal, UnusualEnums, UnusualEnumsBit,
-    UnusualEnumsInverted, UnusualEnumsNegated, UnusualEnumsUndescribed, UnusualEnumsWide,
-    WithoutMultiplexor, X4multiplexedNameClash, X4multiplexedNameClashSelectorM0,
+    SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal, UnspecifiedLimits, UnusualEnums,
+    UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated, UnusualEnumsUndescribed,
+    UnusualEnumsWide, WithoutMultiplexor, X4multiplexedNameClash, X4multiplexedNameClashSelectorM0,
     X4multiplexedNameClashSelectorM1, no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
@@ -642,6 +642,16 @@ fn arbitrary_values_fit_into_signals() {
     }
 }
 
+/// `Arbitrary` generates all values of a signal without limits, and not only 0.
+#[test]
+#[cfg(feature = "arb")]
+fn arbitrary_values_of_signals_without_limits() {
+    for byte in 1..=u8::MAX {
+        let m = UnspecifiedLimits::arbitrary(&mut Unstructured::new(&[byte; 64])).unwrap();
+        assert_ne!((m.twelve(), m.scaled(), m.half()), (0, 0, 0.0));
+    }
+}
+
 /// The limits in the DBC file are rounded to values that are out of range for the type.
 #[test]
 fn rounded_limits_are_clamped_to_the_type() {
@@ -649,6 +659,25 @@ fn rounded_limits_are_clamped_to_the_type() {
     assert_eq!(RoundedLimits::WIDE_SIGNED_MIN, i64::MIN);
     let m = RoundedLimits::new(u64::MAX, i64::MIN).unwrap();
     assert_eq!((m.wide(), m.wide_signed()), (u64::MAX, i64::MIN));
+}
+
+/// `[0|0]` means that there are no limits, so all values that fit into the signal are valid.
+#[test]
+fn unspecified_limits_only_reject_values_not_fitting_the_signal() {
+    let err = Err(CanError::ParameterOutOfRange {
+        message_id: UnspecifiedLimits::MESSAGE_ID,
+    });
+    let mut m = UnspecifiedLimits::new(1, -2048, 500, -64.0).unwrap();
+    assert_eq!(m.raw(), &[0x01, 0x80, 0xff, 0x80, 0, 0, 0, 0]);
+    assert_eq!((m.twelve(), m.scaled(), m.half()), (-2048, 500, -64.0));
+
+    assert_eq!(m.set_twelve(2048), err);
+    assert_eq!(m.set_scaled(-12), err);
+    assert_eq!(m.set_half(64.0), err);
+
+    assert_eq!(UnspecifiedLimits::TWELVE_MIN, -2048);
+    assert_eq!(UnspecifiedLimits::SCALED_MAX, 500);
+    assert_eq!(UnspecifiedLimits::HALF_MAX, 63.5);
 }
 
 #[test]

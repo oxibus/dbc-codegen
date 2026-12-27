@@ -195,11 +195,25 @@ impl ValType {
     }
 }
 
+/// Whether the DBC file limits the values of a signal. By convention, `[0|0]` means that it does not.
+pub(crate) fn has_limits(signal: &Signal) -> bool {
+    let is_zero = |value| match value {
+        NumericValue::Uint(v) => v == 0,
+        NumericValue::Int(v) => v == 0,
+        NumericValue::Double(v) => v == 0.0,
+    };
+    !(is_zero(signal.min) && is_zero(signal.max))
+}
+
 /// The DBC limits of a signal with an integer physical type, rounded inwards and clamped to that type.
 /// If there is no integer between the limits, they are rounded outwards, which would otherwise reject all values.
+/// Without limits, this is the range of values that the signal can have.
 /// Files often have a rounded 64-bit limit, e.g. `1.84467440737096E+019`, which is over `u64::MAX`.
 pub(crate) fn get_int_limits(signal: &Signal, typ: ValType) -> Option<(i128, i128)> {
     let (low, high) = typ.int_range()?;
+    if !has_limits(signal) {
+        return get_signal_value_range(signal);
+    }
     // Round both ways, because it is only known after sorting which one is the minimum
     let floor_ceil = |value| match value {
         NumericValue::Uint(v) => (i128::from(v), i128::from(v)),
@@ -211,7 +225,11 @@ pub(crate) fn get_int_limits(signal: &Signal, typ: ValType) -> Option<(i128, i12
 }
 
 /// The DBC limits of a signal with a float physical type.
-fn get_float_limits(signal: &Signal) -> (f32, f32) {
+/// Without limits, this is the range of values that the signal can have.
+fn get_float_limits(signal: &Signal) -> Option<(f32, f32)> {
+    if !has_limits(signal) {
+        return get_float_value_range(signal);
+    }
     let to_float = |value| {
         to_f32(match value {
             NumericValue::Uint(v) => v as f64,
@@ -219,7 +237,14 @@ fn get_float_limits(signal: &Signal) -> (f32, f32) {
             NumericValue::Double(v) => v,
         })
     };
-    sorted(to_float(signal.min), to_float(signal.max))
+    Some(sorted(to_float(signal.min), to_float(signal.max)))
+}
+
+/// The range of values that a signal with a float physical type can have.
+fn get_float_value_range(signal: &Signal) -> Option<(f32, f32)> {
+    let (low, high) = get_signal_raw_range(signal)?;
+    let scale = |raw: i128| to_f32(raw as f64 * signal.factor + signal.offset);
+    Some(sorted(scale(low), scale(high)))
 }
 
 /// Some files have the minimum and maximum swapped, which would reject all values.
@@ -228,13 +253,15 @@ fn sorted<T: PartialOrd>(a: T, b: T) -> (T, T) {
 }
 
 /// The minimum and maximum of a signal, as numbers that are valid literals of its physical type.
-pub(crate) fn get_signal_limits(signal: &Signal) -> (String, String) {
-    if let Some((min, max)) = get_int_limits(signal, ValType::from_signal(signal)) {
-        (min.to_string(), max.to_string())
-    } else {
-        let (min, max) = get_float_limits(signal);
-        (min.to_string(), max.to_string())
-    }
+pub(crate) fn get_signal_limits(signal: &Signal) -> Option<(String, String)> {
+    Some(
+        if let Some((min, max)) = get_int_limits(signal, ValType::from_signal(signal)) {
+            (min.to_string(), max.to_string())
+        } else {
+            let (min, max) = get_float_limits(signal)?;
+            (min.to_string(), max.to_string())
+        },
+    )
 }
 
 /// The closest finite `f32`. Its literals never have more digits than `f32` can represent.
@@ -245,16 +272,14 @@ pub(crate) fn to_f32(value: f64) -> f32 {
 /// Like [`get_signal_limits`], but without the values that do not fit into the bits of the signal.
 /// The result is never an empty range, even if none of the values fit.
 pub(crate) fn get_settable_limits(signal: &Signal) -> Option<(String, String)> {
-    let (low, high) = get_signal_raw_range(signal)?;
     Some(
         if let Some((min, max)) = get_int_limits(signal, ValType::from_signal(signal)) {
             let (low, high) = get_signal_value_range(signal)?;
             let min = min.max(low);
             (min.to_string(), max.min(high).max(min).to_string())
         } else {
-            let (min, max) = get_float_limits(signal);
-            let scale = |raw: i128| to_f32(raw as f64 * signal.factor + signal.offset);
-            let (low, high) = sorted(scale(low), scale(high));
+            let (min, max) = get_float_limits(signal)?;
+            let (low, high) = get_float_value_range(signal)?;
             let min = min.max(low);
             (min.to_string(), max.min(high).max(min).to_string())
         },
@@ -405,7 +430,8 @@ mod tests {
                 min,
                 max,
                 ..signal(Signed, size, 1, 0)
-            });
+            })
+            .unwrap();
             format!("{min}..={max}")
         };
         assert_eq!(limits(8, "-5", "5"), "-5..=5");
@@ -426,7 +452,13 @@ mod tests {
             factor: 0.5,
             ..signal(Signed, 8, 1, 0)
         };
-        assert_eq!(get_signal_limits(&swapped), ("-0.5".into(), "0.5".into()));
+        assert_eq!(
+            get_signal_limits(&swapped),
+            Some(("-0.5".into(), "0.5".into()))
+        );
+        // Without limits, the signal can have any value that fits into its bits
+        assert_eq!(limits(8, "0", "0"), "-128..=127");
+        assert_eq!(limits(12, "0", "0.0"), "-2048..=2047");
     }
 
     #[test]

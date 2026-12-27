@@ -38,9 +38,9 @@ impl Message0 {
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const FOO_SIGNAL_MIN: u8 = 0_u8;
-    pub const FOO_SIGNAL_MAX: u8 = 0_u8;
+    pub const FOO_SIGNAL_MAX: u8 = 3_u8;
     pub const BAR_SIGNAL_MIN: u8 = 0_u8;
-    pub const BAR_SIGNAL_MAX: u8 = 0_u8;
+    pub const BAR_SIGNAL_MAX: u8 = 7_u8;
     /// Constructs a new `Message0` message from values.
     pub fn new(
         foo_signal: Message0FooSignal,
@@ -57,8 +57,7 @@ impl Message0 {
     }
     /// Returns the value of `FooSignal`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -104,7 +103,7 @@ impl Message0 {
     }
     #[inline(always)]
     fn set_foo_signal_phys_val(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
+        if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message0::MESSAGE_ID,
             });
@@ -114,8 +113,7 @@ impl Message0 {
     }
     /// Returns the value of `BarSignal`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -169,7 +167,7 @@ impl Message0 {
     }
     #[inline(always)]
     fn set_bar_signal_phys_val(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
+        if !(0..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message0::MESSAGE_ID,
             });

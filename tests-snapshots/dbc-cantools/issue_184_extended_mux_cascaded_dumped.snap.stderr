@@ -1,18 +1,18 @@
 error[E0425]: cannot find type `ExtMuxCascadedMuxAIndex` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:158:51
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:153:51
     |
-158 |     pub fn mux_a_multiplexed(&mut self) -> Result<ExtMuxCascadedMuxAIndex, CanError> {
+153 |     pub fn mux_a_multiplexed(&mut self) -> Result<ExtMuxCascadedMuxAIndex, CanError> {
     |                                                   ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named enum `ExtMuxCascadedMuxedA2MuxBIndex` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:253:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:243:1
     |
-253 | pub enum ExtMuxCascadedMuxedA2MuxBIndex {
+243 | pub enum ExtMuxCascadedMuxedA2MuxBIndex {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
     |
-158 -     pub fn mux_a_multiplexed(&mut self) -> Result<ExtMuxCascadedMuxAIndex, CanError> {
-158 +     pub fn mux_a_multiplexed(&mut self) -> Result<ExtMuxCascadedMuxedA2MuxBIndex, CanError> {
+153 -     pub fn mux_a_multiplexed(&mut self) -> Result<ExtMuxCascadedMuxAIndex, CanError> {
+153 +     pub fn mux_a_multiplexed(&mut self) -> Result<ExtMuxCascadedMuxedA2MuxBIndex, CanError> {
     |
 help: you might be missing a type parameter
     |
@@ -20,9 +20,9 @@ help: you might be missing a type parameter
     |     +++++++++++++++++++++++++
 
 error[E0422]: cannot find struct, variant or union type `ExtMuxCascadedMuxAM0` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:162:49
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:157:49
     |
-162 |                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascadedMuxAM0 {
+157 |                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascadedMuxAM0 {
     |                                                 ^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxCascaded` defined here
@@ -32,14 +32,14 @@ note: similarly named struct `ExtMuxCascaded` defined here
     | ^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-162 -                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascadedMuxAM0 {
-162 +                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascaded {
+157 -                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascadedMuxAM0 {
+157 +                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascaded {
     |
 
 error[E0422]: cannot find struct, variant or union type `ExtMuxCascadedMuxAM1` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:169:49
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:164:49
     |
-169 |                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascadedMuxAM1 {
+164 |                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascadedMuxAM1 {
     |                                                 ^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxCascaded` defined here
@@ -49,14 +49,14 @@ note: similarly named struct `ExtMuxCascaded` defined here
     | ^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-169 -                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascadedMuxAM1 {
-169 +                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascaded {
+164 -                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascadedMuxAM1 {
+164 +                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascaded {
     |
 
 error[E0425]: cannot find type `ExtMuxCascadedMuxAM0` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:196:37
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:186:37
     |
-196 |     pub fn set_m0(&mut self, value: ExtMuxCascadedMuxAM0) -> Result<(), CanError> {
+186 |     pub fn set_m0(&mut self, value: ExtMuxCascadedMuxAM0) -> Result<(), CanError> {
     |                                     ^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxCascaded` defined here
@@ -66,14 +66,14 @@ note: similarly named struct `ExtMuxCascaded` defined here
     | ^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-196 -     pub fn set_m0(&mut self, value: ExtMuxCascadedMuxAM0) -> Result<(), CanError> {
-196 +     pub fn set_m0(&mut self, value: ExtMuxCascaded) -> Result<(), CanError> {
+186 -     pub fn set_m0(&mut self, value: ExtMuxCascadedMuxAM0) -> Result<(), CanError> {
+186 +     pub fn set_m0(&mut self, value: ExtMuxCascaded) -> Result<(), CanError> {
     |
 
 error[E0425]: cannot find type `ExtMuxCascadedMuxAM1` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:205:37
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:195:37
     |
-205 |     pub fn set_m1(&mut self, value: ExtMuxCascadedMuxAM1) -> Result<(), CanError> {
+195 |     pub fn set_m1(&mut self, value: ExtMuxCascadedMuxAM1) -> Result<(), CanError> {
     |                                     ^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxCascaded` defined here
@@ -83,54 +83,54 @@ note: similarly named struct `ExtMuxCascaded` defined here
     | ^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
-205 -     pub fn set_m1(&mut self, value: ExtMuxCascadedMuxAM1) -> Result<(), CanError> {
-205 +     pub fn set_m1(&mut self, value: ExtMuxCascaded) -> Result<(), CanError> {
+195 -     pub fn set_m1(&mut self, value: ExtMuxCascadedMuxAM1) -> Result<(), CanError> {
+195 +     pub fn set_m1(&mut self, value: ExtMuxCascaded) -> Result<(), CanError> {
     |
 
 error[E0592]: duplicate definitions with name `set_m0`
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:196:5
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:186:5
     |
-118 | /     pub fn set_m0(
-119 | |         &mut self,
-120 | |         value: ExtMuxCascadedMuxedA2MuxBM0,
-121 | |     ) -> Result<(), CanError> {
+113 | /     pub fn set_m0(
+114 | |         &mut self,
+115 | |         value: ExtMuxCascadedMuxedA2MuxBM0,
+116 | |     ) -> Result<(), CanError> {
     | |_____________________________- other definition for `set_m0`
 ...
-196 |       pub fn set_m0(&mut self, value: ExtMuxCascadedMuxAM0) -> Result<(), CanError> {
+186 |       pub fn set_m0(&mut self, value: ExtMuxCascadedMuxAM0) -> Result<(), CanError> {
     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `set_m0`
 
 error[E0592]: duplicate definitions with name `set_m1`
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:205:5
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:195:5
     |
-130 | /     pub fn set_m1(
-131 | |         &mut self,
-132 | |         value: ExtMuxCascadedMuxedA2MuxBM1,
-133 | |     ) -> Result<(), CanError> {
+125 | /     pub fn set_m1(
+126 | |         &mut self,
+127 | |         value: ExtMuxCascadedMuxedA2MuxBM1,
+128 | |     ) -> Result<(), CanError> {
     | |_____________________________- other definition for `set_m1`
 ...
-205 |       pub fn set_m1(&mut self, value: ExtMuxCascadedMuxAM1) -> Result<(), CanError> {
+195 |       pub fn set_m1(&mut self, value: ExtMuxCascadedMuxAM1) -> Result<(), CanError> {
     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ duplicate definitions for `set_m1`
 
 error[E0433]: cannot find type `ExtMuxCascadedMuxAIndex` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:162:21
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:157:21
     |
-162 |                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascadedMuxAM0 {
+157 |                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascadedMuxAM0 {
     |                     ^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `ExtMuxCascadedMuxAIndex`
     |
 help: an enum with a similar name exists
     |
-162 -                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascadedMuxAM0 {
-162 +                     ExtMuxCascadedMuxedA2MuxBIndex::M0(ExtMuxCascadedMuxAM0 {
+157 -                     ExtMuxCascadedMuxAIndex::M0(ExtMuxCascadedMuxAM0 {
+157 +                     ExtMuxCascadedMuxedA2MuxBIndex::M0(ExtMuxCascadedMuxAM0 {
     |
 
 error[E0433]: cannot find type `ExtMuxCascadedMuxAIndex` in this scope
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:169:21
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:164:21
     |
-169 |                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascadedMuxAM1 {
+164 |                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascadedMuxAM1 {
     |                     ^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `ExtMuxCascadedMuxAIndex`
     |
 help: an enum with a similar name exists
     |
-169 -                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascadedMuxAM1 {
-169 +                     ExtMuxCascadedMuxedA2MuxBIndex::M1(ExtMuxCascadedMuxAM1 {
+164 -                     ExtMuxCascadedMuxAIndex::M1(ExtMuxCascadedMuxAM1 {
+164 +                     ExtMuxCascadedMuxedA2MuxBIndex::M1(ExtMuxCascadedMuxAM1 {
     |

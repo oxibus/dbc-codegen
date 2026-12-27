@@ -1626,7 +1626,7 @@ impl Bremse31 {
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const IDLE_TIME_MIN: u16 = 0_u16;
-    pub const IDLE_TIME_MAX: u16 = 0_u16;
+    pub const IDLE_TIME_MAX: u16 = 65535_u16;
     /// Constructs a new `BREMSE_31` message from values.
     pub fn new(idle_time: u16) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -1639,8 +1639,7 @@ impl Bremse31 {
     }
     /// Returns the value of `Idle_Time`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: "-"
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1668,11 +1667,6 @@ impl Bremse31 {
     /// Sets the value of `Idle_Time`.
     #[inline(always)]
     pub fn set_idle_time(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Bremse31::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())

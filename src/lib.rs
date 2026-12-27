@@ -38,7 +38,7 @@ pub use crate::feature_config::FeatureConfig;
 use crate::pad::PadAdapter;
 use crate::signal_type::{
     IntSize, ValType, get_described_raw_value, get_int_limits, get_int_scaling, get_scaling_type,
-    get_settable_limits, get_signal_limits, get_signal_raw_range, to_f32,
+    get_settable_limits, get_signal_limits, get_signal_raw_range, has_limits, to_f32,
 };
 use crate::utils::{
     MessageExt as _, SignalExt as _, enum_name, is_screaming_snake_case, is_valid_ident,
@@ -422,7 +422,7 @@ impl Config<'_> {
                 let typ = ValType::from_signal(signal);
                 if typ != ValType::Bool {
                     let sig = signal.field_name().to_uppercase();
-                    let (min, max) = get_signal_limits(signal);
+                    let (min, max) = get_signal_limits(signal).context("signal limits")?;
                     writeln!(w, "pub const {sig}_MIN: {typ} = {min}_{typ};")?;
                     writeln!(w, "pub const {sig}_MAX: {typ} = {max}_{typ};")?;
                 }
@@ -879,8 +879,12 @@ impl Config<'_> {
             }
         }
         writeln!(w, "///")?;
-        writeln!(w, "/// - Min: {}", signal.min)?;
-        writeln!(w, "/// - Max: {}", signal.max)?;
+        if has_limits(signal) {
+            writeln!(w, "/// - Min: {}", signal.min)?;
+            writeln!(w, "/// - Max: {}", signal.max)?;
+        } else {
+            writeln!(w, "/// - Min/Max: Not specified")?;
+        }
         if signal.unit.is_empty() {
             writeln!(w, "/// - Unit: Not specified")?;
         } else {
@@ -1026,14 +1030,16 @@ impl Config<'_> {
         signal: &Signal,
         msg: &Message,
     ) -> Result<()> {
-        if signal.size != 1 {
+        // Without limits, `signal_to_payload` still checks that the value fits into the signal
+        let has_check = signal.size != 1 && has_limits(signal);
+        if has_check {
             if let FeatureConfig::Gated(gate) = self.check_ranges {
                 writeln!(w, r"#[cfg(feature = {gate:?})]")?;
             }
 
             if let FeatureConfig::Gated(..) | FeatureConfig::Always = self.check_ranges {
                 let typ = ValType::from_signal(signal);
-                let (min, max) = get_signal_limits(signal);
+                let (min, max) = get_signal_limits(signal).context("signal limits")?;
                 writeln!(w, "if !({min}_{typ}..={max}_{typ}).contains(&value) {{")?;
 
                 {
@@ -1048,7 +1054,7 @@ impl Config<'_> {
                 writeln!(w, r"}}")?;
             }
         }
-        let range_checked = matches!(self.check_ranges, FeatureConfig::Always);
+        let range_checked = has_check && matches!(self.check_ranges, FeatureConfig::Always);
         signal_to_payload(&mut *w, signal, msg, range_checked).context("signal to payload")?;
 
         Ok(())

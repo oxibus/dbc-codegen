@@ -37,12 +37,12 @@ pub struct ExampleMessage {
 impl ExampleMessage {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0xa).unwrap());
     pub const MESSAGE_SIZE: usize = 3;
-    pub const NO_CHOICE_MIN: i8 = 0_i8;
-    pub const NO_CHOICE_MAX: i8 = 0_i8;
-    pub const EMPTY_CHOICE_MIN: i8 = 0_i8;
-    pub const EMPTY_CHOICE_MAX: i8 = 0_i8;
-    pub const NON_EMPTY_CHOICE_MIN: i8 = 0_i8;
-    pub const NON_EMPTY_CHOICE_MAX: i8 = 0_i8;
+    pub const NO_CHOICE_MIN: i8 = -128_i8;
+    pub const NO_CHOICE_MAX: i8 = 127_i8;
+    pub const EMPTY_CHOICE_MIN: i8 = -128_i8;
+    pub const EMPTY_CHOICE_MAX: i8 = 127_i8;
+    pub const NON_EMPTY_CHOICE_MIN: i8 = -128_i8;
+    pub const NON_EMPTY_CHOICE_MAX: i8 = 127_i8;
     /// Constructs a new `example_message` message from values.
     pub fn new(
         no_choice: i8,
@@ -61,8 +61,7 @@ impl ExampleMessage {
     }
     /// Returns the value of `no_choice`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -90,19 +89,13 @@ impl ExampleMessage {
     /// Sets the value of `no_choice`.
     #[inline(always)]
     pub fn set_no_choice(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExampleMessage::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `empty_choice`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -142,19 +135,13 @@ impl ExampleMessage {
     }
     #[inline(always)]
     fn set_empty_choice_phys_val(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExampleMessage::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `non_empty_choice`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -204,11 +191,6 @@ impl ExampleMessage {
     }
     #[inline(always)]
     fn set_non_empty_choice_phys_val(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExampleMessage::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())

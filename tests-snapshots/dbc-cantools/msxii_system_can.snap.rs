@@ -38,151 +38,151 @@ impl BatteryVt {
     );
     pub const MESSAGE_SIZE: usize = 6;
     pub const MODULE_TEMP_35_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_35_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_35_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_34_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_34_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_34_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_33_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_33_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_33_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_32_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_32_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_32_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_31_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_31_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_31_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_30_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_30_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_30_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_29_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_29_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_29_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_28_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_28_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_28_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_27_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_27_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_27_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_26_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_26_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_26_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_25_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_25_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_25_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_24_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_24_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_24_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_23_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_23_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_23_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_22_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_22_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_22_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_21_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_21_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_21_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_20_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_20_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_20_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_19_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_19_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_19_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_18_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_18_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_18_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_17_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_17_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_17_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_16_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_16_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_16_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_15_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_15_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_15_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_14_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_14_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_14_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_13_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_13_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_13_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_12_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_12_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_12_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_11_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_11_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_11_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_10_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_10_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_10_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_09_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_09_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_09_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_08_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_08_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_08_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_07_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_07_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_07_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_06_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_06_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_06_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_05_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_05_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_05_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_04_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_04_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_04_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_03_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_03_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_03_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_02_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_02_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_02_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_01_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_01_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_01_MAX: u16 = 65535_u16;
     pub const MODULE_TEMP_00_MIN: u16 = 0_u16;
-    pub const MODULE_TEMP_00_MAX: u16 = 0_u16;
+    pub const MODULE_TEMP_00_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_35_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_35_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_35_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_34_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_34_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_34_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_33_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_33_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_33_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_32_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_32_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_32_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_31_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_31_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_31_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_30_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_30_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_30_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_29_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_29_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_29_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_28_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_28_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_28_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_27_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_27_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_27_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_26_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_26_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_26_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_25_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_25_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_25_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_24_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_24_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_24_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_23_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_23_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_23_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_22_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_22_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_22_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_21_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_21_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_21_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_20_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_20_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_20_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_19_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_19_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_19_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_18_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_18_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_18_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_17_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_17_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_17_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_16_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_16_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_16_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_15_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_15_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_15_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_14_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_14_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_14_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_13_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_13_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_13_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_12_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_12_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_12_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_11_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_11_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_11_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_10_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_10_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_10_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_09_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_09_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_09_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_08_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_08_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_08_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_07_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_07_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_07_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_06_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_06_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_06_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_05_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_05_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_05_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_04_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_04_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_04_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_03_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_03_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_03_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_02_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_02_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_02_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_01_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_01_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_01_MAX: u16 = 65535_u16;
     pub const MODULE_VOLTAGE_00_MIN: u16 = 0_u16;
-    pub const MODULE_VOLTAGE_00_MAX: u16 = 0_u16;
+    pub const MODULE_VOLTAGE_00_MAX: u16 = 65535_u16;
     pub const BATTERY_VT_INDEX_MIN: u16 = 0_u16;
-    pub const BATTERY_VT_INDEX_MAX: u16 = 0_u16;
+    pub const BATTERY_VT_INDEX_MAX: u16 = 65535_u16;
     /// Constructs a new `BATTERY_VT` message from values.
     pub fn new(battery_vt_index: u16) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 6] };
@@ -478,11 +478,6 @@ impl BatteryVt {
     /// Sets the value of `BATTERY_VT_INDEX`.
     #[inline(always)]
     fn set_battery_vt_index(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -978,8 +973,7 @@ impl BatteryVtBatteryVtIndexM0 {
     }
     /// Returns the value of `MODULE_TEMP_00`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1007,19 +1001,13 @@ impl BatteryVtBatteryVtIndexM0 {
     /// Sets the value of `MODULE_TEMP_00`.
     #[inline(always)]
     pub fn set_module_temp_00(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_00`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1047,11 +1035,6 @@ impl BatteryVtBatteryVtIndexM0 {
     /// Sets the value of `MODULE_VOLTAGE_00`.
     #[inline(always)]
     pub fn set_module_voltage_00(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1067,8 +1050,7 @@ impl BatteryVtBatteryVtIndexM1 {
     }
     /// Returns the value of `MODULE_TEMP_01`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1096,19 +1078,13 @@ impl BatteryVtBatteryVtIndexM1 {
     /// Sets the value of `MODULE_TEMP_01`.
     #[inline(always)]
     pub fn set_module_temp_01(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_01`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1136,11 +1112,6 @@ impl BatteryVtBatteryVtIndexM1 {
     /// Sets the value of `MODULE_VOLTAGE_01`.
     #[inline(always)]
     pub fn set_module_voltage_01(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1156,8 +1127,7 @@ impl BatteryVtBatteryVtIndexM2 {
     }
     /// Returns the value of `MODULE_TEMP_02`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1185,19 +1155,13 @@ impl BatteryVtBatteryVtIndexM2 {
     /// Sets the value of `MODULE_TEMP_02`.
     #[inline(always)]
     pub fn set_module_temp_02(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_02`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1225,11 +1189,6 @@ impl BatteryVtBatteryVtIndexM2 {
     /// Sets the value of `MODULE_VOLTAGE_02`.
     #[inline(always)]
     pub fn set_module_voltage_02(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1245,8 +1204,7 @@ impl BatteryVtBatteryVtIndexM3 {
     }
     /// Returns the value of `MODULE_TEMP_03`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1274,19 +1232,13 @@ impl BatteryVtBatteryVtIndexM3 {
     /// Sets the value of `MODULE_TEMP_03`.
     #[inline(always)]
     pub fn set_module_temp_03(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_03`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1314,11 +1266,6 @@ impl BatteryVtBatteryVtIndexM3 {
     /// Sets the value of `MODULE_VOLTAGE_03`.
     #[inline(always)]
     pub fn set_module_voltage_03(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1334,8 +1281,7 @@ impl BatteryVtBatteryVtIndexM4 {
     }
     /// Returns the value of `MODULE_TEMP_04`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1363,19 +1309,13 @@ impl BatteryVtBatteryVtIndexM4 {
     /// Sets the value of `MODULE_TEMP_04`.
     #[inline(always)]
     pub fn set_module_temp_04(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_04`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1403,11 +1343,6 @@ impl BatteryVtBatteryVtIndexM4 {
     /// Sets the value of `MODULE_VOLTAGE_04`.
     #[inline(always)]
     pub fn set_module_voltage_04(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1423,8 +1358,7 @@ impl BatteryVtBatteryVtIndexM5 {
     }
     /// Returns the value of `MODULE_TEMP_05`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1452,19 +1386,13 @@ impl BatteryVtBatteryVtIndexM5 {
     /// Sets the value of `MODULE_TEMP_05`.
     #[inline(always)]
     pub fn set_module_temp_05(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_05`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1492,11 +1420,6 @@ impl BatteryVtBatteryVtIndexM5 {
     /// Sets the value of `MODULE_VOLTAGE_05`.
     #[inline(always)]
     pub fn set_module_voltage_05(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1512,8 +1435,7 @@ impl BatteryVtBatteryVtIndexM6 {
     }
     /// Returns the value of `MODULE_TEMP_06`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1541,19 +1463,13 @@ impl BatteryVtBatteryVtIndexM6 {
     /// Sets the value of `MODULE_TEMP_06`.
     #[inline(always)]
     pub fn set_module_temp_06(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_06`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1581,11 +1497,6 @@ impl BatteryVtBatteryVtIndexM6 {
     /// Sets the value of `MODULE_VOLTAGE_06`.
     #[inline(always)]
     pub fn set_module_voltage_06(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1601,8 +1512,7 @@ impl BatteryVtBatteryVtIndexM7 {
     }
     /// Returns the value of `MODULE_TEMP_07`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1630,19 +1540,13 @@ impl BatteryVtBatteryVtIndexM7 {
     /// Sets the value of `MODULE_TEMP_07`.
     #[inline(always)]
     pub fn set_module_temp_07(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_07`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1670,11 +1574,6 @@ impl BatteryVtBatteryVtIndexM7 {
     /// Sets the value of `MODULE_VOLTAGE_07`.
     #[inline(always)]
     pub fn set_module_voltage_07(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1690,8 +1589,7 @@ impl BatteryVtBatteryVtIndexM8 {
     }
     /// Returns the value of `MODULE_TEMP_08`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1719,19 +1617,13 @@ impl BatteryVtBatteryVtIndexM8 {
     /// Sets the value of `MODULE_TEMP_08`.
     #[inline(always)]
     pub fn set_module_temp_08(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_08`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1759,11 +1651,6 @@ impl BatteryVtBatteryVtIndexM8 {
     /// Sets the value of `MODULE_VOLTAGE_08`.
     #[inline(always)]
     pub fn set_module_voltage_08(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1779,8 +1666,7 @@ impl BatteryVtBatteryVtIndexM9 {
     }
     /// Returns the value of `MODULE_TEMP_09`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1808,19 +1694,13 @@ impl BatteryVtBatteryVtIndexM9 {
     /// Sets the value of `MODULE_TEMP_09`.
     #[inline(always)]
     pub fn set_module_temp_09(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_09`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1848,11 +1728,6 @@ impl BatteryVtBatteryVtIndexM9 {
     /// Sets the value of `MODULE_VOLTAGE_09`.
     #[inline(always)]
     pub fn set_module_voltage_09(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1868,8 +1743,7 @@ impl BatteryVtBatteryVtIndexM10 {
     }
     /// Returns the value of `MODULE_TEMP_10`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1897,19 +1771,13 @@ impl BatteryVtBatteryVtIndexM10 {
     /// Sets the value of `MODULE_TEMP_10`.
     #[inline(always)]
     pub fn set_module_temp_10(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_10`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1937,11 +1805,6 @@ impl BatteryVtBatteryVtIndexM10 {
     /// Sets the value of `MODULE_VOLTAGE_10`.
     #[inline(always)]
     pub fn set_module_voltage_10(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1957,8 +1820,7 @@ impl BatteryVtBatteryVtIndexM11 {
     }
     /// Returns the value of `MODULE_TEMP_11`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1986,19 +1848,13 @@ impl BatteryVtBatteryVtIndexM11 {
     /// Sets the value of `MODULE_TEMP_11`.
     #[inline(always)]
     pub fn set_module_temp_11(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_11`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2026,11 +1882,6 @@ impl BatteryVtBatteryVtIndexM11 {
     /// Sets the value of `MODULE_VOLTAGE_11`.
     #[inline(always)]
     pub fn set_module_voltage_11(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2046,8 +1897,7 @@ impl BatteryVtBatteryVtIndexM12 {
     }
     /// Returns the value of `MODULE_TEMP_12`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2075,19 +1925,13 @@ impl BatteryVtBatteryVtIndexM12 {
     /// Sets the value of `MODULE_TEMP_12`.
     #[inline(always)]
     pub fn set_module_temp_12(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_12`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2115,11 +1959,6 @@ impl BatteryVtBatteryVtIndexM12 {
     /// Sets the value of `MODULE_VOLTAGE_12`.
     #[inline(always)]
     pub fn set_module_voltage_12(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2135,8 +1974,7 @@ impl BatteryVtBatteryVtIndexM13 {
     }
     /// Returns the value of `MODULE_TEMP_13`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2164,19 +2002,13 @@ impl BatteryVtBatteryVtIndexM13 {
     /// Sets the value of `MODULE_TEMP_13`.
     #[inline(always)]
     pub fn set_module_temp_13(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_13`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2204,11 +2036,6 @@ impl BatteryVtBatteryVtIndexM13 {
     /// Sets the value of `MODULE_VOLTAGE_13`.
     #[inline(always)]
     pub fn set_module_voltage_13(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2224,8 +2051,7 @@ impl BatteryVtBatteryVtIndexM14 {
     }
     /// Returns the value of `MODULE_TEMP_14`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2253,19 +2079,13 @@ impl BatteryVtBatteryVtIndexM14 {
     /// Sets the value of `MODULE_TEMP_14`.
     #[inline(always)]
     pub fn set_module_temp_14(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_14`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2293,11 +2113,6 @@ impl BatteryVtBatteryVtIndexM14 {
     /// Sets the value of `MODULE_VOLTAGE_14`.
     #[inline(always)]
     pub fn set_module_voltage_14(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2313,8 +2128,7 @@ impl BatteryVtBatteryVtIndexM15 {
     }
     /// Returns the value of `MODULE_TEMP_15`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2342,19 +2156,13 @@ impl BatteryVtBatteryVtIndexM15 {
     /// Sets the value of `MODULE_TEMP_15`.
     #[inline(always)]
     pub fn set_module_temp_15(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_15`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2382,11 +2190,6 @@ impl BatteryVtBatteryVtIndexM15 {
     /// Sets the value of `MODULE_VOLTAGE_15`.
     #[inline(always)]
     pub fn set_module_voltage_15(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2402,8 +2205,7 @@ impl BatteryVtBatteryVtIndexM16 {
     }
     /// Returns the value of `MODULE_TEMP_16`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2431,19 +2233,13 @@ impl BatteryVtBatteryVtIndexM16 {
     /// Sets the value of `MODULE_TEMP_16`.
     #[inline(always)]
     pub fn set_module_temp_16(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_16`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2471,11 +2267,6 @@ impl BatteryVtBatteryVtIndexM16 {
     /// Sets the value of `MODULE_VOLTAGE_16`.
     #[inline(always)]
     pub fn set_module_voltage_16(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2491,8 +2282,7 @@ impl BatteryVtBatteryVtIndexM17 {
     }
     /// Returns the value of `MODULE_TEMP_17`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2520,19 +2310,13 @@ impl BatteryVtBatteryVtIndexM17 {
     /// Sets the value of `MODULE_TEMP_17`.
     #[inline(always)]
     pub fn set_module_temp_17(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_17`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2560,11 +2344,6 @@ impl BatteryVtBatteryVtIndexM17 {
     /// Sets the value of `MODULE_VOLTAGE_17`.
     #[inline(always)]
     pub fn set_module_voltage_17(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2580,8 +2359,7 @@ impl BatteryVtBatteryVtIndexM18 {
     }
     /// Returns the value of `MODULE_TEMP_18`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2609,19 +2387,13 @@ impl BatteryVtBatteryVtIndexM18 {
     /// Sets the value of `MODULE_TEMP_18`.
     #[inline(always)]
     pub fn set_module_temp_18(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_18`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2649,11 +2421,6 @@ impl BatteryVtBatteryVtIndexM18 {
     /// Sets the value of `MODULE_VOLTAGE_18`.
     #[inline(always)]
     pub fn set_module_voltage_18(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2669,8 +2436,7 @@ impl BatteryVtBatteryVtIndexM19 {
     }
     /// Returns the value of `MODULE_TEMP_19`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2698,19 +2464,13 @@ impl BatteryVtBatteryVtIndexM19 {
     /// Sets the value of `MODULE_TEMP_19`.
     #[inline(always)]
     pub fn set_module_temp_19(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_19`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2738,11 +2498,6 @@ impl BatteryVtBatteryVtIndexM19 {
     /// Sets the value of `MODULE_VOLTAGE_19`.
     #[inline(always)]
     pub fn set_module_voltage_19(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2758,8 +2513,7 @@ impl BatteryVtBatteryVtIndexM20 {
     }
     /// Returns the value of `MODULE_TEMP_20`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2787,19 +2541,13 @@ impl BatteryVtBatteryVtIndexM20 {
     /// Sets the value of `MODULE_TEMP_20`.
     #[inline(always)]
     pub fn set_module_temp_20(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_20`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2827,11 +2575,6 @@ impl BatteryVtBatteryVtIndexM20 {
     /// Sets the value of `MODULE_VOLTAGE_20`.
     #[inline(always)]
     pub fn set_module_voltage_20(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2847,8 +2590,7 @@ impl BatteryVtBatteryVtIndexM21 {
     }
     /// Returns the value of `MODULE_TEMP_21`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2876,19 +2618,13 @@ impl BatteryVtBatteryVtIndexM21 {
     /// Sets the value of `MODULE_TEMP_21`.
     #[inline(always)]
     pub fn set_module_temp_21(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_21`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2916,11 +2652,6 @@ impl BatteryVtBatteryVtIndexM21 {
     /// Sets the value of `MODULE_VOLTAGE_21`.
     #[inline(always)]
     pub fn set_module_voltage_21(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2936,8 +2667,7 @@ impl BatteryVtBatteryVtIndexM22 {
     }
     /// Returns the value of `MODULE_TEMP_22`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2965,19 +2695,13 @@ impl BatteryVtBatteryVtIndexM22 {
     /// Sets the value of `MODULE_TEMP_22`.
     #[inline(always)]
     pub fn set_module_temp_22(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_22`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3005,11 +2729,6 @@ impl BatteryVtBatteryVtIndexM22 {
     /// Sets the value of `MODULE_VOLTAGE_22`.
     #[inline(always)]
     pub fn set_module_voltage_22(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -3025,8 +2744,7 @@ impl BatteryVtBatteryVtIndexM23 {
     }
     /// Returns the value of `MODULE_TEMP_23`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3054,19 +2772,13 @@ impl BatteryVtBatteryVtIndexM23 {
     /// Sets the value of `MODULE_TEMP_23`.
     #[inline(always)]
     pub fn set_module_temp_23(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_23`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3094,11 +2806,6 @@ impl BatteryVtBatteryVtIndexM23 {
     /// Sets the value of `MODULE_VOLTAGE_23`.
     #[inline(always)]
     pub fn set_module_voltage_23(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -3114,8 +2821,7 @@ impl BatteryVtBatteryVtIndexM24 {
     }
     /// Returns the value of `MODULE_TEMP_24`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3143,19 +2849,13 @@ impl BatteryVtBatteryVtIndexM24 {
     /// Sets the value of `MODULE_TEMP_24`.
     #[inline(always)]
     pub fn set_module_temp_24(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_24`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3183,11 +2883,6 @@ impl BatteryVtBatteryVtIndexM24 {
     /// Sets the value of `MODULE_VOLTAGE_24`.
     #[inline(always)]
     pub fn set_module_voltage_24(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -3203,8 +2898,7 @@ impl BatteryVtBatteryVtIndexM25 {
     }
     /// Returns the value of `MODULE_TEMP_25`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3232,19 +2926,13 @@ impl BatteryVtBatteryVtIndexM25 {
     /// Sets the value of `MODULE_TEMP_25`.
     #[inline(always)]
     pub fn set_module_temp_25(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_25`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3272,11 +2960,6 @@ impl BatteryVtBatteryVtIndexM25 {
     /// Sets the value of `MODULE_VOLTAGE_25`.
     #[inline(always)]
     pub fn set_module_voltage_25(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -3292,8 +2975,7 @@ impl BatteryVtBatteryVtIndexM26 {
     }
     /// Returns the value of `MODULE_TEMP_26`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3321,19 +3003,13 @@ impl BatteryVtBatteryVtIndexM26 {
     /// Sets the value of `MODULE_TEMP_26`.
     #[inline(always)]
     pub fn set_module_temp_26(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_26`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3361,11 +3037,6 @@ impl BatteryVtBatteryVtIndexM26 {
     /// Sets the value of `MODULE_VOLTAGE_26`.
     #[inline(always)]
     pub fn set_module_voltage_26(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -3381,8 +3052,7 @@ impl BatteryVtBatteryVtIndexM27 {
     }
     /// Returns the value of `MODULE_TEMP_27`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3410,19 +3080,13 @@ impl BatteryVtBatteryVtIndexM27 {
     /// Sets the value of `MODULE_TEMP_27`.
     #[inline(always)]
     pub fn set_module_temp_27(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_27`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3450,11 +3114,6 @@ impl BatteryVtBatteryVtIndexM27 {
     /// Sets the value of `MODULE_VOLTAGE_27`.
     #[inline(always)]
     pub fn set_module_voltage_27(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -3470,8 +3129,7 @@ impl BatteryVtBatteryVtIndexM28 {
     }
     /// Returns the value of `MODULE_TEMP_28`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3499,19 +3157,13 @@ impl BatteryVtBatteryVtIndexM28 {
     /// Sets the value of `MODULE_TEMP_28`.
     #[inline(always)]
     pub fn set_module_temp_28(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_28`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3539,11 +3191,6 @@ impl BatteryVtBatteryVtIndexM28 {
     /// Sets the value of `MODULE_VOLTAGE_28`.
     #[inline(always)]
     pub fn set_module_voltage_28(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -3559,8 +3206,7 @@ impl BatteryVtBatteryVtIndexM29 {
     }
     /// Returns the value of `MODULE_TEMP_29`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3588,19 +3234,13 @@ impl BatteryVtBatteryVtIndexM29 {
     /// Sets the value of `MODULE_TEMP_29`.
     #[inline(always)]
     pub fn set_module_temp_29(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_29`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3628,11 +3268,6 @@ impl BatteryVtBatteryVtIndexM29 {
     /// Sets the value of `MODULE_VOLTAGE_29`.
     #[inline(always)]
     pub fn set_module_voltage_29(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -3648,8 +3283,7 @@ impl BatteryVtBatteryVtIndexM30 {
     }
     /// Returns the value of `MODULE_TEMP_30`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3677,19 +3311,13 @@ impl BatteryVtBatteryVtIndexM30 {
     /// Sets the value of `MODULE_TEMP_30`.
     #[inline(always)]
     pub fn set_module_temp_30(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_30`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3717,11 +3345,6 @@ impl BatteryVtBatteryVtIndexM30 {
     /// Sets the value of `MODULE_VOLTAGE_30`.
     #[inline(always)]
     pub fn set_module_voltage_30(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -3737,8 +3360,7 @@ impl BatteryVtBatteryVtIndexM31 {
     }
     /// Returns the value of `MODULE_TEMP_31`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3766,19 +3388,13 @@ impl BatteryVtBatteryVtIndexM31 {
     /// Sets the value of `MODULE_TEMP_31`.
     #[inline(always)]
     pub fn set_module_temp_31(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_31`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3806,11 +3422,6 @@ impl BatteryVtBatteryVtIndexM31 {
     /// Sets the value of `MODULE_VOLTAGE_31`.
     #[inline(always)]
     pub fn set_module_voltage_31(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -3826,8 +3437,7 @@ impl BatteryVtBatteryVtIndexM32 {
     }
     /// Returns the value of `MODULE_TEMP_32`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3855,19 +3465,13 @@ impl BatteryVtBatteryVtIndexM32 {
     /// Sets the value of `MODULE_TEMP_32`.
     #[inline(always)]
     pub fn set_module_temp_32(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_32`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3895,11 +3499,6 @@ impl BatteryVtBatteryVtIndexM32 {
     /// Sets the value of `MODULE_VOLTAGE_32`.
     #[inline(always)]
     pub fn set_module_voltage_32(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -3915,8 +3514,7 @@ impl BatteryVtBatteryVtIndexM33 {
     }
     /// Returns the value of `MODULE_TEMP_33`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3944,19 +3542,13 @@ impl BatteryVtBatteryVtIndexM33 {
     /// Sets the value of `MODULE_TEMP_33`.
     #[inline(always)]
     pub fn set_module_temp_33(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_33`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3984,11 +3576,6 @@ impl BatteryVtBatteryVtIndexM33 {
     /// Sets the value of `MODULE_VOLTAGE_33`.
     #[inline(always)]
     pub fn set_module_voltage_33(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4004,8 +3591,7 @@ impl BatteryVtBatteryVtIndexM34 {
     }
     /// Returns the value of `MODULE_TEMP_34`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -4033,19 +3619,13 @@ impl BatteryVtBatteryVtIndexM34 {
     /// Sets the value of `MODULE_TEMP_34`.
     #[inline(always)]
     pub fn set_module_temp_34(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_34`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -4073,11 +3653,6 @@ impl BatteryVtBatteryVtIndexM34 {
     /// Sets the value of `MODULE_VOLTAGE_34`.
     #[inline(always)]
     pub fn set_module_voltage_34(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4093,8 +3668,7 @@ impl BatteryVtBatteryVtIndexM35 {
     }
     /// Returns the value of `MODULE_TEMP_35`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -4122,19 +3696,13 @@ impl BatteryVtBatteryVtIndexM35 {
     /// Sets the value of `MODULE_TEMP_35`.
     #[inline(always)]
     pub fn set_module_temp_35(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `MODULE_VOLTAGE_35`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -4162,11 +3730,6 @@ impl BatteryVtBatteryVtIndexM35 {
     /// Sets the value of `MODULE_VOLTAGE_35`.
     #[inline(always)]
     pub fn set_module_voltage_35(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: BatteryVt::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())

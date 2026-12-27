@@ -47,11 +47,11 @@ impl CanMultiplexed {
     );
     pub const MESSAGE_SIZE: usize = 2;
     pub const VALUE1_MIN: u8 = 0_u8;
-    pub const VALUE1_MAX: u8 = 0_u8;
+    pub const VALUE1_MAX: u8 = 255_u8;
     pub const VALUE0_MIN: u8 = 0_u8;
-    pub const VALUE0_MAX: u8 = 0_u8;
+    pub const VALUE0_MAX: u8 = 255_u8;
     pub const MULTIPLEXER_MIN: u8 = 0_u8;
-    pub const MULTIPLEXER_MAX: u8 = 0_u8;
+    pub const MULTIPLEXER_MAX: u8 = 255_u8;
     /// Constructs a new `CANMultiplexed` message from values.
     pub fn new(multiplexer: u8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 2] };
@@ -108,11 +108,6 @@ impl CanMultiplexed {
     /// Sets the value of `Multiplexer`.
     #[inline(always)]
     fn set_multiplexer(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: CanMultiplexed::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value;
         Ok(())
     }
@@ -235,8 +230,7 @@ impl CanMultiplexedMultiplexerM0 {
     }
     /// Returns the value of `Value0`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Node0
     #[inline(always)]
@@ -280,11 +274,6 @@ impl CanMultiplexedMultiplexerM0 {
     }
     #[inline(always)]
     fn set_value0_phys_val(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: CanMultiplexed::MESSAGE_ID,
-            });
-        }
         self.raw[1] = value;
         Ok(())
     }
@@ -299,8 +288,7 @@ impl CanMultiplexedMultiplexerM1 {
     }
     /// Returns the value of `Value1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Node1
     #[inline(always)]
@@ -346,11 +334,6 @@ impl CanMultiplexedMultiplexerM1 {
     }
     #[inline(always)]
     fn set_value1_phys_val(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: CanMultiplexed::MESSAGE_ID,
-            });
-        }
         self.raw[1] = value;
         Ok(())
     }
@@ -371,8 +354,8 @@ impl CanMessage {
     pub const MESSAGE_SIZE: usize = 8;
     pub const SIGNAL1_MIN: u64 = 0_u64;
     pub const SIGNAL1_MAX: u64 = 100_u64;
-    pub const SIGNAL0_MIN: i32 = 0_i32;
-    pub const SIGNAL0_MAX: i32 = 0_i32;
+    pub const SIGNAL0_MIN: i32 = -2147483648_i32;
+    pub const SIGNAL0_MAX: i32 = 2147483647_i32;
     /// Constructs a new `CANMessage` message from values.
     pub fn new(signal1: u64, signal0: i32) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -445,8 +428,7 @@ impl CanMessage {
     ///
     /// First signal in this message
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Node1, Node2
     /// - Factor: 1
@@ -479,11 +461,6 @@ impl CanMessage {
     /// Sets the value of `Signal0`.
     #[inline(always)]
     pub fn set_signal0(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: CanMessage::MESSAGE_ID,
-            });
-        }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
