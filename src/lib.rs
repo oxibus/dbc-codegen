@@ -85,7 +85,7 @@ pub struct Config<'a> {
 
     /// Optional: Path of a `CanError` type that was generated from another DBC file, e.g. `crate::powertrain::CanError`.
     /// It is used instead of generating a new one, so that all messages have the same error type.
-    /// This ignores [`Self::impl_error`]. Default: `None`.
+    /// [`Self::impl_error`] and [`Self::impl_defmt`] do not apply to it, so set them for the other file. Default: `None`.
     #[builder(default, setter(strip_option))]
     pub error_type_path: Option<&'a str>,
 
@@ -2240,6 +2240,43 @@ impl core::fmt::Display for CanError {
         "#
             .as_bytes(),
         )?;
+
+        // `embedded_can::Id` does not implement `defmt::Format`, so it cannot be derived
+        self.impl_defmt.fmt_cfg(&mut *w, |w| {
+            w.write_all(
+                br#"impl defmt::Format for CanError {
+    fn format(&self, f: defmt::Formatter) {
+        struct FormatId<'a>(&'a Id);
+
+        impl defmt::Format for FormatId<'_> {
+            fn format(&self, f: defmt::Formatter) {
+                match self.0 {
+                    Id::Standard(id) => { defmt::write!(f, "Standard({=u16:#x})", id.as_raw()); }
+                    Id::Extended(id) => { defmt::write!(f, "Extended({=u32:#x})", id.as_raw()); }
+                }
+            }
+        }
+
+        match self {
+            Self::UnknownMessageId(id) => { defmt::write!(f, "UnknownMessageId({})", FormatId(id)); }
+            Self::ParameterOutOfRange { message_id } => {
+                defmt::write!(f, "ParameterOutOfRange {{ message_id: {} }}", FormatId(message_id));
+            }
+            Self::InvalidPayloadSize => { defmt::write!(f, "InvalidPayloadSize"); }
+            Self::InvalidMultiplexor { message_id, multiplexor } => {
+                defmt::write!(
+                    f,
+                    "InvalidMultiplexor {{ message_id: {}, multiplexor: {=u16} }}",
+                    FormatId(message_id),
+                    multiplexor
+                );
+            }
+        }
+    }
+}
+"#,
+            )
+        })?;
 
         self.impl_error.fmt_cfg(w, |w| {
             writeln!(w, "impl core::error::Error for CanError {{}}")

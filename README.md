@@ -129,6 +129,8 @@ They are set together with these signals using `set_m0()`, `set_m1()`, etc.
 The generator config has the following flags that control what code gets generated:
 
 - `impl_debug`: enables `#[derive(Debug)]` for messages.
+- `impl_defmt`: implements [`defmt::Format`](https://docs.rs/defmt/1/defmt/trait.Format.html) for all generated types, including `CanError`.
+  Also requires you to add `defmt` crate (version 1.x) as a dependency of the crate.
 - `impl_arbitrary`: enables implementation of [`Arbitrary`](https://docs.rs/arbitrary/1.0.0/arbitrary/trait.Arbitrary.html) trait.
   Also requires you to add `arbitrary` crate (version 1.x) as a dependency of the crate.
 - `impl_error`: Implements `core::error::Error` for `CanError`. This makes it easy to use crates like `anyhow` for error handling.

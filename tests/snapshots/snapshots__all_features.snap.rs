@@ -14831,6 +14831,43 @@ impl core::fmt::Display for CanError {
         write!(f, "{self:?}")
     }
 }
+#[cfg(feature = "defmt")]
+impl defmt::Format for CanError {
+    fn format(&self, f: defmt::Formatter) {
+        struct FormatId<'a>(&'a Id);
+        impl defmt::Format for FormatId<'_> {
+            fn format(&self, f: defmt::Formatter) {
+                match self.0 {
+                    Id::Standard(id) => {
+                        defmt::write!(f, "Standard({=u16:#x})", id.as_raw());
+                    }
+                    Id::Extended(id) => {
+                        defmt::write!(f, "Extended({=u32:#x})", id.as_raw());
+                    }
+                }
+            }
+        }
+        match self {
+            Self::UnknownMessageId(id) => {
+                defmt::write!(f, "UnknownMessageId({})", FormatId(id));
+            }
+            Self::ParameterOutOfRange { message_id } => {
+                defmt::write!(
+                    f, "ParameterOutOfRange {{ message_id: {} }}", FormatId(message_id)
+                );
+            }
+            Self::InvalidPayloadSize => {
+                defmt::write!(f, "InvalidPayloadSize");
+            }
+            Self::InvalidMultiplexor { message_id, multiplexor } => {
+                defmt::write!(
+                    f, "InvalidMultiplexor {{ message_id: {}, multiplexor: {=u16} }}",
+                    FormatId(message_id), multiplexor
+                );
+            }
+        }
+    }
+}
 #[cfg(feature = "std")]
 impl core::error::Error for CanError {}
 #[cfg(feature = "arb")]
