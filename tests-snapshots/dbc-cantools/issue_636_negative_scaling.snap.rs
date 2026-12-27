@@ -64,7 +64,7 @@ impl ExampleMessage {
         match self.temperature_raw_val() {
             4095 => ExampleMessageTemperature::Error,
             4094 => ExampleMessageTemperature::Init,
-            _ => ExampleMessageTemperature::_Other(self.temperature_phys_val()),
+            _ => ExampleMessageTemperature::Other(self.temperature_phys_val()),
         }
     }
     #[inline(always)]
@@ -99,7 +99,7 @@ impl ExampleMessage {
         match value {
             ExampleMessageTemperature::Error => self.set_temperature_raw_val(4095),
             ExampleMessageTemperature::Init => self.set_temperature_raw_val(4094),
-            ExampleMessageTemperature::_Other(v) => self.set_temperature_phys_val(v)?,
+            ExampleMessageTemperature::Other(v) => self.set_temperature_phys_val(v)?,
         }
         Ok(())
     }
@@ -168,14 +168,14 @@ pub enum ExampleMessageTemperature {
     Error,
     Init,
     /// The physical value, if the raw value has no description.
-    _Other(f32),
+    Other(f32),
 }
 impl From<ExampleMessageTemperature> for f32 {
     fn from(val: ExampleMessageTemperature) -> f32 {
         let signal: u16 = match val {
             ExampleMessageTemperature::Error => 4095,
             ExampleMessageTemperature::Init => 4094,
-            ExampleMessageTemperature::_Other(x) => return x,
+            ExampleMessageTemperature::Other(x) => return x,
         };
         let factor = -0.01_f32;
         let offset = 4100_f32;

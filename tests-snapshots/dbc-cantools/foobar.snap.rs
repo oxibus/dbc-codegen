@@ -317,7 +317,7 @@ impl Fum {
         match self.fam_raw_val() {
             1 => FumFam::Enabled,
             0 => FumFam::Disabled,
-            _ => FumFam::_Other(self.fam_phys_val()),
+            _ => FumFam::Other(self.fam_phys_val()),
         }
     }
     #[inline(always)]
@@ -348,7 +348,7 @@ impl Fum {
         match value {
             FumFam::Enabled => self.set_fam_raw_val(1),
             FumFam::Disabled => self.set_fam_raw_val(0),
-            FumFam::_Other(v) => self.set_fam_phys_val(v)?,
+            FumFam::Other(v) => self.set_fam_phys_val(v)?,
         }
         Ok(())
     }
@@ -409,14 +409,14 @@ pub enum FumFam {
     Enabled,
     Disabled,
     /// The physical value, if the raw value has no description.
-    _Other(i16),
+    Other(i16),
 }
 impl From<FumFam> for i16 {
     fn from(val: FumFam) -> i16 {
         match val {
             FumFam::Enabled => 1,
             FumFam::Disabled => 0,
-            FumFam::_Other(x) => x,
+            FumFam::Other(x) => x,
         }
     }
 }

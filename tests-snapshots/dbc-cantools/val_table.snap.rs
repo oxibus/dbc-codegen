@@ -57,7 +57,7 @@ impl Message1 {
         match self.signal1_raw_val() {
             1 => Message1Signal1::One,
             0 => Message1Signal1::Zero,
-            _ => Message1Signal1::_Other(self.signal1_phys_val()),
+            _ => Message1Signal1::Other(self.signal1_phys_val()),
         }
     }
     #[inline(always)]
@@ -86,7 +86,7 @@ impl Message1 {
         match value {
             Message1Signal1::One => self.set_signal1_raw_val(1),
             Message1Signal1::Zero => self.set_signal1_raw_val(0),
-            Message1Signal1::_Other(v) => self.set_signal1_phys_val(v)?,
+            Message1Signal1::Other(v) => self.set_signal1_phys_val(v)?,
         }
         Ok(())
     }
@@ -146,14 +146,14 @@ pub enum Message1Signal1 {
     One,
     Zero,
     /// The physical value, if the raw value has no description.
-    _Other(i8),
+    Other(i8),
 }
 impl From<Message1Signal1> for i8 {
     fn from(val: Message1Signal1) -> i8 {
         match val {
             Message1Signal1::One => 1,
             Message1Signal1::Zero => 0,
-            Message1Signal1::_Other(x) => x,
+            Message1Signal1::Other(x) => x,
         }
     }
 }

@@ -187,7 +187,7 @@ pub enum CanMultiplexedValue1 {
     One,
     Zero,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<CanMultiplexedValue1> for u8 {
     fn from(val: CanMultiplexedValue1) -> u8 {
@@ -196,7 +196,7 @@ impl From<CanMultiplexedValue1> for u8 {
             CanMultiplexedValue1::Two => 2,
             CanMultiplexedValue1::One => 1,
             CanMultiplexedValue1::Zero => 0,
-            CanMultiplexedValue1::_Other(x) => x,
+            CanMultiplexedValue1::Other(x) => x,
         }
     }
 }
@@ -207,7 +207,7 @@ pub enum CanMultiplexedValue0 {
     Value1,
     Value0,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<CanMultiplexedValue0> for u8 {
     fn from(val: CanMultiplexedValue0) -> u8 {
@@ -215,7 +215,7 @@ impl From<CanMultiplexedValue0> for u8 {
             CanMultiplexedValue0::Value2 => 2,
             CanMultiplexedValue0::Value1 => 1,
             CanMultiplexedValue0::Value0 => 0,
-            CanMultiplexedValue0::_Other(x) => x,
+            CanMultiplexedValue0::Other(x) => x,
         }
     }
 }
@@ -245,7 +245,7 @@ impl CanMultiplexedMultiplexerM0 {
             2 => CanMultiplexedValue0::Value2,
             1 => CanMultiplexedValue0::Value1,
             0 => CanMultiplexedValue0::Value0,
-            _ => CanMultiplexedValue0::_Other(self.value0_phys_val()),
+            _ => CanMultiplexedValue0::Other(self.value0_phys_val()),
         }
     }
     #[inline(always)]
@@ -274,7 +274,7 @@ impl CanMultiplexedMultiplexerM0 {
             CanMultiplexedValue0::Value2 => self.set_value0_raw_val(2),
             CanMultiplexedValue0::Value1 => self.set_value0_raw_val(1),
             CanMultiplexedValue0::Value0 => self.set_value0_raw_val(0),
-            CanMultiplexedValue0::_Other(v) => self.set_value0_phys_val(v)?,
+            CanMultiplexedValue0::Other(v) => self.set_value0_phys_val(v)?,
         }
         Ok(())
     }
@@ -310,7 +310,7 @@ impl CanMultiplexedMultiplexerM1 {
             2 => CanMultiplexedValue1::Two,
             1 => CanMultiplexedValue1::One,
             0 => CanMultiplexedValue1::Zero,
-            _ => CanMultiplexedValue1::_Other(self.value1_phys_val()),
+            _ => CanMultiplexedValue1::Other(self.value1_phys_val()),
         }
     }
     #[inline(always)]
@@ -340,7 +340,7 @@ impl CanMultiplexedMultiplexerM1 {
             CanMultiplexedValue1::Two => self.set_value1_raw_val(2),
             CanMultiplexedValue1::One => self.set_value1_raw_val(1),
             CanMultiplexedValue1::Zero => self.set_value1_raw_val(0),
-            CanMultiplexedValue1::_Other(v) => self.set_value1_phys_val(v)?,
+            CanMultiplexedValue1::Other(v) => self.set_value1_phys_val(v)?,
         }
         Ok(())
     }

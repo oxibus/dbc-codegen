@@ -182,7 +182,7 @@ impl ExampleMessage {
         match self.enable_raw_val() {
             0 => ExampleMessageEnable::Disabled,
             1 => ExampleMessageEnable::Enabled,
-            _ => ExampleMessageEnable::_Other(self.enable_phys_val()),
+            _ => ExampleMessageEnable::Other(self.enable_phys_val()),
         }
     }
     #[inline(always)]
@@ -210,7 +210,7 @@ impl ExampleMessage {
         match value {
             ExampleMessageEnable::Disabled => self.set_enable_raw_val(0),
             ExampleMessageEnable::Enabled => self.set_enable_raw_val(1),
-            ExampleMessageEnable::_Other(v) => self.set_enable_phys_val(v)?,
+            ExampleMessageEnable::Other(v) => self.set_enable_phys_val(v)?,
         }
         Ok(())
     }
@@ -265,14 +265,14 @@ pub enum ExampleMessageEnable {
     Disabled,
     Enabled,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<ExampleMessageEnable> for bool {
     fn from(val: ExampleMessageEnable) -> bool {
         match val {
             ExampleMessageEnable::Disabled => false,
             ExampleMessageEnable::Enabled => true,
-            ExampleMessageEnable::_Other(x) => x,
+            ExampleMessageEnable::Other(x) => x,
         }
     }
 }

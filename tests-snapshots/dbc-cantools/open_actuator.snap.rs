@@ -223,7 +223,7 @@ impl ControlCmd {
             2 => ControlCmdTargetMode::PositionRelative,
             3 => ControlCmdTargetMode::Torque,
             4 => ControlCmdTargetMode::PositionAbsolute,
-            _ => ControlCmdTargetMode::_Other(self.target_mode_phys_val()),
+            _ => ControlCmdTargetMode::Other(self.target_mode_phys_val()),
         }
     }
     #[inline(always)]
@@ -257,7 +257,7 @@ impl ControlCmd {
             ControlCmdTargetMode::PositionRelative => self.set_target_mode_raw_val(2),
             ControlCmdTargetMode::Torque => self.set_target_mode_raw_val(3),
             ControlCmdTargetMode::PositionAbsolute => self.set_target_mode_raw_val(4),
-            ControlCmdTargetMode::_Other(v) => self.set_target_mode_phys_val(v)?,
+            ControlCmdTargetMode::Other(v) => self.set_target_mode_phys_val(v)?,
         }
         Ok(())
     }
@@ -494,7 +494,7 @@ pub enum ControlCmdTargetMode {
     Torque,
     PositionAbsolute,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<ControlCmdTargetMode> for u8 {
     fn from(val: ControlCmdTargetMode) -> u8 {
@@ -504,7 +504,7 @@ impl From<ControlCmdTargetMode> for u8 {
             ControlCmdTargetMode::PositionRelative => 2,
             ControlCmdTargetMode::Torque => 3,
             ControlCmdTargetMode::PositionAbsolute => 4,
-            ControlCmdTargetMode::_Other(x) => x,
+            ControlCmdTargetMode::Other(x) => x,
         }
     }
 }

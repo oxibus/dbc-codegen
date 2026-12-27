@@ -328,7 +328,7 @@ impl Msg2 {
             2 => Msg2Test7::B,
             3 => Msg2Test7::C,
             4 => Msg2Test7::D,
-            _ => Msg2Test7::_Other(self.test7_phys_val()),
+            _ => Msg2Test7::Other(self.test7_phys_val()),
         }
     }
     #[inline(always)]
@@ -358,7 +358,7 @@ impl Msg2 {
             Msg2Test7::B => self.set_test7_raw_val(2),
             Msg2Test7::C => self.set_test7_raw_val(3),
             Msg2Test7::D => self.set_test7_raw_val(4),
-            Msg2Test7::_Other(v) => self.set_test7_phys_val(v)?,
+            Msg2Test7::Other(v) => self.set_test7_phys_val(v)?,
         }
         Ok(())
     }
@@ -685,7 +685,7 @@ pub enum Msg2Test7 {
     C,
     D,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<Msg2Test7> for u8 {
     fn from(val: Msg2Test7) -> u8 {
@@ -694,7 +694,7 @@ impl From<Msg2Test7> for u8 {
             Msg2Test7::B => 2,
             Msg2Test7::C => 3,
             Msg2Test7::D => 4,
-            Msg2Test7::_Other(x) => x,
+            Msg2Test7::Other(x) => x,
         }
     }
 }

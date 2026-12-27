@@ -109,7 +109,7 @@ impl DriverDoorStatus {
             1 => DriverDoorStatusDriverDoorOpened::Opened,
             0 => DriverDoorStatusDriverDoorOpened::Closed,
             _ => {
-                DriverDoorStatusDriverDoorOpened::_Other(
+                DriverDoorStatusDriverDoorOpened::Other(
                     self.driver_door_opened_phys_val(),
                 )
             }
@@ -147,7 +147,7 @@ impl DriverDoorStatus {
             DriverDoorStatusDriverDoorOpened::Closed => {
                 self.set_driver_door_opened_raw_val(0)
             }
-            DriverDoorStatusDriverDoorOpened::_Other(v) => {
+            DriverDoorStatusDriverDoorOpened::Other(v) => {
                 self.set_driver_door_opened_phys_val(v)?
             }
         }
@@ -204,14 +204,14 @@ pub enum DriverDoorStatusDriverDoorOpened {
     Opened,
     Closed,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<DriverDoorStatusDriverDoorOpened> for bool {
     fn from(val: DriverDoorStatusDriverDoorOpened) -> bool {
         match val {
             DriverDoorStatusDriverDoorOpened::Opened => true,
             DriverDoorStatusDriverDoorOpened::Closed => false,
-            DriverDoorStatusDriverDoorOpened::_Other(x) => x,
+            DriverDoorStatusDriverDoorOpened::Other(x) => x,
         }
     }
 }
@@ -492,14 +492,14 @@ pub enum ChimeDriverDoorOpened {
     Opened,
     Closed,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<ChimeDriverDoorOpened> for bool {
     fn from(val: ChimeDriverDoorOpened) -> bool {
         match val {
             ChimeDriverDoorOpened::Opened => true,
             ChimeDriverDoorOpened::Closed => false,
-            ChimeDriverDoorOpened::_Other(x) => x,
+            ChimeDriverDoorOpened::Other(x) => x,
         }
     }
 }
@@ -544,7 +544,7 @@ impl BlinkerStatus {
         match self.right_blinker_raw_val() {
             1 => BlinkerStatusRightBlinker::Active,
             0 => BlinkerStatusRightBlinker::Inactive,
-            _ => BlinkerStatusRightBlinker::_Other(self.right_blinker_phys_val()),
+            _ => BlinkerStatusRightBlinker::Other(self.right_blinker_phys_val()),
         }
     }
     #[inline(always)]
@@ -575,7 +575,7 @@ impl BlinkerStatus {
         match value {
             BlinkerStatusRightBlinker::Active => self.set_right_blinker_raw_val(1),
             BlinkerStatusRightBlinker::Inactive => self.set_right_blinker_raw_val(0),
-            BlinkerStatusRightBlinker::_Other(v) => self.set_right_blinker_phys_val(v)?,
+            BlinkerStatusRightBlinker::Other(v) => self.set_right_blinker_phys_val(v)?,
         }
         Ok(())
     }
@@ -596,7 +596,7 @@ impl BlinkerStatus {
         match self.left_blinker_raw_val() {
             1 => BlinkerStatusLeftBlinker::Active,
             0 => BlinkerStatusLeftBlinker::Inactive,
-            _ => BlinkerStatusLeftBlinker::_Other(self.left_blinker_phys_val()),
+            _ => BlinkerStatusLeftBlinker::Other(self.left_blinker_phys_val()),
         }
     }
     #[inline(always)]
@@ -627,7 +627,7 @@ impl BlinkerStatus {
         match value {
             BlinkerStatusLeftBlinker::Active => self.set_left_blinker_raw_val(1),
             BlinkerStatusLeftBlinker::Inactive => self.set_left_blinker_raw_val(0),
-            BlinkerStatusLeftBlinker::_Other(v) => self.set_left_blinker_phys_val(v)?,
+            BlinkerStatusLeftBlinker::Other(v) => self.set_left_blinker_phys_val(v)?,
         }
         Ok(())
     }
@@ -648,7 +648,7 @@ impl BlinkerStatus {
         match self.blinker_light_raw_val() {
             1 => BlinkerStatusBlinkerLight::Active,
             0 => BlinkerStatusBlinkerLight::Inactive,
-            _ => BlinkerStatusBlinkerLight::_Other(self.blinker_light_phys_val()),
+            _ => BlinkerStatusBlinkerLight::Other(self.blinker_light_phys_val()),
         }
     }
     #[inline(always)]
@@ -679,7 +679,7 @@ impl BlinkerStatus {
         match value {
             BlinkerStatusBlinkerLight::Active => self.set_blinker_light_raw_val(1),
             BlinkerStatusBlinkerLight::Inactive => self.set_blinker_light_raw_val(0),
-            BlinkerStatusBlinkerLight::_Other(v) => self.set_blinker_light_phys_val(v)?,
+            BlinkerStatusBlinkerLight::Other(v) => self.set_blinker_light_phys_val(v)?,
         }
         Ok(())
     }
@@ -734,14 +734,14 @@ pub enum BlinkerStatusRightBlinker {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<BlinkerStatusRightBlinker> for bool {
     fn from(val: BlinkerStatusRightBlinker) -> bool {
         match val {
             BlinkerStatusRightBlinker::Active => true,
             BlinkerStatusRightBlinker::Inactive => false,
-            BlinkerStatusRightBlinker::_Other(x) => x,
+            BlinkerStatusRightBlinker::Other(x) => x,
         }
     }
 }
@@ -751,14 +751,14 @@ pub enum BlinkerStatusLeftBlinker {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<BlinkerStatusLeftBlinker> for bool {
     fn from(val: BlinkerStatusLeftBlinker) -> bool {
         match val {
             BlinkerStatusLeftBlinker::Active => true,
             BlinkerStatusLeftBlinker::Inactive => false,
-            BlinkerStatusLeftBlinker::_Other(x) => x,
+            BlinkerStatusLeftBlinker::Other(x) => x,
         }
     }
 }
@@ -768,14 +768,14 @@ pub enum BlinkerStatusBlinkerLight {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<BlinkerStatusBlinkerLight> for bool {
     fn from(val: BlinkerStatusBlinkerLight) -> bool {
         match val {
             BlinkerStatusBlinkerLight::Active => true,
             BlinkerStatusBlinkerLight::Inactive => false,
-            BlinkerStatusBlinkerLight::_Other(x) => x,
+            BlinkerStatusBlinkerLight::Other(x) => x,
         }
     }
 }
@@ -903,14 +903,14 @@ pub enum SteeringWheelAngleDriverDoorOpened {
     Opened,
     Closed,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<SteeringWheelAngleDriverDoorOpened> for bool {
     fn from(val: SteeringWheelAngleDriverDoorOpened) -> bool {
         match val {
             SteeringWheelAngleDriverDoorOpened::Opened => true,
             SteeringWheelAngleDriverDoorOpened::Closed => false,
-            SteeringWheelAngleDriverDoorOpened::_Other(x) => x,
+            SteeringWheelAngleDriverDoorOpened::Other(x) => x,
         }
     }
 }
@@ -951,7 +951,7 @@ impl GearShifter {
         match self.gear_shifter_raw_val() {
             3 => GearShifterGearShifter::Park,
             0 => GearShifterGearShifter::DriveLow,
-            _ => GearShifterGearShifter::_Other(self.gear_shifter_phys_val()),
+            _ => GearShifterGearShifter::Other(self.gear_shifter_phys_val()),
         }
     }
     #[inline(always)]
@@ -982,7 +982,7 @@ impl GearShifter {
         match value {
             GearShifterGearShifter::Park => self.set_gear_shifter_raw_val(3),
             GearShifterGearShifter::DriveLow => self.set_gear_shifter_raw_val(0),
-            GearShifterGearShifter::_Other(v) => self.set_gear_shifter_phys_val(v)?,
+            GearShifterGearShifter::Other(v) => self.set_gear_shifter_phys_val(v)?,
         }
         Ok(())
     }
@@ -1041,14 +1041,14 @@ pub enum GearShifterRightBlinker {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<GearShifterRightBlinker> for bool {
     fn from(val: GearShifterRightBlinker) -> bool {
         match val {
             GearShifterRightBlinker::Active => true,
             GearShifterRightBlinker::Inactive => false,
-            GearShifterRightBlinker::_Other(x) => x,
+            GearShifterRightBlinker::Other(x) => x,
         }
     }
 }
@@ -1058,14 +1058,14 @@ pub enum GearShifterLeftBlinker {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<GearShifterLeftBlinker> for bool {
     fn from(val: GearShifterLeftBlinker) -> bool {
         match val {
             GearShifterLeftBlinker::Active => true,
             GearShifterLeftBlinker::Inactive => false,
-            GearShifterLeftBlinker::_Other(x) => x,
+            GearShifterLeftBlinker::Other(x) => x,
         }
     }
 }
@@ -1075,14 +1075,14 @@ pub enum GearShifterBlinkerLight {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<GearShifterBlinkerLight> for bool {
     fn from(val: GearShifterBlinkerLight) -> bool {
         match val {
             GearShifterBlinkerLight::Active => true,
             GearShifterBlinkerLight::Inactive => false,
-            GearShifterBlinkerLight::_Other(x) => x,
+            GearShifterBlinkerLight::Other(x) => x,
         }
     }
 }
@@ -1134,7 +1134,7 @@ impl GasPedalRegenCruise {
             1 => GasPedalRegenCruiseCruiseControlActive::Active,
             0 => GasPedalRegenCruiseCruiseControlActive::Inactive,
             _ => {
-                GasPedalRegenCruiseCruiseControlActive::_Other(
+                GasPedalRegenCruiseCruiseControlActive::Other(
                     self.cruise_control_active_phys_val(),
                 )
             }
@@ -1172,7 +1172,7 @@ impl GasPedalRegenCruise {
             GasPedalRegenCruiseCruiseControlActive::Inactive => {
                 self.set_cruise_control_active_raw_val(0)
             }
-            GasPedalRegenCruiseCruiseControlActive::_Other(v) => {
+            GasPedalRegenCruiseCruiseControlActive::Other(v) => {
                 self.set_cruise_control_active_phys_val(v)?
             }
         }
@@ -1342,14 +1342,14 @@ pub enum GasPedalRegenCruiseCruiseControlActive {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<GasPedalRegenCruiseCruiseControlActive> for bool {
     fn from(val: GasPedalRegenCruiseCruiseControlActive) -> bool {
         match val {
             GasPedalRegenCruiseCruiseControlActive::Active => true,
             GasPedalRegenCruiseCruiseControlActive::Inactive => false,
-            GasPedalRegenCruiseCruiseControlActive::_Other(x) => x,
+            GasPedalRegenCruiseCruiseControlActive::Other(x) => x,
         }
     }
 }
@@ -1501,14 +1501,14 @@ pub enum BrakePedalDriverDoorOpened {
     Opened,
     Closed,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<BrakePedalDriverDoorOpened> for bool {
     fn from(val: BrakePedalDriverDoorOpened) -> bool {
         match val {
             BrakePedalDriverDoorOpened::Opened => true,
             BrakePedalDriverDoorOpened::Closed => false,
-            BrakePedalDriverDoorOpened::_Other(x) => x,
+            BrakePedalDriverDoorOpened::Other(x) => x,
         }
     }
 }
@@ -1975,14 +1975,14 @@ pub enum VehicleSpeedDriverDoorOpened {
     Opened,
     Closed,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<VehicleSpeedDriverDoorOpened> for bool {
     fn from(val: VehicleSpeedDriverDoorOpened) -> bool {
         match val {
             VehicleSpeedDriverDoorOpened::Opened => true,
             VehicleSpeedDriverDoorOpened::Closed => false,
-            VehicleSpeedDriverDoorOpened::_Other(x) => x,
+            VehicleSpeedDriverDoorOpened::Other(x) => x,
         }
     }
 }
@@ -2026,7 +2026,7 @@ impl CruiseButtons {
             3 => CruiseButtonsCruiseButtons::Set,
             2 => CruiseButtonsCruiseButtons::Resume,
             1 => CruiseButtonsCruiseButtons::None,
-            _ => CruiseButtonsCruiseButtons::_Other(self.cruise_buttons_phys_val()),
+            _ => CruiseButtonsCruiseButtons::Other(self.cruise_buttons_phys_val()),
         }
     }
     #[inline(always)]
@@ -2060,7 +2060,7 @@ impl CruiseButtons {
             CruiseButtonsCruiseButtons::Set => self.set_cruise_buttons_raw_val(3),
             CruiseButtonsCruiseButtons::Resume => self.set_cruise_buttons_raw_val(2),
             CruiseButtonsCruiseButtons::None => self.set_cruise_buttons_raw_val(1),
-            CruiseButtonsCruiseButtons::_Other(v) => self.set_cruise_buttons_phys_val(v)?,
+            CruiseButtonsCruiseButtons::Other(v) => self.set_cruise_buttons_phys_val(v)?,
         }
         Ok(())
     }
@@ -2155,7 +2155,7 @@ impl CruiseButtons2 {
         match self.lka_gap_button_raw_val() {
             v @ (1 | 2) => CruiseButtons2LkaGapButton::X(v),
             0 => CruiseButtons2LkaGapButton::None,
-            _ => CruiseButtons2LkaGapButton::_Other(self.lka_gap_button_phys_val()),
+            _ => CruiseButtons2LkaGapButton::Other(self.lka_gap_button_phys_val()),
         }
     }
     #[inline(always)]
@@ -2193,7 +2193,7 @@ impl CruiseButtons2 {
                 });
             }
             CruiseButtons2LkaGapButton::None => self.set_lka_gap_button_raw_val(0),
-            CruiseButtons2LkaGapButton::_Other(v) => self.set_lka_gap_button_phys_val(v)?,
+            CruiseButtons2LkaGapButton::Other(v) => self.set_lka_gap_button_phys_val(v)?,
         }
         Ok(())
     }
@@ -2253,14 +2253,14 @@ pub enum CruiseButtons2LkaGapButton {
     X(u8),
     None,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<CruiseButtons2LkaGapButton> for u8 {
     fn from(val: CruiseButtons2LkaGapButton) -> u8 {
         match val {
             CruiseButtons2LkaGapButton::X(v) => v,
             CruiseButtons2LkaGapButton::None => 0,
-            CruiseButtons2LkaGapButton::_Other(x) => x,
+            CruiseButtons2LkaGapButton::Other(x) => x,
         }
     }
 }

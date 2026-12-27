@@ -40,9 +40,9 @@ use crate::signal_type::{
     get_settable_limits, get_signal_limits, get_signal_raw_range, to_f32,
 };
 use crate::utils::{
-    MessageExt as _, SignalExt as _, enum_name, enum_variant_name, is_screaming_snake_case,
-    is_valid_ident, is_valid_type_path, multiplex_enum_name, multiplexed_enum_variant_name,
-    multiplexed_enum_variant_wrapper_name, node_field_name,
+    MessageExt as _, SignalExt as _, enum_name, is_screaming_snake_case, is_valid_ident,
+    is_valid_type_path, multiplex_enum_name, multiplexed_enum_variant_name,
+    multiplexed_enum_variant_wrapper_name, node_field_name, value_variant_name,
 };
 
 static ALLOW_DEADCODE: &str = "#[allow(dead_code)]";
@@ -905,7 +905,7 @@ impl Config<'_> {
             {
                 let mut w = PadAdapter::wrap(w);
 
-                let other = format!("{type_name}::_Other(self.{fn_name}_phys_val())");
+                let other = format!("{type_name}::Other(self.{fn_name}_phys_val())");
                 if variants.is_empty() {
                     writeln!(w, "{other}")?;
                 } else {
@@ -933,7 +933,7 @@ impl Config<'_> {
             writeln!(w, "}}")?;
             writeln!(w)?;
 
-            // Private helper for the `_Other()` fallback above.
+            // Private helper for the `Other()` fallback above.
             writeln!(w, "#[inline(always)]")?;
             let typ = ValType::from_signal(signal);
             writeln!(w, "fn {fn_name}_phys_val(&self) -> {typ} {{")?;
@@ -1001,7 +1001,7 @@ impl Config<'_> {
         writeln!(w)?;
 
         if variants.is_some() {
-            // Private helper for the `_Other()` variant above.
+            // Private helper for the `Other()` variant above.
             writeln!(w, "#[inline(always)]")?;
             writeln!(
                 w,
@@ -1153,12 +1153,12 @@ impl Config<'_> {
                 w,
                 "/// The physical value, if the raw value has no description."
             )?;
-            writeln!(w, "_Other({signal_ty}),")?;
+            writeln!(w, "Other({signal_ty}),")?;
         }
         writeln!(w, "}}")?;
         writeln!(w)?;
 
-        // Variants stand for raw values, while the result and `_Other` are physical ones
+        // Variants stand for raw values, while the result and `Other` are physical ones
         let is_bool = signal_ty == ValType::Bool;
         let is_inverted = is_inverted_bit(signal);
         let is_scaled = !is_bool && !is_unscaled(signal) && !variants.is_empty();
@@ -1197,7 +1197,7 @@ impl Config<'_> {
                         }
                     }
                     let ret = if is_scaled { "return " } else { "" };
-                    writeln!(w, "{type_name}::_Other(x) => {ret}x,")?;
+                    writeln!(w, "{type_name}::Other(x) => {ret}x,")?;
                 }
                 if is_scaled {
                     writeln!(w, "}};")?;
@@ -1280,10 +1280,7 @@ fn render_set_variant(
                 }
             }
         }
-        writeln!(
-            w,
-            "{enum_type}::_Other(v) => self.set_{field}_phys_val(v)?,"
-        )?;
+        writeln!(w, "{enum_type}::Other(v) => self.set_{field}_phys_val(v)?,")?;
     }
     writeln!(w, "}}")?;
     writeln!(w, "Ok(())")?;
@@ -1722,7 +1719,7 @@ fn enum_variants(descriptions: &[ValDescription], signal: &Signal) -> Vec<EnumVa
         if !seen_values.insert(value) {
             continue;
         }
-        let name = enum_variant_name(&description.description);
+        let name = value_variant_name(&description.description);
         if let Some(variant) = variants.iter_mut().find(|v| v.name == name) {
             variant.values.insert(value);
         } else {
@@ -1959,7 +1956,7 @@ impl Config<'_> {
                         let is_enum_backed = signal_pub_type(dbc, msg, signal)
                             != ValType::from_signal(signal).to_string();
                         Ok(if is_enum_backed {
-                            format!("{}::_Other({value})", enum_name(msg, signal))
+                            format!("{}::Other({value})", enum_name(msg, signal))
                         } else {
                             value
                         })

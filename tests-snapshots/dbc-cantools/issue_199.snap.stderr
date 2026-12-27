@@ -127,13 +127,13 @@ help: an enum with a similar name exists
 error[E0433]: cannot find type `GearShifterGearShifter` in this scope
    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:954:18
     |
-954 |             _ => GearShifterGearShifter::_Other(self.gear_shifter_phys_val()),
+954 |             _ => GearShifterGearShifter::Other(self.gear_shifter_phys_val()),
     |                  ^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `GearShifterGearShifter`
     |
 help: an enum with a similar name exists
     |
-954 -             _ => GearShifterGearShifter::_Other(self.gear_shifter_phys_val()),
-954 +             _ => GearShifterLeftBlinker::_Other(self.gear_shifter_phys_val()),
+954 -             _ => GearShifterGearShifter::Other(self.gear_shifter_phys_val()),
+954 +             _ => GearShifterLeftBlinker::Other(self.gear_shifter_phys_val()),
     |
 
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
@@ -199,13 +199,13 @@ help: an enum with a similar name exists
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
     --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2029:18
      |
-2029 |             _ => CruiseButtonsCruiseButtons::_Other(self.cruise_buttons_phys_val()),
+2029 |             _ => CruiseButtonsCruiseButtons::Other(self.cruise_buttons_phys_val()),
      |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
      |
 help: an enum with a similar name exists
      |
-2029 -             _ => CruiseButtonsCruiseButtons::_Other(self.cruise_buttons_phys_val()),
-2029 +             _ => CruiseButtons2LkaGapButton::_Other(self.cruise_buttons_phys_val()),
+2029 -             _ => CruiseButtonsCruiseButtons::Other(self.cruise_buttons_phys_val()),
+2029 +             _ => CruiseButtons2LkaGapButton::Other(self.cruise_buttons_phys_val()),
      |
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
@@ -421,13 +421,13 @@ note: erroneous constant encountered
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
     --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2063:13
      |
-2063 |             CruiseButtonsCruiseButtons::_Other(v) => self.set_cruise_buttons_phys_val(v)?,
+2063 |             CruiseButtonsCruiseButtons::Other(v) => self.set_cruise_buttons_phys_val(v)?,
      |             ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
      |
 help: an enum with a similar name exists
      |
-2063 -             CruiseButtonsCruiseButtons::_Other(v) => self.set_cruise_buttons_phys_val(v)?,
-2063 +             CruiseButtons2LkaGapButton::_Other(v) => self.set_cruise_buttons_phys_val(v)?,
+2063 -             CruiseButtonsCruiseButtons::Other(v) => self.set_cruise_buttons_phys_val(v)?,
+2063 +             CruiseButtons2LkaGapButton::Other(v) => self.set_cruise_buttons_phys_val(v)?,
      |
 
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
@@ -481,13 +481,13 @@ help: an enum with a similar name exists
 error[E0433]: cannot find type `GearShifterGearShifter` in this scope
    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:985:13
     |
-985 |             GearShifterGearShifter::_Other(v) => self.set_gear_shifter_phys_val(v)?,
+985 |             GearShifterGearShifter::Other(v) => self.set_gear_shifter_phys_val(v)?,
     |             ^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `GearShifterGearShifter`
     |
 help: an enum with a similar name exists
     |
-985 -             GearShifterGearShifter::_Other(v) => self.set_gear_shifter_phys_val(v)?,
-985 +             GearShifterLeftBlinker::_Other(v) => self.set_gear_shifter_phys_val(v)?,
+985 -             GearShifterGearShifter::Other(v) => self.set_gear_shifter_phys_val(v)?,
+985 +             GearShifterLeftBlinker::Other(v) => self.set_gear_shifter_phys_val(v)?,
     |
 
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope

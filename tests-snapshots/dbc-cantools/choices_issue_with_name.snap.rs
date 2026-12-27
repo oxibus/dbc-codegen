@@ -61,9 +61,7 @@ impl TestMessage {
         match self.signal_with_choices_raw_val() {
             1 => TestMessageSignalWithChoices::SignalWithChoicesCmdRespOk,
             0 => TestMessageSignalWithChoices::SignalWithChoicesCmdRespErr,
-            _ => {
-                TestMessageSignalWithChoices::_Other(self.signal_with_choices_phys_val())
-            }
+            _ => TestMessageSignalWithChoices::Other(self.signal_with_choices_phys_val()),
         }
     }
     #[inline(always)]
@@ -98,7 +96,7 @@ impl TestMessage {
             TestMessageSignalWithChoices::SignalWithChoicesCmdRespErr => {
                 self.set_signal_with_choices_raw_val(0)
             }
-            TestMessageSignalWithChoices::_Other(v) => {
+            TestMessageSignalWithChoices::Other(v) => {
                 self.set_signal_with_choices_phys_val(v)?
             }
         }
@@ -155,14 +153,14 @@ pub enum TestMessageSignalWithChoices {
     SignalWithChoicesCmdRespOk,
     SignalWithChoicesCmdRespErr,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<TestMessageSignalWithChoices> for bool {
     fn from(val: TestMessageSignalWithChoices) -> bool {
         match val {
             TestMessageSignalWithChoices::SignalWithChoicesCmdRespOk => true,
             TestMessageSignalWithChoices::SignalWithChoicesCmdRespErr => false,
-            TestMessageSignalWithChoices::_Other(x) => x,
+            TestMessageSignalWithChoices::Other(x) => x,
         }
     }
 }

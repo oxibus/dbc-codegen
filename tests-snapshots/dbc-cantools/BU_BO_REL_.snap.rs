@@ -57,7 +57,7 @@ impl Control {
     pub fn state(&self) -> ControlState {
         match self.state_raw_val() {
             255 => ControlState::Invalid,
-            _ => ControlState::_Other(self.state_phys_val()),
+            _ => ControlState::Other(self.state_phys_val()),
         }
     }
     #[inline(always)]
@@ -84,7 +84,7 @@ impl Control {
     pub fn set_state(&mut self, value: ControlState) -> Result<(), CanError> {
         match value {
             ControlState::Invalid => self.set_state_raw_val(255),
-            ControlState::_Other(v) => self.set_state_phys_val(v)?,
+            ControlState::Other(v) => self.set_state_phys_val(v)?,
         }
         Ok(())
     }
@@ -142,13 +142,13 @@ impl embedded_can::Frame for Control {
 pub enum ControlState {
     Invalid,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<ControlState> for u8 {
     fn from(val: ControlState) -> u8 {
         match val {
             ControlState::Invalid => 255,
-            ControlState::_Other(x) => x,
+            ControlState::Other(x) => x,
         }
     }
 }
