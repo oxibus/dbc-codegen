@@ -337,10 +337,42 @@ fn is_float_signal(signal: &Signal) -> bool {
     !is_integer(signal.offset) || !is_integer(signal.factor)
 }
 
+/// Whether the signal has no scaling applied, i.e. its raw and physical values are identical.
+/// The float comparison to exact values is intentional.
+#[allow(clippy::float_cmp)]
+pub(crate) fn is_unscaled(signal: &Signal) -> bool {
+    signal.factor == 1.0 && signal.offset == 0.0
+}
+
+/// Whether the signal is a single bit with a physical value of 0 if it is set, and 1 if it is not.
+pub(crate) fn is_inverted_bit(signal: &Signal) -> bool {
+    get_bit_values(signal) == Some((1.0, 0.0))
+}
+
+/// Whether the signal is a single bit that is either true or false. A set signed bit is -1.
+fn is_bool(signal: &Signal) -> bool {
+    match get_bit_values(signal) {
+        Some((0.0, 1.0) | (1.0, 0.0)) => true,
+        // A factor of zero makes no sense, so the scaling is ignored
+        Some(_) => is_unscaled(signal) || signal.factor == 0.0,
+        None => false,
+    }
+}
+
+/// The physical values of a single bit if it is not set, and if it is.
+fn get_bit_values(signal: &Signal) -> Option<(f64, f64)> {
+    let set = if signal.value_type == Signed {
+        -1.0
+    } else {
+        1.0
+    };
+    (signal.size == 1).then_some((signal.offset, set * signal.factor + signal.offset))
+}
+
 impl ValType {
     /// Get the Rust type for a signal, or `None` if its values cannot be represented.
     pub(crate) fn try_from_signal(signal: &Signal) -> Option<Self> {
-        if signal.size == 1 {
+        if is_bool(signal) {
             Some(Bool)
         } else if is_float_signal(signal) {
             // If there is any scaling needed, go for float

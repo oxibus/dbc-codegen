@@ -39,7 +39,7 @@ use crate::pad::PadAdapter;
 use crate::signal_type::{
     F64_EXACT_BITS, IntSize, ValType, get_described_raw_value, get_float_bits, get_int_limits,
     get_int_scaling, get_scaling_type, get_settable_limits, get_signal_limits,
-    get_signal_raw_range, has_limits,
+    get_signal_raw_range, has_limits, is_inverted_bit, is_unscaled,
 };
 use crate::utils::{
     MessageExt as _, SignalExt as _, enum_name, is_screaming_snake_case, is_valid_ident,
@@ -1055,7 +1055,7 @@ impl Config<'_> {
     ) -> Result<()> {
         let physical_typ = physical_type(dbc, msg, signal);
         // Without limits, `signal_to_payload` still checks that the value fits into the signal
-        let has_check = signal.size != 1 && has_limits(signal);
+        let has_check = physical_typ != ValType::Bool && has_limits(signal);
         if has_check {
             if let FeatureConfig::Gated(gate) = self.check_ranges {
                 writeln!(w, r"#[cfg(feature = {gate:?})]")?;
@@ -1622,29 +1622,9 @@ fn signal_variants<'a>(
     dbc.value_descriptions_for_signal(msg.id, &signal.name)
 }
 
-/// Whether the signal has no scaling applied, i.e. its raw and physical values are identical.
-/// The float comparison to exact values is intentional.
-#[allow(clippy::float_cmp)]
-fn is_unscaled(signal: &Signal) -> bool {
-    signal.factor == 1.0 && signal.offset == 0.0
-}
-
-/// Whether the signal is a single bit with a physical value of 0 if it is set, and 1 if it is not.
-/// Any other scaling of a single bit is ignored, because its physical type is `bool`.
-#[allow(clippy::float_cmp)]
-fn is_inverted_bit(signal: &Signal) -> bool {
-    // The raw value of a set signed bit is -1
-    let factor = if signal.value_type == Signed {
-        1.0
-    } else {
-        -1.0
-    };
-    signal.size == 1 && signal.factor == factor && signal.offset == 1.0
-}
-
 fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
     let field = signal.field_name();
-    if signal.size == 1 {
+    if ValType::from_signal(signal) == ValType::Bool {
         let is_set = match (is_inverted_bit(signal), signal.value_type) {
             (true, _) => "== 0",
             // The only bit is the sign, so the raw value is -1

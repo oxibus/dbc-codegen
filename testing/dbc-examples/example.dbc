@@ -165,7 +165,11 @@ BO_ 1363 SingleBits: 1 Sit
  SG_ SignedBit : 2|1@1- (1,0) [-1|0] "" Vector__XXX
  SG_ SignedEnum : 3|1@1- (1,0) [-1|0] "" Vector__XXX
  SG_ SignedInverted : 4|1@1- (1,1) [0|1] "" Vector__XXX
- SG_ SignedNegated : 5|1@1- (-1,1) [1|2] "" Vector__XXX
+
+BO_ 1394 ScaledBits: 1 Sit
+ SG_ OneOrTwo : 0|1@1- (-1,1) [1|2] "" Vector__XXX
+ SG_ Percent : 1|1@1+ (100,0) [0|100] "" Vector__XXX
+ SG_ Tenth : 2|1@1+ (0.1,-0.5) [0|0] "" Vector__XXX
 
 BO_ 1354 ScaledEnums: 5 Sit
  SG_ Half : 0|8@1+ (0.5,0) [0|100] "" Vector__XXX
