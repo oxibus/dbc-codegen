@@ -67,7 +67,7 @@ dbc-codegen generates a Rust file that is usually placed into the `OUT_DIR` dire
 Here is an example [`testing/can-messages/Cargo.toml`](testing/can-messages/Cargo.toml) which defines dependencies and features that are used in generated message file.
 
 The generated code is `no_std` and alloc-free. It depends only on the [`embedded-can`](https://crates.io/crates/embedded-can) crate,
-plus any optional crates enabled in the configuration (e.g. `arbitrary`, `defmt`, `serde`).
+plus any optional crates enabled in the configuration (e.g. `arbitrary`, `defmt`, or `serde` together with `serde_bytes`).
 Signals are read and written with plain shift and mask operations on the payload bytes, so the accessors contain no panic paths.
 
 ### Project setup
@@ -93,6 +93,10 @@ mod messages {
 }
 ```
 
+Signals with a fractional factor or offset use `f32`, or `f64` if `f32` cannot represent all of their values.
+Setters round to the nearest raw value.
+Signals listed in `SIG_VALTYPE_` contain IEEE 754 floats, and also use `f32` or `f64`. Value descriptions of these signals are ignored.
+
 You will most likely want to interact with the generated `Messages` enum, and call `Messages::from_can_message(id, &payload)`.
 
 Messages with several or nested multiplexors are not supported, and are an error when generating the code.
@@ -112,7 +116,10 @@ The generator config has the following flags that control what code gets generat
 - `impl_arbitrary`: enables implementation of [`Arbitrary`](https://docs.rs/arbitrary/1.0.0/arbitrary/trait.Arbitrary.html) trait.
   Also requires you to add `arbitrary` crate (version 1.x) as a dependency of the crate.
 - `impl_error`: Implements `core::error::Error` for `CanError`. This makes it easy to use crates like `anyhow` for error handling.
-- `check_ranges`: adds range checks in signal setters. (Enabled by default)
+- `check_ranges`: checks values against the DBC minimum and maximum in signal setters. (Enabled by default)
+  A range of `[0|0]` means that the DBC file does not specify the limits.
+  Setters always reject values that do not fit into the bits of the signal.
+  Getters and `from_can_message` never check the range, because messages often use values outside of it, e.g. for "not available".
 
 These implementations can be enabled, disabled, or placed behind feature guards, like so:
 
@@ -128,6 +135,27 @@ Config::builder()
 
     // this will disable range checks
     .check_ranges(FeatureConfig::Never);
+```
+
+### Several DBC files
+
+Every generated file has its own `CanError` type. Use `error_type_path` to share the one from another file, so that all errors have the same type:
+
+```rust,no_run
+use std::fs::read_to_string;
+use dbc_codegen::Config;
+
+let powertrain = read_to_string("powertrain.dbc").unwrap();
+let body = read_to_string("body.dbc").unwrap();
+
+// Defines `CanError`. Include this file as `mod powertrain`.
+Config::builder().dbc_name("powertrain.dbc").dbc_content(&powertrain)
+    .build().write_to_file("powertrain.rs").unwrap();
+
+// Uses `CanError` from `powertrain.rs` instead of defining its own.
+Config::builder().dbc_name("body.dbc").dbc_content(&body)
+    .error_type_path("crate::powertrain::CanError")
+    .build().write_to_file("body.rs").unwrap();
 ```
 
 ### Attribute-driven constants
@@ -265,7 +293,7 @@ pub enum BarFive {
     X1on,
     X2oner,
     X3onest,
-    _Other(bool),
+    Other(bool),
 }
 ```
 
@@ -279,13 +307,24 @@ SG_ Type : 30|1@0+ (1,0) [0|1] "boolean" Dolor
 
 ```rust,ignore
 pub fn xtype(&self) -> BarType {
-    match self.xtype_phys_val() {
-        false => BarType::X0off,
-        true => BarType::X1on,
-        x => BarType::_Other(x),
+    match self.xtype_raw_val() {
+        0 => BarType::X0off,
+        1 => BarType::X1on,
+        _ => BarType::Other(self.xtype_phys_val()),
     }
 }
 ```
+
+### Value descriptions
+
+Signals with value descriptions (`VAL_`) use a generated enum in `new()`, getters and setters:
+
+* The described values are raw, so the scaling and the DBC range do not apply to them. Values that do not fit into the signal are ignored.
+* A negative value of an unsigned signal, or a too large one of a signed signal, stands for the value with the same bits. For example, `-1` means that all bits are set.
+* If a value has several descriptions, the first one is used.
+* `Other` holds the physical value of anything without a description. If a value is described as `Other`, its variant is named `XOther`.
+* If several values have the same description, its variant holds the raw value, e.g. `Reserved(u8)`. Setting it to a value with another description is an error.
+* Converting the enum with `From` returns the physical value.
 
 ## Development
 * This project is easier to develop with [just](https://just.systems/man/en/), a modern alternative to `make`.

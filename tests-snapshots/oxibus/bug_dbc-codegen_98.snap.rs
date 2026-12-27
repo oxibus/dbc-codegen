@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Test_input
     TestInput(TestInput),
@@ -40,7 +40,7 @@ impl TestInput {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
     pub const TEST_INPUT_MUX_MIN: u8 = 0_u8;
-    pub const TEST_INPUT_MUX_MAX: u8 = 0_u8;
+    pub const TEST_INPUT_MUX_MAX: u8 = 15_u8;
     pub const VAR1_MIN: u16 = 0_u16;
     pub const VAR1_MAX: u16 = 65535_u16;
     pub const VAR2_MIN: u16 = 0_u16;
@@ -119,7 +119,7 @@ impl TestInput {
     /// Sets the value of `Test_input_Mux`.
     #[inline(always)]
     fn set_test_input_mux(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
+        if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
             });
@@ -127,39 +127,43 @@ impl TestInput {
         self.raw[7] = (self.raw[7] & 0xf0) | (value & 0x0f);
         Ok(())
     }
-    /// Sets the value of `Test_input_Mux`.
+    /// Sets the raw value of `Test_input_Mux` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: TestInputTestInputMuxM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_input_mux_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `Test_input_Mux`.
+    /// Sets the raw value of `Test_input_Mux` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: TestInputTestInputMuxM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_input_mux_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `Test_input_Mux`.
+    /// Sets the raw value of `Test_input_Mux` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: TestInputTestInputMuxM2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_input_mux_raw_val(2);
         Ok(())
     }
-    /// Sets the value of `Test_input_Mux`.
+    /// Sets the raw value of `Test_input_Mux` to 3, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m3(&mut self, value: TestInputTestInputMuxM3) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_input_mux_raw_val(3);
         Ok(())
     }
@@ -209,7 +213,8 @@ pub enum TestInputTestInputMux {
     Multiplexer2,
     Multiplexer3,
     Multiplexer4,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<TestInputTestInputMux> for u8 {
     fn from(val: TestInputTestInputMux) -> u8 {
@@ -218,24 +223,30 @@ impl From<TestInputTestInputMux> for u8 {
             TestInputTestInputMux::Multiplexer2 => 1,
             TestInputTestInputMux::Multiplexer3 => 2,
             TestInputTestInputMux::Multiplexer4 => 3,
-            TestInputTestInputMux::_Other(x) => x,
+            TestInputTestInputMux::Other(x) => x,
         }
     }
 }
 /// Defined values for multiplexed signal Test_input
+#[derive(Clone, Copy)]
 pub enum TestInputTestInputMuxIndex {
     M0(TestInputTestInputMuxM0),
     M1(TestInputTestInputMuxM1),
     M2(TestInputTestInputMuxM2),
     M3(TestInputTestInputMuxM3),
 }
-#[derive(Default)]
+#[derive(Clone, Copy)]
 pub struct TestInputTestInputMuxM0 {
     raw: [u8; 8],
 }
+impl Default for TestInputTestInputMuxM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestInputTestInputMuxM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var1`.
     ///
@@ -278,13 +289,18 @@ impl TestInputTestInputMuxM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy)]
 pub struct TestInputTestInputMuxM1 {
     raw: [u8; 8],
 }
+impl Default for TestInputTestInputMuxM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestInputTestInputMuxM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var2`.
     ///
@@ -327,13 +343,18 @@ impl TestInputTestInputMuxM1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy)]
 pub struct TestInputTestInputMuxM2 {
     raw: [u8; 8],
 }
+impl Default for TestInputTestInputMuxM2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestInputTestInputMuxM2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var3`.
     ///
@@ -376,13 +397,18 @@ impl TestInputTestInputMuxM2 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy)]
 pub struct TestInputTestInputMuxM3 {
     raw: [u8; 8],
 }
+impl Default for TestInputTestInputMuxM3 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestInputTestInputMuxM3 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var4`.
     ///
@@ -437,7 +463,7 @@ impl TestOutput {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
     pub const TEST_OUTPUT_MUX_MIN: u8 = 0_u8;
-    pub const TEST_OUTPUT_MUX_MAX: u8 = 0_u8;
+    pub const TEST_OUTPUT_MUX_MAX: u8 = 15_u8;
     pub const VAR5_MIN: u16 = 0_u16;
     pub const VAR5_MAX: u16 = 65535_u16;
     pub const VAR6_MIN: u16 = 0_u16;
@@ -516,7 +542,7 @@ impl TestOutput {
     /// Sets the value of `Test_output_Mux`.
     #[inline(always)]
     fn set_test_output_mux(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
+        if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
             });
@@ -524,39 +550,43 @@ impl TestOutput {
         self.raw[7] = (self.raw[7] & 0xf0) | (value & 0x0f);
         Ok(())
     }
-    /// Sets the value of `Test_output_Mux`.
+    /// Sets the raw value of `Test_output_Mux` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: TestOutputTestOutputMuxM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_output_mux_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `Test_output_Mux`.
+    /// Sets the raw value of `Test_output_Mux` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: TestOutputTestOutputMuxM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_output_mux_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `Test_output_Mux`.
+    /// Sets the raw value of `Test_output_Mux` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: TestOutputTestOutputMuxM2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_output_mux_raw_val(2);
         Ok(())
     }
-    /// Sets the value of `Test_output_Mux`.
+    /// Sets the raw value of `Test_output_Mux` to 3, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m3(&mut self, value: TestOutputTestOutputMuxM3) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = value.raw[0];
+        self.raw[1] = value.raw[1];
         self.set_test_output_mux_raw_val(3);
         Ok(())
     }
@@ -606,7 +636,8 @@ pub enum TestOutputTestOutputMux {
     Multiplexer2Out,
     Multiplexer3Out,
     Multiplexer4Out,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<TestOutputTestOutputMux> for u8 {
     fn from(val: TestOutputTestOutputMux) -> u8 {
@@ -615,24 +646,30 @@ impl From<TestOutputTestOutputMux> for u8 {
             TestOutputTestOutputMux::Multiplexer2Out => 1,
             TestOutputTestOutputMux::Multiplexer3Out => 2,
             TestOutputTestOutputMux::Multiplexer4Out => 3,
-            TestOutputTestOutputMux::_Other(x) => x,
+            TestOutputTestOutputMux::Other(x) => x,
         }
     }
 }
 /// Defined values for multiplexed signal Test_output
+#[derive(Clone, Copy)]
 pub enum TestOutputTestOutputMuxIndex {
     M0(TestOutputTestOutputMuxM0),
     M1(TestOutputTestOutputMuxM1),
     M2(TestOutputTestOutputMuxM2),
     M3(TestOutputTestOutputMuxM3),
 }
-#[derive(Default)]
+#[derive(Clone, Copy)]
 pub struct TestOutputTestOutputMuxM0 {
     raw: [u8; 8],
 }
+impl Default for TestOutputTestOutputMuxM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestOutputTestOutputMuxM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var5`.
     ///
@@ -675,13 +712,18 @@ impl TestOutputTestOutputMuxM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy)]
 pub struct TestOutputTestOutputMuxM1 {
     raw: [u8; 8],
 }
+impl Default for TestOutputTestOutputMuxM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestOutputTestOutputMuxM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var6`.
     ///
@@ -724,13 +766,18 @@ impl TestOutputTestOutputMuxM1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy)]
 pub struct TestOutputTestOutputMuxM2 {
     raw: [u8; 8],
 }
+impl Default for TestOutputTestOutputMuxM2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestOutputTestOutputMuxM2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var7`.
     ///
@@ -773,13 +820,18 @@ impl TestOutputTestOutputMuxM2 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy)]
 pub struct TestOutputTestOutputMuxM3 {
     raw: [u8; 8],
 }
+impl Default for TestOutputTestOutputMuxM3 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl TestOutputTestOutputMuxM3 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Var8`.
     ///

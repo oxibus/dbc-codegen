@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "2.0";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Foo
     Foo(Foo),
@@ -119,7 +119,8 @@ impl Foo {
                 message_id: Foo::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
+        let value = value.clamp(-2048, 2047);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
         self.raw[1] = (value >> 3).to_le_bytes()[0];
@@ -138,13 +139,13 @@ impl Foo {
     /// - Offset: 0
     #[inline(always)]
     pub fn bar(&self) -> f32 {
-        let signal = ((u32::from(self.raw[3] & 0x01) << 31)
-            | (u32::from(self.raw[4]) << 23) | (u32::from(self.raw[5]) << 15)
-            | (u32::from(self.raw[6]) << 7) | u32::from(self.raw[7] >> 1))
-            .cast_signed();
         let factor = 0.1_f32;
         let offset = 0_f32;
-        (signal as f32) * factor + offset
+        f32::from_bits(
+            (u32::from(self.raw[3] & 0x01) << 31) | (u32::from(self.raw[4]) << 23)
+                | (u32::from(self.raw[5]) << 15) | (u32::from(self.raw[6]) << 7)
+                | u32::from(self.raw[7] >> 1),
+        ) * factor + offset
     }
     /// Returns the raw value of `Bar`.
     ///
@@ -179,14 +180,14 @@ impl Foo {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = (value - offset) / factor;
-        if !(value > -2147484700_f32 && value < 2147484700_f32) {
+        let raw = (value - offset) / factor;
+        if value.is_finite() && !raw.is_finite() {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
             });
         }
-        let value = (value as i32).clamp(-2147483648, 2147483647);
-        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        let value = raw;
+        let value = value.to_bits();
         self.raw[3] = (self.raw[3] & 0xfe) | ((value >> 31).to_le_bytes()[0] & 0x01);
         self.raw[4] = (value >> 23).to_le_bytes()[0];
         self.raw[5] = (value >> 15).to_le_bytes()[0];
@@ -314,11 +315,10 @@ impl Fum {
     /// - Receivers: BAR
     #[inline(always)]
     pub fn fam(&self) -> FumFam {
-        let signal = u16::from(self.raw[1] >> 4) | (u16::from(self.raw[2]) << 4);
-        match signal {
+        match self.fam_raw_val() {
             1 => FumFam::Enabled,
             0 => FumFam::Disabled,
-            _ => FumFam::_Other(self.fam_phys_val()),
+            _ => FumFam::Other(self.fam_phys_val()),
         }
     }
     #[inline(always)]
@@ -346,7 +346,15 @@ impl Fum {
     /// Sets the value of `Fam`.
     #[inline(always)]
     pub fn set_fam(&mut self, value: FumFam) -> Result<(), CanError> {
-        let value = i16::from(value);
+        match value {
+            FumFam::Enabled => self.set_fam_raw_val(1),
+            FumFam::Disabled => self.set_fam_raw_val(0),
+            FumFam::Other(v) => self.set_fam_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_fam_phys_val(&mut self, value: i16) -> Result<(), CanError> {
         if !(0_i16..=8_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Fum::MESSAGE_ID,
@@ -401,14 +409,15 @@ impl embedded_can::Frame for Fum {
 pub enum FumFam {
     Enabled,
     Disabled,
-    _Other(i16),
+    /// The physical value, if the raw value has no description.
+    Other(i16),
 }
 impl From<FumFam> for i16 {
     fn from(val: FumFam) -> i16 {
         match val {
             FumFam::Enabled => 1,
             FumFam::Disabled => 0,
-            FumFam::_Other(x) => x,
+            FumFam::Other(x) => x,
         }
     }
 }
@@ -426,10 +435,10 @@ impl Bar {
         ExtendedId::new(0x12332).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 4;
-    pub const BINARY32_MIN: i32 = 0_i32;
-    pub const BINARY32_MAX: i32 = 0_i32;
+    pub const BINARY32_MIN: f32 = f32::MIN;
+    pub const BINARY32_MAX: f32 = f32::MAX;
     /// Constructs a new `Bar` message from values.
-    pub fn new(binary32: i32) -> Result<Self, CanError> {
+    pub fn new(binary32: f32) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 4] };
         res.set_binary32(binary32)?;
         Ok(res)
@@ -440,15 +449,17 @@ impl Bar {
     }
     /// Returns the value of `Binary32`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: FUM
     /// - Factor: 1
     /// - Offset: 0
     #[inline(always)]
-    pub fn binary32(&self) -> i32 {
-        self.binary32_raw_val()
+    pub fn binary32(&self) -> f32 {
+        f32::from_bits(
+            u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+                | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24),
+        )
     }
     /// Returns the raw value of `Binary32`.
     ///
@@ -473,13 +484,8 @@ impl Bar {
     }
     /// Sets the value of `Binary32`.
     #[inline(always)]
-    pub fn set_binary32(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Bar::MESSAGE_ID,
-            });
-        }
-        let value = u32::from_ne_bytes(value.to_ne_bytes());
+    pub fn set_binary32(&mut self, value: f32) -> Result<(), CanError> {
+        let value = value.to_bits();
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         self.raw[2] = (value >> 16).to_le_bytes()[0];
@@ -540,9 +546,9 @@ impl CanFd {
     );
     pub const MESSAGE_SIZE: usize = 64;
     pub const FIE_MIN: u64 = 0_u64;
-    pub const FIE_MAX: u64 = 0_u64;
+    pub const FIE_MAX: u64 = 18446744073709551615_u64;
     pub const FAS_MIN: u64 = 0_u64;
-    pub const FAS_MAX: u64 = 0_u64;
+    pub const FAS_MAX: u64 = 18446744073709551615_u64;
     /// Constructs a new `CanFd` message from values.
     pub fn new(fie: u64, fas: u64) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 64] };
@@ -556,8 +562,7 @@ impl CanFd {
     }
     /// Returns the value of `Fie`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: FUM
     /// - Factor: 1
@@ -594,11 +599,6 @@ impl CanFd {
     /// Sets the value of `Fie`.
     #[inline(always)]
     pub fn set_fie(&mut self, value: u64) -> Result<(), CanError> {
-        if !(0_u64..=0_u64).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: CanFd::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         self.raw[2] = (value >> 16).to_le_bytes()[0];
@@ -611,8 +611,7 @@ impl CanFd {
     }
     /// Returns the value of `Fas`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -649,11 +648,6 @@ impl CanFd {
     /// Sets the value of `Fas`.
     #[inline(always)]
     pub fn set_fas(&mut self, value: u64) -> Result<(), CanError> {
-        if !(0_u64..=0_u64).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: CanFd::MESSAGE_ID,
-            });
-        }
         self.raw[8] = value.to_le_bytes()[0];
         self.raw[9] = (value >> 8).to_le_bytes()[0];
         self.raw[10] = (value >> 16).to_le_bytes()[0];

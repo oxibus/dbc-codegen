@@ -180,7 +180,7 @@ fn create_content(test: &Test, path: &Path) -> anyhow::Result<String> {
 }
 
 /// Fixtures use the default configuration, so this covers the optional parts of the generated code.
-/// `can-messages` compiles and runs the same code, except for `serde`.
+/// `can-messages` compiles and runs the same code.
 #[test]
 fn all_features() {
     let dbc = fs::read_to_string("testing/dbc-examples/example.dbc").unwrap();
@@ -201,22 +201,13 @@ fn all_features() {
 
 static BAD_TESTS: &[&str] = &[
     //
-    "empty_choice.snap.rs",
     "issue_199.snap.rs",
     "issue_199_extended.snap.rs",
-    "long_names_multiple_relations.snap.rs",
-    "long_names_multiple_relations_dumped.snap.rs",
     //
-    "ford_lincoln_base_pt.snap.rs",
     "gm_global_a_lowspeed.snap.rs",
     "vw_meb.snap.rs",
-    "vw_mlb.snap.rs",
     "vw_mqbevo.snap.rs",
-    /* generator/chrysler */ "_stellantis_common.snap.rs",
     /* generator/honda */ "_bosch_2018.snap.rs",
-    /* generator/hyundai */ "hyundai_canfd.snap.rs",
-    /* generator/nissan */ "nissan_x_trail_2017.snap.rs",
-    /* generator/subaru */ "_subaru_preglobal_2015.snap.rs",
 ];
 
 // Trybuild spawns a nested `cargo` that inherits this process' environment, so

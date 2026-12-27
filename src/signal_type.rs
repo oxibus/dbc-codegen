@@ -1,7 +1,7 @@
 use std::fmt::Display;
 
 use IntSize::{Size8, Size16, Size32, Size64, Size128};
-use ValType::{Bool, F32, SignedInt, UnsignedInt};
+use ValType::{Bool, F32, F64, SignedInt, UnsignedInt};
 use can_dbc::ValueType::{Signed, Unsigned};
 use can_dbc::{NumericValue, Signal};
 
@@ -50,6 +50,7 @@ impl IntSize {
 pub enum ValType {
     Bool,
     F32,
+    F64,
     UnsignedInt(IntSize),
     SignedInt(IntSize),
 }
@@ -61,6 +62,7 @@ impl Display for ValType {
             UnsignedInt(v) => write!(f, "u{}", v.bits()),
             SignedInt(v) => write!(f, "i{}", v.bits()),
             F32 => write!(f, "f32"),
+            F64 => write!(f, "f64"),
         }
     }
 }
@@ -88,7 +90,7 @@ impl ValType {
                 let unused = 127u32.saturating_sub(size.bits().into());
                 Some((0, i128::MAX.checked_shr(unused)?))
             }
-            Bool | F32 => None,
+            Bool | F32 | F64 => None,
         }
     }
 
@@ -111,6 +113,22 @@ pub(crate) fn get_signal_raw_range(signal: &Signal) -> Option<(i128, i128)> {
         }
         Unsigned => (0, 1i128.checked_shl(signal_size)?.checked_sub(1)?),
     })
+}
+
+/// The raw value that a value description refers to, or `None` if it does not fit into the signal's bits.
+/// Files often list the bits of a negative value as an unsigned number, or `-1` for all bits of an unsigned signal.
+pub(crate) fn get_described_raw_value(signal: &Signal, described: i64) -> Option<i128> {
+    let (low, high) = get_signal_raw_range(signal)?;
+    let count = high.checked_sub(low)?.checked_add(1)?;
+    let signed_low = count.checked_div(-2)?;
+    let value = i128::from(described);
+    if !(signed_low..count).contains(&value) {
+        return None;
+    }
+    value
+        .checked_sub(low)?
+        .checked_rem_euclid(count)?
+        .checked_add(low)
 }
 
 /// Using the signal's parameters, find the range of values that it spans,
@@ -179,11 +197,25 @@ impl ValType {
     }
 }
 
+/// Whether the DBC file limits the values of a signal. By convention, `[0|0]` means that it does not.
+pub(crate) fn has_limits(signal: &Signal) -> bool {
+    let is_zero = |value| match value {
+        NumericValue::Uint(v) => v == 0,
+        NumericValue::Int(v) => v == 0,
+        NumericValue::Double(v) => v == 0.0,
+    };
+    !(is_zero(signal.min) && is_zero(signal.max))
+}
+
 /// The DBC limits of a signal with an integer physical type, rounded inwards and clamped to that type.
 /// If there is no integer between the limits, they are rounded outwards, which would otherwise reject all values.
+/// Without limits, this is the range of values that the signal can have.
 /// Files often have a rounded 64-bit limit, e.g. `1.84467440737096E+019`, which is over `u64::MAX`.
 pub(crate) fn get_int_limits(signal: &Signal, typ: ValType) -> Option<(i128, i128)> {
     let (low, high) = typ.int_range()?;
+    if !has_limits(signal) {
+        return get_signal_value_range(signal);
+    }
     // Round both ways, because it is only known after sorting which one is the minimum
     let floor_ceil = |value| match value {
         NumericValue::Uint(v) => (i128::from(v), i128::from(v)),
@@ -195,15 +227,24 @@ pub(crate) fn get_int_limits(signal: &Signal, typ: ValType) -> Option<(i128, i12
 }
 
 /// The DBC limits of a signal with a float physical type.
-fn get_float_limits(signal: &Signal) -> (f32, f32) {
-    let to_float = |value| {
-        to_f32(match value {
-            NumericValue::Uint(v) => v as f64,
-            NumericValue::Int(v) => v as f64,
-            NumericValue::Double(v) => v,
-        })
+/// Without limits, this is the range of values that the signal can have.
+fn get_float_limits(signal: &Signal) -> Option<(f64, f64)> {
+    if !has_limits(signal) {
+        return get_float_value_range(signal);
+    }
+    let to_float = |value| match value {
+        NumericValue::Uint(v) => v as f64,
+        NumericValue::Int(v) => v as f64,
+        NumericValue::Double(v) => v,
     };
-    sorted(to_float(signal.min), to_float(signal.max))
+    Some(sorted(to_float(signal.min), to_float(signal.max)))
+}
+
+/// The range of values that a signal with a float physical type can have.
+fn get_float_value_range(signal: &Signal) -> Option<(f64, f64)> {
+    let (low, high) = get_signal_raw_range(signal)?;
+    let scale = |raw: i128| raw as f64 * signal.factor + signal.offset;
+    Some(sorted(scale(low), scale(high)))
 }
 
 /// Some files have the minimum and maximum swapped, which would reject all values.
@@ -211,38 +252,47 @@ fn sorted<T: PartialOrd>(a: T, b: T) -> (T, T) {
     if b < a { (b, a) } else { (a, b) }
 }
 
-/// The minimum and maximum of a signal, as numbers that are valid literals of its physical type.
-pub(crate) fn get_signal_limits(signal: &Signal) -> (String, String) {
-    if let Some((min, max)) = get_int_limits(signal, ValType::from_signal(signal)) {
+/// The minimum and maximum of a signal, as numbers that are valid literals of its physical type `typ`.
+pub(crate) fn get_signal_limits(signal: &Signal, typ: ValType) -> Option<(String, String)> {
+    Some(if let Some((min, max)) = get_int_limits(signal, typ) {
         (min.to_string(), max.to_string())
     } else {
-        let (min, max) = get_float_limits(signal);
-        (min.to_string(), max.to_string())
-    }
+        let (min, max) = get_float_limits(signal)?;
+        (typ.float_digits(min), typ.float_digits(max))
+    })
 }
 
-/// The closest finite `f32`. Its literals never have more digits than `f32` can represent.
-pub(crate) fn to_f32(value: f64) -> f32 {
-    (value as f32).clamp(f32::MIN, f32::MAX)
+impl ValType {
+    /// Digits of the closest finite value of this float type, never more than the type can represent.
+    fn float_digits(self, value: f64) -> String {
+        if self == F32 {
+            (value as f32).clamp(f32::MIN, f32::MAX).to_string()
+        } else {
+            value.clamp(f64::MIN, f64::MAX).to_string()
+        }
+    }
+
+    /// A literal of the closest finite value of this float type.
+    pub(crate) fn float_literal(self, value: f64) -> String {
+        format!("{}_{self}", self.float_digits(value))
+    }
 }
 
 /// Like [`get_signal_limits`], but without the values that do not fit into the bits of the signal.
 /// The result is never an empty range, even if none of the values fit.
 pub(crate) fn get_settable_limits(signal: &Signal) -> Option<(String, String)> {
-    let (low, high) = get_signal_raw_range(signal)?;
-    Some(
-        if let Some((min, max)) = get_int_limits(signal, ValType::from_signal(signal)) {
-            let (low, high) = get_signal_value_range(signal)?;
-            let min = min.max(low);
-            (min.to_string(), max.min(high).max(min).to_string())
-        } else {
-            let (min, max) = get_float_limits(signal);
-            let scale = |raw: i128| to_f32(raw as f64 * signal.factor + signal.offset);
-            let (low, high) = sorted(scale(low), scale(high));
-            let min = min.max(low);
-            (min.to_string(), max.min(high).max(min).to_string())
-        },
-    )
+    let typ = ValType::from_signal(signal);
+    Some(if let Some((min, max)) = get_int_limits(signal, typ) {
+        let (low, high) = get_signal_value_range(signal)?;
+        let min = min.max(low);
+        (min.to_string(), max.min(high).max(min).to_string())
+    } else {
+        let (min, max) = get_float_limits(signal)?;
+        let (low, high) = get_float_value_range(signal)?;
+        let min = min.max(low);
+        let max = max.min(high).max(min);
+        (typ.float_digits(min), typ.float_digits(max))
+    })
 }
 
 /// The smallest integer type for converting between raw and physical values without overflow.
@@ -267,6 +317,22 @@ pub(crate) fn get_scaling_type(signal: &Signal) -> Option<ValType> {
     ))
 }
 
+/// Up to this many bits, scaling a raw value and back as `f32` is off by less than half a raw unit,
+/// so rounding results in the same raw value. The limit is conservative, and verified by tests.
+const F32_EXACT_BITS: f64 = 21.0;
+
+/// Like [`F32_EXACT_BITS`], for `f64`.
+pub(crate) const F64_EXACT_BITS: f64 = 50.0;
+
+/// How many bits a float needs to represent all raw values of the signal together with its offset.
+/// Infinite or `NaN` if the factor is zero.
+pub(crate) fn get_float_bits(signal: &Signal) -> Option<f64> {
+    let (low, high) = get_signal_raw_range(signal)?;
+    let raw_span = high.checked_sub(low)? as f64;
+    let span = raw_span + (signal.offset / signal.factor).abs();
+    Some(span.log2().ceil())
+}
+
 fn is_float_signal(signal: &Signal) -> bool {
     !is_integer(signal.offset) || !is_integer(signal.factor)
 }
@@ -278,7 +344,8 @@ impl ValType {
             Some(Bool)
         } else if is_float_signal(signal) {
             // If there is any scaling needed, go for float
-            Some(F32)
+            let is_exact = get_float_bits(signal)? <= F32_EXACT_BITS;
+            Some(if is_exact { F32 } else { F64 })
         } else {
             Self::from_signal_range(signal)
         }
@@ -341,6 +408,26 @@ mod tests {
     }
 
     #[test]
+    fn test_get_described_raw_value() {
+        let raw = |sign, size, value| get_described_raw_value(&signal(sign, size, 1, 0), value);
+        assert_eq!(raw(Unsigned, 8, 255), Some(255));
+        assert_eq!(raw(Unsigned, 8, 256), None);
+        assert_eq!(raw(Unsigned, 8, -1), Some(255));
+        assert_eq!(raw(Unsigned, 8, -128), Some(128));
+        assert_eq!(raw(Unsigned, 8, -129), None);
+        assert_eq!(raw(Signed, 8, 127), Some(127));
+        assert_eq!(raw(Signed, 8, 128), Some(-128));
+        assert_eq!(raw(Signed, 8, 255), Some(-1));
+        assert_eq!(raw(Signed, 8, 256), None);
+        assert_eq!(raw(Signed, 8, -128), Some(-128));
+        assert_eq!(raw(Signed, 8, -129), None);
+        assert_eq!(raw(Unsigned, 1, -1), Some(1));
+        assert_eq!(raw(Signed, 1, 1), Some(-1));
+        assert_eq!(raw(Unsigned, 64, -1), Some(u64::MAX.into()));
+        assert_eq!(raw(Signed, 64, i64::MIN), Some(i64::MIN.into()));
+    }
+
+    #[test]
     fn test_from_range() {
         assert_eq!(ValType::from_range(0, 255), UnsignedInt(Size8));
         assert_eq!(ValType::from_range(-1, 127), SignedInt(Size8));
@@ -365,11 +452,12 @@ mod tests {
     fn test_get_signal_limits() {
         let limits = |size, min: &str, max: &str| {
             let (min, max) = (min.parse().unwrap(), max.parse().unwrap());
-            let (min, max) = get_signal_limits(&Signal {
+            let signal = Signal {
                 min,
                 max,
                 ..signal(Signed, size, 1, 0)
-            });
+            };
+            let (min, max) = get_signal_limits(&signal, ValType::from_signal(&signal)).unwrap();
             format!("{min}..={max}")
         };
         assert_eq!(limits(8, "-5", "5"), "-5..=5");
@@ -390,7 +478,28 @@ mod tests {
             factor: 0.5,
             ..signal(Signed, 8, 1, 0)
         };
-        assert_eq!(get_signal_limits(&swapped), ("-0.5".into(), "0.5".into()));
+        assert_eq!(
+            get_signal_limits(&swapped, F32),
+            Some(("-0.5".into(), "0.5".into()))
+        );
+        // Without limits, the signal can have any value that fits into its bits
+        assert_eq!(limits(8, "0", "0"), "-128..=127");
+        assert_eq!(limits(12, "0", "0.0"), "-2048..=2047");
+    }
+
+    #[test]
+    fn test_float_type_depends_on_bits() {
+        let typ = |size, offset| {
+            ValType::from_signal(&Signal {
+                factor: 0.5,
+                offset,
+                ..signal(Unsigned, size, 1, 0)
+            })
+        };
+        assert_eq!(typ(21, 0.0), F32);
+        assert_eq!(typ(22, 0.0), F64);
+        assert_eq!(typ(8, 1000.0), F32);
+        assert_eq!(typ(8, -2_000_000.0), F64);
     }
 
     #[test]

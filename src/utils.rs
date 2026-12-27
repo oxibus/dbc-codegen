@@ -25,11 +25,7 @@ pub fn multiplex_enum_name(msg: &Message, multiplexor: &Signal) -> Result<String
         matches!(multiplexor.multiplexer_indicator, Multiplexor),
         "signal {multiplexor:?} is not the multiplexor",
     );
-    Ok(format!(
-        "{}{}Index",
-        msg.name.to_pascal_case(),
-        multiplexor.name.to_pascal_case(),
-    ))
+    Ok(format!("{}Index", multiplex_prefix(msg, multiplexor)))
 }
 
 pub fn multiplexed_enum_variant_name(
@@ -42,11 +38,19 @@ pub fn multiplexed_enum_variant_name(
         "signal {multiplexor:?} is not the multiplexor",
     );
 
-    Ok(format!(
-        "{}{}M{switch_index}",
-        msg.name.to_pascal_case(),
-        multiplexor.name.to_pascal_case(),
-    ))
+    let prefix = multiplex_prefix(msg, multiplexor);
+    Ok(format!("{prefix}M{switch_index}"))
+}
+
+fn multiplex_prefix(msg: &Message, multiplexor: &Signal) -> String {
+    let msg_name = msg.name.to_pascal_case();
+    // Message `_4DRIVE` becomes `4Drive`, which is not a valid type name
+    let prefix = if msg_name.starts_with(|c: char| c.is_ascii_digit()) {
+        "X"
+    } else {
+        ""
+    };
+    format!("{prefix}{msg_name}{}", multiplexor.name.to_pascal_case())
 }
 
 pub trait SignalExt {
@@ -87,6 +91,16 @@ pub fn type_name(x: &str) -> String {
 
 pub fn enum_variant_name(x: &str) -> String {
     type_name(x) // enum variant and type encoding are identical
+}
+
+/// The enum variant for a value description. `Other` is reserved for values without one.
+pub fn value_variant_name(description: &str) -> String {
+    let name = enum_variant_name(description);
+    if name == "Other" {
+        format!("X{name}")
+    } else {
+        name
+    }
 }
 
 /// Check if a floating point value is an integer

@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// SomeFrame
     SomeFrame(SomeFrame),
@@ -41,8 +41,8 @@ impl SomeFrame {
         StandardId::new(0x100).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SOME_DIFFERENT_SIG_MIN: i8 = 0_i8;
-    pub const SOME_DIFFERENT_SIG_MAX: i8 = 0_i8;
+    pub const SOME_DIFFERENT_SIG_MIN: i8 = -128_i8;
+    pub const SOME_DIFFERENT_SIG_MAX: i8 = 127_i8;
     /// Constructs a new `SomeFrame` message from values.
     pub fn new(some_different_sig: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -55,8 +55,7 @@ impl SomeFrame {
     }
     /// Returns the value of `SomeDifferentSig`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -84,11 +83,6 @@ impl SomeFrame {
     /// Sets the value of `SomeDifferentSig`.
     #[inline(always)]
     pub fn set_some_different_sig(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SomeFrame::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -145,8 +139,8 @@ impl SomeExtFrame {
         ExtendedId::new(0x1c2a2a2a).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SOME_SIG_MIN: i8 = 0_i8;
-    pub const SOME_SIG_MAX: i8 = 0_i8;
+    pub const SOME_SIG_MIN: i8 = -128_i8;
+    pub const SOME_SIG_MAX: i8 = 127_i8;
     /// Constructs a new `SomeExtFrame` message from values.
     pub fn new(some_sig: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -159,8 +153,7 @@ impl SomeExtFrame {
     }
     /// Returns the value of `SomeSig`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -188,11 +181,6 @@ impl SomeExtFrame {
     /// Sets the value of `SomeSig`.
     #[inline(always)]
     pub fn set_some_sig(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SomeExtFrame::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())

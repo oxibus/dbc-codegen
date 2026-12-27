@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "HIPBNYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY/4
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Message1
     Message1(Message1),
@@ -40,10 +40,10 @@ impl Message1 {
         StandardId::new(0x400).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SIGNAL1_MIN: i64 = 0_i64;
-    pub const SIGNAL1_MAX: i64 = 0_i64;
+    pub const SIGNAL1_MIN: f64 = f64::MIN;
+    pub const SIGNAL1_MAX: f64 = f64::MAX;
     /// Constructs a new `Message1` message from values.
-    pub fn new(signal1: i64) -> Result<Self, CanError> {
+    pub fn new(signal1: f64) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
         res.set_signal1(signal1)?;
         Ok(res)
@@ -54,15 +54,19 @@ impl Message1 {
     }
     /// Returns the value of `Signal1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
     /// - Offset: 0
     #[inline(always)]
-    pub fn signal1(&self) -> i64 {
-        self.signal1_raw_val()
+    pub fn signal1(&self) -> f64 {
+        f64::from_bits(
+            u64::from(self.raw[0]) | (u64::from(self.raw[1]) << 8)
+                | (u64::from(self.raw[2]) << 16) | (u64::from(self.raw[3]) << 24)
+                | (u64::from(self.raw[4]) << 32) | (u64::from(self.raw[5]) << 40)
+                | (u64::from(self.raw[6]) << 48) | (u64::from(self.raw[7]) << 56),
+        )
     }
     /// Returns the raw value of `Signal1`.
     ///
@@ -93,13 +97,8 @@ impl Message1 {
     }
     /// Sets the value of `Signal1`.
     #[inline(always)]
-    pub fn set_signal1(&mut self, value: i64) -> Result<(), CanError> {
-        if !(0_i64..=0_i64).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message1::MESSAGE_ID,
-            });
-        }
-        let value = u64::from_ne_bytes(value.to_ne_bytes());
+    pub fn set_signal1(&mut self, value: f64) -> Result<(), CanError> {
+        let value = value.to_bits();
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         self.raw[2] = (value >> 16).to_le_bytes()[0];
@@ -163,12 +162,12 @@ impl Message2 {
         StandardId::new(0x401).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SIGNAL2_MIN: i32 = 0_i32;
-    pub const SIGNAL2_MAX: i32 = 0_i32;
-    pub const SIGNAL1_MIN: i32 = 0_i32;
-    pub const SIGNAL1_MAX: i32 = 0_i32;
+    pub const SIGNAL2_MIN: f32 = f32::MIN;
+    pub const SIGNAL2_MAX: f32 = f32::MAX;
+    pub const SIGNAL1_MIN: f32 = f32::MIN;
+    pub const SIGNAL1_MAX: f32 = f32::MAX;
     /// Constructs a new `Message2` message from values.
-    pub fn new(signal2: i32, signal1: i32) -> Result<Self, CanError> {
+    pub fn new(signal2: f32, signal1: f32) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
         res.set_signal2(signal2)?;
         res.set_signal1(signal1)?;
@@ -180,15 +179,17 @@ impl Message2 {
     }
     /// Returns the value of `Signal2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
     /// - Offset: 0
     #[inline(always)]
-    pub fn signal2(&self) -> i32 {
-        self.signal2_raw_val()
+    pub fn signal2(&self) -> f32 {
+        f32::from_bits(
+            u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
+                | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7]) << 24),
+        )
     }
     /// Returns the raw value of `Signal2`.
     ///
@@ -213,13 +214,8 @@ impl Message2 {
     }
     /// Sets the value of `Signal2`.
     #[inline(always)]
-    pub fn set_signal2(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message2::MESSAGE_ID,
-            });
-        }
-        let value = u32::from_ne_bytes(value.to_ne_bytes());
+    pub fn set_signal2(&mut self, value: f32) -> Result<(), CanError> {
+        let value = value.to_bits();
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         self.raw[6] = (value >> 16).to_le_bytes()[0];
@@ -228,15 +224,17 @@ impl Message2 {
     }
     /// Returns the value of `Signal1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
     /// - Offset: 0
     #[inline(always)]
-    pub fn signal1(&self) -> i32 {
-        self.signal1_raw_val()
+    pub fn signal1(&self) -> f32 {
+        f32::from_bits(
+            u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+                | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24),
+        )
     }
     /// Returns the raw value of `Signal1`.
     ///
@@ -261,13 +259,8 @@ impl Message2 {
     }
     /// Sets the value of `Signal1`.
     #[inline(always)]
-    pub fn set_signal1(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message2::MESSAGE_ID,
-            });
-        }
-        let value = u32::from_ne_bytes(value.to_ne_bytes());
+    pub fn set_signal1(&mut self, value: f32) -> Result<(), CanError> {
+        let value = value.to_bits();
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         self.raw[2] = (value >> 16).to_le_bytes()[0];

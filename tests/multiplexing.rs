@@ -62,6 +62,17 @@ fn too_many_values() {
     insta::assert_snapshot!(err, @"signal `Sig` is multiplexed by too many values, only 256 are supported");
 }
 
+#[test]
+fn impossible_values() {
+    let mux = r#" SG_ Sig m0 : 16|8@1+ (1,0) [0|0] "" ECU"#;
+    let err = generate(mux, "SG_MUL_VAL_ 1 Sig Mux 65536-65537;");
+    insta::assert_snapshot!(err, @"multiplexor `Mux` of message `Msg` cannot have any of the values that `SG_MUL_VAL_` lists for signal `Sig`");
+
+    // Ignored if other values are possible
+    let code = try_generate(mux, "SG_MUL_VAL_ 1 Sig Mux 65535-65536;").unwrap();
+    assert!(code.contains("pub fn set_m65535(") && !code.contains("pub fn set_m65536("));
+}
+
 /// The limit only applies to `SG_MUL_VAL_`, which can list many values in a few characters.
 #[test]
 fn many_values() {

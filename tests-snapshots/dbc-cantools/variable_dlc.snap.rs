@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// TestMessage1
     TestMessage1(TestMessage1),
@@ -45,11 +45,11 @@ impl TestMessage1 {
     );
     pub const MESSAGE_SIZE: usize = 3;
     pub const SIGNAL1_MIN: u8 = 0_u8;
-    pub const SIGNAL1_MAX: u8 = 0_u8;
+    pub const SIGNAL1_MAX: u8 = 255_u8;
     pub const SIGNAL2_MIN: u8 = 0_u8;
-    pub const SIGNAL2_MAX: u8 = 0_u8;
+    pub const SIGNAL2_MAX: u8 = 255_u8;
     pub const SIGNAL3_MIN: u8 = 0_u8;
-    pub const SIGNAL3_MAX: u8 = 0_u8;
+    pub const SIGNAL3_MAX: u8 = 255_u8;
     /// Constructs a new `TestMessage1` message from values.
     pub fn new(signal1: u8, signal2: u8, signal3: u8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 3] };
@@ -64,8 +64,7 @@ impl TestMessage1 {
     }
     /// Returns the value of `Signal1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -92,18 +91,12 @@ impl TestMessage1 {
     /// Sets the value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: TestMessage1::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `Signal2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -130,18 +123,12 @@ impl TestMessage1 {
     /// Sets the value of `Signal2`.
     #[inline(always)]
     pub fn set_signal2(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: TestMessage1::MESSAGE_ID,
-            });
-        }
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Signal3`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -168,11 +155,6 @@ impl TestMessage1 {
     /// Sets the value of `Signal3`.
     #[inline(always)]
     pub fn set_signal3(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: TestMessage1::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value;
         Ok(())
     }
@@ -230,15 +212,15 @@ impl TestMessage2 {
     );
     pub const MESSAGE_SIZE: usize = 10;
     pub const SIGNAL4_MIN: u16 = 0_u16;
-    pub const SIGNAL4_MAX: u16 = 0_u16;
+    pub const SIGNAL4_MAX: u16 = 32767_u16;
     pub const SIGNAL5_MIN: u16 = 0_u16;
-    pub const SIGNAL5_MAX: u16 = 0_u16;
+    pub const SIGNAL5_MAX: u16 = 32767_u16;
     pub const SIGNAL6_MIN: u16 = 0_u16;
-    pub const SIGNAL6_MAX: u16 = 0_u16;
+    pub const SIGNAL6_MAX: u16 = 32767_u16;
     pub const SIGNAL7_MIN: u16 = 0_u16;
-    pub const SIGNAL7_MAX: u16 = 0_u16;
+    pub const SIGNAL7_MAX: u16 = 32767_u16;
     pub const SIGNAL8_MIN: u16 = 0_u16;
-    pub const SIGNAL8_MAX: u16 = 0_u16;
+    pub const SIGNAL8_MAX: u16 = 32767_u16;
     /// Constructs a new `TestMessage2` message from values.
     pub fn new(
         signal4: u16,
@@ -261,8 +243,7 @@ impl TestMessage2 {
     }
     /// Returns the value of `Signal4`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -290,7 +271,7 @@ impl TestMessage2 {
     /// Sets the value of `Signal4`.
     #[inline(always)]
     pub fn set_signal4(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
+        if !(0..=32767).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
             });
@@ -301,8 +282,7 @@ impl TestMessage2 {
     }
     /// Returns the value of `Signal5`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -332,7 +312,7 @@ impl TestMessage2 {
     /// Sets the value of `Signal5`.
     #[inline(always)]
     pub fn set_signal5(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
+        if !(0..=32767).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
             });
@@ -344,8 +324,7 @@ impl TestMessage2 {
     }
     /// Returns the value of `Signal6`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -375,7 +354,7 @@ impl TestMessage2 {
     /// Sets the value of `Signal6`.
     #[inline(always)]
     pub fn set_signal6(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
+        if !(0..=32767).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
             });
@@ -387,8 +366,7 @@ impl TestMessage2 {
     }
     /// Returns the value of `Signal7`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -418,7 +396,7 @@ impl TestMessage2 {
     /// Sets the value of `Signal7`.
     #[inline(always)]
     pub fn set_signal7(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
+        if !(0..=32767).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
             });
@@ -430,8 +408,7 @@ impl TestMessage2 {
     }
     /// Returns the value of `Signal8`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -461,7 +438,7 @@ impl TestMessage2 {
     /// Sets the value of `Signal8`.
     #[inline(always)]
     pub fn set_signal8(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
+        if !(0..=32767).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
             });
