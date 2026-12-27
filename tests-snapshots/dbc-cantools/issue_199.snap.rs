@@ -145,17 +145,14 @@ impl DriverDoorStatus {
         &mut self,
         value: DriverDoorStatusDriverDoorOpened,
     ) -> Result<(), CanError> {
-        match value {
-            DriverDoorStatusDriverDoorOpened::Opened => {
-                self.set_driver_door_opened_raw_val(1)
-            }
-            DriverDoorStatusDriverDoorOpened::Closed => {
-                self.set_driver_door_opened_raw_val(0)
-            }
+        let value = match value {
+            DriverDoorStatusDriverDoorOpened::Opened => 1,
+            DriverDoorStatusDriverDoorOpened::Closed => 0,
             DriverDoorStatusDriverDoorOpened::Other(v) => {
-                self.set_driver_door_opened_phys_val(v)?
+                return self.set_driver_door_opened_phys_val(v);
             }
-        }
+        };
+        self.set_driver_door_opened_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `DriverDoorOpened`.
@@ -539,11 +536,14 @@ impl BlinkerStatus {
         &mut self,
         value: BlinkerStatusRightBlinker,
     ) -> Result<(), CanError> {
-        match value {
-            BlinkerStatusRightBlinker::Active => self.set_right_blinker_raw_val(1),
-            BlinkerStatusRightBlinker::Inactive => self.set_right_blinker_raw_val(0),
-            BlinkerStatusRightBlinker::Other(v) => self.set_right_blinker_phys_val(v)?,
-        }
+        let value = match value {
+            BlinkerStatusRightBlinker::Active => 1,
+            BlinkerStatusRightBlinker::Inactive => 0,
+            BlinkerStatusRightBlinker::Other(v) => {
+                return self.set_right_blinker_phys_val(v);
+            }
+        };
+        self.set_right_blinker_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `RightBlinker`.
@@ -595,11 +595,14 @@ impl BlinkerStatus {
         &mut self,
         value: BlinkerStatusLeftBlinker,
     ) -> Result<(), CanError> {
-        match value {
-            BlinkerStatusLeftBlinker::Active => self.set_left_blinker_raw_val(1),
-            BlinkerStatusLeftBlinker::Inactive => self.set_left_blinker_raw_val(0),
-            BlinkerStatusLeftBlinker::Other(v) => self.set_left_blinker_phys_val(v)?,
-        }
+        let value = match value {
+            BlinkerStatusLeftBlinker::Active => 1,
+            BlinkerStatusLeftBlinker::Inactive => 0,
+            BlinkerStatusLeftBlinker::Other(v) => {
+                return self.set_left_blinker_phys_val(v);
+            }
+        };
+        self.set_left_blinker_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `LeftBlinker`.
@@ -651,11 +654,14 @@ impl BlinkerStatus {
         &mut self,
         value: BlinkerStatusBlinkerLight,
     ) -> Result<(), CanError> {
-        match value {
-            BlinkerStatusBlinkerLight::Active => self.set_blinker_light_raw_val(1),
-            BlinkerStatusBlinkerLight::Inactive => self.set_blinker_light_raw_val(0),
-            BlinkerStatusBlinkerLight::Other(v) => self.set_blinker_light_phys_val(v)?,
-        }
+        let value = match value {
+            BlinkerStatusBlinkerLight::Active => 1,
+            BlinkerStatusBlinkerLight::Inactive => 0,
+            BlinkerStatusBlinkerLight::Other(v) => {
+                return self.set_blinker_light_phys_val(v);
+            }
+        };
+        self.set_blinker_light_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `BlinkerLight`.
@@ -946,11 +952,12 @@ impl GearShifter {
         &mut self,
         value: GearShifterGearShifter,
     ) -> Result<(), CanError> {
-        match value {
-            GearShifterGearShifter::Park => self.set_gear_shifter_raw_val(3),
-            GearShifterGearShifter::DriveLow => self.set_gear_shifter_raw_val(0),
-            GearShifterGearShifter::Other(v) => self.set_gear_shifter_phys_val(v)?,
-        }
+        let value = match value {
+            GearShifterGearShifter::Park => 3,
+            GearShifterGearShifter::DriveLow => 0,
+            GearShifterGearShifter::Other(v) => return self.set_gear_shifter_phys_val(v),
+        };
+        self.set_gear_shifter_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `GearShifter`.
@@ -1103,17 +1110,14 @@ impl GasPedalRegenCruise {
         &mut self,
         value: GasPedalRegenCruiseCruiseControlActive,
     ) -> Result<(), CanError> {
-        match value {
-            GasPedalRegenCruiseCruiseControlActive::Active => {
-                self.set_cruise_control_active_raw_val(1)
-            }
-            GasPedalRegenCruiseCruiseControlActive::Inactive => {
-                self.set_cruise_control_active_raw_val(0)
-            }
+        let value = match value {
+            GasPedalRegenCruiseCruiseControlActive::Active => 1,
+            GasPedalRegenCruiseCruiseControlActive::Inactive => 0,
             GasPedalRegenCruiseCruiseControlActive::Other(v) => {
-                self.set_cruise_control_active_phys_val(v)?
+                return self.set_cruise_control_active_phys_val(v);
             }
-        }
+        };
+        self.set_cruise_control_active_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `CruiseControlActive`.
@@ -1983,14 +1987,17 @@ impl CruiseButtons {
         &mut self,
         value: CruiseButtonsCruiseButtons,
     ) -> Result<(), CanError> {
-        match value {
-            CruiseButtonsCruiseButtons::Cancel => self.set_cruise_buttons_raw_val(6),
-            CruiseButtonsCruiseButtons::Main => self.set_cruise_buttons_raw_val(5),
-            CruiseButtonsCruiseButtons::Set => self.set_cruise_buttons_raw_val(3),
-            CruiseButtonsCruiseButtons::Resume => self.set_cruise_buttons_raw_val(2),
-            CruiseButtonsCruiseButtons::None => self.set_cruise_buttons_raw_val(1),
-            CruiseButtonsCruiseButtons::Other(v) => self.set_cruise_buttons_phys_val(v)?,
-        }
+        let value = match value {
+            CruiseButtonsCruiseButtons::Cancel => 6,
+            CruiseButtonsCruiseButtons::Main => 5,
+            CruiseButtonsCruiseButtons::Set => 3,
+            CruiseButtonsCruiseButtons::Resume => 2,
+            CruiseButtonsCruiseButtons::None => 1,
+            CruiseButtonsCruiseButtons::Other(v) => {
+                return self.set_cruise_buttons_phys_val(v);
+            }
+        };
+        self.set_cruise_buttons_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `CruiseButtons`.
@@ -2143,12 +2150,15 @@ impl CruiseButtons2 {
         &mut self,
         value: CruiseButtons2LkaGapButton,
     ) -> Result<(), CanError> {
-        match value {
-            CruiseButtons2LkaGapButton::X => self.set_lka_gap_button_raw_val(2),
-            CruiseButtons2LkaGapButton::X2 => self.set_lka_gap_button_raw_val(1),
-            CruiseButtons2LkaGapButton::None => self.set_lka_gap_button_raw_val(0),
-            CruiseButtons2LkaGapButton::Other(v) => self.set_lka_gap_button_phys_val(v)?,
-        }
+        let value = match value {
+            CruiseButtons2LkaGapButton::X => 2,
+            CruiseButtons2LkaGapButton::X2 => 1,
+            CruiseButtons2LkaGapButton::None => 0,
+            CruiseButtons2LkaGapButton::Other(v) => {
+                return self.set_lka_gap_button_phys_val(v);
+            }
+        };
+        self.set_lka_gap_button_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `LKAGapButton`.

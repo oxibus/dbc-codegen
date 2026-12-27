@@ -222,11 +222,12 @@ impl ExampleMessage {
     /// Sets the value of `Enable`.
     #[inline(always)]
     pub fn set_enable(&mut self, value: ExampleMessageEnable) -> Result<(), CanError> {
-        match value {
-            ExampleMessageEnable::Disabled => self.set_enable_raw_val(0),
-            ExampleMessageEnable::Enabled => self.set_enable_raw_val(1),
-            ExampleMessageEnable::Other(v) => self.set_enable_phys_val(v)?,
-        }
+        let value = match value {
+            ExampleMessageEnable::Disabled => 0,
+            ExampleMessageEnable::Enabled => 1,
+            ExampleMessageEnable::Other(v) => return self.set_enable_phys_val(v),
+        };
+        self.set_enable_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Enable`.

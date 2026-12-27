@@ -273,12 +273,13 @@ impl CanMultiplexedMultiplexerM0 {
     /// Sets the value of `Value0`.
     #[inline(always)]
     pub fn set_value0(&mut self, value: CanMultiplexedValue0) -> Result<(), CanError> {
-        match value {
-            CanMultiplexedValue0::Value2 => self.set_value0_raw_val(2),
-            CanMultiplexedValue0::Value1 => self.set_value0_raw_val(1),
-            CanMultiplexedValue0::Value0 => self.set_value0_raw_val(0),
-            CanMultiplexedValue0::Other(v) => self.set_value0_phys_val(v)?,
-        }
+        let value = match value {
+            CanMultiplexedValue0::Value2 => 2,
+            CanMultiplexedValue0::Value1 => 1,
+            CanMultiplexedValue0::Value0 => 0,
+            CanMultiplexedValue0::Other(v) => return self.set_value0_phys_val(v),
+        };
+        self.set_value0_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Value0`.
@@ -342,13 +343,14 @@ impl CanMultiplexedMultiplexerM1 {
     /// Sets the value of `Value1`.
     #[inline(always)]
     pub fn set_value1(&mut self, value: CanMultiplexedValue1) -> Result<(), CanError> {
-        match value {
-            CanMultiplexedValue1::Three => self.set_value1_raw_val(3),
-            CanMultiplexedValue1::Two => self.set_value1_raw_val(2),
-            CanMultiplexedValue1::One => self.set_value1_raw_val(1),
-            CanMultiplexedValue1::Zero => self.set_value1_raw_val(0),
-            CanMultiplexedValue1::Other(v) => self.set_value1_phys_val(v)?,
-        }
+        let value = match value {
+            CanMultiplexedValue1::Three => 3,
+            CanMultiplexedValue1::Two => 2,
+            CanMultiplexedValue1::One => 1,
+            CanMultiplexedValue1::Zero => 0,
+            CanMultiplexedValue1::Other(v) => return self.set_value1_phys_val(v),
+        };
+        self.set_value1_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Value1`.

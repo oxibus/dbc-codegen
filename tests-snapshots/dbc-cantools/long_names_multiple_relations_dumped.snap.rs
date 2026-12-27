@@ -717,17 +717,18 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithShortValTable,
     ) -> Result<(), CanError> {
-        match value {
+        let value = match value {
             MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x1 => {
-                self.set_sig_with_short_val_table_raw_val(1)
+                1
             }
             MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0 => {
-                self.set_sig_with_short_val_table_raw_val(0)
+                0
             }
             MsgWithValueTableSigsSigWithShortValTable::Other(v) => {
-                self.set_sig_with_short_val_table_phys_val(v)?
+                return self.set_sig_with_short_val_table_phys_val(v);
             }
-        }
+        };
+        self.set_sig_with_short_val_table_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Sig_with_short_val_table`.
@@ -801,53 +802,26 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithLongValTable2,
     ) -> Result<(), CanError> {
-        match value {
-            MsgWithValueTableSigsSigWithLongValTable2::Value0xD => {
-                self.set_sig_with_long_val_table_2_raw_val(13)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Dvalue0xC => {
-                self.set_sig_with_long_val_table_2_raw_val(12)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0xB => {
-                self.set_sig_with_long_val_table_2_raw_val(11)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0xA => {
-                self.set_sig_with_long_val_table_2_raw_val(10)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0x9 => {
-                self.set_sig_with_long_val_table_2_raw_val(9)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0x8 => {
-                self.set_sig_with_long_val_table_2_raw_val(8)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0x7 => {
-                self.set_sig_with_long_val_table_2_raw_val(7)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0x6 => {
-                self.set_sig_with_long_val_table_2_raw_val(6)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0x5 => {
-                self.set_sig_with_long_val_table_2_raw_val(5)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0x4 => {
-                self.set_sig_with_long_val_table_2_raw_val(4)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0x3 => {
-                self.set_sig_with_long_val_table_2_raw_val(3)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0x2 => {
-                self.set_sig_with_long_val_table_2_raw_val(2)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0x1 => {
-                self.set_sig_with_long_val_table_2_raw_val(1)
-            }
-            MsgWithValueTableSigsSigWithLongValTable2::Value0x0 => {
-                self.set_sig_with_long_val_table_2_raw_val(0)
-            }
+        let value = match value {
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xD => 13,
+            MsgWithValueTableSigsSigWithLongValTable2::Dvalue0xC => 12,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xB => 11,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xA => 10,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x9 => 9,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x8 => 8,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x7 => 7,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x6 => 6,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x5 => 5,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x4 => 4,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x3 => 3,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x2 => 2,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x1 => 1,
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x0 => 0,
             MsgWithValueTableSigsSigWithLongValTable2::Other(v) => {
-                self.set_sig_with_long_val_table_2_phys_val(v)?
+                return self.set_sig_with_long_val_table_2_phys_val(v);
             }
-        }
+        };
+        self.set_sig_with_long_val_table_2_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Sig_with_long_val_table_2`.
@@ -911,23 +885,16 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithLongValTable1,
     ) -> Result<(), CanError> {
-        match value {
-            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x3 => {
-                self.set_sig_with_long_val_table_1_raw_val(3)
-            }
-            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2 => {
-                self.set_sig_with_long_val_table_1_raw_val(2)
-            }
-            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1 => {
-                self.set_sig_with_long_val_table_1_raw_val(1)
-            }
-            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0 => {
-                self.set_sig_with_long_val_table_1_raw_val(0)
-            }
+        let value = match value {
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x3 => 3,
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2 => 2,
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1 => 1,
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0 => 0,
             MsgWithValueTableSigsSigWithLongValTable1::Other(v) => {
-                self.set_sig_with_long_val_table_1_phys_val(v)?
+                return self.set_sig_with_long_val_table_1_phys_val(v);
             }
-        }
+        };
+        self.set_sig_with_long_val_table_1_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Sig_with_long_val_table_1`.

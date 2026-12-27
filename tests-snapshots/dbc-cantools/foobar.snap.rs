@@ -356,11 +356,12 @@ impl Fum {
     /// Sets the value of `Fam`.
     #[inline(always)]
     pub fn set_fam(&mut self, value: FumFam) -> Result<(), CanError> {
-        match value {
-            FumFam::Enabled => self.set_fam_raw_val(1),
-            FumFam::Disabled => self.set_fam_raw_val(0),
-            FumFam::Other(v) => self.set_fam_phys_val(v)?,
-        }
+        let value = match value {
+            FumFam::Enabled => 1,
+            FumFam::Disabled => 0,
+            FumFam::Other(v) => return self.set_fam_phys_val(v),
+        };
+        self.set_fam_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Fam`.

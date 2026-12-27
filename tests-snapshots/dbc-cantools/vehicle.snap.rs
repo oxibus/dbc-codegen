@@ -29481,12 +29481,13 @@ impl RtSbInsStatus {
         &mut self,
         value: RtSbInsStatusInsStatus,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbInsStatusInsStatus::Converged => self.set_ins_status_raw_val(2),
-            RtSbInsStatusInsStatus::Initialised => self.set_ins_status_raw_val(1),
-            RtSbInsStatusInsStatus::Uninitialised => self.set_ins_status_raw_val(0),
-            RtSbInsStatusInsStatus::Other(v) => self.set_ins_status_phys_val(v)?,
-        }
+        let value = match value {
+            RtSbInsStatusInsStatus::Converged => 2,
+            RtSbInsStatusInsStatus::Initialised => 1,
+            RtSbInsStatusInsStatus::Uninitialised => 0,
+            RtSbInsStatusInsStatus::Other(v) => return self.set_ins_status_phys_val(v),
+        };
+        self.set_ins_status_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `INS_Status`.
@@ -29857,11 +29858,14 @@ impl RtSbInsAttitude {
         &mut self,
         value: RtSbInsAttitudeValidityRoll,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbInsAttitudeValidityRoll::Valid => self.set_validity_roll_raw_val(1),
-            RtSbInsAttitudeValidityRoll::Invalid => self.set_validity_roll_raw_val(0),
-            RtSbInsAttitudeValidityRoll::Other(v) => self.set_validity_roll_phys_val(v)?,
-        }
+        let value = match value {
+            RtSbInsAttitudeValidityRoll::Valid => 1,
+            RtSbInsAttitudeValidityRoll::Invalid => 0,
+            RtSbInsAttitudeValidityRoll::Other(v) => {
+                return self.set_validity_roll_phys_val(v);
+            }
+        };
+        self.set_validity_roll_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Validity_Roll`.
@@ -29914,13 +29918,14 @@ impl RtSbInsAttitude {
         &mut self,
         value: RtSbInsAttitudeValidityPitch,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbInsAttitudeValidityPitch::Valid => self.set_validity_pitch_raw_val(1),
-            RtSbInsAttitudeValidityPitch::Invalid => self.set_validity_pitch_raw_val(0),
+        let value = match value {
+            RtSbInsAttitudeValidityPitch::Valid => 1,
+            RtSbInsAttitudeValidityPitch::Invalid => 0,
             RtSbInsAttitudeValidityPitch::Other(v) => {
-                self.set_validity_pitch_phys_val(v)?
+                return self.set_validity_pitch_phys_val(v);
             }
-        }
+        };
+        self.set_validity_pitch_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Validity_Pitch`.
@@ -29973,11 +29978,14 @@ impl RtSbInsAttitude {
         &mut self,
         value: RtSbInsAttitudeValidityYaw,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbInsAttitudeValidityYaw::Valid => self.set_validity_yaw_raw_val(1),
-            RtSbInsAttitudeValidityYaw::Invalid => self.set_validity_yaw_raw_val(0),
-            RtSbInsAttitudeValidityYaw::Other(v) => self.set_validity_yaw_phys_val(v)?,
-        }
+        let value = match value {
+            RtSbInsAttitudeValidityYaw::Valid => 1,
+            RtSbInsAttitudeValidityYaw::Invalid => 0,
+            RtSbInsAttitudeValidityYaw::Other(v) => {
+                return self.set_validity_yaw_phys_val(v);
+            }
+        };
+        self.set_validity_yaw_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Validity_Yaw`.
@@ -30229,13 +30237,14 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusTrigger,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbOutputStatusStatusTrigger::Active => self.set_status_trigger_raw_val(1),
-            RtSbOutputStatusStatusTrigger::Inactive => self.set_status_trigger_raw_val(0),
+        let value = match value {
+            RtSbOutputStatusStatusTrigger::Active => 1,
+            RtSbOutputStatusStatusTrigger::Inactive => 0,
             RtSbOutputStatusStatusTrigger::Other(v) => {
-                self.set_status_trigger_phys_val(v)?
+                return self.set_status_trigger_phys_val(v);
             }
-        }
+        };
+        self.set_status_trigger_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Status_Trigger`.
@@ -30294,17 +30303,14 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusSerialOutput2,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbOutputStatusStatusSerialOutput2::Active => {
-                self.set_status_serial_output_2_raw_val(1)
-            }
-            RtSbOutputStatusStatusSerialOutput2::Inactive => {
-                self.set_status_serial_output_2_raw_val(0)
-            }
+        let value = match value {
+            RtSbOutputStatusStatusSerialOutput2::Active => 1,
+            RtSbOutputStatusStatusSerialOutput2::Inactive => 0,
             RtSbOutputStatusStatusSerialOutput2::Other(v) => {
-                self.set_status_serial_output_2_phys_val(v)?
+                return self.set_status_serial_output_2_phys_val(v);
             }
-        }
+        };
+        self.set_status_serial_output_2_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Status_Serial_Output_2`.
@@ -30366,17 +30372,14 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusSerialOutput1,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbOutputStatusStatusSerialOutput1::Active => {
-                self.set_status_serial_output_1_raw_val(1)
-            }
-            RtSbOutputStatusStatusSerialOutput1::Inactive => {
-                self.set_status_serial_output_1_raw_val(0)
-            }
+        let value = match value {
+            RtSbOutputStatusStatusSerialOutput1::Active => 1,
+            RtSbOutputStatusStatusSerialOutput1::Inactive => 0,
             RtSbOutputStatusStatusSerialOutput1::Other(v) => {
-                self.set_status_serial_output_1_phys_val(v)?
+                return self.set_status_serial_output_1_phys_val(v);
             }
-        }
+        };
+        self.set_status_serial_output_1_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Status_Serial_Output_1`.
@@ -30438,17 +30441,14 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusPulseOutput,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbOutputStatusStatusPulseOutput::Active => {
-                self.set_status_pulse_output_raw_val(1)
-            }
-            RtSbOutputStatusStatusPulseOutput::Inactive => {
-                self.set_status_pulse_output_raw_val(0)
-            }
+        let value = match value {
+            RtSbOutputStatusStatusPulseOutput::Active => 1,
+            RtSbOutputStatusStatusPulseOutput::Inactive => 0,
             RtSbOutputStatusStatusPulseOutput::Other(v) => {
-                self.set_status_pulse_output_phys_val(v)?
+                return self.set_status_pulse_output_phys_val(v);
             }
-        }
+        };
+        self.set_status_pulse_output_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Status_Pulse_Output`.
@@ -30508,17 +30508,14 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue4,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbOutputStatusStatusAnalogue4::Active => {
-                self.set_status_analogue_4_raw_val(1)
-            }
-            RtSbOutputStatusStatusAnalogue4::Inactive => {
-                self.set_status_analogue_4_raw_val(0)
-            }
+        let value = match value {
+            RtSbOutputStatusStatusAnalogue4::Active => 1,
+            RtSbOutputStatusStatusAnalogue4::Inactive => 0,
             RtSbOutputStatusStatusAnalogue4::Other(v) => {
-                self.set_status_analogue_4_phys_val(v)?
+                return self.set_status_analogue_4_phys_val(v);
             }
-        }
+        };
+        self.set_status_analogue_4_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Status_Analogue_4`.
@@ -30578,17 +30575,14 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue3,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbOutputStatusStatusAnalogue3::Active => {
-                self.set_status_analogue_3_raw_val(1)
-            }
-            RtSbOutputStatusStatusAnalogue3::Inactive => {
-                self.set_status_analogue_3_raw_val(0)
-            }
+        let value = match value {
+            RtSbOutputStatusStatusAnalogue3::Active => 1,
+            RtSbOutputStatusStatusAnalogue3::Inactive => 0,
             RtSbOutputStatusStatusAnalogue3::Other(v) => {
-                self.set_status_analogue_3_phys_val(v)?
+                return self.set_status_analogue_3_phys_val(v);
             }
-        }
+        };
+        self.set_status_analogue_3_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Status_Analogue_3`.
@@ -30648,17 +30642,14 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue2,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbOutputStatusStatusAnalogue2::Active => {
-                self.set_status_analogue_2_raw_val(1)
-            }
-            RtSbOutputStatusStatusAnalogue2::Inactive => {
-                self.set_status_analogue_2_raw_val(0)
-            }
+        let value = match value {
+            RtSbOutputStatusStatusAnalogue2::Active => 1,
+            RtSbOutputStatusStatusAnalogue2::Inactive => 0,
             RtSbOutputStatusStatusAnalogue2::Other(v) => {
-                self.set_status_analogue_2_phys_val(v)?
+                return self.set_status_analogue_2_phys_val(v);
             }
-        }
+        };
+        self.set_status_analogue_2_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Status_Analogue_2`.
@@ -30718,17 +30709,14 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue1,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbOutputStatusStatusAnalogue1::Active => {
-                self.set_status_analogue_1_raw_val(1)
-            }
-            RtSbOutputStatusStatusAnalogue1::Inactive => {
-                self.set_status_analogue_1_raw_val(0)
-            }
+        let value = match value {
+            RtSbOutputStatusStatusAnalogue1::Active => 1,
+            RtSbOutputStatusStatusAnalogue1::Inactive => 0,
             RtSbOutputStatusStatusAnalogue1::Other(v) => {
-                self.set_status_analogue_1_phys_val(v)?
+                return self.set_status_analogue_1_phys_val(v);
             }
-        }
+        };
+        self.set_status_analogue_1_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Status_Analogue_1`.
@@ -31994,17 +31982,14 @@ impl RtSbTriggerTimestamp {
         &mut self,
         value: RtSbTriggerTimestampTriggerTimestampType,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbTriggerTimestampTriggerTimestampType::RisingEdge => {
-                self.set_trigger_timestamp_type_raw_val(1)
-            }
-            RtSbTriggerTimestampTriggerTimestampType::FallingEdge => {
-                self.set_trigger_timestamp_type_raw_val(0)
-            }
+        let value = match value {
+            RtSbTriggerTimestampTriggerTimestampType::RisingEdge => 1,
+            RtSbTriggerTimestampTriggerTimestampType::FallingEdge => 0,
             RtSbTriggerTimestampTriggerTimestampType::Other(v) => {
-                self.set_trigger_timestamp_type_phys_val(v)?
+                return self.set_trigger_timestamp_type_phys_val(v);
             }
-        }
+        };
+        self.set_trigger_timestamp_type_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Trigger_Timestamp_Type`.
@@ -34444,20 +34429,15 @@ impl RtSbGpsStatus {
         &mut self,
         value: RtSbGpsStatusRtkStatus,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbGpsStatusRtkStatus::MultipleRtkSolutionsFound => {
-                self.set_rtk_status_raw_val(4)
-            }
-            RtSbGpsStatusRtkStatus::RtkSolutionOk => self.set_rtk_status_raw_val(3),
-            RtSbGpsStatusRtkStatus::RtkSolutionFailed => self.set_rtk_status_raw_val(2),
-            RtSbGpsStatusRtkStatus::NotEnoughCommonSatellites => {
-                self.set_rtk_status_raw_val(1)
-            }
-            RtSbGpsStatusRtkStatus::NotAttemptingRtkSolution => {
-                self.set_rtk_status_raw_val(0)
-            }
-            RtSbGpsStatusRtkStatus::Other(v) => self.set_rtk_status_phys_val(v)?,
-        }
+        let value = match value {
+            RtSbGpsStatusRtkStatus::MultipleRtkSolutionsFound => 4,
+            RtSbGpsStatusRtkStatus::RtkSolutionOk => 3,
+            RtSbGpsStatusRtkStatus::RtkSolutionFailed => 2,
+            RtSbGpsStatusRtkStatus::NotEnoughCommonSatellites => 1,
+            RtSbGpsStatusRtkStatus::NotAttemptingRtkSolution => 0,
+            RtSbGpsStatusRtkStatus::Other(v) => return self.set_rtk_status_phys_val(v),
+        };
+        self.set_rtk_status_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `RTK_Status`.
@@ -34766,39 +34746,26 @@ impl RtSbGpsStatus {
         &mut self,
         value: RtSbGpsStatusGpsStatus,
     ) -> Result<(), CanError> {
-        match value {
-            RtSbGpsStatusGpsStatus::LockCarrierSpeedAndPosition => {
-                self.set_gps_status_raw_val(12)
-            }
-            RtSbGpsStatusGpsStatus::LockDopplerSpeedAndPosition => {
-                self.set_gps_status_raw_val(11)
-            }
-            RtSbGpsStatusGpsStatus::LockPositionButNoSpeed => {
-                self.set_gps_status_raw_val(10)
-            }
-            RtSbGpsStatusGpsStatus::Unused(v @ 6..=9) => self.set_gps_status_raw_val(v),
+        let value = match value {
+            RtSbGpsStatusGpsStatus::LockCarrierSpeedAndPosition => 12,
+            RtSbGpsStatusGpsStatus::LockDopplerSpeedAndPosition => 11,
+            RtSbGpsStatusGpsStatus::LockPositionButNoSpeed => 10,
+            RtSbGpsStatusGpsStatus::Unused(v @ 6..=9) => v,
             RtSbGpsStatusGpsStatus::Unused(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: RtSbGpsStatus::MESSAGE_ID,
                     signal: "GPS_Status",
                 });
             }
-            RtSbGpsStatusGpsStatus::ExceededMaxSpeedOrAlt => {
-                self.set_gps_status_raw_val(5)
-            }
-            RtSbGpsStatusGpsStatus::SolutionFailed => self.set_gps_status_raw_val(4),
-            RtSbGpsStatusGpsStatus::SolutionAborted => self.set_gps_status_raw_val(3),
-            RtSbGpsStatusGpsStatus::InsufficientSatellites => {
-                self.set_gps_status_raw_val(2)
-            }
-            RtSbGpsStatusGpsStatus::SearchingForSatellites => {
-                self.set_gps_status_raw_val(1)
-            }
-            RtSbGpsStatusGpsStatus::GpsModuleNotDetected => {
-                self.set_gps_status_raw_val(0)
-            }
-            RtSbGpsStatusGpsStatus::Other(v) => self.set_gps_status_phys_val(v)?,
-        }
+            RtSbGpsStatusGpsStatus::ExceededMaxSpeedOrAlt => 5,
+            RtSbGpsStatusGpsStatus::SolutionFailed => 4,
+            RtSbGpsStatusGpsStatus::SolutionAborted => 3,
+            RtSbGpsStatusGpsStatus::InsufficientSatellites => 2,
+            RtSbGpsStatusGpsStatus::SearchingForSatellites => 1,
+            RtSbGpsStatusGpsStatus::GpsModuleNotDetected => 0,
+            RtSbGpsStatusGpsStatus::Other(v) => return self.set_gps_status_phys_val(v),
+        };
+        self.set_gps_status_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `GPS_Status`.

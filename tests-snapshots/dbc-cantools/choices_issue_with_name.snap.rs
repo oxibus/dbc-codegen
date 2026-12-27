@@ -92,17 +92,14 @@ impl TestMessage {
         &mut self,
         value: TestMessageSignalWithChoices,
     ) -> Result<(), CanError> {
-        match value {
-            TestMessageSignalWithChoices::SignalWithChoicesCmdRespOk => {
-                self.set_signal_with_choices_raw_val(1)
-            }
-            TestMessageSignalWithChoices::SignalWithChoicesCmdRespErr => {
-                self.set_signal_with_choices_raw_val(0)
-            }
+        let value = match value {
+            TestMessageSignalWithChoices::SignalWithChoicesCmdRespOk => 1,
+            TestMessageSignalWithChoices::SignalWithChoicesCmdRespErr => 0,
             TestMessageSignalWithChoices::Other(v) => {
-                self.set_signal_with_choices_phys_val(v)?
+                return self.set_signal_with_choices_phys_val(v);
             }
-        }
+        };
+        self.set_signal_with_choices_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `SignalWithChoices`.

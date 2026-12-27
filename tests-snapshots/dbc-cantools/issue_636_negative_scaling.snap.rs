@@ -100,11 +100,14 @@ impl ExampleMessage {
         &mut self,
         value: ExampleMessageTemperature,
     ) -> Result<(), CanError> {
-        match value {
-            ExampleMessageTemperature::Error => self.set_temperature_raw_val(4095),
-            ExampleMessageTemperature::Init => self.set_temperature_raw_val(4094),
-            ExampleMessageTemperature::Other(v) => self.set_temperature_phys_val(v)?,
-        }
+        let value = match value {
+            ExampleMessageTemperature::Error => 4095,
+            ExampleMessageTemperature::Init => 4094,
+            ExampleMessageTemperature::Other(v) => {
+                return self.set_temperature_phys_val(v);
+            }
+        };
+        self.set_temperature_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Temperature`.

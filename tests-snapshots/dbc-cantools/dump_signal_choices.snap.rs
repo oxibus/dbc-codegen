@@ -96,13 +96,14 @@ impl Message0 {
     /// Sets the value of `FooSignal`.
     #[inline(always)]
     pub fn set_foo_signal(&mut self, value: Message0FooSignal) -> Result<(), CanError> {
-        match value {
-            Message0FooSignal::FooA => self.set_foo_signal_raw_val(0),
-            Message0FooSignal::FooB => self.set_foo_signal_raw_val(1),
-            Message0FooSignal::FooC => self.set_foo_signal_raw_val(2),
-            Message0FooSignal::FooD => self.set_foo_signal_raw_val(3),
-            Message0FooSignal::Other(v) => self.set_foo_signal_phys_val(v)?,
-        }
+        let value = match value {
+            Message0FooSignal::FooA => 0,
+            Message0FooSignal::FooB => 1,
+            Message0FooSignal::FooC => 2,
+            Message0FooSignal::FooD => 3,
+            Message0FooSignal::Other(v) => return self.set_foo_signal_phys_val(v),
+        };
+        self.set_foo_signal_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `FooSignal`.
@@ -162,17 +163,18 @@ impl Message0 {
     /// Sets the value of `BarSignal`.
     #[inline(always)]
     pub fn set_bar_signal(&mut self, value: Message0BarSignal) -> Result<(), CanError> {
-        match value {
-            Message0BarSignal::BarA => self.set_bar_signal_raw_val(0),
-            Message0BarSignal::BarB => self.set_bar_signal_raw_val(1),
-            Message0BarSignal::BarC => self.set_bar_signal_raw_val(2),
-            Message0BarSignal::BarD => self.set_bar_signal_raw_val(3),
-            Message0BarSignal::BarE => self.set_bar_signal_raw_val(4),
-            Message0BarSignal::BarF => self.set_bar_signal_raw_val(5),
-            Message0BarSignal::BarG => self.set_bar_signal_raw_val(6),
-            Message0BarSignal::BarH => self.set_bar_signal_raw_val(7),
-            Message0BarSignal::Other(v) => self.set_bar_signal_phys_val(v)?,
-        }
+        let value = match value {
+            Message0BarSignal::BarA => 0,
+            Message0BarSignal::BarB => 1,
+            Message0BarSignal::BarC => 2,
+            Message0BarSignal::BarD => 3,
+            Message0BarSignal::BarE => 4,
+            Message0BarSignal::BarF => 5,
+            Message0BarSignal::BarG => 6,
+            Message0BarSignal::BarH => 7,
+            Message0BarSignal::Other(v) => return self.set_bar_signal_phys_val(v),
+        };
+        self.set_bar_signal_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `BarSignal`.

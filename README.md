@@ -35,7 +35,8 @@ dbc-codegen testing/dbc-examples/example.dbc dir/where/messages_rs/file/is/writt
 
 The CLI uses the default options. To change them, generate the code in your `build.rs` file instead.
 See the [`Config`](https://docs.rs/dbc-codegen/latest/dbc_codegen/struct.Config.html) docs for a complete list of options.
-If the DBC file is not UTF-8, which the CLI detects, read it with `can_dbc::decode_cp1252`.
+DBC files should be UTF-8. The CLI reads other files as the obsolete Windows-1252 and prints a warning.
+In `build.rs`, convert the file to UTF-8, or decode it with `can_dbc::decode_cp1252`.
 
 ```rust,no_run
 use std::env::var;
@@ -369,7 +370,8 @@ Changes marked with ⚠️ are **not** reported by the compiler. If you upgrade 
 - ⚠️ Converting the enum with `From` returns the physical value for all variants. Replace code like `set_foo_raw_val(u8::from(Foo::On))` with `set_foo(Foo::On)`.
 - ⚠️ Described values are accepted even if they are outside of the DBC range.
 - ⚠️ Variants for several values, e.g. `Reserved(u8)`, hold the raw value. Setting one to a value without this description is an error.
-- Different descriptions with the same Rust name, e.g. `+5V` and `-5V`, have their own variants: `X5v` and `X5v2`. They still share one if they only differ in case, spaces or underscores, e.g. `Not used` and `NOT_USED`.
+- The sign of a number is a part of the variant name: `-40 C` is now `Minus40C` instead of `X40C`, and `+5V` and `-5V` are `Plus5v` and `Minus5v` instead of sharing `X5v`.
+- Other different descriptions with the same Rust name have their own variants, and all but the first get a number. They still share one if they only differ in case, spaces or underscores, e.g. `Not used` and `NOT_USED`.
 - Descriptions of values that do not fit into the signal have no variant.
 
 **Numbers:**
