@@ -67,6 +67,34 @@ pub enum Messages {
     MultiplexedEnum(MultiplexedEnum),
     /// LargerIntsWithOffsets
     LargerIntsWithOffsets(LargerIntsWithOffsets),
+    /// NameClash
+    NameClash(NameClash),
+    /// NAME_CLASH_2
+    NameClash2(NameClash2),
+    /// NameClashState
+    NameClashState(NameClashState),
+    /// Result_2
+    Result2(Result2),
+    /// Option_2
+    Option2(Option2),
+    /// NumberClash
+    NumberClash(NumberClash),
+    /// Number_Clash_3
+    NumberClash3(NumberClash3),
+    /// NumberClash2
+    NumberClash2(NumberClash2),
+    /// WithoutMultiplexor
+    WithoutMultiplexor(WithoutMultiplexor),
+    /// PhysValClash
+    PhysValClash(PhysValClash),
+    /// RepeatedClash
+    RepeatedClash(RepeatedClash),
+    /// RepeatedEnum
+    RepeatedEnum(RepeatedEnum),
+    /// RepeatedInverted
+    RepeatedInverted(RepeatedInverted),
+    /// _4MultiplexedNameClash
+    X4multiplexedNameClash(X4multiplexedNameClash),
     /// MsgWithoutSignals
     MsgWithoutSignals(MsgWithoutSignals),
     /// TruncatedBeSignal
@@ -150,6 +178,44 @@ impl Messages {
             LargerIntsWithOffsets::MESSAGE_ID => {
                 Messages::LargerIntsWithOffsets(
                     LargerIntsWithOffsets::try_from(payload)?,
+                )
+            }
+            NameClash::MESSAGE_ID => Messages::NameClash(NameClash::try_from(payload)?),
+            NameClash2::MESSAGE_ID => {
+                Messages::NameClash2(NameClash2::try_from(payload)?)
+            }
+            NameClashState::MESSAGE_ID => {
+                Messages::NameClashState(NameClashState::try_from(payload)?)
+            }
+            Result2::MESSAGE_ID => Messages::Result2(Result2::try_from(payload)?),
+            Option2::MESSAGE_ID => Messages::Option2(Option2::try_from(payload)?),
+            NumberClash::MESSAGE_ID => {
+                Messages::NumberClash(NumberClash::try_from(payload)?)
+            }
+            NumberClash3::MESSAGE_ID => {
+                Messages::NumberClash3(NumberClash3::try_from(payload)?)
+            }
+            NumberClash2::MESSAGE_ID => {
+                Messages::NumberClash2(NumberClash2::try_from(payload)?)
+            }
+            WithoutMultiplexor::MESSAGE_ID => {
+                Messages::WithoutMultiplexor(WithoutMultiplexor::try_from(payload)?)
+            }
+            PhysValClash::MESSAGE_ID => {
+                Messages::PhysValClash(PhysValClash::try_from(payload)?)
+            }
+            RepeatedClash::MESSAGE_ID => {
+                Messages::RepeatedClash(RepeatedClash::try_from(payload)?)
+            }
+            RepeatedEnum::MESSAGE_ID => {
+                Messages::RepeatedEnum(RepeatedEnum::try_from(payload)?)
+            }
+            RepeatedInverted::MESSAGE_ID => {
+                Messages::RepeatedInverted(RepeatedInverted::try_from(payload)?)
+            }
+            X4multiplexedNameClash::MESSAGE_ID => {
+                Messages::X4multiplexedNameClash(
+                    X4multiplexedNameClash::try_from(payload)?,
                 )
             }
             MsgWithoutSignals::MESSAGE_ID => {
@@ -7792,6 +7858,3146 @@ impl<'a> Arbitrary<'a> for LargerIntsWithOffsets {
                 u.int_in_range(-1000..=64535)?,
             )
             .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// NameClash
+///
+/// - Standard ID: 1378 (0x562)
+/// - Size: 7 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct NameClash {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 7],
+}
+impl NameClash {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x562).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 7;
+    pub const VALUE_MIN: u8 = 0_u8;
+    pub const VALUE_MAX: u8 = 255_u8;
+    pub const VALUE_2_MIN: u8 = 0_u8;
+    pub const VALUE_2_MAX: u8 = 255_u8;
+    pub const VALUE_RAW_VAL_2_MIN: u8 = 0_u8;
+    pub const VALUE_RAW_VAL_2_MAX: u8 = 255_u8;
+    pub const RAW_2_MIN: u8 = 0_u8;
+    pub const RAW_2_MAX: u8 = 255_u8;
+    pub const NEW_2_MIN: u8 = 0_u8;
+    pub const NEW_2_MAX: u8 = 255_u8;
+    pub const STATE_2_MIN: u8 = 0_u8;
+    pub const STATE_2_MAX: u8 = 255_u8;
+    pub const TRY_FROM_2_MIN: u8 = 0_u8;
+    pub const TRY_FROM_2_MAX: u8 = 255_u8;
+    /// Constructs a new `NameClash` message from values.
+    pub fn new(
+        value: u8,
+        value_2: u8,
+        value_raw_val_2: u8,
+        raw_2: u8,
+        new_2: u8,
+        state_2: NameClashState2,
+        try_from_2: u8,
+    ) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 7] };
+        res.set_value(value)?;
+        res.set_value_2(value_2)?;
+        res.set_value_raw_val_2(value_raw_val_2)?;
+        res.set_raw_2(raw_2)?;
+        res.set_new_2(new_2)?;
+        res.set_state_2(state_2)?;
+        res.set_try_from_2(try_from_2)?;
+        Ok(res)
+    }
+    /// Returns the raw `NameClash` message payload.
+    pub fn raw(&self) -> &[u8; 7] {
+        &self.raw
+    }
+    /// Returns the value of `Value`.
+    ///
+    /// Comment of Value
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value(&self) -> u8 {
+        self.value_raw_val()
+    }
+    /// Returns the raw value of `Value`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Value`.
+    #[inline(always)]
+    pub fn set_value_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Value`.
+    #[inline(always)]
+    pub fn set_value(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NameClash::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+    /// Returns the value of `VALUE_2`.
+    ///
+    /// Renamed from `VALUE` to avoid a name clash.
+    ///
+    /// Comment of VALUE
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value_2(&self) -> u8 {
+        self.value_2_raw_val()
+    }
+    /// Returns the raw value of `VALUE_2`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_2_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `VALUE_2`.
+    #[inline(always)]
+    pub fn set_value_2_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Sets the value of `VALUE_2`.
+    #[inline(always)]
+    pub fn set_value_2(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NameClash::MESSAGE_ID,
+            });
+        }
+        self.raw[1] = value;
+        Ok(())
+    }
+    /// Returns the value of `value_raw_val_2`.
+    ///
+    /// Renamed from `value_raw_val` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value_raw_val_2(&self) -> u8 {
+        self.value_raw_val_2_raw_val()
+    }
+    /// Returns the raw value of `value_raw_val_2`.
+    ///
+    /// - Start bit: 16
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val_2_raw_val(&self) -> u8 {
+        self.raw[2]
+    }
+    /// Sets the raw value of `value_raw_val_2`.
+    #[inline(always)]
+    pub fn set_value_raw_val_2_raw_val(&mut self, value: u8) {
+        self.raw[2] = value;
+    }
+    /// Sets the value of `value_raw_val_2`.
+    #[inline(always)]
+    pub fn set_value_raw_val_2(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NameClash::MESSAGE_ID,
+            });
+        }
+        self.raw[2] = value;
+        Ok(())
+    }
+    /// Returns the value of `Raw_2`.
+    ///
+    /// Renamed from `Raw` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn raw_2(&self) -> u8 {
+        self.raw_2_raw_val()
+    }
+    /// Returns the raw value of `Raw_2`.
+    ///
+    /// - Start bit: 24
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn raw_2_raw_val(&self) -> u8 {
+        self.raw[3]
+    }
+    /// Sets the raw value of `Raw_2`.
+    #[inline(always)]
+    pub fn set_raw_2_raw_val(&mut self, value: u8) {
+        self.raw[3] = value;
+    }
+    /// Sets the value of `Raw_2`.
+    #[inline(always)]
+    pub fn set_raw_2(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NameClash::MESSAGE_ID,
+            });
+        }
+        self.raw[3] = value;
+        Ok(())
+    }
+    /// Returns the value of `New_2`.
+    ///
+    /// Renamed from `New` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn new_2(&self) -> u8 {
+        self.new_2_raw_val()
+    }
+    /// Returns the raw value of `New_2`.
+    ///
+    /// - Start bit: 32
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn new_2_raw_val(&self) -> u8 {
+        self.raw[4]
+    }
+    /// Sets the raw value of `New_2`.
+    #[inline(always)]
+    pub fn set_new_2_raw_val(&mut self, value: u8) {
+        self.raw[4] = value;
+    }
+    /// Sets the value of `New_2`.
+    #[inline(always)]
+    pub fn set_new_2(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NameClash::MESSAGE_ID,
+            });
+        }
+        self.raw[4] = value;
+        Ok(())
+    }
+    /// Returns the value of `State_2`.
+    ///
+    /// Renamed from `State` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn state_2(&self) -> NameClashState2 {
+        match self.state_2_raw_val() {
+            0 => NameClashState2::Off,
+            1 => NameClashState2::On,
+            _ => NameClashState2::Other(self.state_2_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn state_2_phys_val(&self) -> u8 {
+        self.state_2_raw_val()
+    }
+    /// Returns the raw value of `State_2`.
+    ///
+    /// - Start bit: 40
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn state_2_raw_val(&self) -> u8 {
+        self.raw[5]
+    }
+    /// Sets the raw value of `State_2`.
+    #[inline(always)]
+    pub fn set_state_2_raw_val(&mut self, value: u8) {
+        self.raw[5] = value;
+    }
+    /// Sets the value of `State_2`.
+    #[inline(always)]
+    pub fn set_state_2(&mut self, value: NameClashState2) -> Result<(), CanError> {
+        match value {
+            NameClashState2::Off => self.set_state_2_raw_val(0),
+            NameClashState2::On => self.set_state_2_raw_val(1),
+            NameClashState2::Other(v) => self.set_state_2_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_state_2_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NameClash::MESSAGE_ID,
+            });
+        }
+        self.raw[5] = value;
+        Ok(())
+    }
+    /// Returns the value of `try_from_2`.
+    ///
+    /// Renamed from `try_from` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn try_from_2(&self) -> u8 {
+        self.try_from_2_raw_val()
+    }
+    /// Returns the raw value of `try_from_2`.
+    ///
+    /// - Start bit: 48
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn try_from_2_raw_val(&self) -> u8 {
+        self.raw[6]
+    }
+    /// Sets the raw value of `try_from_2`.
+    #[inline(always)]
+    pub fn set_try_from_2_raw_val(&mut self, value: u8) {
+        self.raw[6] = value;
+    }
+    /// Sets the value of `try_from_2`.
+    #[inline(always)]
+    pub fn set_try_from_2(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NameClash::MESSAGE_ID,
+            });
+        }
+        self.raw[6] = value;
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for NameClash {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 7 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 7];
+        raw.copy_from_slice(&payload[..7]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for NameClash {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for NameClash {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("NameClash")
+                .field("value", &self.value())
+                .field("value_2", &self.value_2())
+                .field("value_raw_val_2", &self.value_raw_val_2())
+                .field("raw_2", &self.raw_2())
+                .field("new_2", &self.new_2())
+                .field("state_2", &self.state_2())
+                .field("try_from_2", &self.try_from_2())
+                .finish()
+        } else {
+            f.debug_tuple("NameClash").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for NameClash {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f,
+            "NameClash {{ Value={:?} VALUE_2={:?} value_raw_val_2={:?} Raw_2={:?} New_2={:?} State_2={:?} try_from_2={:?} }}",
+            self.value(), self.value_2(), self.value_raw_val_2(), self.raw_2(), self
+            .new_2(), self.state_2(), self.try_from_2(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for NameClash {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        NameClash::new(
+                u.int_in_range(0..=255)?,
+                u.int_in_range(0..=255)?,
+                u.int_in_range(0..=255)?,
+                u.int_in_range(0..=255)?,
+                u.int_in_range(0..=255)?,
+                NameClashState2::Other(u.int_in_range(0..=255)?),
+                u.int_in_range(0..=255)?,
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for State_2
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum NameClashState2 {
+    Off,
+    On,
+    /// The physical value, if the raw value has no description.
+    Other(u8),
+}
+impl From<NameClashState2> for u8 {
+    fn from(val: NameClashState2) -> u8 {
+        match val {
+            NameClashState2::Off => 0,
+            NameClashState2::On => 1,
+            NameClashState2::Other(x) => x,
+        }
+    }
+}
+/// NAME_CLASH_2
+///
+/// - Standard ID: 1379 (0x563)
+/// - Size: 1 bytes
+/// - Transmitter: Sit
+///
+/// Renamed from `NAME_CLASH` to avoid a name clash.
+///
+/// Comment of NAME_CLASH
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct NameClash2 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 1],
+}
+impl NameClash2 {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x563).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 1;
+    pub const VALUE_MIN: u8 = 0_u8;
+    pub const VALUE_MAX: u8 = 255_u8;
+    /// Constructs a new `NAME_CLASH_2` message from values.
+    pub fn new(value: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 1] };
+        res.set_value(value)?;
+        Ok(res)
+    }
+    /// Returns the raw `NAME_CLASH_2` message payload.
+    pub fn raw(&self) -> &[u8; 1] {
+        &self.raw
+    }
+    /// Returns the value of `Value`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value(&self) -> u8 {
+        self.value_raw_val()
+    }
+    /// Returns the raw value of `Value`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Value`.
+    #[inline(always)]
+    pub fn set_value_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Value`.
+    #[inline(always)]
+    pub fn set_value(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NameClash2::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for NameClash2 {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 1 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 1];
+        raw.copy_from_slice(&payload[..1]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for NameClash2 {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for NameClash2 {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("NameClash2").field("value", &self.value()).finish()
+        } else {
+            f.debug_tuple("NameClash2").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for NameClash2 {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "NameClash2 {{ Value={:?} }}", self.value(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for NameClash2 {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        NameClash2::new(u.int_in_range(0..=255)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// NameClashState
+///
+/// - Standard ID: 1366 (0x556)
+/// - Size: 1 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct NameClashState {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 1],
+}
+impl NameClashState {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x556).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 1;
+    pub const VALUE_MIN: u8 = 0_u8;
+    pub const VALUE_MAX: u8 = 255_u8;
+    /// Constructs a new `NameClashState` message from values.
+    pub fn new(value: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 1] };
+        res.set_value(value)?;
+        Ok(res)
+    }
+    /// Returns the raw `NameClashState` message payload.
+    pub fn raw(&self) -> &[u8; 1] {
+        &self.raw
+    }
+    /// Returns the value of `Value`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value(&self) -> u8 {
+        self.value_raw_val()
+    }
+    /// Returns the raw value of `Value`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Value`.
+    #[inline(always)]
+    pub fn set_value_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Value`.
+    #[inline(always)]
+    pub fn set_value(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NameClashState::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for NameClashState {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 1 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 1];
+        raw.copy_from_slice(&payload[..1]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for NameClashState {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for NameClashState {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("NameClashState").field("value", &self.value()).finish()
+        } else {
+            f.debug_tuple("NameClashState").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for NameClashState {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "NameClashState {{ Value={:?} }}", self.value(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for NameClashState {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        NameClashState::new(u.int_in_range(0..=255)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Result_2
+///
+/// - Standard ID: 1367 (0x557)
+/// - Size: 1 bytes
+/// - Transmitter: Sit
+///
+/// Renamed from `Result` to avoid a name clash.
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct Result2 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 1],
+}
+impl Result2 {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x557).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 1;
+    pub const VALUE_MIN: u8 = 0_u8;
+    pub const VALUE_MAX: u8 = 255_u8;
+    /// Constructs a new `Result_2` message from values.
+    pub fn new(value: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 1] };
+        res.set_value(value)?;
+        Ok(res)
+    }
+    /// Returns the raw `Result_2` message payload.
+    pub fn raw(&self) -> &[u8; 1] {
+        &self.raw
+    }
+    /// Returns the value of `Value`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value(&self) -> u8 {
+        self.value_raw_val()
+    }
+    /// Returns the raw value of `Value`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Value`.
+    #[inline(always)]
+    pub fn set_value_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Value`.
+    #[inline(always)]
+    pub fn set_value(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Result2::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for Result2 {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 1 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 1];
+        raw.copy_from_slice(&payload[..1]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for Result2 {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for Result2 {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("Result2").field("value", &self.value()).finish()
+        } else {
+            f.debug_tuple("Result2").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for Result2 {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "Result2 {{ Value={:?} }}", self.value(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for Result2 {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        Result2::new(u.int_in_range(0..=255)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Option_2
+///
+/// - Standard ID: 1368 (0x558)
+/// - Size: 1 bytes
+/// - Transmitter: Sit
+///
+/// Renamed from `Option` to avoid a name clash.
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct Option2 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 1],
+}
+impl Option2 {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x558).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 1;
+    pub const VALUE_MIN: u8 = 0_u8;
+    pub const VALUE_MAX: u8 = 255_u8;
+    /// Constructs a new `Option_2` message from values.
+    pub fn new(value: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 1] };
+        res.set_value(value)?;
+        Ok(res)
+    }
+    /// Returns the raw `Option_2` message payload.
+    pub fn raw(&self) -> &[u8; 1] {
+        &self.raw
+    }
+    /// Returns the value of `Value`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value(&self) -> u8 {
+        self.value_raw_val()
+    }
+    /// Returns the raw value of `Value`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Value`.
+    #[inline(always)]
+    pub fn set_value_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Value`.
+    #[inline(always)]
+    pub fn set_value(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Option2::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for Option2 {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 1 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 1];
+        raw.copy_from_slice(&payload[..1]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for Option2 {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for Option2 {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("Option2").field("value", &self.value()).finish()
+        } else {
+            f.debug_tuple("Option2").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for Option2 {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "Option2 {{ Value={:?} }}", self.value(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for Option2 {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        Option2::new(u.int_in_range(0..=255)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// NumberClash
+///
+/// - Standard ID: 1369 (0x559)
+/// - Size: 3 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct NumberClash {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 3],
+}
+impl NumberClash {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x559).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 3;
+    pub const VALUE_MIN: u8 = 0_u8;
+    pub const VALUE_MAX: u8 = 255_u8;
+    pub const VALUE_3_MIN: u8 = 0_u8;
+    pub const VALUE_3_MAX: u8 = 255_u8;
+    pub const VALUE_2_MIN: u8 = 0_u8;
+    pub const VALUE_2_MAX: u8 = 255_u8;
+    /// Constructs a new `NumberClash` message from values.
+    pub fn new(
+        value: u8,
+        value_3: NumberClashValue3,
+        value_2: NumberClashValue2,
+    ) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 3] };
+        res.set_value(value)?;
+        res.set_value_3(value_3)?;
+        res.set_value_2(value_2)?;
+        Ok(res)
+    }
+    /// Returns the raw `NumberClash` message payload.
+    pub fn raw(&self) -> &[u8; 3] {
+        &self.raw
+    }
+    /// Returns the value of `Value`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value(&self) -> u8 {
+        self.value_raw_val()
+    }
+    /// Returns the raw value of `Value`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Value`.
+    #[inline(always)]
+    pub fn set_value_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Value`.
+    #[inline(always)]
+    pub fn set_value(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NumberClash::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+    /// Returns the value of `VALUE_3`.
+    ///
+    /// Renamed from `VALUE` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn value_3(&self) -> NumberClashValue3 {
+        match self.value_3_raw_val() {
+            1 => NumberClashValue3::OfUpper,
+            _ => NumberClashValue3::Other(self.value_3_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn value_3_phys_val(&self) -> u8 {
+        self.value_3_raw_val()
+    }
+    /// Returns the raw value of `VALUE_3`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_3_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `VALUE_3`.
+    #[inline(always)]
+    pub fn set_value_3_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Sets the value of `VALUE_3`.
+    #[inline(always)]
+    pub fn set_value_3(&mut self, value: NumberClashValue3) -> Result<(), CanError> {
+        match value {
+            NumberClashValue3::OfUpper => self.set_value_3_raw_val(1),
+            NumberClashValue3::Other(v) => self.set_value_3_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_value_3_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NumberClash::MESSAGE_ID,
+            });
+        }
+        self.raw[1] = value;
+        Ok(())
+    }
+    /// Returns the value of `VALUE_2`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn value_2(&self) -> NumberClashValue2 {
+        match self.value_2_raw_val() {
+            2 => NumberClashValue2::OfNumbered,
+            _ => NumberClashValue2::Other(self.value_2_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn value_2_phys_val(&self) -> u8 {
+        self.value_2_raw_val()
+    }
+    /// Returns the raw value of `VALUE_2`.
+    ///
+    /// - Start bit: 16
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_2_raw_val(&self) -> u8 {
+        self.raw[2]
+    }
+    /// Sets the raw value of `VALUE_2`.
+    #[inline(always)]
+    pub fn set_value_2_raw_val(&mut self, value: u8) {
+        self.raw[2] = value;
+    }
+    /// Sets the value of `VALUE_2`.
+    #[inline(always)]
+    pub fn set_value_2(&mut self, value: NumberClashValue2) -> Result<(), CanError> {
+        match value {
+            NumberClashValue2::OfNumbered => self.set_value_2_raw_val(2),
+            NumberClashValue2::Other(v) => self.set_value_2_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_value_2_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NumberClash::MESSAGE_ID,
+            });
+        }
+        self.raw[2] = value;
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for NumberClash {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 3 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 3];
+        raw.copy_from_slice(&payload[..3]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for NumberClash {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for NumberClash {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("NumberClash")
+                .field("value", &self.value())
+                .field("value_3", &self.value_3())
+                .field("value_2", &self.value_2())
+                .finish()
+        } else {
+            f.debug_tuple("NumberClash").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for NumberClash {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f, "NumberClash {{ Value={:?} VALUE_3={:?} VALUE_2={:?} }}", self.value(),
+            self.value_3(), self.value_2(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for NumberClash {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        NumberClash::new(
+                u.int_in_range(0..=255)?,
+                NumberClashValue3::Other(u.int_in_range(0..=255)?),
+                NumberClashValue2::Other(u.int_in_range(0..=255)?),
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for VALUE_3
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum NumberClashValue3 {
+    OfUpper,
+    /// The physical value, if the raw value has no description.
+    Other(u8),
+}
+impl From<NumberClashValue3> for u8 {
+    fn from(val: NumberClashValue3) -> u8 {
+        match val {
+            NumberClashValue3::OfUpper => 1,
+            NumberClashValue3::Other(x) => x,
+        }
+    }
+}
+/// Defined values for VALUE_2
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum NumberClashValue2 {
+    OfNumbered,
+    /// The physical value, if the raw value has no description.
+    Other(u8),
+}
+impl From<NumberClashValue2> for u8 {
+    fn from(val: NumberClashValue2) -> u8 {
+        match val {
+            NumberClashValue2::OfNumbered => 2,
+            NumberClashValue2::Other(x) => x,
+        }
+    }
+}
+/// Number_Clash_3
+///
+/// - Standard ID: 1370 (0x55a)
+/// - Size: 1 bytes
+/// - Transmitter: Sit
+///
+/// Renamed from `Number_Clash` to avoid a name clash.
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct NumberClash3 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 1],
+}
+impl NumberClash3 {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x55a).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 1;
+    pub const VALUE_MIN: u8 = 0_u8;
+    pub const VALUE_MAX: u8 = 255_u8;
+    /// Constructs a new `Number_Clash_3` message from values.
+    pub fn new(value: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 1] };
+        res.set_value(value)?;
+        Ok(res)
+    }
+    /// Returns the raw `Number_Clash_3` message payload.
+    pub fn raw(&self) -> &[u8; 1] {
+        &self.raw
+    }
+    /// Returns the value of `Value`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value(&self) -> u8 {
+        self.value_raw_val()
+    }
+    /// Returns the raw value of `Value`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Value`.
+    #[inline(always)]
+    pub fn set_value_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Value`.
+    #[inline(always)]
+    pub fn set_value(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NumberClash3::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for NumberClash3 {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 1 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 1];
+        raw.copy_from_slice(&payload[..1]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for NumberClash3 {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for NumberClash3 {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("NumberClash3").field("value", &self.value()).finish()
+        } else {
+            f.debug_tuple("NumberClash3").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for NumberClash3 {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "NumberClash3 {{ Value={:?} }}", self.value(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for NumberClash3 {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        NumberClash3::new(u.int_in_range(0..=255)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// NumberClash2
+///
+/// - Standard ID: 1371 (0x55b)
+/// - Size: 1 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct NumberClash2 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 1],
+}
+impl NumberClash2 {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x55b).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 1;
+    pub const VALUE_MIN: u8 = 0_u8;
+    pub const VALUE_MAX: u8 = 255_u8;
+    /// Constructs a new `NumberClash2` message from values.
+    pub fn new(value: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 1] };
+        res.set_value(value)?;
+        Ok(res)
+    }
+    /// Returns the raw `NumberClash2` message payload.
+    pub fn raw(&self) -> &[u8; 1] {
+        &self.raw
+    }
+    /// Returns the value of `Value`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value(&self) -> u8 {
+        self.value_raw_val()
+    }
+    /// Returns the raw value of `Value`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Value`.
+    #[inline(always)]
+    pub fn set_value_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Value`.
+    #[inline(always)]
+    pub fn set_value(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: NumberClash2::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for NumberClash2 {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 1 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 1];
+        raw.copy_from_slice(&payload[..1]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for NumberClash2 {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for NumberClash2 {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("NumberClash2").field("value", &self.value()).finish()
+        } else {
+            f.debug_tuple("NumberClash2").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for NumberClash2 {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "NumberClash2 {{ Value={:?} }}", self.value(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for NumberClash2 {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        NumberClash2::new(u.int_in_range(0..=255)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// WithoutMultiplexor
+///
+/// - Standard ID: 1372 (0x55c)
+/// - Size: 2 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct WithoutMultiplexor {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 2],
+}
+impl WithoutMultiplexor {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x55c).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 2;
+    pub const M0_MIN: u8 = 0_u8;
+    pub const M0_MAX: u8 = 255_u8;
+    pub const NEW_MIN: u8 = 0_u8;
+    pub const NEW_MAX: u8 = 255_u8;
+    /// Constructs a new `WithoutMultiplexor` message from values.
+    pub fn new(m0: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 2] };
+        res.set_m0(m0)?;
+        Ok(res)
+    }
+    /// Returns the raw `WithoutMultiplexor` message payload.
+    pub fn raw(&self) -> &[u8; 2] {
+        &self.raw
+    }
+    /// Returns the value of `M0`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn m0(&self) -> u8 {
+        self.m0_raw_val()
+    }
+    /// Returns the raw value of `M0`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn m0_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `M0`.
+    #[inline(always)]
+    pub fn set_m0_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `M0`.
+    #[inline(always)]
+    pub fn set_m0(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: WithoutMultiplexor::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for WithoutMultiplexor {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 2 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 2];
+        raw.copy_from_slice(&payload[..2]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for WithoutMultiplexor {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for WithoutMultiplexor {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("WithoutMultiplexor").field("m0", &self.m0()).finish()
+        } else {
+            f.debug_tuple("WithoutMultiplexor").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for WithoutMultiplexor {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "WithoutMultiplexor {{ M0={:?} }}", self.m0(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for WithoutMultiplexor {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        WithoutMultiplexor::new(u.int_in_range(0..=255)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// PhysValClash
+///
+/// - Standard ID: 1375 (0x55f)
+/// - Size: 1 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct PhysValClash {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 1],
+}
+impl PhysValClash {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x55f).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 1;
+    /// Constructs a new `PhysValClash` message from values.
+    pub fn new(
+        value: bool,
+        value_phys_val_2: bool,
+        state: PhysValClashState,
+        set_state_phys_val_2: bool,
+    ) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 1] };
+        res.set_value_phys_val(value)?;
+        res.set_value_phys_val_2(value_phys_val_2)?;
+        res.set_state(state)?;
+        res.set_set_state_phys_val_2(set_state_phys_val_2)?;
+        Ok(res)
+    }
+    /// Returns the raw `PhysValClash` message payload.
+    pub fn raw(&self) -> &[u8; 1] {
+        &self.raw
+    }
+    /// Returns the value of `Value`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: -1
+    /// - Offset: 1
+    #[inline(always)]
+    pub fn value_phys_val(&self) -> bool {
+        self.value_raw_val() == 0
+    }
+    /// Returns the raw value of `Value`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val(&self) -> u8 {
+        self.raw[0] & 0x01
+    }
+    /// Sets the raw value of `Value`.
+    #[inline(always)]
+    pub fn set_value_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `Value`.
+    #[inline(always)]
+    pub fn set_value_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+        let value = !value as u8;
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+    /// Returns the value of `Value_phys_val_2`.
+    ///
+    /// Renamed from `Value_phys_val` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value_phys_val_2(&self) -> bool {
+        self.value_phys_val_2_raw_val() == 1
+    }
+    /// Returns the raw value of `Value_phys_val_2`.
+    ///
+    /// - Start bit: 1
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_phys_val_2_raw_val(&self) -> u8 {
+        (self.raw[0] >> 1) & 0x01
+    }
+    /// Sets the raw value of `Value_phys_val_2`.
+    #[inline(always)]
+    pub fn set_value_phys_val_2_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
+    }
+    /// Sets the value of `Value_phys_val_2`.
+    #[inline(always)]
+    pub fn set_value_phys_val_2(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
+        Ok(())
+    }
+    /// Returns the value of `State`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn state(&self) -> PhysValClashState {
+        match self.state_raw_val() {
+            0 => PhysValClashState::Off,
+            1 => PhysValClashState::On,
+            _ => PhysValClashState::Other(self.state_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn state_phys_val(&self) -> bool {
+        self.state_raw_val() == 1
+    }
+    /// Returns the raw value of `State`.
+    ///
+    /// - Start bit: 2
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn state_raw_val(&self) -> u8 {
+        (self.raw[0] >> 2) & 0x01
+    }
+    /// Sets the raw value of `State`.
+    #[inline(always)]
+    pub fn set_state_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
+    }
+    /// Sets the value of `State`.
+    #[inline(always)]
+    pub fn set_state(&mut self, value: PhysValClashState) -> Result<(), CanError> {
+        match value {
+            PhysValClashState::Off => self.set_state_raw_val(0),
+            PhysValClashState::On => self.set_state_raw_val(1),
+            PhysValClashState::Other(v) => self.set_state_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_state_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
+        Ok(())
+    }
+    /// Returns the value of `set_State_phys_val_2`.
+    ///
+    /// Renamed from `set_State_phys_val` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn set_state_phys_val_2(&self) -> bool {
+        self.set_state_phys_val_2_raw_val() == 1
+    }
+    /// Returns the raw value of `set_State_phys_val_2`.
+    ///
+    /// - Start bit: 3
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn set_state_phys_val_2_raw_val(&self) -> u8 {
+        (self.raw[0] >> 3) & 0x01
+    }
+    /// Sets the raw value of `set_State_phys_val_2`.
+    #[inline(always)]
+    pub fn set_set_state_phys_val_2_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xf7) | ((value << 3) & 0x08);
+    }
+    /// Sets the value of `set_State_phys_val_2`.
+    #[inline(always)]
+    pub fn set_set_state_phys_val_2(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[0] = (self.raw[0] & 0xf7) | ((value << 3) & 0x08);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for PhysValClash {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 1 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 1];
+        raw.copy_from_slice(&payload[..1]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for PhysValClash {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for PhysValClash {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("PhysValClash")
+                .field("value", &self.value_phys_val())
+                .field("value_phys_val_2", &self.value_phys_val_2())
+                .field("state", &self.state())
+                .field("set_state_phys_val_2", &self.set_state_phys_val_2())
+                .finish()
+        } else {
+            f.debug_tuple("PhysValClash").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for PhysValClash {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f,
+            "PhysValClash {{ Value={:?} Value_phys_val_2={:?} State={:?} set_State_phys_val_2={:?} }}",
+            self.value_phys_val(), self.value_phys_val_2(), self.state(), self
+            .set_state_phys_val_2(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for PhysValClash {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        PhysValClash::new(
+                u.int_in_range(0..=1)? == 1,
+                u.int_in_range(0..=1)? == 1,
+                PhysValClashState::Other(u.int_in_range(0..=1)? == 1),
+                u.int_in_range(0..=1)? == 1,
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for State
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum PhysValClashState {
+    Off,
+    On,
+    /// The physical value, if the raw value has no description.
+    Other(bool),
+}
+impl From<PhysValClashState> for bool {
+    fn from(val: PhysValClashState) -> bool {
+        match val {
+            PhysValClashState::Off => false,
+            PhysValClashState::On => true,
+            PhysValClashState::Other(x) => x,
+        }
+    }
+}
+/// RepeatedClash
+///
+/// - Standard ID: 1374 (0x55e)
+/// - Size: 2 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct RepeatedClash {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 2],
+}
+impl RepeatedClash {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x55e).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 2;
+    pub const RAW_2_MIN: u8 = 0_u8;
+    pub const RAW_2_MAX: u8 = 255_u8;
+    pub const RAW_3_MIN: u8 = 0_u8;
+    pub const RAW_3_MAX: u8 = 255_u8;
+    /// Constructs a new `RepeatedClash` message from values.
+    pub fn new(raw_2: RepeatedClashRaw2, raw_3: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 2] };
+        res.set_raw_2(raw_2)?;
+        res.set_raw_3(raw_3)?;
+        Ok(res)
+    }
+    /// Returns the raw `RepeatedClash` message payload.
+    pub fn raw(&self) -> &[u8; 2] {
+        &self.raw
+    }
+    /// Returns the value of `Raw_2`.
+    ///
+    /// Renamed from `Raw` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn raw_2(&self) -> RepeatedClashRaw2 {
+        match self.raw_2_raw_val() {
+            1 => RepeatedClashRaw2::OfFirst,
+            _ => RepeatedClashRaw2::Other(self.raw_2_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn raw_2_phys_val(&self) -> u8 {
+        self.raw_2_raw_val()
+    }
+    /// Returns the raw value of `Raw_2`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn raw_2_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Raw_2`.
+    #[inline(always)]
+    pub fn set_raw_2_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Raw_2`.
+    #[inline(always)]
+    pub fn set_raw_2(&mut self, value: RepeatedClashRaw2) -> Result<(), CanError> {
+        match value {
+            RepeatedClashRaw2::OfFirst => self.set_raw_2_raw_val(1),
+            RepeatedClashRaw2::Other(v) => self.set_raw_2_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_raw_2_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RepeatedClash::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+    /// Returns the value of `Raw_3`.
+    ///
+    /// Renamed from `Raw` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn raw_3(&self) -> u8 {
+        self.raw_3_raw_val()
+    }
+    /// Returns the raw value of `Raw_3`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn raw_3_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `Raw_3`.
+    #[inline(always)]
+    pub fn set_raw_3_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Sets the value of `Raw_3`.
+    #[inline(always)]
+    pub fn set_raw_3(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RepeatedClash::MESSAGE_ID,
+            });
+        }
+        self.raw[1] = value;
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for RepeatedClash {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 2 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 2];
+        raw.copy_from_slice(&payload[..2]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for RepeatedClash {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for RepeatedClash {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("RepeatedClash")
+                .field("raw_2", &self.raw_2())
+                .field("raw_3", &self.raw_3())
+                .finish()
+        } else {
+            f.debug_tuple("RepeatedClash").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for RepeatedClash {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f, "RepeatedClash {{ Raw_2={:?} Raw_3={:?} }}", self.raw_2(), self.raw_3(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for RepeatedClash {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        RepeatedClash::new(
+                RepeatedClashRaw2::Other(u.int_in_range(0..=255)?),
+                u.int_in_range(0..=255)?,
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for Raw_2
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum RepeatedClashRaw2 {
+    OfFirst,
+    /// The physical value, if the raw value has no description.
+    Other(u8),
+}
+impl From<RepeatedClashRaw2> for u8 {
+    fn from(val: RepeatedClashRaw2) -> u8 {
+        match val {
+            RepeatedClashRaw2::OfFirst => 1,
+            RepeatedClashRaw2::Other(x) => x,
+        }
+    }
+}
+/// RepeatedEnum
+///
+/// - Standard ID: 1376 (0x560)
+/// - Size: 2 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct RepeatedEnum {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 2],
+}
+impl RepeatedEnum {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x560).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 2;
+    pub const SELECTOR_MIN: u8 = 0_u8;
+    pub const SELECTOR_MAX: u8 = 1_u8;
+    /// Constructs a new `RepeatedEnum` message from values.
+    pub fn new(selector: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 2] };
+        res.set_selector(selector)?;
+        Ok(res)
+    }
+    /// Returns the raw `RepeatedEnum` message payload.
+    pub fn raw(&self) -> &[u8; 2] {
+        &self.raw
+    }
+    /// Returns the raw value of `Selector`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn selector_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Selector`.
+    #[allow(dead_code)]
+    #[inline(always)]
+    fn set_selector_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Selects the active multiplexed sub-message for `Selector`.
+    pub fn selector_multiplexed(
+        &mut self,
+    ) -> Result<RepeatedEnumSelectorIndex, CanError> {
+        match self.selector_raw_val() {
+            0 => {
+                Ok(
+                    RepeatedEnumSelectorIndex::M0(RepeatedEnumSelectorM0 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            1 => {
+                Ok(
+                    RepeatedEnumSelectorIndex::M1(RepeatedEnumSelectorM1 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            index => {
+                Err(CanError::InvalidMultiplexor {
+                    message_id: RepeatedEnum::MESSAGE_ID,
+                    multiplexor: index.into(),
+                })
+            }
+        }
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    fn set_selector(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=1_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: RepeatedEnum::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    pub fn set_m0(&mut self, value: RepeatedEnumSelectorM0) -> Result<(), CanError> {
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
+        self.set_selector_raw_val(0);
+        Ok(())
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    pub fn set_m1(&mut self, value: RepeatedEnumSelectorM1) -> Result<(), CanError> {
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
+        self.set_selector_raw_val(1);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for RepeatedEnum {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 2 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 2];
+        raw.copy_from_slice(&payload[..2]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for RepeatedEnum {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for RepeatedEnum {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("RepeatedEnum").finish()
+        } else {
+            f.debug_tuple("RepeatedEnum").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for RepeatedEnum {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "RepeatedEnum {{ }}",);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for RepeatedEnum {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        RepeatedEnum::new(u.int_in_range(0..=1)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for Flag
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum RepeatedEnumFlag {
+    Off,
+    On,
+    /// The physical value, if the raw value has no description.
+    Other(bool),
+}
+impl From<RepeatedEnumFlag> for bool {
+    fn from(val: RepeatedEnumFlag) -> bool {
+        match val {
+            RepeatedEnumFlag::Off => false,
+            RepeatedEnumFlag::On => true,
+            RepeatedEnumFlag::Other(x) => x,
+        }
+    }
+}
+/// Defined values for multiplexed signal RepeatedEnum
+#[derive(Clone, Copy)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum RepeatedEnumSelectorIndex {
+    M0(RepeatedEnumSelectorM0),
+    M1(RepeatedEnumSelectorM1),
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+#[derive(Clone, Copy, Default)]
+pub struct RepeatedEnumSelectorM0 {
+    raw: [u8; 2],
+}
+impl RepeatedEnumSelectorM0 {
+    pub fn new() -> Self {
+        Self { raw: [0u8; 2] }
+    }
+    /// Returns the value of `Flag`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn flag(&self) -> RepeatedEnumFlag {
+        match self.flag_raw_val() {
+            0 => RepeatedEnumFlag::Off,
+            1 => RepeatedEnumFlag::On,
+            _ => RepeatedEnumFlag::Other(self.flag_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn flag_phys_val(&self) -> bool {
+        self.flag_raw_val() == 1
+    }
+    /// Returns the raw value of `Flag`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn flag_raw_val(&self) -> u8 {
+        self.raw[1] & 0x01
+    }
+    /// Sets the raw value of `Flag`.
+    #[inline(always)]
+    pub fn set_flag_raw_val(&mut self, value: u8) {
+        self.raw[1] = (self.raw[1] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `Flag`.
+    #[inline(always)]
+    pub fn set_flag(&mut self, value: RepeatedEnumFlag) -> Result<(), CanError> {
+        match value {
+            RepeatedEnumFlag::Off => self.set_flag_raw_val(0),
+            RepeatedEnumFlag::On => self.set_flag_raw_val(1),
+            RepeatedEnumFlag::Other(v) => self.set_flag_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_flag_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[1] = (self.raw[1] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+#[derive(Clone, Copy, Default)]
+pub struct RepeatedEnumSelectorM1 {
+    raw: [u8; 2],
+}
+impl RepeatedEnumSelectorM1 {
+    pub fn new() -> Self {
+        Self { raw: [0u8; 2] }
+    }
+    /// Returns the value of `Flag`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn flag(&self) -> RepeatedEnumFlag {
+        match self.flag_raw_val() {
+            0 => RepeatedEnumFlag::Off,
+            1 => RepeatedEnumFlag::On,
+            _ => RepeatedEnumFlag::Other(self.flag_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn flag_phys_val(&self) -> bool {
+        self.flag_raw_val() == 1
+    }
+    /// Returns the raw value of `Flag`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn flag_raw_val(&self) -> u8 {
+        self.raw[1] & 0x01
+    }
+    /// Sets the raw value of `Flag`.
+    #[inline(always)]
+    pub fn set_flag_raw_val(&mut self, value: u8) {
+        self.raw[1] = (self.raw[1] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `Flag`.
+    #[inline(always)]
+    pub fn set_flag(&mut self, value: RepeatedEnumFlag) -> Result<(), CanError> {
+        match value {
+            RepeatedEnumFlag::Off => self.set_flag_raw_val(0),
+            RepeatedEnumFlag::On => self.set_flag_raw_val(1),
+            RepeatedEnumFlag::Other(v) => self.set_flag_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_flag_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[1] = (self.raw[1] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+}
+/// RepeatedInverted
+///
+/// - Standard ID: 1377 (0x561)
+/// - Size: 1 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct RepeatedInverted {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 1],
+}
+impl RepeatedInverted {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x561).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 1;
+    /// Constructs a new `RepeatedInverted` message from values.
+    pub fn new(
+        value: RepeatedInvertedValue,
+        value_2: bool,
+        set_value_2_phys_val_2: bool,
+    ) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 1] };
+        res.set_value(value)?;
+        res.set_value_2_phys_val(value_2)?;
+        res.set_set_value_2_phys_val_2(set_value_2_phys_val_2)?;
+        Ok(res)
+    }
+    /// Returns the raw `RepeatedInverted` message payload.
+    pub fn raw(&self) -> &[u8; 1] {
+        &self.raw
+    }
+    /// Returns the value of `Value`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn value(&self) -> RepeatedInvertedValue {
+        match self.value_raw_val() {
+            0 => RepeatedInvertedValue::Active,
+            1 => RepeatedInvertedValue::Idle,
+            _ => RepeatedInvertedValue::Other(self.value_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn value_phys_val(&self) -> bool {
+        self.value_raw_val() == 0
+    }
+    /// Returns the raw value of `Value`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val(&self) -> u8 {
+        self.raw[0] & 0x01
+    }
+    /// Sets the raw value of `Value`.
+    #[inline(always)]
+    pub fn set_value_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `Value`.
+    #[inline(always)]
+    pub fn set_value(&mut self, value: RepeatedInvertedValue) -> Result<(), CanError> {
+        match value {
+            RepeatedInvertedValue::Active => self.set_value_raw_val(0),
+            RepeatedInvertedValue::Idle => self.set_value_raw_val(1),
+            RepeatedInvertedValue::Other(v) => self.set_value_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_value_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+        let value = !value as u8;
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+    /// Returns the value of `Value_2`.
+    ///
+    /// Renamed from `Value` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: -1
+    /// - Offset: 1
+    #[inline(always)]
+    pub fn value_2_phys_val(&self) -> bool {
+        self.value_2_raw_val() == 0
+    }
+    /// Returns the raw value of `Value_2`.
+    ///
+    /// - Start bit: 1
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_2_raw_val(&self) -> u8 {
+        (self.raw[0] >> 1) & 0x01
+    }
+    /// Sets the raw value of `Value_2`.
+    #[inline(always)]
+    pub fn set_value_2_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
+    }
+    /// Sets the value of `Value_2`.
+    #[inline(always)]
+    pub fn set_value_2_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+        let value = !value as u8;
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
+        Ok(())
+    }
+    /// Returns the value of `set_Value_2_phys_val_2`.
+    ///
+    /// Renamed from `set_Value_2_phys_val` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn set_value_2_phys_val_2(&self) -> bool {
+        self.set_value_2_phys_val_2_raw_val() == 1
+    }
+    /// Returns the raw value of `set_Value_2_phys_val_2`.
+    ///
+    /// - Start bit: 2
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn set_value_2_phys_val_2_raw_val(&self) -> u8 {
+        (self.raw[0] >> 2) & 0x01
+    }
+    /// Sets the raw value of `set_Value_2_phys_val_2`.
+    #[inline(always)]
+    pub fn set_set_value_2_phys_val_2_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
+    }
+    /// Sets the value of `set_Value_2_phys_val_2`.
+    #[inline(always)]
+    pub fn set_set_value_2_phys_val_2(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for RepeatedInverted {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 1 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 1];
+        raw.copy_from_slice(&payload[..1]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for RepeatedInverted {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for RepeatedInverted {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("RepeatedInverted")
+                .field("value", &self.value())
+                .field("value_2", &self.value_2_phys_val())
+                .field("set_value_2_phys_val_2", &self.set_value_2_phys_val_2())
+                .finish()
+        } else {
+            f.debug_tuple("RepeatedInverted").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for RepeatedInverted {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f,
+            "RepeatedInverted {{ Value={:?} Value_2={:?} set_Value_2_phys_val_2={:?} }}",
+            self.value(), self.value_2_phys_val(), self.set_value_2_phys_val_2(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for RepeatedInverted {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        RepeatedInverted::new(
+                RepeatedInvertedValue::Other(u.int_in_range(0..=1)? == 1),
+                u.int_in_range(0..=1)? == 1,
+                u.int_in_range(0..=1)? == 1,
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for Value
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum RepeatedInvertedValue {
+    Active,
+    Idle,
+    /// The physical value, if the raw value has no description.
+    Other(bool),
+}
+impl From<RepeatedInvertedValue> for bool {
+    fn from(val: RepeatedInvertedValue) -> bool {
+        match val {
+            RepeatedInvertedValue::Active => true,
+            RepeatedInvertedValue::Idle => false,
+            RepeatedInvertedValue::Other(x) => x,
+        }
+    }
+}
+/// _4MultiplexedNameClash
+///
+/// - Standard ID: 203 (0xcb)
+/// - Size: 4 bytes
+/// - Transmitter: SENSOR
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct X4multiplexedNameClash {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 4],
+}
+impl X4multiplexedNameClash {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0xcb).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 4;
+    pub const M0_2_MIN: u8 = 0_u8;
+    pub const M0_2_MAX: u8 = 255_u8;
+    pub const SELECTOR_MIN: u8 = 0_u8;
+    pub const SELECTOR_MAX: u8 = 1_u8;
+    pub const VALUE_MIN: u8 = 0_u8;
+    pub const VALUE_MAX: u8 = 255_u8;
+    pub const VALUE_2_MIN: u8 = 0_u8;
+    pub const VALUE_2_MAX: u8 = 255_u8;
+    /// Constructs a new `_4MultiplexedNameClash` message from values.
+    pub fn new(m0_2: u8, selector: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 4] };
+        res.set_m0_2(m0_2)?;
+        res.set_selector(selector)?;
+        Ok(res)
+    }
+    /// Returns the raw `_4MultiplexedNameClash` message payload.
+    pub fn raw(&self) -> &[u8; 4] {
+        &self.raw
+    }
+    /// Returns the value of `M0_2`.
+    ///
+    /// Renamed from `M0` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn m0_2(&self) -> u8 {
+        self.m0_2_raw_val()
+    }
+    /// Returns the raw value of `M0_2`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn m0_2_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `M0_2`.
+    #[inline(always)]
+    pub fn set_m0_2_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `M0_2`.
+    #[inline(always)]
+    pub fn set_m0_2(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: X4multiplexedNameClash::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+    /// Returns the raw value of `Selector`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn selector_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `Selector`.
+    #[allow(dead_code)]
+    #[inline(always)]
+    fn set_selector_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Selects the active multiplexed sub-message for `Selector`.
+    pub fn selector_multiplexed(
+        &mut self,
+    ) -> Result<X4multiplexedNameClashSelectorIndex, CanError> {
+        match self.selector_raw_val() {
+            0 => {
+                Ok(
+                    X4multiplexedNameClashSelectorIndex::M0(X4multiplexedNameClashSelectorM0 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            1 => {
+                Ok(
+                    X4multiplexedNameClashSelectorIndex::M1(X4multiplexedNameClashSelectorM1 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            index => {
+                Err(CanError::InvalidMultiplexor {
+                    message_id: X4multiplexedNameClash::MESSAGE_ID,
+                    multiplexor: index.into(),
+                })
+            }
+        }
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    fn set_selector(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=1_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: X4multiplexedNameClash::MESSAGE_ID,
+            });
+        }
+        self.raw[1] = value;
+        Ok(())
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    pub fn set_m0(
+        &mut self,
+        value: X4multiplexedNameClashSelectorM0,
+    ) -> Result<(), CanError> {
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
+        self.set_selector_raw_val(0);
+        Ok(())
+    }
+    /// Sets the value of `Selector`.
+    #[inline(always)]
+    pub fn set_m1(
+        &mut self,
+        value: X4multiplexedNameClashSelectorM1,
+    ) -> Result<(), CanError> {
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
+        self.set_selector_raw_val(1);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for X4multiplexedNameClash {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 4 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 4];
+        raw.copy_from_slice(&payload[..4]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for X4multiplexedNameClash {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for X4multiplexedNameClash {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("X4multiplexedNameClash").field("m0_2", &self.m0_2()).finish()
+        } else {
+            f.debug_tuple("X4multiplexedNameClash").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for X4multiplexedNameClash {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "X4multiplexedNameClash {{ M0_2={:?} }}", self.m0_2(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for X4multiplexedNameClash {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        X4multiplexedNameClash::new(u.int_in_range(0..=255)?, u.int_in_range(0..=1)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for multiplexed signal _4MultiplexedNameClash
+#[derive(Clone, Copy)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum X4multiplexedNameClashSelectorIndex {
+    M0(X4multiplexedNameClashSelectorM0),
+    M1(X4multiplexedNameClashSelectorM1),
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+#[derive(Clone, Copy, Default)]
+pub struct X4multiplexedNameClashSelectorM0 {
+    raw: [u8; 4],
+}
+impl X4multiplexedNameClashSelectorM0 {
+    pub fn new() -> Self {
+        Self { raw: [0u8; 4] }
+    }
+    /// Returns the value of `Flag`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn flag(&self) -> bool {
+        self.flag_raw_val() == 1
+    }
+    /// Returns the raw value of `Flag`.
+    ///
+    /// - Start bit: 16
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn flag_raw_val(&self) -> u8 {
+        self.raw[2] & 0x01
+    }
+    /// Sets the raw value of `Flag`.
+    #[inline(always)]
+    pub fn set_flag_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `Flag`.
+    #[inline(always)]
+    pub fn set_flag(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+    /// Returns the value of `Value`.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value(&self) -> u8 {
+        self.value_raw_val()
+    }
+    /// Returns the raw value of `Value`.
+    ///
+    /// - Start bit: 24
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_raw_val(&self) -> u8 {
+        self.raw[3]
+    }
+    /// Sets the raw value of `Value`.
+    #[inline(always)]
+    pub fn set_value_raw_val(&mut self, value: u8) {
+        self.raw[3] = value;
+    }
+    /// Sets the value of `Value`.
+    #[inline(always)]
+    pub fn set_value(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: X4multiplexedNameClash::MESSAGE_ID,
+            });
+        }
+        self.raw[3] = value;
+        Ok(())
+    }
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+#[derive(Clone, Copy, Default)]
+pub struct X4multiplexedNameClashSelectorM1 {
+    raw: [u8; 4],
+}
+impl X4multiplexedNameClashSelectorM1 {
+    pub fn new() -> Self {
+        Self { raw: [0u8; 4] }
+    }
+    /// Returns the value of `FLAG`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn flag(&self) -> bool {
+        self.flag_raw_val() == 1
+    }
+    /// Returns the raw value of `FLAG`.
+    ///
+    /// - Start bit: 16
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn flag_raw_val(&self) -> u8 {
+        self.raw[2] & 0x01
+    }
+    /// Sets the raw value of `FLAG`.
+    #[inline(always)]
+    pub fn set_flag_raw_val(&mut self, value: u8) {
+        self.raw[2] = (self.raw[2] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `FLAG`.
+    #[inline(always)]
+    pub fn set_flag(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[2] = (self.raw[2] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+    /// Returns the value of `VALUE_2`.
+    ///
+    /// Renamed from `VALUE` to avoid a name clash.
+    ///
+    /// - Min: 0
+    /// - Max: 255
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn value_2(&self) -> u8 {
+        self.value_2_raw_val()
+    }
+    /// Returns the raw value of `VALUE_2`.
+    ///
+    /// - Start bit: 24
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn value_2_raw_val(&self) -> u8 {
+        self.raw[3]
+    }
+    /// Sets the raw value of `VALUE_2`.
+    #[inline(always)]
+    pub fn set_value_2_raw_val(&mut self, value: u8) {
+        self.raw[3] = value;
+    }
+    /// Sets the value of `VALUE_2`.
+    #[inline(always)]
+    pub fn set_value_2(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: X4multiplexedNameClash::MESSAGE_ID,
+            });
+        }
+        self.raw[3] = value;
+        Ok(())
     }
 }
 /// MsgWithoutSignals

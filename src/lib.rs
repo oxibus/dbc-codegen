@@ -10,6 +10,7 @@
 mod bit_access;
 mod feature_config;
 mod keywords;
+mod names;
 mod pad;
 mod signal_type;
 mod utils;
@@ -207,7 +208,7 @@ impl Config<'_> {
                 "error_type_path: {path:?} is not a valid Rust type path"
             );
         }
-        let dbc = Dbc::try_from(self.dbc_content).map_err(|e| {
+        let mut dbc = Dbc::try_from(self.dbc_content).map_err(|e| {
             let msg = "Could not parse dbc file";
             if self.debug_prints {
                 anyhow!("{msg}: {e:#?}")
@@ -218,6 +219,7 @@ impl Config<'_> {
         if self.debug_prints {
             eprintln!("{dbc:#?}");
         }
+        names::make_names_unique(&mut dbc);
         let mut w = BufWriter::new(out);
 
         writeln!(
@@ -1382,13 +1384,16 @@ fn le_start_end_bit(signal: &Signal, msg: &Message) -> Result<(u64, u64)> {
 /// Inverted bits have a `_phys_val` suffix, so that the name tells that the value is not the raw
 /// bit. Enums don't need it, because their named variants stand for raw values.
 fn accessor_name(dbc: &Dbc, msg: &Message, signal: &Signal) -> String {
+    let has_enum = dbc
+        .value_descriptions_for_signal(msg.id, &signal.name)
+        .is_some();
+    accessor_name_for(signal, has_enum)
+}
+
+/// Same as [`accessor_name`], for a signal with a name that is not in the DBC file.
+fn accessor_name_for(signal: &Signal, has_enum: bool) -> String {
     let field = signal.field_name();
-    if is_inverted_bit(signal)
-        && signal.multiplexer_indicator != Multiplexor
-        && dbc
-            .value_descriptions_for_signal(msg.id, &signal.name)
-            .is_none()
-    {
+    if is_inverted_bit(signal) && signal.multiplexer_indicator != Multiplexor && !has_enum {
         format!("{field}_phys_val")
     } else {
         field

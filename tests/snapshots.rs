@@ -206,17 +206,13 @@ static BAD_TESTS: &[&str] = &[
     "issue_184_extended_mux_independent_multiplexors_dumped.snap.rs",
     "issue_199.snap.rs",
     "issue_199_extended.snap.rs",
-    "long_names_multiple_relations.snap.rs",
-    "long_names_multiple_relations_dumped.snap.rs",
     "multiplex_2.snap.rs",
     "multiplex_2_dumped.snap.rs",
     //
-    "ford_lincoln_base_pt.snap.rs",
     "gm_global_a_lowspeed.snap.rs",
     "vw_meb.snap.rs",
     "vw_mqbevo.snap.rs",
     /* generator/honda */ "_bosch_2018.snap.rs",
-    /* generator/subaru */ "_subaru_preglobal_2015.snap.rs",
 ];
 
 // Trybuild spawns a nested `cargo` that inherits this process' environment, so

@@ -9,13 +9,18 @@ use can_messages::{
     FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, IntScaledMultiplexor,
     IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, Messages, MsgExtendedId,
     MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, MultiplexedEnum,
-    MultiplexedEnumLevel, MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1, NarrowPhysicalTypes,
-    NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledEnums, ScaledEnumsBits,
-    ScaledEnumsDouble, ScaledEnumsHalf, ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth,
-    ScaledSignals, ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits,
-    SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal,
-    UnusualEnums, UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated,
-    UnusualEnumsUndescribed, UnusualEnumsWide, no_signals,
+    MultiplexedEnumLevel, MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1, NameClash, NameClash2,
+    NameClashState, NameClashState2, NarrowPhysicalTypes, NegativeFactorTest, NumberClash,
+    NumberClash2, NumberClash3, NumberClashValue2, NumberClashValue3, Option2, PhysValClash,
+    PhysValClashState, RangesWiderThanSignals, RepeatedClash, RepeatedClashRaw2, RepeatedEnumFlag,
+    RepeatedEnumSelectorM0, RepeatedEnumSelectorM1, RepeatedInverted, RepeatedInvertedValue,
+    Result2, RoundedLimits, ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble, ScaledEnumsHalf,
+    ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth, ScaledSignals, ScaledSignalsState,
+    SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits, SingleBitsInvertedEnum,
+    SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal, UnusualEnums, UnusualEnumsBit,
+    UnusualEnumsInverted, UnusualEnumsNegated, UnusualEnumsUndescribed, UnusualEnumsWide,
+    WithoutMultiplexor, X4multiplexedNameClash, X4multiplexedNameClashSelectorM0,
+    X4multiplexedNameClashSelectorM1, no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
@@ -678,6 +683,94 @@ fn test_message_size() {
 
     let m = Foo::new(0.0, 0.0).unwrap();
     assert_eq!(m.raw().len(), Foo::MESSAGE_SIZE);
+}
+
+#[test]
+fn clashing_names_are_unique() {
+    let m = NameClash::new(1, 2, 3, 4, 5, NameClashState2::On, 6).unwrap();
+    assert_eq!(m.raw(), &[1, 2, 3, 4, 5, 1, 6]);
+    assert_eq!((m.value(), m.value_raw_val()), (1, 1));
+    assert_eq!((m.value_2(), m.value_raw_val_2()), (2, 3));
+    assert_eq!((m.raw_2(), m.new_2(), m.try_from_2()), (4, 5, 6));
+    assert!(m.state_2() == NameClashState2::On);
+
+    assert_eq!(NameClash2::new(6).unwrap().value(), 6);
+    assert_eq!(NameClashState::new(7).unwrap().value(), 7);
+    assert_eq!(Result2::new(8).unwrap().value(), 8);
+    assert_eq!(Option2::new(9).unwrap().value(), 9);
+}
+
+#[test]
+fn clashing_multiplexed_names_are_unique() {
+    let mut m0 = X4multiplexedNameClashSelectorM0::new();
+    m0.set_flag(true).unwrap();
+    m0.set_value(1).unwrap();
+    // The types differ, but the constants of both signals belong to the message
+    let mut m1 = X4multiplexedNameClashSelectorM1::new();
+    m1.set_flag(true).unwrap();
+    m1.set_value_2(1).unwrap();
+
+    let mut m = X4multiplexedNameClash::new(9, 0).unwrap();
+    m.set_m0(m0).unwrap();
+    m.set_m1(m1).unwrap();
+    assert_eq!(m.m0_2(), 9);
+    assert_eq!(m.selector_raw_val(), 1);
+}
+
+#[test]
+fn clashing_names_of_physical_values_are_unique() {
+    let m = PhysValClash::new(true, true, PhysValClashState::On, true).unwrap();
+    assert_eq!(m.raw(), &[0b1110]);
+    assert!(m.set_state_phys_val_2());
+    assert!(m.value_phys_val());
+    assert!(m.value_phys_val_2());
+}
+
+/// Value descriptions belong to the first signal, even if both get a new name.
+#[test]
+fn repeated_names_are_unique() {
+    let m = RepeatedClash::new(RepeatedClashRaw2::OfFirst, 2).unwrap();
+    assert_eq!(m.raw(), &[1, 2]);
+    assert!(m.raw_2() == RepeatedClashRaw2::OfFirst);
+    assert_eq!(m.raw_3(), 2);
+
+    let m = RepeatedInverted::new(RepeatedInvertedValue::Active, false, true).unwrap();
+    assert_eq!(m.raw(), &[0b110]);
+    assert!(!m.value_2_phys_val());
+    assert!(m.set_value_2_phys_val_2());
+}
+
+/// These names do not clash, so both signals keep their name and use the same enum.
+#[test]
+fn repeated_multiplexed_names_share_an_enum() {
+    let mut m0 = RepeatedEnumSelectorM0::new();
+    m0.set_flag(RepeatedEnumFlag::On).unwrap();
+    let mut m1 = RepeatedEnumSelectorM1::new();
+    m1.set_flag(RepeatedEnumFlag::On).unwrap();
+    assert!(m0.flag() == m1.flag());
+}
+
+/// The numbers must not affect names that are already unique.
+#[test]
+fn numbers_of_clashing_names_do_not_clash() {
+    let m = NumberClash::new(1, NumberClashValue3::OfUpper, NumberClashValue2::OfNumbered).unwrap();
+    assert_eq!(m.raw(), &[1, 1, 2]);
+    assert!(m.value_3() == NumberClashValue3::OfUpper);
+    assert!(m.value_2() == NumberClashValue2::OfNumbered);
+
+    assert_eq!(
+        NumberClash3::MESSAGE_ID,
+        StandardId::new(1370).unwrap().into()
+    );
+    assert_eq!(
+        NumberClash2::MESSAGE_ID,
+        StandardId::new(1371).unwrap().into()
+    );
+
+    let mut m = WithoutMultiplexor::new(1).unwrap();
+    m.set_m0(2).unwrap();
+    assert_eq!(m.m0(), 2);
+    assert_eq!(WithoutMultiplexor::NEW_MAX, 255);
 }
 
 /// `no_signals` uses the error type of the main module.

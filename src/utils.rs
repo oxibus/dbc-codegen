@@ -25,11 +25,7 @@ pub fn multiplex_enum_name(msg: &Message, multiplexor: &Signal) -> Result<String
         matches!(multiplexor.multiplexer_indicator, Multiplexor),
         "signal {multiplexor:?} is not the multiplexor",
     );
-    Ok(format!(
-        "{}{}Index",
-        msg.name.to_pascal_case(),
-        multiplexor.name.to_pascal_case(),
-    ))
+    Ok(format!("{}Index", multiplex_prefix(msg, multiplexor)))
 }
 
 pub fn multiplexed_enum_variant_name(
@@ -42,11 +38,19 @@ pub fn multiplexed_enum_variant_name(
         "signal {multiplexor:?} is not the multiplexor",
     );
 
-    Ok(format!(
-        "{}{}M{switch_index}",
-        msg.name.to_pascal_case(),
-        multiplexor.name.to_pascal_case(),
-    ))
+    let prefix = multiplex_prefix(msg, multiplexor);
+    Ok(format!("{prefix}M{switch_index}"))
+}
+
+fn multiplex_prefix(msg: &Message, multiplexor: &Signal) -> String {
+    let msg_name = msg.name.to_pascal_case();
+    // Message `_4DRIVE` becomes `4Drive`, which is not a valid type name
+    let prefix = if msg_name.starts_with(|c: char| c.is_ascii_digit()) {
+        "X"
+    } else {
+        ""
+    };
+    format!("{prefix}{msg_name}{}", multiplexor.name.to_pascal_case())
 }
 
 pub trait SignalExt {
