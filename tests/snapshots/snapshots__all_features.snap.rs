@@ -10947,8 +10947,8 @@ impl XSelf {
     #[inline(always)]
     pub fn level(&self) -> XSelfLevel {
         match self.level_raw_val() {
-            v @ (0 | 2) => XSelfLevel::X5v(v),
-            1 => XSelfLevel::X5v2,
+            v @ (0 | 2) => XSelfLevel::Plus5v(v),
+            1 => XSelfLevel::Minus5v,
             3 => XSelfLevel::MS,
             v @ (4 | 5) => XSelfLevel::NotUsed(v),
             6 => XSelfLevel::XOther,
@@ -10988,13 +10988,13 @@ impl XSelf {
     #[inline(always)]
     pub fn set_level(&mut self, value: XSelfLevel) -> Result<(), CanError> {
         match value {
-            XSelfLevel::X5v(v @ (0 | 2)) => self.set_level_raw_val(v),
-            XSelfLevel::X5v(_) => {
+            XSelfLevel::Plus5v(v @ (0 | 2)) => self.set_level_raw_val(v),
+            XSelfLevel::Plus5v(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: XSelf::MESSAGE_ID,
                 });
             }
-            XSelfLevel::X5v2 => self.set_level_raw_val(1),
+            XSelfLevel::Minus5v => self.set_level_raw_val(1),
             XSelfLevel::MS => self.set_level_raw_val(3),
             XSelfLevel::NotUsed(v @ (4 | 5)) => self.set_level_raw_val(v),
             XSelfLevel::NotUsed(_) => {
@@ -11099,9 +11099,8 @@ impl<'a> Arbitrary<'a> for XSelf {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 pub enum XSelfLevel {
     /// The raw value, because several values have this description.
-    X5v(u8),
-    /// Renamed from "-5V" to avoid a name clash.
-    X5v2,
+    Plus5v(u8),
+    Minus5v,
     MS,
     /// The raw value, because several values have this description.
     NotUsed(u8),
@@ -11119,8 +11118,8 @@ pub enum XSelfLevel {
 impl From<XSelfLevel> for u8 {
     fn from(val: XSelfLevel) -> u8 {
         match val {
-            XSelfLevel::X5v(v) => v,
-            XSelfLevel::X5v2 => 1,
+            XSelfLevel::Plus5v(v) => v,
+            XSelfLevel::Minus5v => 1,
             XSelfLevel::MS => 3,
             XSelfLevel::NotUsed(v) => v,
             XSelfLevel::XOther => 6,

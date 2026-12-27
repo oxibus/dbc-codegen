@@ -100,12 +100,33 @@ pub fn enum_variant_name(x: &str) -> String {
 
 /// The enum variant for a value description. `Other` is reserved for values without one.
 pub fn value_variant_name(description: &str) -> String {
-    let name = enum_variant_name(description);
+    let name = enum_variant_name(&spell_signs(description));
     if name == "Other" {
         format!("X{name}")
     } else {
         name
     }
+}
+
+/// Replace the signs of numbers with words, because names cannot have symbols: `-5V` is `Minus_5V`.
+/// Keeps hyphens and ranges like `0-5`, and `+/-5` because it is both.
+fn spell_signs(description: &str) -> String {
+    let mut result = String::with_capacity(description.len());
+    for (index, c) in description.char_indices() {
+        let (before, rest) = description.split_at(index);
+        let is_sign = || {
+            let number = rest[1..].trim_start_matches('.');
+            number.starts_with(|v: char| v.is_ascii_digit())
+                && !before.ends_with(|v: char| v.is_alphanumeric() || v == '+' || v == '-')
+                && !before.ends_with("+/")
+        };
+        match c {
+            '+' if is_sign() => result.push_str("Plus_"),
+            '-' if is_sign() => result.push_str("Minus_"),
+            _ => result.push(c),
+        }
+    }
+    result
 }
 
 /// Check if a floating point value is an integer
@@ -138,7 +159,10 @@ pub fn is_valid_type_path(s: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{is_screaming_snake_case, is_valid_ident, is_valid_type_path, sanitize_name};
+    use super::{
+        is_screaming_snake_case, is_valid_ident, is_valid_type_path, sanitize_name,
+        value_variant_name,
+    };
     use heck::{ToPascalCase, ToSnakeCase};
 
     #[test]
@@ -155,6 +179,27 @@ mod tests {
         assert_eq!(variant("m/s²"), "MS");
         assert_eq!(variant("²"), "X");
         assert_eq!(variant("geöffnet"), "Geöffnet");
+    }
+
+    #[test]
+    fn signs_of_numbers() {
+        for (description, name) in [
+            ("+5V", "Plus5v"),
+            ("-5V", "Minus5v"),
+            ("-.5", "Minus5"),
+            ("Dist -1", "DistMinus1"),
+            ("-10kph or -5mph", "Minus10kphOrMinus5mph"),
+            ("-5/-3", "Minus5Minus3"),
+            // Not a sign, or not of a number
+            ("0-5V", "X05v"),
+            ("AL1000-8A", "Al10008a"),
+            ("Temp - 5", "Temp5"),
+            ("KS+", "Ks"),
+            ("+/-5V", "X5v"),
+            ("+-5V", "X5v"),
+        ] {
+            assert_eq!(value_variant_name(description), name, "{description}");
+        }
     }
 
     #[test]

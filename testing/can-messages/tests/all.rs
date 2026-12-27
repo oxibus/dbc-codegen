@@ -571,12 +571,12 @@ fn described_values_are_symmetrical() {
 #[test]
 fn names_that_are_not_valid_in_rust() {
     use XSelfLevel as Level;
-    let mut m = XSelf::new(1, 2, Level::X5v2).unwrap();
+    let mut m = XSelf::new(1, 2, Level::Minus5v).unwrap();
     assert_eq!((m.xgen(), m.xtype(), m.level_raw_val()), (1, 2, 1));
     for (value, raw) in [
-        (Level::X5v(0), 0),
-        (Level::X5v2, 1),
-        (Level::X5v(2), 2),
+        (Level::Plus5v(0), 0),
+        (Level::Minus5v, 1),
+        (Level::Plus5v(2), 2),
         (Level::MS, 3),
         (Level::NotUsed(4), 4),
         (Level::NotUsed(5), 5),

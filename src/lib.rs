@@ -1956,8 +1956,8 @@ fn enum_variants<'a>(descriptions: &'a [ValDescription], signal: &Signal) -> Vec
         }
     }
 
-    // Rust names have no symbols, so e.g. `+5V` and `-5V` need a number. It must not result in the
-    // name of another variant.
+    // Rust names have no symbols, so e.g. `Mode` and `Mode*` need a number. It must not result in
+    // the name of another variant.
     let mut used: HashSet<String> = variants.iter().map(|v| v.name.clone()).collect();
     let mut numbers = HashMap::new();
     for variant in &mut variants {
