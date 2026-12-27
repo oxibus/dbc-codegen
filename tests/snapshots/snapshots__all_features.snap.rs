@@ -704,13 +704,14 @@ impl Bar {
     /// Sets the value of `Three`.
     #[inline(always)]
     pub fn set_three(&mut self, value: BarThree) -> Result<(), CanError> {
-        match value {
-            BarThree::Off => self.set_three_raw_val(0),
-            BarThree::On => self.set_three_raw_val(1),
-            BarThree::Oner => self.set_three_raw_val(2),
-            BarThree::Onest => self.set_three_raw_val(3),
-            BarThree::Other(v) => self.set_three_phys_val(v)?,
-        }
+        let value = match value {
+            BarThree::Off => 0,
+            BarThree::On => 1,
+            BarThree::Oner => 2,
+            BarThree::Onest => 3,
+            BarThree::Other(v) => return self.set_three_phys_val(v),
+        };
+        self.set_three_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Three`.
@@ -774,13 +775,14 @@ impl Bar {
     /// Sets the value of `Four`.
     #[inline(always)]
     pub fn set_four(&mut self, value: BarFour) -> Result<(), CanError> {
-        match value {
-            BarFour::Off => self.set_four_raw_val(0),
-            BarFour::On => self.set_four_raw_val(1),
-            BarFour::Oner => self.set_four_raw_val(2),
-            BarFour::Onest => self.set_four_raw_val(3),
-            BarFour::Other(v) => self.set_four_phys_val(v)?,
-        }
+        let value = match value {
+            BarFour::Off => 0,
+            BarFour::On => 1,
+            BarFour::Oner => 2,
+            BarFour::Onest => 3,
+            BarFour::Other(v) => return self.set_four_phys_val(v),
+        };
+        self.set_four_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Four`.
@@ -842,11 +844,12 @@ impl Bar {
     /// Sets the value of `Type`.
     #[inline(always)]
     pub fn set_xtype(&mut self, value: BarType) -> Result<(), CanError> {
-        match value {
-            BarType::X0off => self.set_xtype_raw_val(0),
-            BarType::X1on => self.set_xtype_raw_val(1),
-            BarType::Other(v) => self.set_xtype_phys_val(v)?,
-        }
+        let value = match value {
+            BarType::X0off => 0,
+            BarType::X1on => 1,
+            BarType::Other(v) => return self.set_xtype_phys_val(v),
+        };
+        self.set_xtype_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Type`.
@@ -1074,13 +1077,14 @@ impl X4wd {
     /// Sets the value of `_4DRIVE`.
     #[inline(always)]
     pub fn set_x4drive(&mut self, value: X4wd4drive) -> Result<(), CanError> {
-        match value {
-            X4wd4drive::Off => self.set_x4drive_raw_val(0),
-            X4wd4drive::X2wd => self.set_x4drive_raw_val(1),
-            X4wd4drive::X4wd => self.set_x4drive_raw_val(2),
-            X4wd4drive::All => self.set_x4drive_raw_val(3),
-            X4wd4drive::Other(v) => self.set_x4drive_phys_val(v)?,
-        }
+        let value = match value {
+            X4wd4drive::Off => 0,
+            X4wd4drive::X2wd => 1,
+            X4wd4drive::X4wd => 2,
+            X4wd4drive::All => 3,
+            X4wd4drive::Other(v) => return self.set_x4drive_phys_val(v),
+        };
+        self.set_x4drive_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `_4DRIVE`.
@@ -1610,11 +1614,12 @@ impl Dolor {
     /// Sets the value of `OneFloat`.
     #[inline(always)]
     pub fn set_one_float(&mut self, value: DolorOneFloat) -> Result<(), CanError> {
-        match value {
-            DolorOneFloat::Dolor => self.set_one_float_raw_val(3),
-            DolorOneFloat::XOther => self.set_one_float_raw_val(5),
-            DolorOneFloat::Other(v) => self.set_one_float_phys_val(v)?,
-        }
+        let value = match value {
+            DolorOneFloat::Dolor => 3,
+            DolorOneFloat::XOther => 5,
+            DolorOneFloat::Other(v) => return self.set_one_float_phys_val(v),
+        };
+        self.set_one_float_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `OneFloat`.
@@ -4688,12 +4693,13 @@ impl ScaledSignals {
     /// Sets the value of `State`.
     #[inline(always)]
     pub fn set_state(&mut self, value: ScaledSignalsState) -> Result<(), CanError> {
-        match value {
-            ScaledSignalsState::Invalid => self.set_state_raw_val(-1),
-            ScaledSignalsState::Off => self.set_state_raw_val(0),
-            ScaledSignalsState::On => self.set_state_raw_val(1),
-            ScaledSignalsState::Other(v) => self.set_state_phys_val(v)?,
-        }
+        let value = match value {
+            ScaledSignalsState::Invalid => -1,
+            ScaledSignalsState::Off => 0,
+            ScaledSignalsState::On => 1,
+            ScaledSignalsState::Other(v) => return self.set_state_phys_val(v),
+        };
+        self.set_state_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `State`.
@@ -10107,11 +10113,12 @@ impl SingleBits {
         &mut self,
         value: SingleBitsInvertedEnum,
     ) -> Result<(), CanError> {
-        match value {
-            SingleBitsInvertedEnum::Active => self.set_inverted_enum_raw_val(0),
-            SingleBitsInvertedEnum::Idle => self.set_inverted_enum_raw_val(1),
-            SingleBitsInvertedEnum::Other(v) => self.set_inverted_enum_phys_val(v)?,
-        }
+        let value = match value {
+            SingleBitsInvertedEnum::Active => 0,
+            SingleBitsInvertedEnum::Idle => 1,
+            SingleBitsInvertedEnum::Other(v) => return self.set_inverted_enum_phys_val(v),
+        };
+        self.set_inverted_enum_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `InvertedEnum`.
@@ -10201,11 +10208,12 @@ impl SingleBits {
         &mut self,
         value: SingleBitsSignedEnum,
     ) -> Result<(), CanError> {
-        match value {
-            SingleBitsSignedEnum::On => self.set_signed_enum_raw_val(-1),
-            SingleBitsSignedEnum::Off => self.set_signed_enum_raw_val(0),
-            SingleBitsSignedEnum::Other(v) => self.set_signed_enum_phys_val(v)?,
-        }
+        let value = match value {
+            SingleBitsSignedEnum::On => -1,
+            SingleBitsSignedEnum::Off => 0,
+            SingleBitsSignedEnum::Other(v) => return self.set_signed_enum_phys_val(v),
+        };
+        self.set_signed_enum_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `SignedEnum`.
@@ -10730,13 +10738,14 @@ impl ScaledEnums {
     /// Sets the value of `Half`.
     #[inline(always)]
     pub fn set_half(&mut self, value: ScaledEnumsHalf) -> Result<(), CanError> {
-        match value {
-            ScaledEnumsHalf::Off => self.set_half_raw_val(0),
-            ScaledEnumsHalf::On => self.set_half_raw_val(2),
-            ScaledEnumsHalf::Max => self.set_half_raw_val(4),
-            ScaledEnumsHalf::Invalid => self.set_half_raw_val(255),
-            ScaledEnumsHalf::Other(v) => self.set_half_phys_val(v)?,
-        }
+        let value = match value {
+            ScaledEnumsHalf::Off => 0,
+            ScaledEnumsHalf::On => 2,
+            ScaledEnumsHalf::Max => 4,
+            ScaledEnumsHalf::Invalid => 255,
+            ScaledEnumsHalf::Other(v) => return self.set_half_phys_val(v),
+        };
+        self.set_half_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Half`.
@@ -10804,17 +10813,18 @@ impl ScaledEnums {
     /// Sets the value of `Tenth`.
     #[inline(always)]
     pub fn set_tenth(&mut self, value: ScaledEnumsTenth) -> Result<(), CanError> {
-        match value {
-            ScaledEnumsTenth::Reserved(v @ (3 | 7)) => self.set_tenth_raw_val(v),
+        let value = match value {
+            ScaledEnumsTenth::Reserved(v @ (3 | 7)) => v,
             ScaledEnumsTenth::Reserved(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: ScaledEnums::MESSAGE_ID,
                     signal: "Tenth",
                 });
             }
-            ScaledEnumsTenth::On => self.set_tenth_raw_val(8),
-            ScaledEnumsTenth::Other(v) => self.set_tenth_phys_val(v)?,
-        }
+            ScaledEnumsTenth::On => 8,
+            ScaledEnumsTenth::Other(v) => return self.set_tenth_phys_val(v),
+        };
+        self.set_tenth_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Tenth`.
@@ -10876,18 +10886,19 @@ impl ScaledEnums {
     /// Sets the value of `Double`.
     #[inline(always)]
     pub fn set_double(&mut self, value: ScaledEnumsDouble) -> Result<(), CanError> {
-        match value {
-            ScaledEnumsDouble::Off => self.set_double_raw_val(0),
-            ScaledEnumsDouble::On => self.set_double_raw_val(1),
-            ScaledEnumsDouble::Reserved(v @ (254 | 255)) => self.set_double_raw_val(v),
+        let value = match value {
+            ScaledEnumsDouble::Off => 0,
+            ScaledEnumsDouble::On => 1,
+            ScaledEnumsDouble::Reserved(v @ (254 | 255)) => v,
             ScaledEnumsDouble::Reserved(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: ScaledEnums::MESSAGE_ID,
                     signal: "Double",
                 });
             }
-            ScaledEnumsDouble::Other(v) => self.set_double_phys_val(v)?,
-        }
+            ScaledEnumsDouble::Other(v) => return self.set_double_phys_val(v),
+        };
+        self.set_double_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Double`.
@@ -10958,12 +10969,13 @@ impl ScaledEnums {
     /// Sets the value of `Signed`.
     #[inline(always)]
     pub fn set_signed(&mut self, value: ScaledEnumsSigned) -> Result<(), CanError> {
-        match value {
-            ScaledEnumsSigned::Low => self.set_signed_raw_val(-2),
-            ScaledEnumsSigned::On => self.set_signed_raw_val(1),
-            ScaledEnumsSigned::Invalid => self.set_signed_raw_val(-1),
-            ScaledEnumsSigned::Other(v) => self.set_signed_phys_val(v)?,
-        }
+        let value = match value {
+            ScaledEnumsSigned::Low => -2,
+            ScaledEnumsSigned::On => 1,
+            ScaledEnumsSigned::Invalid => -1,
+            ScaledEnumsSigned::Other(v) => return self.set_signed_phys_val(v),
+        };
+        self.set_signed_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Signed`.
@@ -11020,11 +11032,12 @@ impl ScaledEnums {
     /// Sets the value of `Bits`.
     #[inline(always)]
     pub fn set_bits(&mut self, value: ScaledEnumsBits) -> Result<(), CanError> {
-        match value {
-            ScaledEnumsBits::Invalid => self.set_bits_raw_val(3),
-            ScaledEnumsBits::On => self.set_bits_raw_val(2),
-            ScaledEnumsBits::Other(v) => self.set_bits_phys_val(v)?,
-        }
+        let value = match value {
+            ScaledEnumsBits::Invalid => 3,
+            ScaledEnumsBits::On => 2,
+            ScaledEnumsBits::Other(v) => return self.set_bits_phys_val(v),
+        };
+        self.set_bits_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Bits`.
@@ -11089,12 +11102,13 @@ impl ScaledEnums {
     /// Sets the value of `Shifted`.
     #[inline(always)]
     pub fn set_shifted(&mut self, value: ScaledEnumsShifted) -> Result<(), CanError> {
-        match value {
-            ScaledEnumsShifted::Off => self.set_shifted_raw_val(0),
-            ScaledEnumsShifted::On => self.set_shifted_raw_val(1),
-            ScaledEnumsShifted::Invalid => self.set_shifted_raw_val(63),
-            ScaledEnumsShifted::Other(v) => self.set_shifted_phys_val(v)?,
-        }
+        let value = match value {
+            ScaledEnumsShifted::Off => 0,
+            ScaledEnumsShifted::On => 1,
+            ScaledEnumsShifted::Invalid => 63,
+            ScaledEnumsShifted::Other(v) => return self.set_shifted_phys_val(v),
+        };
+        self.set_shifted_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Shifted`.
@@ -11430,16 +11444,17 @@ impl UnusualEnums {
     /// Sets the value of `Bit`.
     #[inline(always)]
     pub fn set_bit(&mut self, value: UnusualEnumsBit) -> Result<(), CanError> {
-        match value {
-            UnusualEnumsBit::Any(v @ (0 | 1)) => self.set_bit_raw_val(v),
+        let value = match value {
+            UnusualEnumsBit::Any(v @ (0 | 1)) => v,
             UnusualEnumsBit::Any(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: UnusualEnums::MESSAGE_ID,
                     signal: "Bit",
                 });
             }
-            UnusualEnumsBit::Other(v) => self.set_bit_phys_val(v)?,
-        }
+            UnusualEnumsBit::Other(v) => return self.set_bit_phys_val(v),
+        };
+        self.set_bit_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Bit`.
@@ -11488,16 +11503,17 @@ impl UnusualEnums {
     /// Sets the value of `Inverted`.
     #[inline(always)]
     pub fn set_inverted(&mut self, value: UnusualEnumsInverted) -> Result<(), CanError> {
-        match value {
-            UnusualEnumsInverted::Any(v @ (0 | 1)) => self.set_inverted_raw_val(v),
+        let value = match value {
+            UnusualEnumsInverted::Any(v @ (0 | 1)) => v,
             UnusualEnumsInverted::Any(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: UnusualEnums::MESSAGE_ID,
                     signal: "Inverted",
                 });
             }
-            UnusualEnumsInverted::Other(v) => self.set_inverted_phys_val(v)?,
-        }
+            UnusualEnumsInverted::Other(v) => return self.set_inverted_phys_val(v),
+        };
+        self.set_inverted_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Inverted`.
@@ -11546,10 +11562,8 @@ impl UnusualEnums {
         &mut self,
         value: UnusualEnumsUndescribed,
     ) -> Result<(), CanError> {
-        match value {
-            UnusualEnumsUndescribed::Other(v) => self.set_undescribed_phys_val(v)?,
-        }
-        Ok(())
+        let UnusualEnumsUndescribed::Other(v) = value;
+        self.set_undescribed_phys_val(v)
     }
     /// Sets the physical value of `Undescribed`.
     #[inline(always)]
@@ -11612,11 +11626,12 @@ impl UnusualEnums {
     /// Sets the value of `Negated`.
     #[inline(always)]
     pub fn set_negated(&mut self, value: UnusualEnumsNegated) -> Result<(), CanError> {
-        match value {
-            UnusualEnumsNegated::Off => self.set_negated_raw_val(0),
-            UnusualEnumsNegated::Invalid => self.set_negated_raw_val(255),
-            UnusualEnumsNegated::Other(v) => self.set_negated_phys_val(v)?,
-        }
+        let value = match value {
+            UnusualEnumsNegated::Off => 0,
+            UnusualEnumsNegated::Invalid => 255,
+            UnusualEnumsNegated::Other(v) => return self.set_negated_phys_val(v),
+        };
+        self.set_negated_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Negated`.
@@ -11693,11 +11708,12 @@ impl UnusualEnums {
     /// Sets the value of `Wide`.
     #[inline(always)]
     pub fn set_wide(&mut self, value: UnusualEnumsWide) -> Result<(), CanError> {
-        match value {
-            UnusualEnumsWide::Min => self.set_wide_raw_val(-9223372036854775808),
-            UnusualEnumsWide::Invalid => self.set_wide_raw_val(-1),
-            UnusualEnumsWide::Other(v) => self.set_wide_phys_val(v)?,
-        }
+        let value = match value {
+            UnusualEnumsWide::Min => -9223372036854775808,
+            UnusualEnumsWide::Invalid => -1,
+            UnusualEnumsWide::Other(v) => return self.set_wide_phys_val(v),
+        };
+        self.set_wide_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Wide`.
@@ -12041,32 +12057,33 @@ impl XSelf {
     /// Sets the value of `Level`.
     #[inline(always)]
     pub fn set_level(&mut self, value: XSelfLevel) -> Result<(), CanError> {
-        match value {
-            XSelfLevel::Plus5v(v @ (0 | 2)) => self.set_level_raw_val(v),
+        let value = match value {
+            XSelfLevel::Plus5v(v @ (0 | 2)) => v,
             XSelfLevel::Plus5v(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: XSelf::MESSAGE_ID,
                     signal: "Level",
                 });
             }
-            XSelfLevel::Minus5v => self.set_level_raw_val(1),
-            XSelfLevel::MS => self.set_level_raw_val(3),
-            XSelfLevel::NotUsed(v @ (4 | 5)) => self.set_level_raw_val(v),
+            XSelfLevel::Minus5v => 1,
+            XSelfLevel::MS => 3,
+            XSelfLevel::NotUsed(v @ (4 | 5)) => v,
             XSelfLevel::NotUsed(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: XSelf::MESSAGE_ID,
                     signal: "Level",
                 });
             }
-            XSelfLevel::XOther => self.set_level_raw_val(6),
-            XSelfLevel::X => self.set_level_raw_val(7),
-            XSelfLevel::Mode => self.set_level_raw_val(8),
-            XSelfLevel::Mode3 => self.set_level_raw_val(9),
-            XSelfLevel::Mode2 => self.set_level_raw_val(10),
-            XSelfLevel::Ab => self.set_level_raw_val(11),
-            XSelfLevel::AB => self.set_level_raw_val(12),
-            XSelfLevel::Other(v) => self.set_level_phys_val(v)?,
-        }
+            XSelfLevel::XOther => 6,
+            XSelfLevel::X => 7,
+            XSelfLevel::Mode => 8,
+            XSelfLevel::Mode3 => 9,
+            XSelfLevel::Mode2 => 10,
+            XSelfLevel::Ab => 11,
+            XSelfLevel::AB => 12,
+            XSelfLevel::Other(v) => return self.set_level_phys_val(v),
+        };
+        self.set_level_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Level`.
@@ -12268,12 +12285,13 @@ impl WideEnum {
     /// Sets the value of `Unsigned`.
     #[inline(always)]
     pub fn set_unsigned(&mut self, value: WideEnumUnsigned) -> Result<(), CanError> {
-        match value {
-            WideEnumUnsigned::Off => self.set_unsigned_raw_val(0),
-            WideEnumUnsigned::Error => self.set_unsigned_raw_val(18446744073709551614),
-            WideEnumUnsigned::Invalid => self.set_unsigned_raw_val(18446744073709551615),
-            WideEnumUnsigned::Other(v) => self.set_unsigned_phys_val(v)?,
-        }
+        let value = match value {
+            WideEnumUnsigned::Off => 0,
+            WideEnumUnsigned::Error => 18446744073709551614,
+            WideEnumUnsigned::Invalid => 18446744073709551615,
+            WideEnumUnsigned::Other(v) => return self.set_unsigned_phys_val(v),
+        };
+        self.set_unsigned_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Unsigned`.
@@ -12615,11 +12633,12 @@ impl MultiplexedEnumMuxM1 {
     /// Sets the value of `Level`.
     #[inline(always)]
     pub fn set_level(&mut self, value: MultiplexedEnumLevel) -> Result<(), CanError> {
-        match value {
-            MultiplexedEnumLevel::On => self.set_level_raw_val(2),
-            MultiplexedEnumLevel::Invalid => self.set_level_raw_val(255),
-            MultiplexedEnumLevel::Other(v) => self.set_level_phys_val(v)?,
-        }
+        let value = match value {
+            MultiplexedEnumLevel::On => 2,
+            MultiplexedEnumLevel::Invalid => 255,
+            MultiplexedEnumLevel::Other(v) => return self.set_level_phys_val(v),
+        };
+        self.set_level_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Level`.
@@ -13169,11 +13188,12 @@ impl NameClash {
     /// Sets the value of `State_2`.
     #[inline(always)]
     pub fn set_state_2(&mut self, value: NameClashState2) -> Result<(), CanError> {
-        match value {
-            NameClashState2::Off => self.set_state_2_raw_val(0),
-            NameClashState2::On => self.set_state_2_raw_val(1),
-            NameClashState2::Other(v) => self.set_state_2_phys_val(v)?,
-        }
+        let value = match value {
+            NameClashState2::Off => 0,
+            NameClashState2::On => 1,
+            NameClashState2::Other(v) => return self.set_state_2_phys_val(v),
+        };
+        self.set_state_2_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `State_2`.
@@ -13982,10 +14002,11 @@ impl NumberClash {
     /// Sets the value of `VALUE_3`.
     #[inline(always)]
     pub fn set_value_3(&mut self, value: NumberClashValue3) -> Result<(), CanError> {
-        match value {
-            NumberClashValue3::OfUpper => self.set_value_3_raw_val(1),
-            NumberClashValue3::Other(v) => self.set_value_3_phys_val(v)?,
-        }
+        let value = match value {
+            NumberClashValue3::OfUpper => 1,
+            NumberClashValue3::Other(v) => return self.set_value_3_phys_val(v),
+        };
+        self.set_value_3_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `VALUE_3`.
@@ -14040,10 +14061,11 @@ impl NumberClash {
     /// Sets the value of `VALUE_2`.
     #[inline(always)]
     pub fn set_value_2(&mut self, value: NumberClashValue2) -> Result<(), CanError> {
-        match value {
-            NumberClashValue2::OfNumbered => self.set_value_2_raw_val(2),
-            NumberClashValue2::Other(v) => self.set_value_2_phys_val(v)?,
-        }
+        let value = match value {
+            NumberClashValue2::OfNumbered => 2,
+            NumberClashValue2::Other(v) => return self.set_value_2_phys_val(v),
+        };
+        self.set_value_2_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `VALUE_2`.
@@ -14576,11 +14598,12 @@ impl PhysValClash {
     /// Sets the value of `State`.
     #[inline(always)]
     pub fn set_state(&mut self, value: PhysValClashState) -> Result<(), CanError> {
-        match value {
-            PhysValClashState::Off => self.set_state_raw_val(0),
-            PhysValClashState::On => self.set_state_raw_val(1),
-            PhysValClashState::Other(v) => self.set_state_phys_val(v)?,
-        }
+        let value = match value {
+            PhysValClashState::Off => 0,
+            PhysValClashState::On => 1,
+            PhysValClashState::Other(v) => return self.set_state_phys_val(v),
+        };
+        self.set_state_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `State`.
@@ -14796,10 +14819,11 @@ impl RepeatedClash {
     /// Sets the value of `Raw_2`.
     #[inline(always)]
     pub fn set_raw_2(&mut self, value: RepeatedClashRaw2) -> Result<(), CanError> {
-        match value {
-            RepeatedClashRaw2::OfFirst => self.set_raw_2_raw_val(1),
-            RepeatedClashRaw2::Other(v) => self.set_raw_2_phys_val(v)?,
-        }
+        let value = match value {
+            RepeatedClashRaw2::OfFirst => 1,
+            RepeatedClashRaw2::Other(v) => return self.set_raw_2_phys_val(v),
+        };
+        self.set_raw_2_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Raw_2`.
@@ -15196,11 +15220,12 @@ impl RepeatedEnumSelectorM0 {
     /// Sets the value of `Flag`.
     #[inline(always)]
     pub fn set_flag(&mut self, value: RepeatedEnumFlag) -> Result<(), CanError> {
-        match value {
-            RepeatedEnumFlag::Off => self.set_flag_raw_val(0),
-            RepeatedEnumFlag::On => self.set_flag_raw_val(1),
-            RepeatedEnumFlag::Other(v) => self.set_flag_phys_val(v)?,
-        }
+        let value = match value {
+            RepeatedEnumFlag::Off => 0,
+            RepeatedEnumFlag::On => 1,
+            RepeatedEnumFlag::Other(v) => return self.set_flag_phys_val(v),
+        };
+        self.set_flag_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Flag`.
@@ -15269,11 +15294,12 @@ impl RepeatedEnumSelectorM1 {
     /// Sets the value of `Flag`.
     #[inline(always)]
     pub fn set_flag(&mut self, value: RepeatedEnumFlag) -> Result<(), CanError> {
-        match value {
-            RepeatedEnumFlag::Off => self.set_flag_raw_val(0),
-            RepeatedEnumFlag::On => self.set_flag_raw_val(1),
-            RepeatedEnumFlag::Other(v) => self.set_flag_phys_val(v)?,
-        }
+        let value = match value {
+            RepeatedEnumFlag::Off => 0,
+            RepeatedEnumFlag::On => 1,
+            RepeatedEnumFlag::Other(v) => return self.set_flag_phys_val(v),
+        };
+        self.set_flag_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Flag`.
@@ -15357,11 +15383,12 @@ impl RepeatedInverted {
     /// Sets the value of `Value`.
     #[inline(always)]
     pub fn set_value(&mut self, value: RepeatedInvertedValue) -> Result<(), CanError> {
-        match value {
-            RepeatedInvertedValue::Active => self.set_value_raw_val(0),
-            RepeatedInvertedValue::Idle => self.set_value_raw_val(1),
-            RepeatedInvertedValue::Other(v) => self.set_value_phys_val(v)?,
-        }
+        let value = match value {
+            RepeatedInvertedValue::Active => 0,
+            RepeatedInvertedValue::Idle => 1,
+            RepeatedInvertedValue::Other(v) => return self.set_value_phys_val(v),
+        };
+        self.set_value_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Value`.

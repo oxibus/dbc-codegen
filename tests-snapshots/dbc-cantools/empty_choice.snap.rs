@@ -132,10 +132,8 @@ impl ExampleMessage {
         &mut self,
         value: ExampleMessageEmptyChoice,
     ) -> Result<(), CanError> {
-        match value {
-            ExampleMessageEmptyChoice::Other(v) => self.set_empty_choice_phys_val(v)?,
-        }
-        Ok(())
+        let ExampleMessageEmptyChoice::Other(v) = value;
+        self.set_empty_choice_phys_val(v)
     }
     /// Sets the physical value of `empty_choice`.
     #[inline(always)]
@@ -187,15 +185,14 @@ impl ExampleMessage {
         &mut self,
         value: ExampleMessageNonEmptyChoice,
     ) -> Result<(), CanError> {
-        match value {
-            ExampleMessageNonEmptyChoice::NotAvailable => {
-                self.set_non_empty_choice_raw_val(-1)
-            }
-            ExampleMessageNonEmptyChoice::Error => self.set_non_empty_choice_raw_val(-2),
+        let value = match value {
+            ExampleMessageNonEmptyChoice::NotAvailable => -1,
+            ExampleMessageNonEmptyChoice::Error => -2,
             ExampleMessageNonEmptyChoice::Other(v) => {
-                self.set_non_empty_choice_phys_val(v)?
+                return self.set_non_empty_choice_phys_val(v);
             }
-        }
+        };
+        self.set_non_empty_choice_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `non_empty_choice`.

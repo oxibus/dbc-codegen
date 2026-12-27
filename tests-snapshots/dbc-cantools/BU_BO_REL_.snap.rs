@@ -86,10 +86,11 @@ impl Control {
     /// Sets the value of `state`.
     #[inline(always)]
     pub fn set_state(&mut self, value: ControlState) -> Result<(), CanError> {
-        match value {
-            ControlState::Invalid => self.set_state_raw_val(255),
-            ControlState::Other(v) => self.set_state_phys_val(v)?,
-        }
+        let value = match value {
+            ControlState::Invalid => 255,
+            ControlState::Other(v) => return self.set_state_phys_val(v),
+        };
+        self.set_state_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `state`.

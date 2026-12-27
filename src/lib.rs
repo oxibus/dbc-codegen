@@ -1358,22 +1358,24 @@ fn render_set_variant(
     let field = signal.field_name();
     let enum_type = enum_name(msg, signal);
 
-    writeln!(w, "match value {{")?;
+    let variants = enum_variants(variants, signal);
+    if variants.is_empty() {
+        writeln!(w, "let {enum_type}::Other(v) = value;")?;
+        writeln!(w, "self.set_{field}_phys_val(v)")?;
+        return Ok(());
+    }
+
+    // Writing the payload only once keeps the generated code small
+    writeln!(w, "let value = match value {{")?;
     {
         let mut w = PadAdapter::wrap(&mut *w);
-        for variant in &enum_variants(variants, signal) {
+        for variant in &variants {
             let name = &variant.name;
             match &variant.values {
-                DescribedValues::Single(value) => writeln!(
-                    w,
-                    "{enum_type}::{name} => self.set_{field}_raw_val({value}),"
-                )?,
+                DescribedValues::Single(value) => writeln!(w, "{enum_type}::{name} => {value},")?,
                 DescribedValues::Several(values) => {
                     let pattern = any_of_pattern(values);
-                    writeln!(
-                        w,
-                        "{enum_type}::{name}(v @ {pattern}) => self.set_{field}_raw_val(v),"
-                    )?;
+                    writeln!(w, "{enum_type}::{name}(v @ {pattern}) => v,")?;
                     writeln!(
                         w,
                         "{enum_type}::{name}(_) => return Err({}),",
@@ -1382,9 +1384,13 @@ fn render_set_variant(
                 }
             }
         }
-        writeln!(w, "{enum_type}::Other(v) => self.set_{field}_phys_val(v)?,")?;
+        writeln!(
+            w,
+            "{enum_type}::Other(v) => return self.set_{field}_phys_val(v),"
+        )?;
     }
-    writeln!(w, "}}")?;
+    writeln!(w, "}};")?;
+    writeln!(w, "self.set_{field}_raw_val(value);")?;
     writeln!(w, "Ok(())")?;
     Ok(())
 }

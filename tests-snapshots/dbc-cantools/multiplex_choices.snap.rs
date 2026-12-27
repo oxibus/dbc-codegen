@@ -281,11 +281,12 @@ impl Message1MultiplexorM8 {
     /// Sets the value of `BIT_L`.
     #[inline(always)]
     pub fn set_bit_l(&mut self, value: Message1BitL) -> Result<(), CanError> {
-        match value {
-            Message1BitL::Off => self.set_bit_l_raw_val(0),
-            Message1BitL::On => self.set_bit_l_raw_val(1),
-            Message1BitL::Other(v) => self.set_bit_l_phys_val(v)?,
-        }
+        let value = match value {
+            Message1BitL::Off => 0,
+            Message1BitL::On => 1,
+            Message1BitL::Other(v) => return self.set_bit_l_phys_val(v),
+        };
+        self.set_bit_l_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `BIT_L`.
@@ -447,11 +448,12 @@ impl Message1MultiplexorM16 {
     /// Sets the value of `BIT_L`.
     #[inline(always)]
     pub fn set_bit_l(&mut self, value: Message1BitL) -> Result<(), CanError> {
-        match value {
-            Message1BitL::Off => self.set_bit_l_raw_val(0),
-            Message1BitL::On => self.set_bit_l_raw_val(1),
-            Message1BitL::Other(v) => self.set_bit_l_phys_val(v)?,
-        }
+        let value = match value {
+            Message1BitL::Off => 0,
+            Message1BitL::On => 1,
+            Message1BitL::Other(v) => return self.set_bit_l_phys_val(v),
+        };
+        self.set_bit_l_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `BIT_L`.
@@ -844,11 +846,12 @@ impl Message1MultiplexorM24 {
     /// Sets the value of `BIT_L`.
     #[inline(always)]
     pub fn set_bit_l(&mut self, value: Message1BitL) -> Result<(), CanError> {
-        match value {
-            Message1BitL::Off => self.set_bit_l_raw_val(0),
-            Message1BitL::On => self.set_bit_l_raw_val(1),
-            Message1BitL::Other(v) => self.set_bit_l_phys_val(v)?,
-        }
+        let value = match value {
+            Message1BitL::Off => 0,
+            Message1BitL::On => 1,
+            Message1BitL::Other(v) => return self.set_bit_l_phys_val(v),
+        };
+        self.set_bit_l_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `BIT_L`.

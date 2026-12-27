@@ -258,14 +258,15 @@ impl ControlCmd {
         &mut self,
         value: ControlCmdTargetMode,
     ) -> Result<(), CanError> {
-        match value {
-            ControlCmdTargetMode::Off => self.set_target_mode_raw_val(0),
-            ControlCmdTargetMode::Assist => self.set_target_mode_raw_val(1),
-            ControlCmdTargetMode::PositionRelative => self.set_target_mode_raw_val(2),
-            ControlCmdTargetMode::Torque => self.set_target_mode_raw_val(3),
-            ControlCmdTargetMode::PositionAbsolute => self.set_target_mode_raw_val(4),
-            ControlCmdTargetMode::Other(v) => self.set_target_mode_phys_val(v)?,
-        }
+        let value = match value {
+            ControlCmdTargetMode::Off => 0,
+            ControlCmdTargetMode::Assist => 1,
+            ControlCmdTargetMode::PositionRelative => 2,
+            ControlCmdTargetMode::Torque => 3,
+            ControlCmdTargetMode::PositionAbsolute => 4,
+            ControlCmdTargetMode::Other(v) => return self.set_target_mode_phys_val(v),
+        };
+        self.set_target_mode_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `TargetMode`.

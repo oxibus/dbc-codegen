@@ -86,11 +86,12 @@ impl Message1 {
     /// Sets the value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1(&mut self, value: Message1Signal1) -> Result<(), CanError> {
-        match value {
-            Message1Signal1::One => self.set_signal1_raw_val(1),
-            Message1Signal1::Zero => self.set_signal1_raw_val(0),
-            Message1Signal1::Other(v) => self.set_signal1_phys_val(v)?,
-        }
+        let value = match value {
+            Message1Signal1::One => 1,
+            Message1Signal1::Zero => 0,
+            Message1Signal1::Other(v) => return self.set_signal1_phys_val(v),
+        };
+        self.set_signal1_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Signal1`.

@@ -119,20 +119,15 @@ impl DriverHeartbeat {
         &mut self,
         value: DriverHeartbeatDriverHeartbeatCmd,
     ) -> Result<(), CanError> {
-        match value {
-            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdReboot => {
-                self.set_driver_heartbeat_cmd_raw_val(2)
-            }
-            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdSync => {
-                self.set_driver_heartbeat_cmd_raw_val(1)
-            }
-            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdNoop => {
-                self.set_driver_heartbeat_cmd_raw_val(0)
-            }
+        let value = match value {
+            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdReboot => 2,
+            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdSync => 1,
+            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdNoop => 0,
             DriverHeartbeatDriverHeartbeatCmd::Other(v) => {
-                self.set_driver_heartbeat_cmd_phys_val(v)?
+                return self.set_driver_heartbeat_cmd_phys_val(v);
             }
-        }
+        };
+        self.set_driver_heartbeat_cmd_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `DRIVER_HEARTBEAT_cmd`.
@@ -364,15 +359,14 @@ impl IoDebug {
         &mut self,
         value: IoDebugIoDebugTestEnum,
     ) -> Result<(), CanError> {
-        match value {
-            IoDebugIoDebugTestEnum::IoDebugTest2EnumTwo => {
-                self.set_io_debug_test_enum_raw_val(2)
+        let value = match value {
+            IoDebugIoDebugTestEnum::IoDebugTest2EnumTwo => 2,
+            IoDebugIoDebugTestEnum::IoDebugTest2EnumOne => 1,
+            IoDebugIoDebugTestEnum::Other(v) => {
+                return self.set_io_debug_test_enum_phys_val(v);
             }
-            IoDebugIoDebugTestEnum::IoDebugTest2EnumOne => {
-                self.set_io_debug_test_enum_raw_val(1)
-            }
-            IoDebugIoDebugTestEnum::Other(v) => self.set_io_debug_test_enum_phys_val(v)?,
-        }
+        };
+        self.set_io_debug_test_enum_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `IO_DEBUG_test_enum`.

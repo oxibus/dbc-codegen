@@ -363,13 +363,14 @@ impl Msg2 {
     /// Sets the value of `Test7`.
     #[inline(always)]
     pub fn set_test7(&mut self, value: Msg2Test7) -> Result<(), CanError> {
-        match value {
-            Msg2Test7::A => self.set_test7_raw_val(1),
-            Msg2Test7::B => self.set_test7_raw_val(2),
-            Msg2Test7::C => self.set_test7_raw_val(3),
-            Msg2Test7::D => self.set_test7_raw_val(4),
-            Msg2Test7::Other(v) => self.set_test7_phys_val(v)?,
-        }
+        let value = match value {
+            Msg2Test7::A => 1,
+            Msg2Test7::B => 2,
+            Msg2Test7::C => 3,
+            Msg2Test7::D => 4,
+            Msg2Test7::Other(v) => return self.set_test7_phys_val(v),
+        };
+        self.set_test7_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Test7`.

@@ -5140,12 +5140,13 @@ impl Bremse53 {
     /// Sets the value of `Diag_FL`.
     #[inline(always)]
     pub fn set_diag_fl(&mut self, value: Bremse53DiagFl) -> Result<(), CanError> {
-        match value {
-            Bremse53DiagFl::SignalError => self.set_diag_fl_raw_val(2),
-            Bremse53DiagFl::LineError => self.set_diag_fl_raw_val(1),
-            Bremse53DiagFl::SignalOk => self.set_diag_fl_raw_val(0),
-            Bremse53DiagFl::Other(v) => self.set_diag_fl_phys_val(v)?,
-        }
+        let value = match value {
+            Bremse53DiagFl::SignalError => 2,
+            Bremse53DiagFl::LineError => 1,
+            Bremse53DiagFl::SignalOk => 0,
+            Bremse53DiagFl::Other(v) => return self.set_diag_fl_phys_val(v),
+        };
+        self.set_diag_fl_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Diag_FL`.
@@ -5204,12 +5205,13 @@ impl Bremse53 {
     /// Sets the value of `Diag_FR`.
     #[inline(always)]
     pub fn set_diag_fr(&mut self, value: Bremse53DiagFr) -> Result<(), CanError> {
-        match value {
-            Bremse53DiagFr::SignalError => self.set_diag_fr_raw_val(2),
-            Bremse53DiagFr::LineError => self.set_diag_fr_raw_val(1),
-            Bremse53DiagFr::SignalOk => self.set_diag_fr_raw_val(0),
-            Bremse53DiagFr::Other(v) => self.set_diag_fr_phys_val(v)?,
-        }
+        let value = match value {
+            Bremse53DiagFr::SignalError => 2,
+            Bremse53DiagFr::LineError => 1,
+            Bremse53DiagFr::SignalOk => 0,
+            Bremse53DiagFr::Other(v) => return self.set_diag_fr_phys_val(v),
+        };
+        self.set_diag_fr_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Diag_FR`.
@@ -5268,12 +5270,13 @@ impl Bremse53 {
     /// Sets the value of `Diag_RL`.
     #[inline(always)]
     pub fn set_diag_rl(&mut self, value: Bremse53DiagRl) -> Result<(), CanError> {
-        match value {
-            Bremse53DiagRl::SignalError => self.set_diag_rl_raw_val(2),
-            Bremse53DiagRl::LineError => self.set_diag_rl_raw_val(1),
-            Bremse53DiagRl::SignalOk => self.set_diag_rl_raw_val(0),
-            Bremse53DiagRl::Other(v) => self.set_diag_rl_phys_val(v)?,
-        }
+        let value = match value {
+            Bremse53DiagRl::SignalError => 2,
+            Bremse53DiagRl::LineError => 1,
+            Bremse53DiagRl::SignalOk => 0,
+            Bremse53DiagRl::Other(v) => return self.set_diag_rl_phys_val(v),
+        };
+        self.set_diag_rl_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Diag_RL`.
@@ -5332,12 +5335,13 @@ impl Bremse53 {
     /// Sets the value of `Diag_RR`.
     #[inline(always)]
     pub fn set_diag_rr(&mut self, value: Bremse53DiagRr) -> Result<(), CanError> {
-        match value {
-            Bremse53DiagRr::SignalError => self.set_diag_rr_raw_val(2),
-            Bremse53DiagRr::LineError => self.set_diag_rr_raw_val(1),
-            Bremse53DiagRr::SignalOk => self.set_diag_rr_raw_val(0),
-            Bremse53DiagRr::Other(v) => self.set_diag_rr_phys_val(v)?,
-        }
+        let value = match value {
+            Bremse53DiagRr::SignalError => 2,
+            Bremse53DiagRr::LineError => 1,
+            Bremse53DiagRr::SignalOk => 0,
+            Bremse53DiagRr::Other(v) => return self.set_diag_rr_phys_val(v),
+        };
+        self.set_diag_rr_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Diag_RR`.
@@ -5614,16 +5618,13 @@ impl Bremse53 {
         &mut self,
         value: Bremse53AbsFaultInfo,
     ) -> Result<(), CanError> {
-        match value {
-            Bremse53AbsFaultInfo::ActiveFaultsStored => {
-                self.set_abs_fault_info_raw_val(2)
-            }
-            Bremse53AbsFaultInfo::InactiveFaultsStored => {
-                self.set_abs_fault_info_raw_val(1)
-            }
-            Bremse53AbsFaultInfo::NoFaultsStored => self.set_abs_fault_info_raw_val(0),
-            Bremse53AbsFaultInfo::Other(v) => self.set_abs_fault_info_phys_val(v)?,
-        }
+        let value = match value {
+            Bremse53AbsFaultInfo::ActiveFaultsStored => 2,
+            Bremse53AbsFaultInfo::InactiveFaultsStored => 1,
+            Bremse53AbsFaultInfo::NoFaultsStored => 0,
+            Bremse53AbsFaultInfo::Other(v) => return self.set_abs_fault_info_phys_val(v),
+        };
+        self.set_abs_fault_info_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `ABS_fault_info`.

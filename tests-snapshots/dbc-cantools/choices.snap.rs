@@ -91,27 +91,28 @@ impl Foo {
     /// Sets the value of `Foo`.
     #[inline(always)]
     pub fn set_foo(&mut self, value: FooFoo) -> Result<(), CanError> {
-        match value {
-            FooFoo::Reserved(v @ (5 | 6)) => self.set_foo_raw_val(v),
+        let value = match value {
+            FooFoo::Reserved(v @ (5 | 6)) => v,
             FooFoo::Reserved(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: Foo::MESSAGE_ID,
                     signal: "Foo",
                 });
             }
-            FooFoo::Unused2 => self.set_foo_raw_val(4),
-            FooFoo::Unused(v @ (2 | 3)) => self.set_foo_raw_val(v),
+            FooFoo::Unused2 => 4,
+            FooFoo::Unused(v @ (2 | 3)) => v,
             FooFoo::Unused(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: Foo::MESSAGE_ID,
                     signal: "Foo",
                 });
             }
-            FooFoo::XÄ => self.set_foo_raw_val(1),
-            FooFoo::WithSpace => self.set_foo_raw_val(0),
-            FooFoo::ANegativeValue => self.set_foo_raw_val(-5),
-            FooFoo::Other(v) => self.set_foo_phys_val(v)?,
-        }
+            FooFoo::XÄ => 1,
+            FooFoo::WithSpace => 0,
+            FooFoo::ANegativeValue => -5,
+            FooFoo::Other(v) => return self.set_foo_phys_val(v),
+        };
+        self.set_foo_raw_val(value);
         Ok(())
     }
     /// Sets the physical value of `Foo`.
