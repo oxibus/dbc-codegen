@@ -415,25 +415,27 @@ fn non_screaming_snake_case_const_name_is_rejected() {
 
 #[test]
 fn const_name_colliding_with_reserved_const_is_rejected() {
-    let bad = AttributeStruct {
-        type_path: "foo::Bar",
-        const_name: "MESSAGE_ID", // Collides with the generated const MESSAGE_ID
-        scope: AttributeScope::Message,
-        require: "SCP_FreshnessValueId",
-        fields: &[AttributeField {
-            name: "x",
-            source: FieldSource::Attr("SCP_FreshnessValueId"),
-        }],
-        for_node: None,
-    };
-    let err = Config::builder()
-        .dbc_name("test")
-        .dbc_content(DBC)
-        .attribute_structs(&[bad])
-        .build()
-        .generate()
-        .unwrap_err();
-    assert!(format!("{err:#}").contains("collides"), "{err:#}");
+    for const_name in ["MESSAGE_ID", "MESSAGE_SIZE", "MESSAGE_CYCLE_TIME_MS"] {
+        let bad = AttributeStruct {
+            type_path: "foo::Bar",
+            const_name, // Collides with the generated const
+            scope: AttributeScope::Message,
+            require: "SCP_FreshnessValueId",
+            fields: &[AttributeField {
+                name: "x",
+                source: FieldSource::Attr("SCP_FreshnessValueId"),
+            }],
+            for_node: None,
+        };
+        let err = Config::builder()
+            .dbc_name("test")
+            .dbc_content(DBC)
+            .attribute_structs(&[bad])
+            .build()
+            .generate()
+            .unwrap_err();
+        assert!(format!("{err:#}").contains("collides"), "{err:#}");
+    }
 }
 
 #[test]

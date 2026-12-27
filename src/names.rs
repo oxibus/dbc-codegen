@@ -16,7 +16,7 @@ use crate::utils::{
     MessageExt, SignalExt, enum_name, multiplex_enum_name, multiplexed_enum_variant_name,
     multiplexed_enum_variant_wrapper_name,
 };
-use crate::{accessor_name_for, message_ignored, multiplexed_indexes, multiplexed_signals};
+use crate::{accessor_name_for, multiplexed_indexes, multiplexed_signals};
 
 /// Types that the generated code defines, imports, or uses from the prelude.
 const RESERVED_TYPES: &[&str] = &[
@@ -63,9 +63,6 @@ pub fn make_names_unique(dbc: &mut Dbc) {
 
     // The types of all messages take precedence over the types of signals
     for index in 0..dbc.messages.len() {
-        if message_ignored(&dbc.messages[index]) {
-            continue;
-        }
         let msg = &mut dbc.messages[index];
         let original = msg.name.clone();
         for name in candidates(&original) {
@@ -83,16 +80,13 @@ pub fn make_names_unique(dbc: &mut Dbc) {
     }
 
     for index in 0..dbc.messages.len() {
-        if !message_ignored(&dbc.messages[index]) {
-            rename_signals(dbc, index, &mut used);
-        }
+        rename_signals(dbc, index, &mut used);
     }
 }
 
 fn rename_signals(dbc: &mut Dbc, msg_index: usize, used: &mut Names) {
     let msg = dbc.messages[msg_index].clone();
-    // Nothing is generated for multiplexed signals without a multiplexor. Errors are reported when
-    // generating the code.
+    // Errors are reported when generating the code
     let multiplexor = msg
         .signals
         .iter()

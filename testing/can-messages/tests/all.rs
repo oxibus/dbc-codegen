@@ -21,13 +21,14 @@ use can_messages::{
     PhysValClash, PhysValClashState, RangesClashSelectorM1, RangesClashSelectorM3,
     RangesWiderThanSignals, RepeatedClash, RepeatedClashRaw2, RepeatedEnumFlag,
     RepeatedEnumSelectorM0, RepeatedEnumSelectorM1, RepeatedInverted, RepeatedInvertedValue,
-    Result2, RoundedLimits, ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble, ScaledEnumsHalf,
-    ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth, ScaledFloats, ScaledIntegers,
-    ScaledSignals, ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits,
-    SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal,
+    Result2, RoundedLimits, ScaledBits, ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble,
+    ScaledEnumsHalf, ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth, ScaledFloats,
+    ScaledIntegers, ScaledSignals, ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7,
+    SingleBits, SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal,
     UnspecifiedLimits, UnusualEnums, UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated,
-    UnusualEnumsUndescribed, UnusualEnumsWide, WithoutMultiplexor, X4multiplexedNameClash,
-    X4multiplexedNameClashSelectorM0, X4multiplexedNameClashSelectorM1, no_signals,
+    UnusualEnumsUndescribed, UnusualEnumsWide, X4multiplexedNameClash,
+    X4multiplexedNameClashSelectorM0, X4multiplexedNameClashSelectorM1, XSelf, XSelfLevel,
+    no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
@@ -568,6 +569,33 @@ fn described_values_are_symmetrical() {
 }
 
 #[test]
+fn names_that_are_not_valid_in_rust() {
+    use XSelfLevel as Level;
+    let mut m = XSelf::new(1, 2, Level::Minus5v).unwrap();
+    assert_eq!((m.xgen(), m.xtype(), m.level_raw_val()), (1, 2, 1));
+    for (value, raw) in [
+        (Level::Plus5v(0), 0),
+        (Level::Minus5v, 1),
+        (Level::Plus5v(2), 2),
+        (Level::MS, 3),
+        (Level::NotUsed(4), 4),
+        (Level::NotUsed(5), 5),
+        (Level::XOther, 6),
+        (Level::X, 7),
+        (Level::Mode, 8),
+        // `Mode2` is the name of the next description
+        (Level::Mode3, 9),
+        (Level::Mode2, 10),
+        (Level::Ab, 11),
+        (Level::AB, 12),
+        (Level::Other(13), 13),
+    ] {
+        m.set_level(value).unwrap();
+        assert_eq!((m.level(), m.level_raw_val()), (value, raw));
+    }
+}
+
+#[test]
 fn unusual_enums_are_symmetrical() {
     use UnusualEnumsBit as Bit;
     use UnusualEnumsInverted as Inverted;
@@ -659,13 +687,10 @@ fn single_bits() {
         true,
         SingleBitsSignedEnum::On,
         true,
-        true,
     )
     .unwrap();
-    assert_eq!(m.raw(), &[0b10_1100]);
+    assert_eq!(m.raw(), &[0b1100]);
     assert!(m.signed_inverted_phys_val());
-    // The physical value is 1 or 2, so this is not an inverted bit
-    assert!(m.signed_negated());
     assert!(m.inverted_phys_val());
     assert!(m.signed_bit());
     assert_eq!(m.signed_bit_raw_val(), -1);
@@ -680,14 +705,31 @@ fn single_bits() {
     m.set_signed_bit(false).unwrap();
     m.set_signed_enum(SingleBitsSignedEnum::Off).unwrap();
     m.set_signed_inverted_phys_val(false).unwrap();
-    m.set_signed_negated(false).unwrap();
-    assert_eq!(m.raw(), &[0b01_0011]);
+    assert_eq!(m.raw(), &[0b1_0011]);
     assert!(!m.signed_inverted_phys_val());
-    assert!(!m.signed_negated());
     assert!(!m.inverted_phys_val());
     assert!(!m.signed_bit());
     assert_eq!(m.inverted_enum(), SingleBitsInvertedEnum::Idle);
     assert_eq!(m.signed_enum(), SingleBitsSignedEnum::Off);
+}
+
+/// Only bits with a physical value of 0 or 1 are booleans.
+#[test]
+fn scaled_bits() {
+    let mut m = ScaledBits::new(2, 100, -0.4).unwrap();
+    assert_eq!(m.raw(), &[0b111]);
+    assert_eq!((m.one_or_two(), m.percent(), m.tenth()), (2, 100, -0.4));
+
+    m.set_one_or_two(1).unwrap();
+    m.set_percent(0).unwrap();
+    m.set_tenth(-0.5).unwrap();
+    assert_eq!(m.raw(), &[0]);
+    assert_eq!((m.one_or_two(), m.percent(), m.tenth()), (1, 0, -0.5));
+
+    let err = Err(CanError::ParameterOutOfRange {
+        message_id: ScaledBits::MESSAGE_ID,
+    });
+    assert_eq!((m.set_one_or_two(0), m.set_percent(101)), (err, err));
 }
 
 #[test]
@@ -1122,11 +1164,6 @@ fn numbers_of_clashing_names_do_not_clash() {
         NumberClash2::MESSAGE_ID,
         StandardId::new(1371).unwrap().into()
     );
-
-    let mut m = WithoutMultiplexor::new(1).unwrap();
-    m.set_m0(2).unwrap();
-    assert_eq!(m.m0(), 2);
-    assert_eq!(WithoutMultiplexor::NEW_MAX, 255);
 }
 
 /// `no_signals` uses the error type of the main module.

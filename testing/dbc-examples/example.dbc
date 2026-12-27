@@ -177,7 +177,11 @@ BO_ 1363 SingleBits: 1 Sit
  SG_ SignedBit : 2|1@1- (1,0) [-1|0] "" Vector__XXX
  SG_ SignedEnum : 3|1@1- (1,0) [-1|0] "" Vector__XXX
  SG_ SignedInverted : 4|1@1- (1,1) [0|1] "" Vector__XXX
- SG_ SignedNegated : 5|1@1- (-1,1) [1|2] "" Vector__XXX
+
+BO_ 1394 ScaledBits: 1 Sit
+ SG_ OneOrTwo : 0|1@1- (-1,1) [1|2] "" Vector__XXX
+ SG_ Percent : 1|1@1+ (100,0) [0|100] "" Vector__XXX
+ SG_ Tenth : 2|1@1+ (0.1,-0.5) [0|0] "" Vector__XXX
 
 BO_ 1354 ScaledEnums: 5 Sit
  SG_ Half : 0|8@1+ (0.5,0) [0|100] "" Vector__XXX
@@ -193,6 +197,14 @@ BO_ 1364 UnusualEnums: 10 Sit
  SG_ Undescribed : 2|2@1+ (1,0) [0|3] "" Vector__XXX
  SG_ Negated : 8|8@1+ (-1,0) [-250|0] "" Vector__XXX
  SG_ Wide : 16|64@1- (1,0) [0|0] "" Vector__XXX
+
+BO_ 1392 Self_: 3 Sit
+ SG_ Gen : 0|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ type_ : 8|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ Level : 16|8@1+ (1,0) [0|0] "" Vector__XXX
+
+BO_ 1395 WideEnum: 8 Sit
+ SG_ Unsigned : 0|64@1+ (1,0) [0|0] "" Vector__XXX
 
 BO_ 1365 MultiplexedEnum: 2 Sit
  SG_ Mux M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
@@ -233,10 +245,6 @@ BO_ 1370 Number_Clash: 1 Sit
 
 BO_ 1371 NumberClash2: 1 Sit
  SG_ Value : 0|8@1+ (1,0) [0|255] "" Vector__XXX
-
-BO_ 1372 WithoutMultiplexor: 2 Sit
- SG_ M0 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
- SG_ New m0 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
 
 BO_ 1375 PhysValClash: 1 Sit
  SG_ Value : 0|1@1+ (-1,1) [0|1] "" Vector__XXX
@@ -307,6 +315,8 @@ VAL_ 1364 Inverted 0 "Any" 1 "Any";
 VAL_ 1364 Undescribed 4 "Ignored" -3 "Ignored";
 VAL_ 1364 Negated 0 "Off" 255 "Invalid";
 VAL_ 1364 Wide -9223372036854775808 "Min" -1 "Invalid";
+VAL_ 1392 Level 0 "+5V" 1 "-5V" 2 "+5V" 3 "m/s²" 4 "Not used" 5 "NOT_USED" 6 "Other" 7 "²" 8 "Mode" 9 "Mode*" 10 "Mode 2" 11 "ab" 12 "a_b";
+VAL_ 1395 Unsigned 0 "Off" 18446744073709551614 "Error" 18446744073709551615 "Invalid";
 VAL_ 1365 Level 2 "On" 255 "Invalid";
 VAL_ 1362 Single 0 "Zero";
 
