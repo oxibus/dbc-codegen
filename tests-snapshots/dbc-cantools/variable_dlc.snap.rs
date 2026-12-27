@@ -64,8 +64,7 @@ impl TestMessage1 {
     }
     /// Returns the value of `Signal1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -97,8 +96,7 @@ impl TestMessage1 {
     }
     /// Returns the value of `Signal2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -130,8 +128,7 @@ impl TestMessage1 {
     }
     /// Returns the value of `Signal3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -246,8 +243,7 @@ impl TestMessage2 {
     }
     /// Returns the value of `Signal4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -286,8 +282,7 @@ impl TestMessage2 {
     }
     /// Returns the value of `Signal5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -329,8 +324,7 @@ impl TestMessage2 {
     }
     /// Returns the value of `Signal6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -372,8 +366,7 @@ impl TestMessage2 {
     }
     /// Returns the value of `Signal7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1
@@ -415,8 +408,7 @@ impl TestMessage2 {
     }
     /// Returns the value of `Signal8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Test
     /// - Factor: 1

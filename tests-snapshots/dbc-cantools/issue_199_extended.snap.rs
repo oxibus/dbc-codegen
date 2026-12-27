@@ -101,8 +101,7 @@ impl DriverDoorStatus {
     }
     /// Returns the value of `DriverDoorOpened`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
@@ -261,8 +260,7 @@ impl Chime {
     }
     /// Returns the value of `ChimeType`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -294,8 +292,7 @@ impl Chime {
     }
     /// Returns the value of `ChimeRepeat`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -327,8 +324,7 @@ impl Chime {
     }
     /// Returns the value of `ChimeDuration`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -360,8 +356,7 @@ impl Chime {
     }
     /// Returns the value of `ChimeByte5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -393,8 +388,7 @@ impl Chime {
     }
     /// Returns the value of `ChimeByte4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -495,8 +489,7 @@ impl BlinkerStatus {
     }
     /// Returns the value of `RightBlinker`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
@@ -547,8 +540,7 @@ impl BlinkerStatus {
     }
     /// Returns the value of `LeftBlinker`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
@@ -599,8 +591,7 @@ impl BlinkerStatus {
     }
     /// Returns the value of `BlinkerLight`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
@@ -1067,8 +1058,7 @@ impl GasPedalRegenCruise {
     }
     /// Returns the value of `CruiseControlActive`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     #[inline(always)]

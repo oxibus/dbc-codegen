@@ -63,8 +63,7 @@ impl TestMsgEx {
     }
     /// Returns the value of `TestSig_Copy_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -160,8 +159,7 @@ impl TestMsgStd {
     }
     /// Returns the value of `TestSig_Copy_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -257,8 +255,7 @@ impl TestMsgFdStd {
     }
     /// Returns the value of `TestSig_Copy_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -354,8 +351,7 @@ impl TestMsgFdEx {
     }
     /// Returns the value of `TestSig`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

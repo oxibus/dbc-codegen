@@ -626,8 +626,7 @@ impl LimitsCmd {
     }
     /// Returns the value of `VelocityLimit`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Actuator
     /// - Factor: 1
@@ -661,8 +660,7 @@ impl LimitsCmd {
     }
     /// Returns the value of `AccelLimit`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Actuator
     /// - Factor: 1

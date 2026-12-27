@@ -410,8 +410,7 @@ impl S1234567890123456789012345678901 {
     }
     /// Returns the value of `SS123456789012345678901234567890`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -510,8 +509,7 @@ impl M123456789012345678901234560000 {
     }
     /// Returns the value of `SSS12345678901234567890123456789`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -629,8 +627,7 @@ impl M1234567890123456789012345678901 {
     }
     /// Returns the value of `SS1234567890123456789012345_0000`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -667,8 +664,7 @@ impl M1234567890123456789012345678901 {
     }
     /// Returns the value of `SS1234567890123456789012345_0001`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -705,8 +701,7 @@ impl M1234567890123456789012345678901 {
     }
     /// Returns the value of `SS1234567890123456789012345_0002`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: N12345678901234567890123456_0000
     /// - Factor: 1
@@ -743,8 +738,7 @@ impl M1234567890123456789012345678901 {
     }
     /// Returns the value of `S12345678901234567890123456_0000`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -781,8 +775,7 @@ impl M1234567890123456789012345678901 {
     }
     /// Returns the value of `S1234567890123456789012345678901`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -896,8 +889,7 @@ impl M123456789012345678901234560001 {
     }
     /// Returns the value of `SS1234567890123456789012345_0003`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -934,8 +926,7 @@ impl M123456789012345678901234560001 {
     }
     /// Returns the value of `SS1234567890123456789012345_0004`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -972,8 +963,7 @@ impl M123456789012345678901234560001 {
     }
     /// Returns the value of `S12345678901234567890123456_0001`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1010,8 +1000,7 @@ impl M123456789012345678901234560001 {
     }
     /// Returns the value of `S12345678901234567890123456_0002`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1116,8 +1105,7 @@ impl Mm123456789012345678901234567890 {
     }
     /// Returns the value of `SSS123456789012345678901234_0000`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1154,8 +1142,7 @@ impl Mm123456789012345678901234567890 {
     }
     /// Returns the value of `SS1234567890123456789012345_0005`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

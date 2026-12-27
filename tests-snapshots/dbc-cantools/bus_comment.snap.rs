@@ -175,8 +175,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_L`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -209,8 +208,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_G`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -243,8 +241,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_C`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -277,8 +274,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_J`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -320,8 +316,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_F`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -354,8 +349,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_H`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -388,8 +382,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_B`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -422,8 +415,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_D`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -456,8 +448,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_E`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -490,8 +481,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_K`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -524,8 +514,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_A`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

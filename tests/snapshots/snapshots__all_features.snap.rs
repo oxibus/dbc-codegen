@@ -4167,8 +4167,7 @@ impl UnspecifiedLimits {
     }
     /// Returns the value of `Twelve`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -4210,8 +4209,7 @@ impl UnspecifiedLimits {
     }
     /// Returns the value of `Scaled`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 2
@@ -4254,8 +4252,7 @@ impl UnspecifiedLimits {
     }
     /// Returns the value of `Half`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.5
@@ -4395,8 +4392,7 @@ impl UnspecifiedLimitsSelectorM1 {
     }
     /// Returns the value of `Payload`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -6683,8 +6679,7 @@ impl ScaledEnums {
     }
     /// Returns the value of `Tenth`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -7500,8 +7495,7 @@ impl UnusualEnums {
     }
     /// Returns the value of `Wide`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]

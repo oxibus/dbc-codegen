@@ -193,8 +193,7 @@ impl ExtMuxMultipleValuesMuxM0 {
     }
     /// Returns the value of `muxed_0_3_4_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -237,8 +236,7 @@ impl ExtMuxMultipleValuesMuxM1 {
     }
     /// Returns the value of `muxed_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -281,8 +279,7 @@ impl ExtMuxMultipleValuesMuxM2 {
     }
     /// Returns the value of `muxed_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

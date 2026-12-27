@@ -883,8 +883,7 @@ impl Config<'_> {
             writeln!(w, "/// - Min: {}", signal.min)?;
             writeln!(w, "/// - Max: {}", signal.max)?;
         } else {
-            writeln!(w, "/// - Min: Not specified")?;
-            writeln!(w, "/// - Max: Not specified")?;
+            writeln!(w, "/// - Min/Max: Not specified")?;
         }
         if signal.unit.is_empty() {
             writeln!(w, "/// - Unit: Not specified")?;

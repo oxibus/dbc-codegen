@@ -305,8 +305,7 @@ impl ExtMuxIndepMultiplexorsMuxBM0 {
     }
     /// Returns the value of `muxed_A_0`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -349,8 +348,7 @@ impl ExtMuxIndepMultiplexorsMuxBM1 {
     }
     /// Returns the value of `muxed_B_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -384,8 +382,7 @@ impl ExtMuxIndepMultiplexorsMuxBM1 {
     }
     /// Returns the value of `muxed_A_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -428,8 +425,7 @@ impl ExtMuxIndepMultiplexorsMuxBM2 {
     }
     /// Returns the value of `muxed_B_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

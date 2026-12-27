@@ -58,8 +58,7 @@ impl TheMessage {
     }
     /// Returns the value of `TheSignal`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -157,8 +156,7 @@ impl TheOtherMessage {
     }
     /// Returns the value of `TheSignal`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

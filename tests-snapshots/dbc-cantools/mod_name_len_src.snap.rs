@@ -53,8 +53,7 @@ impl MsgWillBeShortened345678912 {
     }
     /// Returns the value of `Sig_will_be_shortened_3456789_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

@@ -230,8 +230,7 @@ impl CanMultiplexedMultiplexerM0 {
     }
     /// Returns the value of `Value0`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Node0
     #[inline(always)]
@@ -289,8 +288,7 @@ impl CanMultiplexedMultiplexerM1 {
     }
     /// Returns the value of `Value1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Node1
     #[inline(always)]
@@ -430,8 +428,7 @@ impl CanMessage {
     ///
     /// First signal in this message
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Node1, Node2
     /// - Factor: 1

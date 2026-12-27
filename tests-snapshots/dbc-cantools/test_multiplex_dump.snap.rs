@@ -57,8 +57,7 @@ impl MuxedFrame {
     }
     /// Returns the value of `UnmultiplexedSig`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -198,8 +197,7 @@ impl MuxedFrameMultiplexorSigM42 {
     }
     /// Returns the value of `MultiplexedSig`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

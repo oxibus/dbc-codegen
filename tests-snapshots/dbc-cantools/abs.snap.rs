@@ -1639,8 +1639,7 @@ impl Bremse31 {
     }
     /// Returns the value of `Idle_Time`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: "-"
     /// - Receivers: Vector__XXX
     /// - Factor: 1

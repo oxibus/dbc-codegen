@@ -448,8 +448,7 @@ impl Bar {
     }
     /// Returns the value of `Binary32`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: FUM
     /// - Factor: 1
@@ -559,8 +558,7 @@ impl CanFd {
     }
     /// Returns the value of `Fie`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: FUM
     /// - Factor: 1
@@ -609,8 +607,7 @@ impl CanFd {
     }
     /// Returns the value of `Fas`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

@@ -74,8 +74,7 @@ impl DriverHeartbeat {
     }
     /// Returns the value of `DRIVER_HEARTBEAT_cmd`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: SENSOR, MOTOR
     #[inline(always)]
@@ -238,8 +237,7 @@ impl IoDebug {
     }
     /// Returns the value of `IO_DEBUG_test_float`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 0.5
@@ -283,8 +281,7 @@ impl IoDebug {
     }
     /// Returns the value of `IO_DEBUG_test_signed`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 1
@@ -318,8 +315,7 @@ impl IoDebug {
     }
     /// Returns the value of `IO_DEBUG_test_enum`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     #[inline(always)]
@@ -373,8 +369,7 @@ impl IoDebug {
     }
     /// Returns the value of `IO_DEBUG_test_unsigned`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 1
@@ -650,8 +645,7 @@ impl MotorStatus {
     }
     /// Returns the value of `MOTOR_STATUS_speed_kph`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: "kph"
     /// - Receivers: DRIVER, IO
     /// - Factor: 0.001
@@ -697,8 +691,7 @@ impl MotorStatus {
     }
     /// Returns the value of `MOTOR_STATUS_wheel_error`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 1
@@ -819,8 +812,7 @@ impl SensorSonars {
     }
     /// Returns the value of `SENSOR_SONARS_err_count`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 1
@@ -990,8 +982,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     }
     /// Returns the value of `SENSOR_SONARS_rear`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 0.1
@@ -1037,8 +1028,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     }
     /// Returns the value of `SENSOR_SONARS_right`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 0.1
@@ -1084,8 +1074,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     }
     /// Returns the value of `SENSOR_SONARS_middle`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 0.1
@@ -1131,8 +1120,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
     }
     /// Returns the value of `SENSOR_SONARS_left`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DRIVER, IO
     /// - Factor: 0.1
@@ -1187,8 +1175,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_rear`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 0.1
@@ -1237,8 +1224,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_right`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 0.1
@@ -1287,8 +1273,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_middle`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 0.1
@@ -1337,8 +1322,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_left`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: DBG
     /// - Factor: 0.1

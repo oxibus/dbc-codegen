@@ -57,8 +57,7 @@ impl Message0 {
     }
     /// Returns the value of `FooSignal`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -114,8 +113,7 @@ impl Message0 {
     }
     /// Returns the value of `BarSignal`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]

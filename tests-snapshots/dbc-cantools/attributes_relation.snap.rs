@@ -55,8 +55,7 @@ impl Message2 {
     }
     /// Returns the value of `signal_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: ECU1
     /// - Factor: 1
@@ -155,8 +154,7 @@ impl Message1 {
     }
     /// Returns the value of `signal_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: ECU2
     /// - Factor: 1

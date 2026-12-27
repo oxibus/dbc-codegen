@@ -1582,8 +1582,7 @@ impl RtDl1mk3Speed {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2860,8 +2859,7 @@ impl RtIrTempTemp7 {
     }
     /// Returns the value of `IR_Temperature_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -2988,8 +2986,7 @@ impl RtIrTempTempRr2 {
     }
     /// Returns the value of `IR_Temperature_32`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3038,8 +3035,7 @@ impl RtIrTempTempRr2 {
     }
     /// Returns the value of `IR_Temperature_31`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3088,8 +3084,7 @@ impl RtIrTempTempRr2 {
     }
     /// Returns the value of `IR_Temperature_30`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3138,8 +3133,7 @@ impl RtIrTempTempRr2 {
     }
     /// Returns the value of `IR_Temperature_29`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3266,8 +3260,7 @@ impl RtIrTempTempRl2 {
     }
     /// Returns the value of `IR_Temperature_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3316,8 +3309,7 @@ impl RtIrTempTempRl2 {
     }
     /// Returns the value of `IR_Temperature_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3366,8 +3358,7 @@ impl RtIrTempTempRl2 {
     }
     /// Returns the value of `IR_Temperature_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3416,8 +3407,7 @@ impl RtIrTempTempRl2 {
     }
     /// Returns the value of `IR_Temperature_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3544,8 +3534,7 @@ impl RtIrTempTempFr2 {
     }
     /// Returns the value of `IR_Temperature_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3594,8 +3583,7 @@ impl RtIrTempTempFr2 {
     }
     /// Returns the value of `IR_Temperature_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3644,8 +3632,7 @@ impl RtIrTempTempFr2 {
     }
     /// Returns the value of `IR_Temperature_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3694,8 +3681,7 @@ impl RtIrTempTempFr2 {
     }
     /// Returns the value of `IR_Temperature_13`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3822,8 +3808,7 @@ impl RtIrTempTempFl2 {
     }
     /// Returns the value of `IR_Temperature_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3872,8 +3857,7 @@ impl RtIrTempTempFl2 {
     }
     /// Returns the value of `IR_Temperature_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3922,8 +3906,7 @@ impl RtIrTempTempFl2 {
     }
     /// Returns the value of `IR_Temperature_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3972,8 +3955,7 @@ impl RtIrTempTempFl2 {
     }
     /// Returns the value of `IR_Temperature_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4100,8 +4082,7 @@ impl RtIrTempTempRr1 {
     }
     /// Returns the value of `IR_Temperature_28`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4150,8 +4131,7 @@ impl RtIrTempTempRr1 {
     }
     /// Returns the value of `IR_Temperature_27`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4200,8 +4180,7 @@ impl RtIrTempTempRr1 {
     }
     /// Returns the value of `IR_Temperature_26`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4250,8 +4229,7 @@ impl RtIrTempTempRr1 {
     }
     /// Returns the value of `IR_Temperature_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4378,8 +4356,7 @@ impl RtIrTempTempRl1 {
     }
     /// Returns the value of `IR_Temperature_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4428,8 +4405,7 @@ impl RtIrTempTempRl1 {
     }
     /// Returns the value of `IR_Temperature_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4478,8 +4454,7 @@ impl RtIrTempTempRl1 {
     }
     /// Returns the value of `IR_Temperature_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4528,8 +4503,7 @@ impl RtIrTempTempRl1 {
     }
     /// Returns the value of `IR_Temperature_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4656,8 +4630,7 @@ impl RtIrTempTempFr1 {
     }
     /// Returns the value of `IR_Temperature_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4706,8 +4679,7 @@ impl RtIrTempTempFr1 {
     }
     /// Returns the value of `IR_Temperature_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4756,8 +4728,7 @@ impl RtIrTempTempFr1 {
     }
     /// Returns the value of `IR_Temperature_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4806,8 +4777,7 @@ impl RtIrTempTempFr1 {
     }
     /// Returns the value of `IR_Temperature_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4934,8 +4904,7 @@ impl RtIrTempTempFl1 {
     }
     /// Returns the value of `IR_Temperature_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4984,8 +4953,7 @@ impl RtIrTempTempFl1 {
     }
     /// Returns the value of `IR_Temperature_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5034,8 +5002,7 @@ impl RtIrTempTempFl1 {
     }
     /// Returns the value of `IR_Temperature_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5084,8 +5051,7 @@ impl RtIrTempTempFl1 {
     }
     /// Returns the value of `IR_Temperature_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5198,8 +5164,7 @@ impl RtIrTempTemp32 {
     }
     /// Returns the value of `IR_Temperature_32`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5312,8 +5277,7 @@ impl RtIrTempTemp31 {
     }
     /// Returns the value of `IR_Temperature_31`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5426,8 +5390,7 @@ impl RtIrTempTemp30 {
     }
     /// Returns the value of `IR_Temperature_30`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5540,8 +5503,7 @@ impl RtIrTempTemp29 {
     }
     /// Returns the value of `IR_Temperature_29`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5654,8 +5616,7 @@ impl RtIrTempTemp28 {
     }
     /// Returns the value of `IR_Temperature_28`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5768,8 +5729,7 @@ impl RtIrTempTemp27 {
     }
     /// Returns the value of `IR_Temperature_27`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5882,8 +5842,7 @@ impl RtIrTempTemp26 {
     }
     /// Returns the value of `IR_Temperature_26`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5996,8 +5955,7 @@ impl RtIrTempTemp25 {
     }
     /// Returns the value of `IR_Temperature_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6110,8 +6068,7 @@ impl RtIrTempTemp24 {
     }
     /// Returns the value of `IR_Temperature_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6224,8 +6181,7 @@ impl RtIrTempTemp22 {
     }
     /// Returns the value of `IR_Temperature_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6338,8 +6294,7 @@ impl RtIrTempTemp23 {
     }
     /// Returns the value of `IR_Temperature_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6452,8 +6407,7 @@ impl RtIrTempTemp21 {
     }
     /// Returns the value of `IR_Temperature_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6566,8 +6520,7 @@ impl RtIrTempTemp20 {
     }
     /// Returns the value of `IR_Temperature_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6680,8 +6633,7 @@ impl RtIrTempTemp19 {
     }
     /// Returns the value of `IR_Temperature_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6794,8 +6746,7 @@ impl RtIrTempTemp18 {
     }
     /// Returns the value of `IR_Temperature_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6908,8 +6859,7 @@ impl RtIrTempTemp16 {
     }
     /// Returns the value of `IR_Temperature_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7022,8 +6972,7 @@ impl RtIrTempTemp15 {
     }
     /// Returns the value of `IR_Temperature_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7136,8 +7085,7 @@ impl RtIrTempTemp14 {
     }
     /// Returns the value of `IR_Temperature_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7250,8 +7198,7 @@ impl RtIrTempTemp13 {
     }
     /// Returns the value of `IR_Temperature_13`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7364,8 +7311,7 @@ impl RtIrTempTemp12 {
     }
     /// Returns the value of `IR_Temperature_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7478,8 +7424,7 @@ impl RtIrTempTemp11 {
     }
     /// Returns the value of `IR_Temperature_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7592,8 +7537,7 @@ impl RtIrTempTemp10 {
     }
     /// Returns the value of `IR_Temperature_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7706,8 +7650,7 @@ impl RtIrTempTemp8 {
     }
     /// Returns the value of `IR_Temperature_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7820,8 +7763,7 @@ impl RtIrTempTemp9 {
     }
     /// Returns the value of `IR_Temperature_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7934,8 +7876,7 @@ impl RtIrTempTemp17 {
     }
     /// Returns the value of `IR_Temperature_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8048,8 +7989,7 @@ impl RtIrTempTemp6 {
     }
     /// Returns the value of `IR_Temperature_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8162,8 +8102,7 @@ impl RtIrTempTemp5 {
     }
     /// Returns the value of `IR_Temperature_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8276,8 +8215,7 @@ impl RtIrTempTemp4 {
     }
     /// Returns the value of `IR_Temperature_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8390,8 +8328,7 @@ impl RtIrTempTemp3 {
     }
     /// Returns the value of `IR_Temperature_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8504,8 +8441,7 @@ impl RtIrTempTemp2 {
     }
     /// Returns the value of `IR_Temperature_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8618,8 +8554,7 @@ impl RtIrTempTemp1 {
     }
     /// Returns the value of `IR_Temperature_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -9935,8 +9870,7 @@ impl RtSbTrigAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -9971,8 +9905,7 @@ impl RtSbTrigAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10007,8 +9940,7 @@ impl RtSbTrigAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10105,8 +10037,7 @@ impl RtDl1mk3MeasureTime12 {
     }
     /// Returns the value of `Measured_Time_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10212,8 +10143,7 @@ impl RtDl1mk3MeasureTime11 {
     }
     /// Returns the value of `Measured_Time_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10319,8 +10249,7 @@ impl RtDl1mk3MeasureTime10 {
     }
     /// Returns the value of `Measured_Time_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10426,8 +10355,7 @@ impl RtDl1mk3MeasureTime9 {
     }
     /// Returns the value of `Measured_Time_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10533,8 +10461,7 @@ impl RtDl1mk3MeasureTime8 {
     }
     /// Returns the value of `Measured_Time_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10640,8 +10567,7 @@ impl RtDl1mk3MeasureTime7 {
     }
     /// Returns the value of `Measured_Time_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10747,8 +10673,7 @@ impl RtDl1mk3MeasureTime6 {
     }
     /// Returns the value of `Measured_Time_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10854,8 +10779,7 @@ impl RtDl1mk3MeasureTime5 {
     }
     /// Returns the value of `Measured_Time_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10961,8 +10885,7 @@ impl RtDl1mk3MeasureTime4 {
     }
     /// Returns the value of `Measured_Time_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -11068,8 +10991,7 @@ impl RtDl1mk3MeasureTime3 {
     }
     /// Returns the value of `Measured_Time_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -11175,8 +11097,7 @@ impl RtDl1mk3MeasureTime2 {
     }
     /// Returns the value of `Measured_Time_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -11282,8 +11203,7 @@ impl RtDl1mk3MeasureTime1 {
     }
     /// Returns the value of `Measured_Time_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -11389,8 +11309,7 @@ impl RtDl1mk3Rpm {
     }
     /// Returns the value of `RPM`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -11488,8 +11407,7 @@ impl RtDl1mk3Freq4 {
     }
     /// Returns the value of `Frequency_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -11599,8 +11517,7 @@ impl RtDl1mk3Freq3 {
     }
     /// Returns the value of `Frequency_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -11710,8 +11627,7 @@ impl RtDl1mk3Freq2 {
     }
     /// Returns the value of `Frequency_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -11821,8 +11737,7 @@ impl RtDl1mk3Misc3 {
     }
     /// Returns the value of `Misc_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -11932,8 +11847,7 @@ impl RtDl1mk3Misc2 {
     }
     /// Returns the value of `Misc_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -12043,8 +11957,7 @@ impl RtDl1mk3Misc1 {
     }
     /// Returns the value of `Misc_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -12154,8 +12067,7 @@ impl RtDl1mk3Aux31 {
     }
     /// Returns the value of `AUX_31`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12265,8 +12177,7 @@ impl RtDl1mk3Aux30 {
     }
     /// Returns the value of `AUX_30`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12376,8 +12287,7 @@ impl RtDl1mk3Aux29 {
     }
     /// Returns the value of `AUX_29`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12487,8 +12397,7 @@ impl RtDl1mk3Aux28 {
     }
     /// Returns the value of `AUX_28`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12598,8 +12507,7 @@ impl RtDl1mk3Aux27 {
     }
     /// Returns the value of `AUX_27`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12709,8 +12617,7 @@ impl RtDl1mk3Aux26 {
     }
     /// Returns the value of `AUX_26`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12820,8 +12727,7 @@ impl RtDl1mk3Aux25 {
     }
     /// Returns the value of `AUX_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12931,8 +12837,7 @@ impl RtDl1mk3Aux24 {
     }
     /// Returns the value of `AUX_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13042,8 +12947,7 @@ impl RtDl1mk3Aux23 {
     }
     /// Returns the value of `AUX_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13153,8 +13057,7 @@ impl RtDl1mk3Aux22 {
     }
     /// Returns the value of `AUX_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 10
@@ -13263,8 +13166,7 @@ impl RtDl1mk3Aux21 {
     }
     /// Returns the value of `AUX_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13374,8 +13276,7 @@ impl RtDl1mk3Aux20 {
     }
     /// Returns the value of `AUX_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13485,8 +13386,7 @@ impl RtDl1mk3Aux19 {
     }
     /// Returns the value of `AUX_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13596,8 +13496,7 @@ impl RtDl1mk3Aux18 {
     }
     /// Returns the value of `AUX_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13707,8 +13606,7 @@ impl RtDl1mk3Aux17 {
     }
     /// Returns the value of `AUX_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13818,8 +13716,7 @@ impl RtDl1mk3Aux16 {
     }
     /// Returns the value of `AUX_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13929,8 +13826,7 @@ impl RtDl1mk3Aux15 {
     }
     /// Returns the value of `AUX_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14040,8 +13936,7 @@ impl RtDl1mk3Aux14 {
     }
     /// Returns the value of `AUX_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14151,8 +14046,7 @@ impl RtDl1mk3Aux13 {
     }
     /// Returns the value of `AUX_13`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14262,8 +14156,7 @@ impl RtDl1mk3Aux12 {
     }
     /// Returns the value of `AUX_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14373,8 +14266,7 @@ impl RtDl1mk3Aux11 {
     }
     /// Returns the value of `AUX_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14484,8 +14376,7 @@ impl RtDl1mk3Aux9 {
     }
     /// Returns the value of `AUX_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14595,8 +14486,7 @@ impl RtDl1mk3Aux10 {
     }
     /// Returns the value of `AUX_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14706,8 +14596,7 @@ impl RtDl1mk3Aux8 {
     }
     /// Returns the value of `AUX_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14817,8 +14706,7 @@ impl RtDl1mk3Aux7 {
     }
     /// Returns the value of `AUX_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14928,8 +14816,7 @@ impl RtDl1mk3Aux6 {
     }
     /// Returns the value of `AUX_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15039,8 +14926,7 @@ impl RtDl1mk3Aux5 {
     }
     /// Returns the value of `AUX_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15150,8 +15036,7 @@ impl RtDl1mk3Aux4 {
     }
     /// Returns the value of `AUX_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15261,8 +15146,7 @@ impl RtDl1mk3Aux3 {
     }
     /// Returns the value of `AUX_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15372,8 +15256,7 @@ impl RtDl1mk3Aux2 {
     }
     /// Returns the value of `AUX_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15483,8 +15366,7 @@ impl RtDl1mk3Aux1 {
     }
     /// Returns the value of `AUX_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15594,8 +15476,7 @@ impl RtDl1mk3Pressure5 {
     }
     /// Returns the value of `Pressure_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15709,8 +15590,7 @@ impl RtDl1mk3Pressure4 {
     }
     /// Returns the value of `Pressure_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15824,8 +15704,7 @@ impl RtDl1mk3Pressure3 {
     }
     /// Returns the value of `Pressure_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15939,8 +15818,7 @@ impl RtDl1mk3Pressure2 {
     }
     /// Returns the value of `Pressure_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16054,8 +15932,7 @@ impl RtDl1mk3Pressure1 {
     }
     /// Returns the value of `Pressure_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16169,8 +16046,7 @@ impl RtDl1mk3Angle3 {
     }
     /// Returns the value of `Angle_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16283,8 +16159,7 @@ impl RtDl1mk3Angle2 {
     }
     /// Returns the value of `Angle_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16397,8 +16272,7 @@ impl RtDl1mk3Angle1 {
     }
     /// Returns the value of `Angle_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16511,8 +16385,7 @@ impl RtDl1mk3Temp25 {
     }
     /// Returns the value of `Temperature_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16625,8 +16498,7 @@ impl RtDl1mk3Temp24 {
     }
     /// Returns the value of `Temperature_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16739,8 +16611,7 @@ impl RtDl1mk3Temp23 {
     }
     /// Returns the value of `Temperature_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16853,8 +16724,7 @@ impl RtDl1mk3Temp22 {
     }
     /// Returns the value of `Temperature_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16967,8 +16837,7 @@ impl RtDl1mk3Temp21 {
     }
     /// Returns the value of `Temperature_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17081,8 +16950,7 @@ impl RtDl1mk3Temp20 {
     }
     /// Returns the value of `Temperature_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17195,8 +17063,7 @@ impl RtDl1mk3Temp19 {
     }
     /// Returns the value of `Temperature_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17309,8 +17176,7 @@ impl RtDl1mk3Temp18 {
     }
     /// Returns the value of `Temperature_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17423,8 +17289,7 @@ impl RtDl1mk3Temp17 {
     }
     /// Returns the value of `Temperature_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17537,8 +17402,7 @@ impl RtDl1mk3Temp16 {
     }
     /// Returns the value of `Temperature_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17651,8 +17515,7 @@ impl RtDl1mk3Temp15 {
     }
     /// Returns the value of `Temperature_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17765,8 +17628,7 @@ impl RtDl1mk3Temp14 {
     }
     /// Returns the value of `Temperature_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17879,8 +17741,7 @@ impl RtDl1mk3Temp13 {
     }
     /// Returns the value of `Temperature_13`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17993,8 +17854,7 @@ impl RtDl1mk3Temp12 {
     }
     /// Returns the value of `Temperature_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18107,8 +17967,7 @@ impl RtDl1mk3Temp11 {
     }
     /// Returns the value of `Temperature_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18221,8 +18080,7 @@ impl RtDl1mk3Temp10 {
     }
     /// Returns the value of `Temperature_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18335,8 +18193,7 @@ impl RtDl1mk3Temp9 {
     }
     /// Returns the value of `Temperature_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18449,8 +18306,7 @@ impl RtDl1mk3Temp8 {
     }
     /// Returns the value of `Temperature_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18563,8 +18419,7 @@ impl RtDl1mk3Temp7 {
     }
     /// Returns the value of `Temperature_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18677,8 +18532,7 @@ impl RtDl1mk3Temp6 {
     }
     /// Returns the value of `Temperature_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18791,8 +18645,7 @@ impl RtDl1mk3Temp5 {
     }
     /// Returns the value of `Temperature_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18905,8 +18758,7 @@ impl RtDl1mk3Temp4 {
     }
     /// Returns the value of `Temperature_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -19019,8 +18871,7 @@ impl RtDl1mk3Temp3 {
     }
     /// Returns the value of `Temperature_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -19133,8 +18984,7 @@ impl RtDl1mk3Temp2 {
     }
     /// Returns the value of `Temperature_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -19247,8 +19097,7 @@ impl RtDl1mk3Temp1 {
     }
     /// Returns the value of `Temperature_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -19361,8 +19210,7 @@ impl RtDl1mk3Analog32 {
     }
     /// Returns the value of `Analog_32`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -19472,8 +19320,7 @@ impl RtDl1mk3Analog31 {
     }
     /// Returns the value of `Analog_31`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -19583,8 +19430,7 @@ impl RtDl1mk3Analog30 {
     }
     /// Returns the value of `Analog_30`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -19694,8 +19540,7 @@ impl RtDl1mk3Analog29 {
     }
     /// Returns the value of `Analog_29`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -19805,8 +19650,7 @@ impl RtDl1mk3Analog28 {
     }
     /// Returns the value of `Analog_28`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -19916,8 +19760,7 @@ impl RtDl1mk3Analog27 {
     }
     /// Returns the value of `Analog_27`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20027,8 +19870,7 @@ impl RtDl1mk3Analog26 {
     }
     /// Returns the value of `Analog_26`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20138,8 +19980,7 @@ impl RtDl1mk3Analog25 {
     }
     /// Returns the value of `Analog_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20249,8 +20090,7 @@ impl RtDl1mk3Analog15 {
     }
     /// Returns the value of `Analog_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20360,8 +20200,7 @@ impl RtDl1mk3Analog14 {
     }
     /// Returns the value of `Analog_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20471,8 +20310,7 @@ impl RtDl1mk3Analog17 {
     }
     /// Returns the value of `Analog_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20582,8 +20420,7 @@ impl RtDl1mk3Analog24 {
     }
     /// Returns the value of `Analog_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20693,8 +20530,7 @@ impl RtDl1mk3Analog23 {
     }
     /// Returns the value of `Analog_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20804,8 +20640,7 @@ impl RtDl1mk3Analog22 {
     }
     /// Returns the value of `Analog_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20915,8 +20750,7 @@ impl RtDl1mk3Analog21 {
     }
     /// Returns the value of `Analog_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21026,8 +20860,7 @@ impl RtDl1mk3Analog20 {
     }
     /// Returns the value of `Analog_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21137,8 +20970,7 @@ impl RtDl1mk3Analog19 {
     }
     /// Returns the value of `Analog_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21248,8 +21080,7 @@ impl RtDl1mk3Analog16 {
     }
     /// Returns the value of `Analog_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21359,8 +21190,7 @@ impl RtDl1mk3Analog18 {
     }
     /// Returns the value of `Analog_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21470,8 +21300,7 @@ impl RtDl1mk3Analog12 {
     }
     /// Returns the value of `Analog_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21581,8 +21410,7 @@ impl RtDl1mk3Analog11 {
     }
     /// Returns the value of `Analog_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21692,8 +21520,7 @@ impl RtDl1mk3Analog10 {
     }
     /// Returns the value of `Analog_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21803,8 +21630,7 @@ impl RtDl1mk3Analog9 {
     }
     /// Returns the value of `Analog_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21914,8 +21740,7 @@ impl RtDl1mk3Analog8 {
     }
     /// Returns the value of `Analog_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22025,8 +21850,7 @@ impl RtDl1mk3Analog7 {
     }
     /// Returns the value of `Analog_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22136,8 +21960,7 @@ impl RtDl1mk3Analog6 {
     }
     /// Returns the value of `Analog_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22247,8 +22070,7 @@ impl RtDl1mk3Analog5 {
     }
     /// Returns the value of `Analog_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22358,8 +22180,7 @@ impl RtDl1mk3Analog4 {
     }
     /// Returns the value of `Analog_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22469,8 +22290,7 @@ impl RtDl1mk3Analog3 {
     }
     /// Returns the value of `Analog_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22580,8 +22400,7 @@ impl RtDl1mk3Analog2 {
     }
     /// Returns the value of `Analog_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22691,8 +22510,7 @@ impl RtDl1mk3Analog1 {
     }
     /// Returns the value of `Analog_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -23035,8 +22853,7 @@ impl RtDl1mk3Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -23071,8 +22888,7 @@ impl RtDl1mk3Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -23107,8 +22923,7 @@ impl RtDl1mk3Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -30461,8 +30276,7 @@ impl RtSbOutputStatus {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -31171,8 +30985,7 @@ impl RtSbCumulativeDistance2 {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -31210,8 +31023,7 @@ impl RtSbCumulativeDistance2 {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -31436,8 +31248,7 @@ impl RtSbCumulativeDistance1 {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -31475,8 +31286,7 @@ impl RtSbCumulativeDistance1 {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -31808,8 +31618,7 @@ impl RtSbTriggerTimestamp {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -32119,8 +31928,7 @@ impl RtImu06GyroRates {
     ///
     /// Dimensionless.  Lower values imply but do not guarantee better accuracy than higher values.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -32557,8 +32365,7 @@ impl RtImu06Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -32593,8 +32400,7 @@ impl RtImu06Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -32629,8 +32435,7 @@ impl RtImu06Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -32842,8 +32647,7 @@ impl RtSbSpeed {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -37997,8 +37801,7 @@ impl RtSbAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -38033,8 +37836,7 @@ impl RtSbAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -38069,8 +37871,7 @@ impl RtSbAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -38363,8 +38164,7 @@ impl RtSbGyroRates {
     ///
     /// Dimensionless.  Lower values imply but do not guarantee better accuracy than higher values.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

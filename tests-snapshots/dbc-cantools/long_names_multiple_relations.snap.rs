@@ -101,8 +101,7 @@ impl MsgLongName5678912345678912 {
     }
     /// Returns the value of `rx_twice_11111111111111111111111`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -139,8 +138,7 @@ impl MsgLongName5678912345678912 {
     }
     /// Returns the value of `rx_twice_short`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -185,8 +183,7 @@ impl MsgLongName5678912345678912 {
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefghi_ab`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -297,8 +294,7 @@ impl TxTwice {
     }
     /// Returns the value of `rx_twice_long_yyyyyyyyyyyyyyyyyy`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Receiver_1, Receiver_2_zzzzzzzzzzzzzzzzzzzzz
     /// - Factor: 1
@@ -335,8 +331,7 @@ impl TxTwice {
     }
     /// Returns the value of `rx_twice_short`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Receiver_2_zzzzzzzzzzzzzzzzzzzzz, Receiver_1
     /// - Factor: 1
@@ -433,8 +428,7 @@ impl RxTx1 {
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefg_0000`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -671,8 +665,7 @@ impl MsgWithValueTableSigs {
     }
     /// Returns the value of `Sig_with_short_val_table`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -741,8 +734,7 @@ impl MsgWithValueTableSigs {
     }
     /// Returns the value of `Sig_with_long_val_table_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -857,8 +849,7 @@ impl MsgWithValueTableSigs {
     }
     /// Returns the value of `Sig_with_long_val_table_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -1084,8 +1075,7 @@ impl MsgLongName5678912345670000 {
     }
     /// Returns the value of `rx_twice_11111111111111111111111`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1127,8 +1117,7 @@ impl MsgLongName5678912345670000 {
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefg_0001`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1233,8 +1222,7 @@ impl MsgLongName5678912345670001 {
     }
     /// Returns the value of `rx_twice_short`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1268,8 +1256,7 @@ impl MsgLongName5678912345670001 {
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefg_0002`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

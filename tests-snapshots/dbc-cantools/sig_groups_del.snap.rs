@@ -58,8 +58,7 @@ impl Test {
     }
     /// Returns the value of `TestSig`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Tester
     /// - Factor: 1
@@ -169,8 +168,7 @@ impl SgMsgM {
     }
     /// Returns the value of `dupsig`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -204,8 +202,7 @@ impl SgMsgM {
     }
     /// Returns the value of `subSig2_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -239,8 +236,7 @@ impl SgMsgM {
     }
     /// Returns the value of `subSig1_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -274,8 +270,7 @@ impl SgMsgM {
     }
     /// Returns the value of `subSig1_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -377,8 +372,7 @@ impl SgMsg {
     }
     /// Returns the value of `dupsig`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -412,8 +406,7 @@ impl SgMsg {
     }
     /// Returns the value of `SG2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -447,8 +440,7 @@ impl SgMsg {
     }
     /// Returns the value of `SG1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -547,8 +539,7 @@ impl NormalMsg {
     }
     /// Returns the value of `Sig_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -582,8 +573,7 @@ impl NormalMsg {
     }
     /// Returns the value of `Sig_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

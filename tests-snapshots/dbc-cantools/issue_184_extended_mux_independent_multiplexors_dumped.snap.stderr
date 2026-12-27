@@ -43,9 +43,9 @@ error[E0422]: cannot find struct, variant or union type `ExtMuxIndepMultiplexors
     |                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxIndepMultiplexorsMuxBM1` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors_dumped.snap.rs:343:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors_dumped.snap.rs:342:1
     |
-343 | pub struct ExtMuxIndepMultiplexorsMuxBM1 {
+342 | pub struct ExtMuxIndepMultiplexorsMuxBM1 {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
@@ -60,9 +60,9 @@ error[E0422]: cannot find struct, variant or union type `ExtMuxIndepMultiplexors
     |                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxIndepMultiplexorsMuxBM2` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors_dumped.snap.rs:422:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors_dumped.snap.rs:419:1
     |
-422 | pub struct ExtMuxIndepMultiplexorsMuxBM2 {
+419 | pub struct ExtMuxIndepMultiplexorsMuxBM2 {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
@@ -94,9 +94,9 @@ error[E0425]: cannot find type `ExtMuxIndepMultiplexorsMuxAM1` in this scope
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxIndepMultiplexorsMuxBM1` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors_dumped.snap.rs:343:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors_dumped.snap.rs:342:1
     |
-343 | pub struct ExtMuxIndepMultiplexorsMuxBM1 {
+342 | pub struct ExtMuxIndepMultiplexorsMuxBM1 {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |
@@ -111,9 +111,9 @@ error[E0425]: cannot find type `ExtMuxIndepMultiplexorsMuxAM2` in this scope
     |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named struct `ExtMuxIndepMultiplexorsMuxBM2` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors_dumped.snap.rs:422:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_independent_multiplexors_dumped.snap.rs:419:1
     |
-422 | pub struct ExtMuxIndepMultiplexorsMuxBM2 {
+419 | pub struct ExtMuxIndepMultiplexorsMuxBM2 {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: a struct with a similar name exists
     |

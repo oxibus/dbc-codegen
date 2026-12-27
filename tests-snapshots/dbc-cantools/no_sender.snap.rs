@@ -52,8 +52,7 @@ impl Foo {
     }
     /// Returns the value of `signal_without_sender`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

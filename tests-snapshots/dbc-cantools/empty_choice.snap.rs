@@ -61,8 +61,7 @@ impl ExampleMessage {
     }
     /// Returns the value of `no_choice`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -96,8 +95,7 @@ impl ExampleMessage {
     }
     /// Returns the value of `empty_choice`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
@@ -143,8 +141,7 @@ impl ExampleMessage {
     }
     /// Returns the value of `non_empty_choice`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]

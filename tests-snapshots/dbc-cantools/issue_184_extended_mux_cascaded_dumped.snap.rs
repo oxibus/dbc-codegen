@@ -254,8 +254,7 @@ impl ExtMuxCascadedMuxedA2MuxBM0 {
     }
     /// Returns the value of `muxed_B_0`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -298,8 +297,7 @@ impl ExtMuxCascadedMuxedA2MuxBM1 {
     }
     /// Returns the value of `muxed_B_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -333,8 +331,7 @@ impl ExtMuxCascadedMuxedA2MuxBM1 {
     }
     /// Returns the value of `muxed_A_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

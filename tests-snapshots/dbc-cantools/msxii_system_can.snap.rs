@@ -973,8 +973,7 @@ impl BatteryVtBatteryVtIndexM0 {
     }
     /// Returns the value of `MODULE_TEMP_00`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1008,8 +1007,7 @@ impl BatteryVtBatteryVtIndexM0 {
     }
     /// Returns the value of `MODULE_VOLTAGE_00`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1052,8 +1050,7 @@ impl BatteryVtBatteryVtIndexM1 {
     }
     /// Returns the value of `MODULE_TEMP_01`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1087,8 +1084,7 @@ impl BatteryVtBatteryVtIndexM1 {
     }
     /// Returns the value of `MODULE_VOLTAGE_01`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1131,8 +1127,7 @@ impl BatteryVtBatteryVtIndexM2 {
     }
     /// Returns the value of `MODULE_TEMP_02`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1166,8 +1161,7 @@ impl BatteryVtBatteryVtIndexM2 {
     }
     /// Returns the value of `MODULE_VOLTAGE_02`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1210,8 +1204,7 @@ impl BatteryVtBatteryVtIndexM3 {
     }
     /// Returns the value of `MODULE_TEMP_03`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1245,8 +1238,7 @@ impl BatteryVtBatteryVtIndexM3 {
     }
     /// Returns the value of `MODULE_VOLTAGE_03`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1289,8 +1281,7 @@ impl BatteryVtBatteryVtIndexM4 {
     }
     /// Returns the value of `MODULE_TEMP_04`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1324,8 +1315,7 @@ impl BatteryVtBatteryVtIndexM4 {
     }
     /// Returns the value of `MODULE_VOLTAGE_04`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1368,8 +1358,7 @@ impl BatteryVtBatteryVtIndexM5 {
     }
     /// Returns the value of `MODULE_TEMP_05`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1403,8 +1392,7 @@ impl BatteryVtBatteryVtIndexM5 {
     }
     /// Returns the value of `MODULE_VOLTAGE_05`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1447,8 +1435,7 @@ impl BatteryVtBatteryVtIndexM6 {
     }
     /// Returns the value of `MODULE_TEMP_06`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1482,8 +1469,7 @@ impl BatteryVtBatteryVtIndexM6 {
     }
     /// Returns the value of `MODULE_VOLTAGE_06`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1526,8 +1512,7 @@ impl BatteryVtBatteryVtIndexM7 {
     }
     /// Returns the value of `MODULE_TEMP_07`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1561,8 +1546,7 @@ impl BatteryVtBatteryVtIndexM7 {
     }
     /// Returns the value of `MODULE_VOLTAGE_07`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1605,8 +1589,7 @@ impl BatteryVtBatteryVtIndexM8 {
     }
     /// Returns the value of `MODULE_TEMP_08`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1640,8 +1623,7 @@ impl BatteryVtBatteryVtIndexM8 {
     }
     /// Returns the value of `MODULE_VOLTAGE_08`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1684,8 +1666,7 @@ impl BatteryVtBatteryVtIndexM9 {
     }
     /// Returns the value of `MODULE_TEMP_09`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1719,8 +1700,7 @@ impl BatteryVtBatteryVtIndexM9 {
     }
     /// Returns the value of `MODULE_VOLTAGE_09`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1763,8 +1743,7 @@ impl BatteryVtBatteryVtIndexM10 {
     }
     /// Returns the value of `MODULE_TEMP_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1798,8 +1777,7 @@ impl BatteryVtBatteryVtIndexM10 {
     }
     /// Returns the value of `MODULE_VOLTAGE_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1842,8 +1820,7 @@ impl BatteryVtBatteryVtIndexM11 {
     }
     /// Returns the value of `MODULE_TEMP_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1877,8 +1854,7 @@ impl BatteryVtBatteryVtIndexM11 {
     }
     /// Returns the value of `MODULE_VOLTAGE_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1921,8 +1897,7 @@ impl BatteryVtBatteryVtIndexM12 {
     }
     /// Returns the value of `MODULE_TEMP_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1956,8 +1931,7 @@ impl BatteryVtBatteryVtIndexM12 {
     }
     /// Returns the value of `MODULE_VOLTAGE_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2000,8 +1974,7 @@ impl BatteryVtBatteryVtIndexM13 {
     }
     /// Returns the value of `MODULE_TEMP_13`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2035,8 +2008,7 @@ impl BatteryVtBatteryVtIndexM13 {
     }
     /// Returns the value of `MODULE_VOLTAGE_13`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2079,8 +2051,7 @@ impl BatteryVtBatteryVtIndexM14 {
     }
     /// Returns the value of `MODULE_TEMP_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2114,8 +2085,7 @@ impl BatteryVtBatteryVtIndexM14 {
     }
     /// Returns the value of `MODULE_VOLTAGE_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2158,8 +2128,7 @@ impl BatteryVtBatteryVtIndexM15 {
     }
     /// Returns the value of `MODULE_TEMP_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2193,8 +2162,7 @@ impl BatteryVtBatteryVtIndexM15 {
     }
     /// Returns the value of `MODULE_VOLTAGE_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2237,8 +2205,7 @@ impl BatteryVtBatteryVtIndexM16 {
     }
     /// Returns the value of `MODULE_TEMP_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2272,8 +2239,7 @@ impl BatteryVtBatteryVtIndexM16 {
     }
     /// Returns the value of `MODULE_VOLTAGE_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2316,8 +2282,7 @@ impl BatteryVtBatteryVtIndexM17 {
     }
     /// Returns the value of `MODULE_TEMP_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2351,8 +2316,7 @@ impl BatteryVtBatteryVtIndexM17 {
     }
     /// Returns the value of `MODULE_VOLTAGE_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2395,8 +2359,7 @@ impl BatteryVtBatteryVtIndexM18 {
     }
     /// Returns the value of `MODULE_TEMP_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2430,8 +2393,7 @@ impl BatteryVtBatteryVtIndexM18 {
     }
     /// Returns the value of `MODULE_VOLTAGE_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2474,8 +2436,7 @@ impl BatteryVtBatteryVtIndexM19 {
     }
     /// Returns the value of `MODULE_TEMP_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2509,8 +2470,7 @@ impl BatteryVtBatteryVtIndexM19 {
     }
     /// Returns the value of `MODULE_VOLTAGE_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2553,8 +2513,7 @@ impl BatteryVtBatteryVtIndexM20 {
     }
     /// Returns the value of `MODULE_TEMP_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2588,8 +2547,7 @@ impl BatteryVtBatteryVtIndexM20 {
     }
     /// Returns the value of `MODULE_VOLTAGE_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2632,8 +2590,7 @@ impl BatteryVtBatteryVtIndexM21 {
     }
     /// Returns the value of `MODULE_TEMP_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2667,8 +2624,7 @@ impl BatteryVtBatteryVtIndexM21 {
     }
     /// Returns the value of `MODULE_VOLTAGE_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2711,8 +2667,7 @@ impl BatteryVtBatteryVtIndexM22 {
     }
     /// Returns the value of `MODULE_TEMP_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2746,8 +2701,7 @@ impl BatteryVtBatteryVtIndexM22 {
     }
     /// Returns the value of `MODULE_VOLTAGE_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2790,8 +2744,7 @@ impl BatteryVtBatteryVtIndexM23 {
     }
     /// Returns the value of `MODULE_TEMP_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2825,8 +2778,7 @@ impl BatteryVtBatteryVtIndexM23 {
     }
     /// Returns the value of `MODULE_VOLTAGE_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2869,8 +2821,7 @@ impl BatteryVtBatteryVtIndexM24 {
     }
     /// Returns the value of `MODULE_TEMP_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2904,8 +2855,7 @@ impl BatteryVtBatteryVtIndexM24 {
     }
     /// Returns the value of `MODULE_VOLTAGE_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2948,8 +2898,7 @@ impl BatteryVtBatteryVtIndexM25 {
     }
     /// Returns the value of `MODULE_TEMP_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -2983,8 +2932,7 @@ impl BatteryVtBatteryVtIndexM25 {
     }
     /// Returns the value of `MODULE_VOLTAGE_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3027,8 +2975,7 @@ impl BatteryVtBatteryVtIndexM26 {
     }
     /// Returns the value of `MODULE_TEMP_26`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3062,8 +3009,7 @@ impl BatteryVtBatteryVtIndexM26 {
     }
     /// Returns the value of `MODULE_VOLTAGE_26`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3106,8 +3052,7 @@ impl BatteryVtBatteryVtIndexM27 {
     }
     /// Returns the value of `MODULE_TEMP_27`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3141,8 +3086,7 @@ impl BatteryVtBatteryVtIndexM27 {
     }
     /// Returns the value of `MODULE_VOLTAGE_27`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3185,8 +3129,7 @@ impl BatteryVtBatteryVtIndexM28 {
     }
     /// Returns the value of `MODULE_TEMP_28`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3220,8 +3163,7 @@ impl BatteryVtBatteryVtIndexM28 {
     }
     /// Returns the value of `MODULE_VOLTAGE_28`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3264,8 +3206,7 @@ impl BatteryVtBatteryVtIndexM29 {
     }
     /// Returns the value of `MODULE_TEMP_29`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3299,8 +3240,7 @@ impl BatteryVtBatteryVtIndexM29 {
     }
     /// Returns the value of `MODULE_VOLTAGE_29`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3343,8 +3283,7 @@ impl BatteryVtBatteryVtIndexM30 {
     }
     /// Returns the value of `MODULE_TEMP_30`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3378,8 +3317,7 @@ impl BatteryVtBatteryVtIndexM30 {
     }
     /// Returns the value of `MODULE_VOLTAGE_30`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3422,8 +3360,7 @@ impl BatteryVtBatteryVtIndexM31 {
     }
     /// Returns the value of `MODULE_TEMP_31`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3457,8 +3394,7 @@ impl BatteryVtBatteryVtIndexM31 {
     }
     /// Returns the value of `MODULE_VOLTAGE_31`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3501,8 +3437,7 @@ impl BatteryVtBatteryVtIndexM32 {
     }
     /// Returns the value of `MODULE_TEMP_32`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3536,8 +3471,7 @@ impl BatteryVtBatteryVtIndexM32 {
     }
     /// Returns the value of `MODULE_VOLTAGE_32`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3580,8 +3514,7 @@ impl BatteryVtBatteryVtIndexM33 {
     }
     /// Returns the value of `MODULE_TEMP_33`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3615,8 +3548,7 @@ impl BatteryVtBatteryVtIndexM33 {
     }
     /// Returns the value of `MODULE_VOLTAGE_33`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3659,8 +3591,7 @@ impl BatteryVtBatteryVtIndexM34 {
     }
     /// Returns the value of `MODULE_TEMP_34`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3694,8 +3625,7 @@ impl BatteryVtBatteryVtIndexM34 {
     }
     /// Returns the value of `MODULE_VOLTAGE_34`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3738,8 +3668,7 @@ impl BatteryVtBatteryVtIndexM35 {
     }
     /// Returns the value of `MODULE_TEMP_35`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -3773,8 +3702,7 @@ impl BatteryVtBatteryVtIndexM35 {
     }
     /// Returns the value of `MODULE_VOLTAGE_35`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

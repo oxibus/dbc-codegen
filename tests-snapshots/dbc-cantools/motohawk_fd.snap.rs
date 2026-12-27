@@ -173,8 +173,7 @@ impl ExampleMessage {
     }
     /// Returns the value of `Enable`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: "-"
     /// - Receivers: Vector__XXX
     #[inline(always)]
