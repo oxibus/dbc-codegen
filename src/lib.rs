@@ -11,15 +11,14 @@ mod bit_access;
 mod feature_config;
 mod keywords;
 mod names;
-mod pad;
 mod signal_type;
 mod utils;
 
 use std::collections::hash_map::Entry;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
-use std::fs;
-use std::io::{BufWriter, Write};
+use std::fmt::Write;
 use std::path::Path;
+use std::{fs, io};
 
 use anyhow::{Context, Error, Result, anyhow, bail, ensure};
 use can_dbc::ByteOrder::{BigEndian, LittleEndian};
@@ -36,7 +35,6 @@ use quote::ToTokens;
 use typed_builder::TypedBuilder;
 
 pub use crate::feature_config::FeatureConfig;
-use crate::pad::PadAdapter;
 use crate::signal_type::{
     F64_EXACT_BITS, IntSize, ValType, get_described_raw_value, get_float_bits, get_int_limits,
     get_int_scaling, get_scaling_type, get_settable_limits, get_setter_limits, get_signal_limits,
@@ -47,8 +45,6 @@ use crate::utils::{
     is_valid_type_path, multiplex_enum_name, multiplexed_enum_variant_name,
     multiplexed_enum_variant_wrapper_name, node_field_name, value_variant_name,
 };
-
-static ALLOW_DEADCODE: &str = "#[allow(dead_code)]";
 
 /// Code generator configuration. See module-level docs for an example.
 #[derive(TypedBuilder)]
@@ -200,8 +196,8 @@ struct AttrTarget<'a> {
 }
 
 impl Config<'_> {
-    /// Write Rust structs matching DBC input description to `out` buffer
-    fn codegen(&self, out: impl Write) -> Result<()> {
+    /// Generate unformatted Rust structs matching DBC input description
+    fn codegen(&self) -> Result<String> {
         self.validate_attribute_structs()?;
         if let Some(path) = self.error_type_path {
             ensure!(
@@ -224,7 +220,7 @@ impl Config<'_> {
         check_unique_ids(&dbc)?;
         remove_float_descriptions(&mut dbc);
         names::make_names_unique(&mut dbc);
-        let mut w = BufWriter::new(out);
+        let mut w = String::new();
 
         writeln!(
             w,
@@ -259,16 +255,13 @@ impl Config<'_> {
             writeln!(w, "use serde::{{Serialize, Deserialize}};")
         })?;
 
-        writeln!(w)?;
         self.render_dbc(&mut w, &dbc)?;
-        writeln!(w)?;
         if self.error_type_path.is_none() {
             self.render_error(&mut w)?;
         }
         self.render_arbitrary_helpers(&mut w, &dbc)?;
-        writeln!(w)?;
 
-        Ok(())
+        Ok(w)
     }
 
     fn render_dbc(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
@@ -310,7 +303,6 @@ impl Config<'_> {
         for msg in &dbc.messages {
             self.render_message(w, msg, dbc)
                 .with_context(|| format!("write message `{}`", msg.name))?;
-            writeln!(w)?;
         }
 
         Ok(())
@@ -320,64 +312,45 @@ impl Config<'_> {
         writeln!(w, "/// All messages")?;
         self.write_allow_dead_code(w)?;
         writeln!(w, "#[derive(Clone, Copy)]")?;
-        self.impl_debug.fmt_attr(w, "derive(Debug)")?;
-        self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
-        self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
-        self.impl_serde.fmt_attr(w, "derive(Deserialize)")?;
+        self.write_derives(w)?;
         writeln!(w, "pub enum Messages {{")?;
-        {
-            let mut w = PadAdapter::wrap(w);
-            for msg in &dbc.messages {
-                writeln!(w, "/// {}", msg.name)?;
-                writeln!(w, "{0}({0}),", msg.type_name())?;
-            }
+        for msg in &dbc.messages {
+            writeln!(w, "/// {}", msg.name)?;
+            writeln!(w, "{0}({0}),", msg.type_name())?;
         }
         writeln!(w, "}}")?;
-        writeln!(w)?;
-
         self.write_allow_dead_code(w)?;
         writeln!(w, "impl Messages {{")?;
-        {
-            let mut w = PadAdapter::wrap(w);
-            writeln!(w, "/// Read message from CAN frame")?;
-            writeln!(w, "#[inline(never)]")?;
-            let payload = if dbc.messages.is_empty() {
-                "_payload"
-            } else {
-                "payload"
-            };
-            writeln!(
-                w,
-                "pub fn from_can_message(id: Id, {payload}: &[u8]) -> Result<Self, CanError> {{",
-            )?;
+        writeln!(w, "/// Read message from CAN frame")?;
+        writeln!(w, "#[inline(never)]")?;
+        let payload = if dbc.messages.is_empty() {
+            "_payload"
+        } else {
+            "payload"
+        };
+        writeln!(
+            w,
+            "pub fn from_can_message(id: Id, {payload}: &[u8]) -> Result<Self, CanError> {{",
+        )?;
 
-            {
-                let mut w = PadAdapter::wrap(&mut w);
-                if dbc.messages.is_empty() {
-                    writeln!(w, "Err(CanError::UnknownMessageId(id))")?;
-                } else {
-                    writeln!(w)?;
-                    writeln!(w, "let res = match id {{")?;
-                    {
-                        let mut w = PadAdapter::wrap(&mut w);
-                        for msg in &dbc.messages {
-                            writeln!(
-                                w,
-                                "{0}::MESSAGE_ID => Messages::{0}({0}::try_from(payload)?),",
-                                msg.type_name(),
-                            )?;
-                        }
-                        writeln!(w, r"id => return Err(CanError::UnknownMessageId(id)),")?;
-                    }
-                    writeln!(w, "}};")?;
-                    writeln!(w, "Ok(res)")?;
-                }
+        if dbc.messages.is_empty() {
+            writeln!(w, "Err(CanError::UnknownMessageId(id))")?;
+        } else {
+            writeln!(w, "let res = match id {{")?;
+            for msg in &dbc.messages {
+                writeln!(
+                    w,
+                    "{0}::MESSAGE_ID => Messages::{0}({0}::try_from(payload)?),",
+                    msg.type_name(),
+                )?;
             }
-
-            writeln!(w, "}}")?;
+            writeln!(w, "id => return Err(CanError::UnknownMessageId(id)),")?;
+            writeln!(w, "}};")?;
+            writeln!(w, "Ok(res)")?;
         }
+
         writeln!(w, "}}")?;
-        writeln!(w)?;
+        writeln!(w, "}}")?;
 
         Ok(())
     }
@@ -410,156 +383,126 @@ impl Config<'_> {
         self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
         self.impl_serde.fmt_attr(w, "derive(Deserialize)")?;
         writeln!(w, "pub struct {} {{", msg.type_name())?;
-        {
-            let mut w = PadAdapter::wrap(w);
-            self.impl_serde
-                .fmt_attr(&mut w, "serde(with = \"serde_bytes\")")?;
-            writeln!(w, "raw: [u8; {}],", msg.size)?;
-        }
+        self.impl_serde
+            .fmt_attr(w, "serde(with = \"serde_bytes\")")?;
+        writeln!(w, "raw: [u8; {}],", msg.size)?;
         writeln!(w, "}}")?;
-        writeln!(w)?;
-
         self.write_allow_dead_code(w)?;
         writeln!(w, "impl {} {{", msg.type_name())?;
-        {
-            let mut w = PadAdapter::wrap(w);
+        writeln!(w, "pub const MESSAGE_ID: embedded_can::Id = {id_expr};")?;
+        writeln!(w, "pub const MESSAGE_SIZE: usize = {};", msg.size)?;
 
-            writeln!(w, "pub const MESSAGE_ID: embedded_can::Id = {id_expr};")?;
-            writeln!(w)?;
+        Self::render_cycle_time(w, msg, dbc)?;
 
-            writeln!(w, "pub const MESSAGE_SIZE: usize = {};", msg.size)?;
-            writeln!(w)?;
-
-            Self::render_cycle_time(&mut w, msg, dbc)?;
-
-            for signal in &msg.signals {
-                let typ = physical_type(dbc, msg, signal);
-                if typ != ValType::Bool {
-                    let sig = signal.field_name().to_uppercase();
-                    let (min, max) = if has_limits(signal) || !is_ieee_float(dbc, msg, signal) {
-                        let (min, max) = get_signal_limits(signal, typ).context("signal limits")?;
-                        (format!("{min}_{typ}"), format!("{max}_{typ}"))
-                    } else {
-                        (format!("{typ}::MIN"), format!("{typ}::MAX"))
-                    };
-                    writeln!(w, "pub const {sig}_MIN: {typ} = {min};")?;
-                    writeln!(w, "pub const {sig}_MAX: {typ} = {max};")?;
-                }
-            }
-            writeln!(w)?;
-
-            self.render_attribute_structs(&mut w, msg, dbc)?;
-
-            writeln!(
-                w,
-                "/// Constructs a new `{}` message from values.",
-                msg.name
-            )?;
-            let args = msg
-                .signals
-                .iter()
-                .filter_map(|signal| {
-                    if matches!(signal.multiplexer_indicator, Plain | Multiplexor) {
-                        let accessor = accessor_name(dbc, msg, signal);
-                        let typ = signal_pub_type(dbc, msg, signal);
-                        Some(format!("{accessor}: {typ}"))
-                    } else {
-                        None
-                    }
-                })
-                .collect::<Vec<_>>()
-                .join(", ");
-            writeln!(w, "pub fn new({args}) -> Result<Self, CanError> {{")?;
-            {
-                let mut w = PadAdapter::wrap(&mut w);
-                let mutable = if msg.signals.is_empty() { "" } else { "mut " };
-                let padding_value = self.padding_byte();
-                let size = msg.size;
-                // Field names never end with an underscore
-                let res = if msg.signals.iter().any(|s| s.field_name() == "res") {
-                    "res_"
+        for signal in &msg.signals {
+            let typ = physical_type(dbc, msg, signal);
+            if typ != ValType::Bool {
+                let sig = signal.field_name().to_uppercase();
+                let (min, max) = if has_limits(signal) || !is_ieee_float(dbc, msg, signal) {
+                    let (min, max) = get_signal_limits(signal, typ).context("signal limits")?;
+                    (format!("{min}_{typ}"), format!("{max}_{typ}"))
                 } else {
-                    "res"
+                    (format!("{typ}::MIN"), format!("{typ}::MAX"))
                 };
-                writeln!(
-                    w,
-                    "let {mutable}{res} = Self {{ raw: [{padding_value}; {size}] }};"
-                )?;
-                for signal in &msg.signals {
-                    if matches!(signal.multiplexer_indicator, Plain | Multiplexor) {
-                        let accessor = accessor_name(dbc, msg, signal);
-                        writeln!(w, "{res}.set_{accessor}({accessor})?;")?;
-                    }
-                }
-                writeln!(w, "Ok({res})")?;
+                writeln!(w, "pub const {sig}_MIN: {typ} = {min};")?;
+                writeln!(w, "pub const {sig}_MAX: {typ} = {max};")?;
             }
-            writeln!(w, "}}")?;
-            writeln!(w)?;
+        }
 
-            writeln!(w, "/// Returns the raw `{}` message payload.", msg.name)?;
-            writeln!(w, "pub fn raw(&self) -> &[u8; {}] {{", msg.size)?;
-            {
-                let mut w = PadAdapter::wrap(&mut w);
-                writeln!(w, "&self.raw")?;
-            }
-            writeln!(w, "}}")?;
-            writeln!(w)?;
-
-            for signal in &msg.signals {
-                match signal.multiplexer_indicator {
-                    Plain => self
-                        .render_signal(&mut w, signal, dbc, msg)
-                        .with_context(|| format!("write signal impl `{}`", signal.name))?,
-                    Multiplexor => {
-                        self.render_multiplexor_signal(&mut w, signal, dbc, msg)?;
-                    }
-                    MultiplexedSignal(_) | MultiplexorAndMultiplexedSignal(_) => {}
+        self.render_attribute_structs(w, msg, dbc)?;
+        writeln!(
+            w,
+            "/// Constructs a new `{}` message from values.",
+            msg.name
+        )?;
+        let args = msg
+            .signals
+            .iter()
+            .filter_map(|signal| {
+                if matches!(signal.multiplexer_indicator, Plain | Multiplexor) {
+                    let accessor = accessor_name(dbc, msg, signal);
+                    let typ = signal_pub_type(dbc, msg, signal);
+                    Some(format!("{accessor}: {typ}"))
+                } else {
+                    None
                 }
+            })
+            .collect::<Vec<_>>()
+            .join(", ");
+        writeln!(w, "pub fn new({args}) -> Result<Self, CanError> {{")?;
+        let mutable = if msg.signals.is_empty() { "" } else { "mut " };
+        let padding_value = self.padding_byte();
+        let size = msg.size;
+        // Field names never end with an underscore
+        let res = if msg.signals.iter().any(|s| s.field_name() == "res") {
+            "res_"
+        } else {
+            "res"
+        };
+        writeln!(
+            w,
+            "let {mutable}{res} = Self {{ raw: [{padding_value}; {size}] }};"
+        )?;
+        for signal in &msg.signals {
+            if matches!(signal.multiplexer_indicator, Plain | Multiplexor) {
+                let accessor = accessor_name(dbc, msg, signal);
+                writeln!(w, "{res}.set_{accessor}({accessor})?;")?;
+            }
+        }
+        writeln!(w, "Ok({res})")?;
+        writeln!(w, "}}")?;
+        writeln!(w, "/// Returns the raw `{}` message payload.", msg.name)?;
+        writeln!(
+            w,
+            "pub fn raw(&self) -> &[u8; {}] {{ &self.raw }}",
+            msg.size
+        )?;
+
+        for signal in &msg.signals {
+            match signal.multiplexer_indicator {
+                Plain => self
+                    .render_signal(w, signal, dbc, msg)
+                    .with_context(|| format!("write signal impl `{}`", signal.name))?,
+                Multiplexor => {
+                    self.render_multiplexor_signal(w, signal, dbc, msg)?;
+                }
+                MultiplexedSignal(_) | MultiplexorAndMultiplexedSignal(_) => {}
             }
         }
 
         writeln!(w, "}}")?;
-        writeln!(w)?;
 
         let typ = msg.type_name();
         writeln!(w, "impl core::convert::TryFrom<&[u8]> for {typ} {{")?;
-        {
-            let mut w = PadAdapter::wrap(w);
-            writeln!(w, "type Error = CanError;")?;
-            writeln!(w)?;
-            writeln!(w, "#[inline(always)]")?;
-            writeln!(
-                w,
-                "fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {{",
-            )?;
-            {
-                let mut w = PadAdapter::wrap(&mut w);
-                let wrong_size = if msg.size == 0 {
-                    "!payload.is_empty()".to_string()
-                } else {
-                    format!("payload.len() != {}", msg.size)
-                };
-                writeln!(
-                    w,
-                    "if {wrong_size} {{ return Err(CanError::InvalidPayloadSize); }}"
-                )?;
-                writeln!(w, "let mut raw = [0u8; {}];", msg.size)?;
-                writeln!(w, "raw.copy_from_slice(&payload[..{}]);", msg.size)?;
-                writeln!(w, "Ok(Self {{ raw }})")?;
-            }
-            writeln!(w, "}}")?;
-        }
+        writeln!(w, "type Error = CanError;")?;
+        writeln!(w, "#[inline(always)]")?;
+        writeln!(
+            w,
+            "fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {{",
+        )?;
+        let wrong_size = if msg.size == 0 {
+            "!payload.is_empty()".to_string()
+        } else {
+            format!("payload.len() != {}", msg.size)
+        };
+        writeln!(
+            w,
+            "if {wrong_size} {{ return Err(CanError::InvalidPayloadSize); }}"
+        )?;
+        writeln!(w, "let mut raw = [0u8; {}];", msg.size)?;
+        writeln!(w, "raw.copy_from_slice(&payload[..{}]);", msg.size)?;
+        writeln!(w, "Ok(Self {{ raw }})")?;
         writeln!(w, "}}")?;
-        writeln!(w)?;
+        writeln!(w, "}}")?;
 
         self.render_embedded_can_frame(w, msg)?;
 
         self.impl_debug
-            .fmt_cfg(&mut *w, |w| render_debug_impl(w, dbc, msg))?;
+            .fmt_cfg(w, |w| render_debug_impl(w, dbc, msg))?;
         self.impl_defmt
-            .fmt_cfg(&mut *w, |w| render_defmt_impl(w, dbc, msg))?;
+            .fmt_cfg(w, |w| render_defmt_impl(w, dbc, msg))?;
         self.impl_arbitrary
-            .fmt_cfg(&mut *w, |w| self.render_arbitrary(w, dbc, msg))?;
+            .fmt_cfg(w, |w| self.render_arbitrary(w, dbc, msg))?;
 
         // Files can repeat the descriptions, and the getters and setters use the first ones
         let mut described = HashSet::new();
@@ -862,14 +805,10 @@ impl Config<'_> {
         let ty = spec.type_path;
         writeln!(w, "/// Generated from DBC attributes `{}`", spec.require)?;
         writeln!(w, "pub const {const_name}: {ty} = {ty} {{")?;
-        {
-            let mut w = PadAdapter::wrap(w);
-            for (name, lit) in fields {
-                writeln!(w, "{name}: {lit},")?;
-            }
+        for (name, lit) in fields {
+            writeln!(w, "{name}: {lit},")?;
         }
         writeln!(w, "}};")?;
-        writeln!(w)?;
         Ok(())
     }
 
@@ -925,37 +864,29 @@ impl Config<'_> {
             let variants = enum_variants(variants, signal);
 
             writeln!(w, "pub fn {fn_name}(&self) -> {type_name} {{")?;
-            {
-                let mut w = PadAdapter::wrap(w);
 
-                let other = format!("{type_name}::Other(self.{fn_name}_phys_val())");
-                if variants.is_empty() {
-                    writeln!(w, "{other}")?;
-                } else {
-                    // Value descriptions list raw values, so they must not be compared to the physical one
-                    writeln!(w, "match self.{fn_name}_raw_val() {{")?;
-                    {
-                        let mut w = PadAdapter::wrap(&mut w);
-                        for variant in &variants {
-                            let name = &variant.name;
-                            match &variant.values {
-                                DescribedValues::Single(value) => {
-                                    writeln!(w, "{value} => {type_name}::{name},")?;
-                                }
-                                DescribedValues::Several(values) => {
-                                    let pattern = any_of_pattern(values);
-                                    writeln!(w, "v @ {pattern} => {type_name}::{name}(v),")?;
-                                }
-                            }
+            let other = format!("{type_name}::Other(self.{fn_name}_phys_val())");
+            if variants.is_empty() {
+                writeln!(w, "{other}")?;
+            } else {
+                // Value descriptions list raw values, so they must not be compared to the physical one
+                writeln!(w, "match self.{fn_name}_raw_val() {{")?;
+                for variant in &variants {
+                    let name = &variant.name;
+                    match &variant.values {
+                        DescribedValues::Single(value) => {
+                            writeln!(w, "{value} => {type_name}::{name},")?;
                         }
-                        writeln!(w, "_ => {other},")?;
+                        DescribedValues::Several(values) => {
+                            let pattern = any_of_pattern(values);
+                            writeln!(w, "v @ {pattern} => {type_name}::{name}(v),")?;
+                        }
                     }
-                    writeln!(w, "}}")?;
                 }
+                writeln!(w, "_ => {other},")?;
+                writeln!(w, "}}")?;
             }
             writeln!(w, "}}")?;
-            writeln!(w)?;
-
             writeln!(
                 w,
                 "/// Returns the physical value of `{}`, even if the raw value has a description.",
@@ -967,26 +898,18 @@ impl Config<'_> {
             writeln!(w, "#[inline(always)]")?;
             let typ = ValType::from_signal(signal);
             writeln!(w, "pub fn {fn_name}_phys_val(&self) -> {typ} {{")?;
-            {
-                let mut w = PadAdapter::wrap(w);
-                signal_from_payload(&mut w, signal, msg).context("signal from payload")?;
-            }
+            signal_from_payload(w, signal, msg).context("signal from payload")?;
             writeln!(w, "}}")?;
-            writeln!(w)?;
         } else {
             let typ = physical_type(dbc, msg, signal);
             writeln!(w, "pub fn {accessor}(&self) -> {typ} {{")?;
-            {
-                let mut w = PadAdapter::wrap(w);
-                if is_ieee_float(dbc, msg, signal) {
-                    ieee_float_from_payload(&mut w, signal, msg, typ)
-                } else {
-                    signal_from_payload(&mut w, signal, msg)
-                }
-                .context("signal from payload")?;
+            if is_ieee_float(dbc, msg, signal) {
+                ieee_float_from_payload(w, signal, msg, typ)
+            } else {
+                signal_from_payload(w, signal, msg)
             }
+            .context("signal from payload")?;
             writeln!(w, "}}")?;
-            writeln!(w)?;
         }
 
         render_raw_accessors(w, signal, msg)?;
@@ -1024,16 +947,12 @@ impl Config<'_> {
             w,
             "{visibility}fn set_{accessor}(&mut self, value: {param_type}) -> Result<(), CanError> {{",
         )?;
-        {
-            let mut w = PadAdapter::wrap(w);
-            if let Some(variants) = variants {
-                render_set_variant(&mut w, signal, msg, variants)?;
-            } else {
-                self.render_set_signal_body(&mut w, signal, dbc, msg)?;
-            }
+        if let Some(variants) = variants {
+            render_set_variant(w, signal, msg, variants)?;
+        } else {
+            self.render_set_signal_body(w, signal, dbc, msg)?;
         }
         writeln!(w, "}}")?;
-        writeln!(w)?;
 
         if variants.is_some() {
             writeln!(w, "/// Sets the physical value of `{}`.", signal.name)?;
@@ -1042,12 +961,8 @@ impl Config<'_> {
                 w,
                 "pub fn set_{field}_phys_val(&mut self, value: {typ}) -> Result<(), CanError> {{",
             )?;
-            {
-                let mut w = PadAdapter::wrap(w);
-                self.render_set_signal_body(&mut w, signal, dbc, msg)?;
-            }
+            self.render_set_signal_body(w, signal, dbc, msg)?;
             writeln!(w, "}}")?;
-            writeln!(w)?;
         }
 
         Ok(())
@@ -1065,7 +980,7 @@ impl Config<'_> {
         let has_check = physical_typ != ValType::Bool && has_limits(signal);
         if has_check {
             if let FeatureConfig::Gated(gate) = self.check_ranges {
-                writeln!(w, r"#[cfg(feature = {gate:?})]")?;
+                writeln!(w, "#[cfg(feature = {gate:?})]")?;
             }
 
             if let FeatureConfig::Gated(..) | FeatureConfig::Always = self.check_ranges {
@@ -1076,21 +991,18 @@ impl Config<'_> {
                     get_setter_limits(signal, typ)
                 }
                 .context("signal limits")?;
-                writeln!(w, "if !({min}_{typ}..={max}_{typ}).contains(&value) {{")?;
-
-                {
-                    let mut w = PadAdapter::wrap(&mut *w);
-                    writeln!(w, "return Err({});", out_of_range_error(msg, signal))?;
-                }
-
-                writeln!(w, r"}}")?;
+                let err = out_of_range_error(msg, signal);
+                writeln!(
+                    w,
+                    "if !({min}_{typ}..={max}_{typ}).contains(&value) {{ return Err({err}); }}"
+                )?;
             }
         }
         if is_ieee_float(dbc, msg, signal) {
             return ieee_float_to_payload(w, signal, msg, physical_typ);
         }
         let range_checked = has_check && matches!(self.check_ranges, FeatureConfig::Always);
-        signal_to_payload(&mut *w, signal, msg, range_checked).context("signal to payload")?;
+        signal_to_payload(w, signal, msg, range_checked).context("signal to payload")?;
 
         Ok(())
     }
@@ -1117,38 +1029,27 @@ impl Config<'_> {
         )?;
 
         let multiplexed_signals = multiplexed_signals(dbc, msg, signal)?;
+        writeln!(w, "match self.{field}_raw_val() {{")?;
 
-        {
-            let mut w = PadAdapter::wrap(w);
-            writeln!(w, "match self.{}_raw_val() {{", signal.field_name())?;
-
-            {
-                let mut w = PadAdapter::wrap(&mut w);
-                for idx in multiplexed_signals.keys() {
-                    writeln!(
-                        w,
-                        "{idx} => Ok({enum_name}::{multiplexed_wrapper_name}({multiplexed_name}{{ raw: self.raw }})),",
-                        enum_name = multiplex_enum_name(msg, signal)?,
-                        multiplexed_wrapper_name = multiplexed_enum_variant_wrapper_name(*idx),
-                        multiplexed_name = multiplexed_enum_variant_name(msg, signal, *idx)?,
-                    )?;
-                }
-                let to_i64 = match ValType::from_signal_int(signal) {
-                    ValType::SignedInt(IntSize::Size64) => "index",
-                    ValType::UnsignedInt(IntSize::Size64) => {
-                        "i64::try_from(index).unwrap_or(i64::MAX)"
-                    }
-                    _ => "index.into()",
-                };
-                writeln!(
-                    w,
-                    "index => Err(CanError::InvalidMultiplexor {{ message_id: {}::MESSAGE_ID, multiplexor: {to_i64} }}),",
-                    msg.type_name(),
-                )?;
-            }
-
-            writeln!(w, "}}")?;
+        for idx in multiplexed_signals.keys() {
+            writeln!(
+                w,
+                "{idx} => Ok({typ}::{multiplexed_wrapper_name}({multiplexed_name}{{ raw: self.raw }})),",
+                multiplexed_wrapper_name = multiplexed_enum_variant_wrapper_name(*idx),
+                multiplexed_name = multiplexed_enum_variant_name(msg, signal, *idx)?,
+            )?;
         }
+        let to_i64 = match ValType::from_signal_int(signal) {
+            ValType::SignedInt(IntSize::Size64) => "index",
+            ValType::UnsignedInt(IntSize::Size64) => "i64::try_from(index).unwrap_or(i64::MAX)",
+            _ => "index.into()",
+        };
+        writeln!(
+            w,
+            "index => Err(CanError::InvalidMultiplexor {{ message_id: {}::MESSAGE_ID, multiplexor: {to_i64} }}),",
+            msg.type_name(),
+        )?;
+        writeln!(w, "}}")?;
         writeln!(w, "}}")?;
 
         self.render_set_signal(w, signal, dbc, msg)?;
@@ -1175,95 +1076,78 @@ impl Config<'_> {
         writeln!(w, "/// Defined values for {}", signal.name)?;
         self.write_allow_dead_code(w)?;
         writeln!(w, "#[derive(Clone, Copy, PartialEq)]")?;
-        self.impl_debug.fmt_attr(w, "derive(Debug)")?;
-        self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
-        self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
-        self.impl_serde.fmt_attr(w, "derive(Deserialize)")?;
+        self.write_derives(w)?;
         writeln!(w, "pub enum {type_name} {{")?;
+        for EnumVariant {
+            name,
+            description,
+            is_renamed,
+            values,
+        } in &variants
         {
-            let mut w = PadAdapter::wrap(w);
-            for EnumVariant {
-                name,
-                description,
-                is_renamed,
-                values,
-            } in &variants
-            {
-                if *is_renamed {
-                    writeln!(w, "/// Renamed from {description:?} to avoid a name clash.")?;
-                }
-                match values {
-                    DescribedValues::Single(_) => writeln!(w, "{name},")?,
-                    DescribedValues::Several(_) => {
-                        writeln!(
-                            w,
-                            "/// The raw value, because several values have this description."
-                        )?;
-                        writeln!(w, "{name}({}),", ValType::from_signal_int(signal))?;
-                    }
+            if *is_renamed {
+                writeln!(w, "/// Renamed from {description:?} to avoid a name clash.")?;
+            }
+            match values {
+                DescribedValues::Single(_) => writeln!(w, "{name},")?,
+                DescribedValues::Several(_) => {
+                    writeln!(
+                        w,
+                        "/// The raw value, because several values have this description."
+                    )?;
+                    writeln!(w, "{name}({}),", ValType::from_signal_int(signal))?;
                 }
             }
-            writeln!(
-                w,
-                "/// The physical value, if the raw value has no description."
-            )?;
-            writeln!(w, "Other({signal_ty}),")?;
         }
+        writeln!(
+            w,
+            "/// The physical value, if the raw value has no description."
+        )?;
+        writeln!(w, "Other({signal_ty}),")?;
         writeln!(w, "}}")?;
-        writeln!(w)?;
 
         // Variants stand for raw values, while the result and `Other` are physical ones
         let is_bool = signal_ty == ValType::Bool;
         let is_inverted = is_inverted_bit(signal);
         let is_scaled = !is_bool && !is_unscaled(signal) && !variants.is_empty();
         writeln!(w, "impl From<{type_name}> for {signal_ty} {{")?;
-        {
-            let mut w = PadAdapter::wrap(w);
-            writeln!(w, "fn from(val: {type_name}) -> {signal_ty} {{")?;
-            {
-                let mut w = PadAdapter::wrap(&mut w);
-                let assign = if is_scaled {
-                    format!("let signal: {} = ", ValType::from_signal_int(signal))
-                } else {
-                    String::new()
-                };
-                writeln!(w, "{assign}match val {{")?;
-                {
-                    let mut w = PadAdapter::wrap(&mut w);
-                    for EnumVariant { name, values, .. } in &variants {
-                        match values {
-                            DescribedValues::Single(value) => {
-                                let literal = if is_bool {
-                                    ((*value != 0) != is_inverted).to_string()
-                                } else {
-                                    value.to_string()
-                                };
-                                writeln!(w, "{type_name}::{name} => {literal},")?;
-                            }
-                            DescribedValues::Several(_) => {
-                                let value = match (is_bool, is_inverted) {
-                                    (true, true) => "v == 0",
-                                    (true, false) => "v != 0",
-                                    (false, _) => "v",
-                                };
-                                writeln!(w, "{type_name}::{name}(v) => {value},")?;
-                            }
-                        }
-                    }
-                    let ret = if is_scaled { "return " } else { "" };
-                    writeln!(w, "{type_name}::Other(x) => {ret}x,")?;
+        writeln!(w, "fn from(val: {type_name}) -> {signal_ty} {{")?;
+        let assign = if is_scaled {
+            format!("let signal: {} = ", ValType::from_signal_int(signal))
+        } else {
+            String::new()
+        };
+        writeln!(w, "{assign}match val {{")?;
+        for EnumVariant { name, values, .. } in &variants {
+            match values {
+                DescribedValues::Single(value) => {
+                    let literal = if is_bool {
+                        ((*value != 0) != is_inverted).to_string()
+                    } else {
+                        value.to_string()
+                    };
+                    writeln!(w, "{type_name}::{name} => {literal},")?;
                 }
-                if is_scaled {
-                    writeln!(w, "}};")?;
-                    scale_raw_value(&mut w, signal)?;
-                } else {
-                    writeln!(w, "}}")?;
+                DescribedValues::Several(_) => {
+                    let value = match (is_bool, is_inverted) {
+                        (true, true) => "v == 0",
+                        (true, false) => "v != 0",
+                        (false, _) => "v",
+                    };
+                    writeln!(w, "{type_name}::{name}(v) => {value},")?;
                 }
             }
+        }
+        let ret = if is_scaled { "return " } else { "" };
+        writeln!(w, "{type_name}::Other(x) => {ret}x,")?;
+        if is_scaled {
+            writeln!(w, "}};")?;
+            scale_raw_value(w, signal)?;
+        } else {
             writeln!(w, "}}")?;
         }
         writeln!(w, "}}")?;
-        writeln!(w)?;
+        writeln!(w, "}}")?;
         Ok(())
     }
 }
@@ -1367,28 +1251,25 @@ fn render_set_variant(
 
     // Writing the payload only once keeps the generated code small
     writeln!(w, "let value = match value {{")?;
-    {
-        let mut w = PadAdapter::wrap(&mut *w);
-        for variant in &variants {
-            let name = &variant.name;
-            match &variant.values {
-                DescribedValues::Single(value) => writeln!(w, "{enum_type}::{name} => {value},")?,
-                DescribedValues::Several(values) => {
-                    let pattern = any_of_pattern(values);
-                    writeln!(w, "{enum_type}::{name}(v @ {pattern}) => v,")?;
-                    writeln!(
-                        w,
-                        "{enum_type}::{name}(_) => return Err({}),",
-                        out_of_range_error(msg, signal),
-                    )?;
-                }
+    for variant in &variants {
+        let name = &variant.name;
+        match &variant.values {
+            DescribedValues::Single(value) => writeln!(w, "{enum_type}::{name} => {value},")?,
+            DescribedValues::Several(values) => {
+                let pattern = any_of_pattern(values);
+                writeln!(w, "{enum_type}::{name}(v @ {pattern}) => v,")?;
+                writeln!(
+                    w,
+                    "{enum_type}::{name}(_) => return Err({}),",
+                    out_of_range_error(msg, signal),
+                )?;
             }
         }
-        writeln!(
-            w,
-            "{enum_type}::Other(v) => return self.set_{field}_phys_val(v),"
-        )?;
     }
+    writeln!(
+        w,
+        "{enum_type}::Other(v) => return self.set_{field}_phys_val(v),"
+    )?;
     writeln!(w, "}};")?;
     writeln!(w, "self.set_{field}_raw_val(value);")?;
     writeln!(w, "Ok(())")?;
@@ -1409,8 +1290,9 @@ fn render_set_signal_multiplexer(
     )?;
     writeln!(
         w,
-        "/// contents of `value`, including the ones that were not set there. Other signals are only changed\n/// if they overlap with them."
+        "/// contents of `value`, including the ones that were not set there. Other signals are only changed"
     )?;
+    writeln!(w, "/// if they overlap with them.")?;
     writeln!(w, "#[inline(always)]")?;
     writeln!(
         w,
@@ -1419,21 +1301,15 @@ fn render_set_signal_multiplexer(
         enum_variant = multiplexed_enum_variant_name(msg, multiplexor, switch_index)?,
     )?;
 
-    {
-        let mut w = PadAdapter::wrap(w);
-
-        bit_access::copy_stmts(&mut w, &multiplexed_bits(msg, signals)?)?;
-        // The index is a raw value, so it must not be scaled or checked against the DBC range
-        writeln!(
-            w,
-            "self.set_{}_raw_val({switch_index});",
-            multiplexor.field_name()
-        )?;
-        writeln!(w, "Ok(())")?;
-    }
-
+    bit_access::copy_stmts(w, &multiplexed_bits(msg, signals)?)?;
+    // The index is a raw value, so it must not be scaled or checked against the DBC range
+    writeln!(
+        w,
+        "self.set_{}_raw_val({switch_index});",
+        multiplexor.field_name()
+    )?;
+    writeln!(w, "Ok(())")?;
     writeln!(w, "}}")?;
-    writeln!(w)?;
 
     Ok(())
 }
@@ -1620,9 +1496,11 @@ fn ieee_float_to_payload(
         writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
         writeln!(w, "let raw = (value - offset) / factor;")?;
         // Infinity and NaN are valid, but scaling must not turn a finite value into them
-        writeln!(w, "if value.is_finite() && !raw.is_finite() {{")?;
-        writeln!(w, "    return Err({});", out_of_range_error(msg, signal))?;
-        writeln!(w, "}}")?;
+        let err = out_of_range_error(msg, signal);
+        writeln!(
+            w,
+            "if value.is_finite() && !raw.is_finite() {{ return Err({err}); }}"
+        )?;
         writeln!(w, "let value = raw;")?;
     }
     writeln!(w, "let value = value.to_bits();")?;
@@ -1662,10 +1540,9 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
 
     writeln!(
         w,
-        r"let signal = {};",
+        "let signal = {};",
         read_fn(signal, msg, signal.value_type == Signed)?
     )?;
-    writeln!(w)?;
     scale_raw_value(w, signal)
 }
 
@@ -1760,9 +1637,10 @@ fn signal_to_payload(
             writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
             writeln!(w, "let value = (value - offset) / factor;")?;
             // Negated to also reject NaN
-            writeln!(w, "if !(value > {above} && value < {below}) {{")?;
-            writeln!(w, "    return Err({err});")?;
-            writeln!(w, "}}")?;
+            writeln!(
+                w,
+                "if !(value > {above} && value < {below}) {{ return Err({err}); }}"
+            )?;
             // Round to the nearest raw value, because `round()` is not available in `no_std`.
             // The conversion drops the fraction, and clamps the value to the integer type.
             // Adding exactly 0.5 can round the sum up to the next integer, for values just below a half
@@ -1781,16 +1659,16 @@ fn signal_to_payload(
             if !matches!(signal.size, 8 | 16 | 32 | 64) {
                 writeln!(w, "let value = value.clamp({low}, {high});")?;
             }
-            writeln!(w)?;
         }
         _ if is_unscaled(signal) => {
             // `value` is already the raw type, but it can have more bits than the signal.
             let (min, max) = get_int_limits(signal, typ).context("signal limits")?;
             let known_to_fit = range_checked && low <= min && max <= high;
             if !known_to_fit && !matches!(signal.size, 8 | 16 | 32 | 64) {
-                writeln!(w, "if !({low}..={high}).contains(&value) {{")?;
-                writeln!(w, "    return Err({err});")?;
-                writeln!(w, "}}")?;
+                writeln!(
+                    w,
+                    "if !({low}..={high}).contains(&value) {{ return Err({err}); }}"
+                )?;
             }
         }
         _ => {
@@ -1816,7 +1694,7 @@ fn signal_to_payload(
             )?;
             if factor.unsigned_abs() <= 1 {
                 // Dividing the minimum value by -1 overflows
-                writeln!(w, "    .and_then(|v| v.checked_div(factor))")?;
+                writeln!(w, ".and_then(|v| v.checked_div(factor))")?;
             } else {
                 // Round to the nearest raw value, and halves away from zero, like for floats
                 let half = factor.unsigned_abs().div_ceil(2);
@@ -1827,22 +1705,20 @@ fn signal_to_payload(
                     ("", "")
                 };
                 let op = if factor < 0 { "-" } else { "+" };
-                writeln!(w, "    .map(|v| {{")?;
-                writeln!(w, "        let round = (v % factor){abs} >= {half};")?;
-                writeln!(w, "        v / factor {op} {calc}::from(round){sign}")?;
-                writeln!(w, "    }})")?;
+                writeln!(w, ".map(|v| {{")?;
+                writeln!(w, "let round = (v % factor){abs} >= {half};")?;
+                writeln!(w, "v / factor {op} {calc}::from(round){sign}")?;
+                writeln!(w, "}})")?;
             }
-            writeln!(w, "    .filter(|v| ({low}..={high}).contains(v))")?;
-            writeln!(w, "    .ok_or({err})?;")?;
+            writeln!(w, ".filter(|v| ({low}..={high}).contains(v))")?;
+            writeln!(w, ".ok_or({err})?;")?;
             if calc != raw_typ {
                 writeln!(w, "let value = value as {raw_typ};")?;
             }
-            writeln!(w)?;
         }
     }
 
     pack_bits(w, signal, msg)?;
-
     writeln!(w, "Ok(())")?;
     Ok(())
 }
@@ -1876,12 +1752,8 @@ fn render_raw_accessors(w: &mut impl Write, signal: &Signal, msg: &Message) -> R
     writeln!(w, "/// - Value type: {:?}", signal.value_type)?;
     writeln!(w, "#[inline(always)]")?;
     writeln!(w, "pub fn {field}_raw_val(&self) -> {typ} {{")?;
-    {
-        let mut w = PadAdapter::wrap(&mut *w);
-        writeln!(w, "{}", read_fn(signal, msg, signal.value_type == Signed)?)?;
-    }
+    writeln!(w, "{}", read_fn(signal, msg, signal.value_type == Signed)?)?;
     writeln!(w, "}}")?;
-    writeln!(w)?;
 
     // To avoid accidentally changing the multiplexor value without changing
     // the signals accordingly this fn is kept private for multiplexors.
@@ -1901,12 +1773,8 @@ fn render_raw_accessors(w: &mut impl Write, signal: &Signal, msg: &Message) -> R
         w,
         "{visibility}fn set_{field}_raw_val(&mut self, value: {typ}) {{",
     )?;
-    {
-        let mut w = PadAdapter::wrap(&mut *w);
-        pack_bits(&mut w, signal, msg)?;
-    }
+    pack_bits(w, signal, msg)?;
     writeln!(w, "}}")?;
-    writeln!(w)?;
 
     Ok(())
 }
@@ -2010,46 +1878,22 @@ fn enum_variants<'a>(descriptions: &'a [ValDescription], signal: &Signal) -> Vec
 impl Config<'_> {
     fn render_embedded_can_frame(&self, w: &mut impl Write, msg: &Message) -> Result<()> {
         self.impl_embedded_can_frame.fmt_cfg(w, |w| {
-            writeln!(
-                w,
+            writeln!(w, "impl embedded_can::Frame for {} {{", msg.type_name())?;
+            w.write_str(
                 "\
-impl embedded_can::Frame for {0} {{
-    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {{
-        if id.into() != Self::MESSAGE_ID {{
-            None
-        }} else {{
-            data.try_into().ok()
-        }}
-    }}
-
-    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {{
-        None
-    }}
-
-    fn is_extended(&self) -> bool {{
-        match Self::MESSAGE_ID {{
-            Id::Standard(_) => false,
-            Id::Extended(_) => true,
-        }}
-    }}
-
-    fn is_remote_frame(&self) -> bool {{
-        false
-    }}
-
-    fn id(&self) -> Id {{
-        Self::MESSAGE_ID
-    }}
-
-    fn dlc(&self) -> usize {{
-        self.raw.len()
-    }}
-
-    fn data(&self) -> &[u8] {{
-        &self.raw
-    }}
-}}",
-                msg.type_name(),
+fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+    if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+}
+fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> { None }
+fn is_extended(&self) -> bool {
+    match Self::MESSAGE_ID { Id::Standard(_) => false, Id::Extended(_) => true }
+}
+fn is_remote_frame(&self) -> bool { false }
+fn id(&self) -> Id { Self::MESSAGE_ID }
+fn dlc(&self) -> usize { self.raw.len() }
+fn data(&self) -> &[u8] { &self.raw }
+}
+",
             )
         })
     }
@@ -2067,78 +1911,49 @@ fn render_comment(w: &mut impl Write, comment: &str) -> Result<()> {
 
 fn render_debug_impl(w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
     let typ = msg.type_name();
-    writeln!(w, r"impl core::fmt::Debug for {typ} {{")?;
-    {
-        let mut w = PadAdapter::wrap(w);
-        writeln!(
-            w,
-            "fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {{",
-        )?;
-        {
-            let mut w = PadAdapter::wrap(&mut w);
-            writeln!(w, r"if f.alternate() {{")?;
-            {
-                let mut w = PadAdapter::wrap(&mut w);
-                writeln!(w, r#"f.debug_struct("{typ}")"#)?;
-                {
-                    let mut w = PadAdapter::wrap(&mut w);
-                    for signal in &msg.signals {
-                        if signal.multiplexer_indicator == Plain {
-                            let field = signal.field_name();
-                            let accessor = accessor_name(dbc, msg, signal);
-                            writeln!(w, r#".field("{field}", &self.{accessor}())"#)?;
-                        }
-                    }
-                }
-                writeln!(w, r".finish()")?;
-            }
-            writeln!(w, r"}} else {{")?;
-            {
-                let mut w = PadAdapter::wrap(&mut w);
-                writeln!(w, r#"f.debug_tuple("{typ}").field(&self.raw).finish()"#)?;
-            }
-            writeln!(w, "}}")?;
+    writeln!(w, "impl core::fmt::Debug for {typ} {{")?;
+    writeln!(
+        w,
+        "fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {{",
+    )?;
+    writeln!(w, "if f.alternate() {{")?;
+    writeln!(w, r#"f.debug_struct("{typ}")"#)?;
+    for signal in &msg.signals {
+        if signal.multiplexer_indicator == Plain {
+            let field = signal.field_name();
+            let accessor = accessor_name(dbc, msg, signal);
+            writeln!(w, r#".field("{field}", &self.{accessor}())"#)?;
         }
-        writeln!(w, "}}")?;
     }
+    writeln!(w, ".finish()")?;
+    writeln!(w, "}} else {{")?;
+    writeln!(w, r#"f.debug_tuple("{typ}").field(&self.raw).finish()"#)?;
     writeln!(w, "}}")?;
-    writeln!(w)?;
+    writeln!(w, "}}")?;
+    writeln!(w, "}}")?;
     Ok(())
 }
 
 fn render_defmt_impl(w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
     let typ = msg.type_name();
-    writeln!(w, r"impl defmt::Format for {typ} {{")?;
-    {
-        let mut w = PadAdapter::wrap(w);
-        writeln!(w, "fn format(&self, f: defmt::Formatter) {{")?;
-        {
-            let mut w = PadAdapter::wrap(&mut w);
-            writeln!(w, r"defmt::write!(f,")?;
-            {
-                let mut w = PadAdapter::wrap(&mut w);
-                write!(w, r#""{typ} {{{{"#)?;
-                {
-                    for signal in &msg.signals {
-                        if signal.multiplexer_indicator == Plain {
-                            write!(w, r" {}={{:?}}", signal.name)?;
-                        }
-                    }
-                }
-                writeln!(w, r#" }}}}","#)?;
-
-                for signal in &msg.signals {
-                    if signal.multiplexer_indicator == Plain {
-                        writeln!(w, "self.{}(),", accessor_name(dbc, msg, signal))?;
-                    }
-                }
-                writeln!(w, r");")?;
-            }
-            writeln!(w, "}}")?;
+    writeln!(w, "impl defmt::Format for {typ} {{")?;
+    writeln!(w, "fn format(&self, f: defmt::Formatter) {{")?;
+    write!(w, r#"defmt::write!(f, "{typ} {{{{"#)?;
+    for signal in &msg.signals {
+        if signal.multiplexer_indicator == Plain {
+            write!(w, r" {}={{:?}}", signal.name)?;
         }
     }
+    writeln!(w, r#" }}}}","#)?;
+
+    for signal in &msg.signals {
+        if signal.multiplexer_indicator == Plain {
+            writeln!(w, "self.{}(),", accessor_name(dbc, msg, signal))?;
+        }
+    }
+    writeln!(w, ");")?;
     writeln!(w, "}}")?;
-    writeln!(w)?;
+    writeln!(w, "}}")?;
     Ok(())
 }
 
@@ -2157,60 +1972,43 @@ impl Config<'_> {
         );
 
         let multiplexed_signals = multiplexed_signals(dbc, msg, multiplexor_signal)?;
-
         writeln!(w, "/// Defined values for multiplexed signal {}", msg.name)?;
         self.write_allow_dead_code(w)?;
-
         writeln!(w, "#[derive(Clone, Copy)]")?;
-        self.impl_debug.fmt_attr(w, "derive(Debug)")?;
-        self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
-        self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
-        self.impl_serde.fmt_attr(w, "derive(Deserialize)")?;
+        self.write_derives(w)?;
 
         let enum_name = multiplex_enum_name(msg, multiplexor_signal)?;
         writeln!(w, "pub enum {enum_name} {{")?;
 
-        {
-            let mut w = PadAdapter::wrap(w);
-            for switch_index in multiplexed_signals.keys() {
-                writeln!(
-                    w,
-                    "{multiplexed_wrapper_name}({multiplexed_name}),",
-                    multiplexed_wrapper_name = multiplexed_enum_variant_wrapper_name(*switch_index),
-                    multiplexed_name =
-                        multiplexed_enum_variant_name(msg, multiplexor_signal, *switch_index)?,
-                )?;
-            }
+        for switch_index in multiplexed_signals.keys() {
+            writeln!(
+                w,
+                "{multiplexed_wrapper_name}({multiplexed_name}),",
+                multiplexed_wrapper_name = multiplexed_enum_variant_wrapper_name(*switch_index),
+                multiplexed_name =
+                    multiplexed_enum_variant_name(msg, multiplexor_signal, *switch_index)?,
+            )?;
         }
         writeln!(w, "}}")?;
-        writeln!(w)?;
 
         for (switch_index, multiplexed_signals) in &multiplexed_signals {
             let struct_name =
                 multiplexed_enum_variant_name(msg, multiplexor_signal, *switch_index)?;
-
             self.write_allow_dead_code(w)?;
-            self.impl_debug.fmt_attr(w, "derive(Debug)")?;
-            self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
-            self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
-            self.impl_serde.fmt_attr(w, "derive(Deserialize)")?;
+            self.write_derives(w)?;
             writeln!(w, "#[derive(Clone, Copy)]")?;
             writeln!(w, "pub struct {struct_name} {{")?;
             // Arrays of more than 32 bytes don't implement the `serde` traits
             self.impl_serde
-                .fmt_attr(&mut *w, "serde(with = \"serde_bytes\")")?;
+                .fmt_attr(w, "serde(with = \"serde_bytes\")")?;
             writeln!(w, "raw: [u8; {}],", msg.size)?;
             writeln!(w, "}}")?;
-            writeln!(w)?;
-
-            writeln!(w, "impl Default for {struct_name} {{")?;
-            writeln!(w, "    fn default() -> Self {{ Self::new() }}")?;
-            writeln!(w, "}}")?;
-            writeln!(w)?;
-
+            writeln!(
+                w,
+                "impl Default for {struct_name} {{ fn default() -> Self {{ Self::new() }} }}"
+            )?;
             self.write_allow_dead_code(w)?;
             writeln!(w, "impl {struct_name} {{")?;
-
             writeln!(
                 w,
                 "pub fn new() -> Self {{ Self {{ raw: [{}; {}] }} }}",
@@ -2223,7 +2021,6 @@ impl Config<'_> {
             }
 
             writeln!(w, "}}")?;
-            writeln!(w)?;
         }
 
         Ok(())
@@ -2233,50 +2030,41 @@ impl Config<'_> {
         self.write_allow_dead_code(w)?;
         let typ = msg.type_name();
         writeln!(w, "impl<'a> Arbitrary<'a> for {typ} {{")?;
-        {
-            let filtered_signals: Vec<&Signal> = arbitrary_signals(msg).collect();
-            let mut w = PadAdapter::wrap(w);
-            writeln!(
-                w,
-                "fn arbitrary({}u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {{",
-                if filtered_signals.is_empty() { "_" } else { "" },
-            )?;
-            {
-                let mut w = PadAdapter::wrap(&mut w);
+        let filtered_signals: Vec<&Signal> = arbitrary_signals(msg).collect();
+        writeln!(
+            w,
+            "fn arbitrary({}u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {{",
+            if filtered_signals.is_empty() { "_" } else { "" },
+        )?;
 
-                // Not assigned to variables, because a signal can have the same name as `u`
-                let args = filtered_signals
-                    .iter()
-                    .map(|signal| {
-                        let value = signal_to_arbitrary(dbc, msg, signal)?;
-                        let is_enum_backed = signal_pub_type(dbc, msg, signal)
-                            != physical_type(dbc, msg, signal).to_string();
-                        Ok(if is_enum_backed {
-                            format!("{}::Other({value})", enum_name(msg, signal))
-                        } else {
-                            value
-                        })
-                    })
-                    .collect::<Result<Vec<_>>>()?;
-
-                writeln!(
-                    w,
-                    "{typ}::new({args}).map_err(|_| arbitrary::Error::IncorrectFormat)",
-                    typ = msg.type_name(),
-                    args = args.join(","),
-                )?;
-            }
-            writeln!(w, "}}")?;
-        }
+        // Not assigned to variables, because a signal can have the same name as `u`
+        let args = filtered_signals
+            .iter()
+            .map(|signal| {
+                let value = signal_to_arbitrary(dbc, msg, signal)?;
+                let is_enum_backed = signal_pub_type(dbc, msg, signal)
+                    != physical_type(dbc, msg, signal).to_string();
+                Ok(if is_enum_backed {
+                    format!("{}::Other({value})", enum_name(msg, signal))
+                } else {
+                    value
+                })
+            })
+            .collect::<Result<Vec<_>>>()?;
+        writeln!(
+            w,
+            "{typ}::new({args}).map_err(|_| arbitrary::Error::IncorrectFormat)",
+            args = args.join(","),
+        )?;
+        writeln!(w, "}}")?;
         writeln!(w, "}}")?;
 
         Ok(())
     }
 
     fn render_error(&self, w: &mut impl Write) -> Result<()> {
-        w.write_all(
-            r#"
-        #[allow(dead_code)]
+        w.write_str(
+            r#"#[allow(dead_code)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CanError {
     UnknownMessageId(embedded_can::Id),
@@ -2297,23 +2085,20 @@ pub enum CanError {
         multiplexor: i64,
     },
 }
-
 impl core::fmt::Display for CanError {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         write!(f, "{self:?}")
     }
 }
-        "#
-            .as_bytes(),
+"#,
         )?;
 
         // `embedded_can::Id` does not implement `defmt::Format`, so it cannot be derived
-        self.impl_defmt.fmt_cfg(&mut *w, |w| {
-            w.write_all(
-                br#"impl defmt::Format for CanError {
+        self.impl_defmt.fmt_cfg(w, |w| {
+            w.write_str(
+                r#"impl defmt::Format for CanError {
     fn format(&self, f: defmt::Formatter) {
         struct FormatId<'a>(&'a Id);
-
         impl defmt::Format for FormatId<'_> {
             fn format(&self, f: defmt::Formatter) {
                 match self.0 {
@@ -2322,7 +2107,6 @@ impl core::fmt::Display for CanError {
                 }
             }
         }
-
         match self {
             Self::UnknownMessageId(id) => { defmt::write!(f, "UnknownMessageId({})", FormatId(id)); }
             Self::ParameterOutOfRange { message_id, signal } => {
@@ -2371,30 +2155,28 @@ impl core::fmt::Display for CanError {
             return Ok(());
         }
 
-        self.impl_arbitrary.fmt_cfg(&mut *w, |w| {
+        self.impl_arbitrary.fmt_cfg(w, |w| {
             self.write_allow_dead_code(w)?;
             writeln!(w, "trait UnstructuredFloatExt<T> {{")?;
-            writeln!(w, "    fn float_in_range(&mut self, range: core::ops::RangeInclusive<T>) -> arbitrary::Result<T>;")?;
+            writeln!(w, "fn float_in_range(&mut self, range: core::ops::RangeInclusive<T>) -> arbitrary::Result<T>;")?;
             writeln!(w, "}}")?;
-            writeln!(w)?;
             Ok::<_, Error>(())
         })?;
 
         for (typ, random_int, steps) in types {
-            self.impl_arbitrary.fmt_cfg(&mut *w, |w| {
+            self.impl_arbitrary.fmt_cfg(w, |w| {
                 writeln!(w, "impl UnstructuredFloatExt<{typ}> for arbitrary::Unstructured<'_> {{")?;
-                writeln!(w, "    fn float_in_range(&mut self, range: core::ops::RangeInclusive<{typ}>) -> arbitrary::Result<{typ}> {{")?;
-                writeln!(w, "        let min = range.start();")?;
-                writeln!(w, "        let max = range.end();")?;
-                writeln!(w, "        let steps = u32::MAX;")?;
-                writeln!(w, "        let random_int: u32 = self.int_in_range(0..=steps)?;")?;
-                writeln!(w, "        let ratio = ({random_int}) / ({steps});")?;
+                writeln!(w, "fn float_in_range(&mut self, range: core::ops::RangeInclusive<{typ}>) -> arbitrary::Result<{typ}> {{")?;
+                writeln!(w, "let min = range.start();")?;
+                writeln!(w, "let max = range.end();")?;
+                writeln!(w, "let steps = u32::MAX;")?;
+                writeln!(w, "let random_int: u32 = self.int_in_range(0..=steps)?;")?;
+                writeln!(w, "let ratio = ({random_int}) / ({steps});")?;
                 // `max - min` could overflow, and the result could be rounded to be out of range
-                writeln!(w, "        let random = min * (1.0 - ratio) + max * ratio;")?;
-                writeln!(w, "        Ok(random.clamp(*min, *max))")?;
-                writeln!(w, "    }}")?;
+                writeln!(w, "let random = min * (1.0 - ratio) + max * ratio;")?;
+                writeln!(w, "Ok(random.clamp(*min, *max))")?;
                 writeln!(w, "}}")?;
-                writeln!(w)?;
+                writeln!(w, "}}")?;
                 Ok::<_, Error>(())
             })?;
         }
@@ -2608,19 +2390,14 @@ fn message_cycle_time_ms(dbc: &Dbc, id: MessageId) -> Option<u32> {
 impl Config<'_> {
     /// Generate Rust structs matching DBC input description and return as String
     pub fn generate(self) -> Result<String> {
-        let mut out = Vec::new();
-        self.codegen(&mut out)
-            .context("could not generate Rust code")?;
-        // Parse and re-format the generated code to allow for future
-        // syn/quote codegen migration. Note that this is inefficient at the moment,
-        // but this shouldn't be significantly noticeable.
-        let out = std::str::from_utf8(&out).context("Failed to convert output to str")?;
-        let file = syn::parse_file(out).context("Failed to parse generated Rust code")?;
+        let code = self.codegen().context("could not generate Rust code")?;
+        // This does all of the formatting, so the generated code has no indentation or empty lines
+        let file = syn::parse_file(&code).context("Failed to parse generated Rust code")?;
         Ok(prettyplease::unparse(&file))
     }
 
     /// Generate Rust structs matching DBC input description and write to `out`
-    pub fn write(self, mut out: impl Write) -> Result<()> {
+    pub fn write(self, mut out: impl io::Write) -> Result<()> {
         out.write_all(self.generate()?.as_bytes())?;
         Ok(())
     }
@@ -2642,9 +2419,17 @@ impl Config<'_> {
         }
     }
 
+    /// Derives of the optional features that all enums and multiplexed structs have.
+    fn write_derives(&self, w: &mut impl Write) -> Result<()> {
+        self.impl_debug.fmt_attr(w, "derive(Debug)")?;
+        self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
+        self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
+        self.impl_serde.fmt_attr(w, "derive(Deserialize)")
+    }
+
     fn write_allow_dead_code(&self, w: &mut impl Write) -> Result<()> {
         if self.allow_dead_code {
-            writeln!(w, "{ALLOW_DEADCODE}")?;
+            writeln!(w, "#[allow(dead_code)]")?;
         }
         Ok(())
     }
