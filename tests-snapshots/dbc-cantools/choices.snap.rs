@@ -55,9 +55,9 @@ impl Foo {
     #[inline(always)]
     pub fn foo(&self) -> FooFoo {
         match self.foo_raw_val() {
-            v @ (6 | 5) => FooFoo::Reserved(v),
+            v @ (5 | 6) => FooFoo::Reserved(v),
             4 => FooFoo::Unused2,
-            v @ (3 | 2) => FooFoo::Unused(v),
+            v @ (2 | 3) => FooFoo::Unused(v),
             1 => FooFoo::XÄ,
             0 => FooFoo::WithSpace,
             -5 => FooFoo::ANegativeValue,
@@ -88,14 +88,14 @@ impl Foo {
     #[inline(always)]
     pub fn set_foo(&mut self, value: FooFoo) -> Result<(), CanError> {
         match value {
-            FooFoo::Reserved(v @ (6 | 5)) => self.set_foo_raw_val(v),
+            FooFoo::Reserved(v @ (5 | 6)) => self.set_foo_raw_val(v),
             FooFoo::Reserved(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: Foo::MESSAGE_ID,
                 });
             }
             FooFoo::Unused2 => self.set_foo_raw_val(4),
-            FooFoo::Unused(v @ (3 | 2)) => self.set_foo_raw_val(v),
+            FooFoo::Unused(v @ (2 | 3)) => self.set_foo_raw_val(v),
             FooFoo::Unused(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: Foo::MESSAGE_ID,

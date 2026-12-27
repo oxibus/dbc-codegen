@@ -476,20 +476,6 @@ fn multiplexed_enum() {
     }
 }
 
-#[test]
-fn all_values_described() {
-    use can_messages::all_values_described::{
-        AllDescribed, AllDescribedDifferent, AllDescribedSame,
-    };
-    let mut m = AllDescribed::new(AllDescribedSame::Any(200), AllDescribedDifferent::V255).unwrap();
-    assert_eq!(m.raw(), &[200, 255]);
-    assert_eq!(m.same(), AllDescribedSame::Any(200));
-    assert_eq!(m.different(), AllDescribedDifferent::V255);
-    m.set_different(AllDescribedDifferent::_Other(-128))
-        .unwrap();
-    assert_eq!(m.different(), AllDescribedDifferent::V128);
-}
-
 /// Setting these would be read back as another variant.
 #[test]
 fn undescribed_values_of_duplicate_descriptions_are_an_error() {

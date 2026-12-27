@@ -2153,7 +2153,7 @@ impl CruiseButtons2 {
     #[inline(always)]
     pub fn lka_gap_button(&self) -> CruiseButtons2LkaGapButton {
         match self.lka_gap_button_raw_val() {
-            v @ (2 | 1) => CruiseButtons2LkaGapButton::X(v),
+            v @ (1 | 2) => CruiseButtons2LkaGapButton::X(v),
             0 => CruiseButtons2LkaGapButton::None,
             _ => CruiseButtons2LkaGapButton::_Other(self.lka_gap_button_phys_val()),
         }
@@ -2184,7 +2184,7 @@ impl CruiseButtons2 {
         value: CruiseButtons2LkaGapButton,
     ) -> Result<(), CanError> {
         match value {
-            CruiseButtons2LkaGapButton::X(v @ (2 | 1)) => {
+            CruiseButtons2LkaGapButton::X(v @ (1 | 2)) => {
                 self.set_lka_gap_button_raw_val(v)
             }
             CruiseButtons2LkaGapButton::X(_) => {

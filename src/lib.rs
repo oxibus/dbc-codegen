@@ -900,7 +900,6 @@ impl Config<'_> {
         if let Some(variants) = variants {
             let type_name = enum_name(msg, signal);
             let variants = enum_variants(variants, signal);
-            let all_described = covers_raw_type(&variants, signal);
 
             writeln!(w, "pub fn {fn_name}(&self) -> {type_name} {{")?;
             {
@@ -916,16 +915,17 @@ impl Config<'_> {
                         let mut w = PadAdapter::wrap(&mut w);
                         for variant in &variants {
                             let name = &variant.name;
-                            let pattern = variant.pattern();
-                            if variant.values.len() == 1 {
-                                writeln!(w, "{pattern} => {type_name}::{name},")?;
-                            } else {
-                                writeln!(w, "v @ {pattern} => {type_name}::{name}(v),")?;
+                            match &variant.values {
+                                DescribedValues::Single(value) => {
+                                    writeln!(w, "{value} => {type_name}::{name},")?;
+                                }
+                                DescribedValues::Several(values) => {
+                                    let pattern = any_of_pattern(values);
+                                    writeln!(w, "v @ {pattern} => {type_name}::{name}(v),")?;
+                                }
                             }
                         }
-                        if !all_described {
-                            writeln!(w, "_ => {other},")?;
-                        }
+                        writeln!(w, "_ => {other},")?;
                     }
                     writeln!(w, "}}")?;
                 }
@@ -934,9 +934,6 @@ impl Config<'_> {
             writeln!(w)?;
 
             // Private helper for the `_Other()` fallback above.
-            if all_described {
-                writeln!(w, "#[allow(dead_code)]")?;
-            }
             writeln!(w, "#[inline(always)]")?;
             let typ = ValType::from_signal(signal);
             writeln!(w, "fn {fn_name}_phys_val(&self) -> {typ} {{")?;
@@ -1141,14 +1138,15 @@ impl Config<'_> {
         {
             let mut w = PadAdapter::wrap(w);
             for EnumVariant { name, values } in &variants {
-                if values.len() == 1 {
-                    writeln!(w, "{name},")?;
-                } else {
-                    writeln!(
-                        w,
-                        "/// The raw value, because several values have this description."
-                    )?;
-                    writeln!(w, "{name}({}),", ValType::from_signal_int(signal))?;
+                match values {
+                    DescribedValues::Single(_) => writeln!(w, "{name},")?,
+                    DescribedValues::Several(_) => {
+                        writeln!(
+                            w,
+                            "/// The raw value, because several values have this description."
+                        )?;
+                        writeln!(w, "{name}({}),", ValType::from_signal_int(signal))?;
+                    }
                 }
             }
             writeln!(
@@ -1179,20 +1177,23 @@ impl Config<'_> {
                 {
                     let mut w = PadAdapter::wrap(&mut w);
                     for EnumVariant { name, values } in &variants {
-                        if let [value] = values[..] {
-                            let literal = if is_bool {
-                                ((value != 0) != is_inverted).to_string()
-                            } else {
-                                value.to_string()
-                            };
-                            writeln!(w, "{type_name}::{name} => {literal},")?;
-                        } else {
-                            let value = match (is_bool, is_inverted) {
-                                (true, true) => "v == 0",
-                                (true, false) => "v != 0",
-                                (false, _) => "v",
-                            };
-                            writeln!(w, "{type_name}::{name}(v) => {value},")?;
+                        match values {
+                            DescribedValues::Single(value) => {
+                                let literal = if is_bool {
+                                    ((*value != 0) != is_inverted).to_string()
+                                } else {
+                                    value.to_string()
+                                };
+                                writeln!(w, "{type_name}::{name} => {literal},")?;
+                            }
+                            DescribedValues::Several(_) => {
+                                let value = match (is_bool, is_inverted) {
+                                    (true, true) => "v == 0",
+                                    (true, false) => "v != 0",
+                                    (false, _) => "v",
+                                };
+                                writeln!(w, "{type_name}::{name}(v) => {value},")?;
+                            }
                         }
                     }
                     let ret = if is_scaled { "return " } else { "" };
@@ -1260,24 +1261,23 @@ fn render_set_variant(
         let mut w = PadAdapter::wrap(&mut *w);
         for variant in &enum_variants(variants, signal) {
             let name = &variant.name;
-            let pattern = variant.pattern();
-            if variant.values.len() == 1 {
-                writeln!(
+            match &variant.values {
+                DescribedValues::Single(value) => writeln!(
                     w,
-                    "{enum_type}::{name} => self.set_{field}_raw_val({pattern}),"
-                )?;
-                continue;
-            }
-            writeln!(
-                w,
-                "{enum_type}::{name}(v @ {pattern}) => self.set_{field}_raw_val(v),"
-            )?;
-            if !covers_raw_type([variant], signal) {
-                writeln!(
-                    w,
-                    "{enum_type}::{name}(_) => return Err(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}),",
-                    msg.type_name(),
-                )?;
+                    "{enum_type}::{name} => self.set_{field}_raw_val({value}),"
+                )?,
+                DescribedValues::Several(values) => {
+                    let pattern = any_of_pattern(values);
+                    writeln!(
+                        w,
+                        "{enum_type}::{name}(v @ {pattern}) => self.set_{field}_raw_val(v),"
+                    )?;
+                    writeln!(
+                        w,
+                        "{enum_type}::{name}(_) => return Err(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}),",
+                        msg.type_name(),
+                    )?;
+                }
             }
         }
         writeln!(
@@ -1674,29 +1674,40 @@ fn render_raw_accessors(w: &mut impl Write, signal: &Signal, msg: &Message) -> R
     Ok(())
 }
 
-/// Enum variant with the raw values that have its description. Never without any values.
+/// Enum variant with the raw values that have its description.
 struct EnumVariant {
     name: String,
-    values: Vec<i128>,
+    values: DescribedValues,
 }
 
-impl EnumVariant {
-    /// Match any of the values, usable after `v @`.
-    fn pattern(&self) -> String {
-        let mut sorted = self.values.clone();
-        sorted.sort_unstable();
-        if let [min, _, .., max] = *sorted.as_slice()
-            && sorted.into_iter().eq(min..=max)
-        {
-            return format!("{min}..={max}");
-        }
-        let values: Vec<_> = self.values.iter().map(ToString::to_string).collect();
-        if values.len() == 1 {
-            values.concat()
-        } else {
-            format!("({})", values.join(" | "))
+enum DescribedValues {
+    /// Generated as a unit variant, e.g. `Off`
+    Single(i128),
+    /// Generated as a variant that holds the raw value, e.g. `Reserved(u8)`
+    Several(BTreeSet<i128>),
+}
+
+impl DescribedValues {
+    fn insert(&mut self, value: i128) {
+        match self {
+            Self::Single(first) => *self = Self::Several(BTreeSet::from([*first, value])),
+            Self::Several(values) => {
+                values.insert(value);
+            }
         }
     }
+}
+
+/// Pattern for any of the values, usable after `v @`.
+fn any_of_pattern(values: &BTreeSet<i128>) -> String {
+    if let (Some(&min), Some(&max)) = (values.first(), values.last())
+        && values.len() > 2
+        && values.iter().copied().eq(min..=max)
+    {
+        return format!("{min}..={max}");
+    }
+    let values: Vec<_> = values.iter().map(ToString::to_string).collect();
+    format!("({})", values.join(" | "))
 }
 
 /// Group the described values by the name of their variant.
@@ -1713,25 +1724,15 @@ fn enum_variants(descriptions: &[ValDescription], signal: &Signal) -> Vec<EnumVa
         }
         let name = enum_variant_name(&description.description);
         if let Some(variant) = variants.iter_mut().find(|v| v.name == name) {
-            variant.values.push(value);
+            variant.values.insert(value);
         } else {
             variants.push(EnumVariant {
                 name,
-                values: vec![value],
+                values: DescribedValues::Single(value),
             });
         }
     }
     variants
-}
-
-/// Whether the variants use all values of the raw integer type, so that a fallback would be unreachable.
-fn covers_raw_type<'a>(
-    variants: impl IntoIterator<Item = &'a EnumVariant>,
-    signal: &Signal,
-) -> bool {
-    let count: usize = variants.into_iter().map(|v| v.values.len()).sum();
-    // Wider types have too many values to describe
-    count == 256 && signal.size == 8
 }
 
 impl Config<'_> {
