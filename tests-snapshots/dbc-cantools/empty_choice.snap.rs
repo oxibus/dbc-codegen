@@ -107,9 +107,7 @@ impl ExampleMessage {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn empty_choice(&self) -> ExampleMessageEmptyChoice {
-        match self.empty_choice_raw_val() {
-            _ => ExampleMessageEmptyChoice::_Other(self.empty_choice_phys_val()),
-        }
+        ExampleMessageEmptyChoice::_Other(self.empty_choice_phys_val())
     }
     #[inline(always)]
     fn empty_choice_phys_val(&self) -> i8 {

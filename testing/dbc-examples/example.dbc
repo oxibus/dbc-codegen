@@ -126,6 +126,17 @@ BO_ 1354 ScaledEnums: 5 Sit
  SG_ Bits : 32|2@1+ (1,0) [0|1] "" Vector__XXX
  SG_ Shifted : 34|6@1+ (1,-3) [0|10] "" Vector__XXX
 
+BO_ 1364 UnusualEnums: 10 Sit
+ SG_ Bit : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ Inverted : 1|1@1+ (-1,1) [0|1] "" Vector__XXX
+ SG_ Undescribed : 2|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ Negated : 8|8@1+ (-1,0) [-250|0] "" Vector__XXX
+ SG_ Wide : 16|64@1- (1,0) [0|0] "" Vector__XXX
+
+BO_ 1365 MultiplexedEnum: 2 Sit
+ SG_ Mux M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Level m1 : 8|8@1+ (0.5,0) [0|100] "" Vector__XXX
+
 BO_ 1338 LargerIntsWithOffsets: 8 Sit
  SG_ Twelve : 0|12@1+ (1,-1000) [-1000|3000] "" XXX
  SG_ Sixteen : 12|16@1+ (1,-1000) [-1000|64535] "" XXX
@@ -155,6 +166,12 @@ VAL_ 1354 Double 0 "Off" 1 "On" 254 "Reserved" 255 "Reserved";
 VAL_ 1354 Signed -2 "Low" 1 "On" 254 "Ignored" 255 "Invalid";
 VAL_ 1354 Shifted 0 "Off" 1 "On" 63 "Invalid";
 VAL_ 1354 Bits -1 "Invalid" 2 "On" 2 "Ignored" 4 "Ignored" 300 "Ignored";
+VAL_ 1364 Bit 0 "Any" 1 "Any";
+VAL_ 1364 Inverted 0 "Any" 1 "Any";
+VAL_ 1364 Undescribed 4 "Ignored" -3 "Ignored";
+VAL_ 1364 Negated 0 "Off" 255 "Invalid";
+VAL_ 1364 Wide -9223372036854775808 "Min" -1 "Invalid";
+VAL_ 1365 Level 2 "On" 255 "Invalid";
 
 SG_MUL_VAL_ 1357 Nested Mux 1-1;
 SG_MUL_VAL_ 1357 B Nested 10-10;

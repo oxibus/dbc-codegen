@@ -8,11 +8,14 @@ use can_messages::{
     ExtendedMultiplexor, ExtendedMultiplexorMuxIndex, ExtendedMultiplexorMuxM0,
     FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, IntScaledMultiplexor,
     IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, Messages, MsgExtendedId,
-    MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, NarrowPhysicalTypes,
+    MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, MultiplexedEnum,
+    MultiplexedEnumLevel, MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1, NarrowPhysicalTypes,
     NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledEnums, ScaledEnumsBits,
     ScaledEnumsDouble, ScaledEnumsHalf, ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth,
     ScaledSignals, ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits,
-    SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal, no_signals,
+    SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal,
+    UnusualEnums, UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated,
+    UnusualEnumsUndescribed, UnusualEnumsWide, no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
@@ -413,6 +416,78 @@ fn described_values_are_symmetrical() {
         assert_eq!((m.bits(), m.bits_raw_val()), (value, raw));
         assert_eq!(u8::from(value), raw);
     }
+}
+
+#[test]
+fn unusual_enums_are_symmetrical() {
+    use UnusualEnumsBit as Bit;
+    use UnusualEnumsInverted as Inverted;
+    use UnusualEnumsNegated as Negated;
+    use UnusualEnumsUndescribed as Undescribed;
+    use UnusualEnumsWide as Wide;
+    let mut m = UnusualEnums::try_from([0; 10].as_slice()).unwrap();
+
+    for raw in [0, 1] {
+        m.set_bit(Bit::Any(raw)).unwrap();
+        m.set_inverted(Inverted::Any(raw)).unwrap();
+        assert_eq!((m.bit(), m.inverted()), (Bit::Any(raw), Inverted::Any(raw)));
+        assert_eq!((m.bit_raw_val(), m.inverted_raw_val()), (raw, raw));
+        assert_eq!(bool::from(m.bit()), raw == 1);
+        assert_eq!(bool::from(m.inverted()), raw == 0);
+    }
+
+    // None of the descriptions fit, so there are no variants for them
+    m.set_undescribed(Undescribed::_Other(3)).unwrap();
+    let Undescribed::_Other(value) = m.undescribed();
+    assert_eq!(value, 3);
+
+    for (value, raw, physical) in [
+        (Negated::Off, 0, 0),
+        (Negated::Invalid, 255, -255),
+        (Negated::_Other(-7), 7, -7),
+    ] {
+        m.set_negated(value).unwrap();
+        assert_eq!((m.negated(), m.negated_raw_val()), (value, raw));
+        assert_eq!(i16::from(value), physical);
+    }
+
+    for (value, raw) in [(Wide::Min, i64::MIN), (Wide::Invalid, -1)] {
+        m.set_wide(value).unwrap();
+        assert_eq!((m.wide(), m.wide_raw_val()), (value, raw));
+        assert_eq!(i64::from(value), raw);
+    }
+}
+
+#[test]
+fn multiplexed_enum() {
+    use MultiplexedEnumLevel as Level;
+    for (value, raw) in [
+        (Level::On, 2),
+        (Level::Invalid, 255),
+        (Level::_Other(1.5), 3),
+    ] {
+        let mut m1 = MultiplexedEnumMuxM1::new();
+        m1.set_level(value).unwrap();
+        let mut m = MultiplexedEnum::new(0).unwrap();
+        m.set_m1(m1).unwrap();
+        assert_eq!(m.raw(), &[1, raw]);
+        let MultiplexedEnumMuxIndex::M1(m1) = m.mux_multiplexed().unwrap();
+        assert_eq!(m1.level(), value);
+    }
+}
+
+#[test]
+fn all_values_described() {
+    use can_messages::all_values_described::{
+        AllDescribed, AllDescribedDifferent, AllDescribedSame,
+    };
+    let mut m = AllDescribed::new(AllDescribedSame::Any(200), AllDescribedDifferent::V255).unwrap();
+    assert_eq!(m.raw(), &[200, 255]);
+    assert_eq!(m.same(), AllDescribedSame::Any(200));
+    assert_eq!(m.different(), AllDescribedDifferent::V255);
+    m.set_different(AllDescribedDifferent::_Other(-128))
+        .unwrap();
+    assert_eq!(m.different(), AllDescribedDifferent::V128);
 }
 
 /// Setting these would be read back as another variant.

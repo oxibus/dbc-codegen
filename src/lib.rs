@@ -14,7 +14,7 @@ mod pad;
 mod signal_type;
 mod utils;
 
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs::OpenOptions;
 use std::io::{BufWriter, Write};
 use std::path::Path;
@@ -899,35 +899,44 @@ impl Config<'_> {
         writeln!(w, "#[inline(always)]")?;
         if let Some(variants) = variants {
             let type_name = enum_name(msg, signal);
+            let variants = enum_variants(variants, signal);
+            let all_described = covers_raw_type(&variants, signal);
 
             writeln!(w, "pub fn {fn_name}(&self) -> {type_name} {{")?;
             {
                 let mut w = PadAdapter::wrap(w);
 
-                // Value descriptions list raw values, so they must not be compared to the physical one
-                writeln!(w, "match self.{fn_name}_raw_val() {{")?;
-                {
-                    let mut w = PadAdapter::wrap(&mut w);
-                    for info in generate_variant_info(variants, signal) {
-                        let literal = info.value;
-                        let variant = &info.base_name;
-                        match info.dup_type {
-                            DuplicateType::Unique => {
-                                writeln!(w, "{literal} => {type_name}::{variant},")?;
-                            }
-                            DuplicateType::FirstDuplicate | DuplicateType::Duplicate => {
-                                writeln!(w, "{literal} => {type_name}::{variant}({literal}),")?;
+                let other = format!("{type_name}::_Other(self.{fn_name}_phys_val())");
+                if variants.is_empty() {
+                    writeln!(w, "{other}")?;
+                } else {
+                    // Value descriptions list raw values, so they must not be compared to the physical one
+                    writeln!(w, "match self.{fn_name}_raw_val() {{")?;
+                    {
+                        let mut w = PadAdapter::wrap(&mut w);
+                        for variant in &variants {
+                            let name = &variant.name;
+                            let pattern = variant.pattern();
+                            if variant.values.len() == 1 {
+                                writeln!(w, "{pattern} => {type_name}::{name},")?;
+                            } else {
+                                writeln!(w, "v @ {pattern} => {type_name}::{name}(v),")?;
                             }
                         }
+                        if !all_described {
+                            writeln!(w, "_ => {other},")?;
+                        }
                     }
-                    writeln!(w, "_ => {type_name}::_Other(self.{fn_name}_phys_val()),")?;
+                    writeln!(w, "}}")?;
                 }
-                writeln!(w, "}}")?;
             }
             writeln!(w, "}}")?;
             writeln!(w)?;
 
             // Private helper for the `_Other()` fallback above.
+            if all_described {
+                writeln!(w, "#[allow(dead_code)]")?;
+            }
             writeln!(w, "#[inline(always)]")?;
             let typ = ValType::from_signal(signal);
             writeln!(w, "fn {fn_name}_phys_val(&self) -> {typ} {{")?;
@@ -1119,8 +1128,7 @@ impl Config<'_> {
         let type_name = enum_name(msg, signal);
         let signal_ty = ValType::from_signal(signal);
 
-        // Generate variant info to handle duplicates with tuple variants
-        let variant_infos = generate_variant_info(variants, signal);
+        let variants = enum_variants(variants, signal);
 
         writeln!(w, "/// Defined values for {}", signal.name)?;
         self.write_allow_dead_code(w)?;
@@ -1132,18 +1140,15 @@ impl Config<'_> {
         writeln!(w, "pub enum {type_name} {{")?;
         {
             let mut w = PadAdapter::wrap(w);
-            for info in &variant_infos {
-                let variant = &info.base_name;
-                match info.dup_type {
-                    DuplicateType::Unique => writeln!(w, "{variant},")?,
-                    DuplicateType::FirstDuplicate => {
-                        writeln!(
-                            w,
-                            "/// The raw value, because several values have this description."
-                        )?;
-                        writeln!(w, "{variant}({}),", ValType::from_signal_int(signal))?;
-                    }
-                    DuplicateType::Duplicate => {}
+            for EnumVariant { name, values } in &variants {
+                if values.len() == 1 {
+                    writeln!(w, "{name},")?;
+                } else {
+                    writeln!(
+                        w,
+                        "/// The raw value, because several values have this description."
+                    )?;
+                    writeln!(w, "{name}({}),", ValType::from_signal_int(signal))?;
                 }
             }
             writeln!(
@@ -1158,7 +1163,7 @@ impl Config<'_> {
         // Variants stand for raw values, while the result and `_Other` are physical ones
         let is_bool = signal_ty == ValType::Bool;
         let is_inverted = is_inverted_bit(signal);
-        let is_scaled = !is_bool && !is_unscaled(signal) && !variant_infos.is_empty();
+        let is_scaled = !is_bool && !is_unscaled(signal) && !variants.is_empty();
         writeln!(w, "impl From<{type_name}> for {signal_ty} {{")?;
         {
             let mut w = PadAdapter::wrap(w);
@@ -1173,26 +1178,21 @@ impl Config<'_> {
                 writeln!(w, "{assign}match val {{")?;
                 {
                     let mut w = PadAdapter::wrap(&mut w);
-                    for info in &variant_infos {
-                        let variant = &info.base_name;
-                        match info.dup_type {
-                            DuplicateType::Unique => {
-                                let literal = if is_bool {
-                                    ((info.value != 0) != is_inverted).to_string()
-                                } else {
-                                    info.value.to_string()
-                                };
-                                writeln!(w, "{type_name}::{variant} => {literal},")?;
-                            }
-                            DuplicateType::FirstDuplicate => {
-                                let value = match (is_bool, is_inverted) {
-                                    (true, true) => "v == 0",
-                                    (true, false) => "v != 0",
-                                    (false, _) => "v",
-                                };
-                                writeln!(w, "{type_name}::{variant}(v) => {value},")?;
-                            }
-                            DuplicateType::Duplicate => {}
+                    for EnumVariant { name, values } in &variants {
+                        if let [value] = values[..] {
+                            let literal = if is_bool {
+                                ((value != 0) != is_inverted).to_string()
+                            } else {
+                                value.to_string()
+                            };
+                            writeln!(w, "{type_name}::{name} => {literal},")?;
+                        } else {
+                            let value = match (is_bool, is_inverted) {
+                                (true, true) => "v == 0",
+                                (true, false) => "v != 0",
+                                (false, _) => "v",
+                            };
+                            writeln!(w, "{type_name}::{name}(v) => {value},")?;
                         }
                     }
                     let ret = if is_scaled { "return " } else { "" };
@@ -1254,39 +1254,30 @@ fn render_set_variant(
 ) -> Result<()> {
     let field = signal.field_name();
     let enum_type = enum_name(msg, signal);
-    let variant_infos = generate_variant_info(variants, signal);
 
     writeln!(w, "match value {{")?;
     {
         let mut w = PadAdapter::wrap(&mut *w);
-        for info in &variant_infos {
-            let variant = &info.base_name;
-            match info.dup_type {
-                DuplicateType::Unique => {
-                    let value = info.value;
-                    writeln!(
-                        w,
-                        "{enum_type}::{variant} => self.set_{field}_raw_val({value}),"
-                    )?;
-                }
-                DuplicateType::FirstDuplicate => {
-                    let values = variant_infos
-                        .iter()
-                        .filter(|v| v.base_name == *variant)
-                        .map(|v| v.value.to_string())
-                        .collect::<Vec<_>>()
-                        .join(" | ");
-                    writeln!(
-                        w,
-                        "{enum_type}::{variant}(v @ ({values})) => self.set_{field}_raw_val(v),"
-                    )?;
-                    writeln!(
-                        w,
-                        "{enum_type}::{variant}(_) => return Err(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}),",
-                        msg.type_name(),
-                    )?;
-                }
-                DuplicateType::Duplicate => {}
+        for variant in &enum_variants(variants, signal) {
+            let name = &variant.name;
+            let pattern = variant.pattern();
+            if variant.values.len() == 1 {
+                writeln!(
+                    w,
+                    "{enum_type}::{name} => self.set_{field}_raw_val({pattern}),"
+                )?;
+                continue;
+            }
+            writeln!(
+                w,
+                "{enum_type}::{name}(v @ {pattern}) => self.set_{field}_raw_val(v),"
+            )?;
+            if !covers_raw_type([variant], signal) {
+                writeln!(
+                    w,
+                    "{enum_type}::{name}(_) => return Err(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}),",
+                    msg.type_name(),
+                )?;
             }
         }
         writeln!(
@@ -1683,66 +1674,64 @@ fn render_raw_accessors(w: &mut impl Write, signal: &Signal, msg: &Message) -> R
     Ok(())
 }
 
-enum DuplicateType {
-    Unique,
-    FirstDuplicate,
-    Duplicate,
+/// Enum variant with the raw values that have its description. Never without any values.
+struct EnumVariant {
+    name: String,
+    values: Vec<i128>,
 }
 
-/// Variant info for enum generation
-struct VariantInfo {
-    base_name: String,
-    /// Raw value of the signal
-    value: i128,
-    dup_type: DuplicateType,
-}
-
-/// Generate variant info for enum generation.
-/// For duplicates, uses tuple variants like `Reserved(u8)` instead of separate variants.
-/// Skips values that the signal cannot have, and all but the first description of the same value.
-fn generate_variant_info(variants: &[ValDescription], signal: &Signal) -> Vec<VariantInfo> {
-    let mut seen_values = BTreeSet::new();
-    let variants: Vec<_> = variants
-        .iter()
-        .filter_map(|v| {
-            let value = get_described_raw_value(signal, v.id)?;
-            let is_new = seen_values.insert(value);
-            is_new.then(|| (value, enum_variant_name(&v.description)))
-        })
-        .collect();
-
-    // First pass: count occurrences of each base name
-    let mut name_counts: HashMap<String, usize> = HashMap::new();
-    for (_, base_name) in &variants {
-        name_counts
-            .entry(base_name.clone())
-            .and_modify(|c| *c = c.saturating_add(1))
-            .or_insert(1);
-    }
-
-    // Second pass: generate variant info
-    let mut variant_infos = Vec::new();
-    let mut seen_names: HashMap<String, usize> = HashMap::new();
-    for (value, base_name) in variants {
-        let count = name_counts.get(&base_name).copied().unwrap_or(0);
-        let seen_count = seen_names.entry(base_name.clone()).or_insert(0);
-        *seen_count = (*seen_count).saturating_add(1);
-
-        let dup_type = if count == 1 {
-            DuplicateType::Unique
-        } else if *seen_count == 1 {
-            DuplicateType::FirstDuplicate
+impl EnumVariant {
+    /// Match any of the values, usable after `v @`.
+    fn pattern(&self) -> String {
+        let mut sorted = self.values.clone();
+        sorted.sort_unstable();
+        if let [min, _, .., max] = *sorted.as_slice()
+            && sorted.into_iter().eq(min..=max)
+        {
+            return format!("{min}..={max}");
+        }
+        let values: Vec<_> = self.values.iter().map(ToString::to_string).collect();
+        if values.len() == 1 {
+            values.concat()
         } else {
-            DuplicateType::Duplicate
-        };
-
-        variant_infos.push(VariantInfo {
-            base_name,
-            value,
-            dup_type,
-        });
+            format!("({})", values.join(" | "))
+        }
     }
-    variant_infos
+}
+
+/// Group the described values by the name of their variant.
+/// Skips values that the signal cannot have, and all but the first description of the same value.
+fn enum_variants(descriptions: &[ValDescription], signal: &Signal) -> Vec<EnumVariant> {
+    let mut seen_values = BTreeSet::new();
+    let mut variants: Vec<EnumVariant> = Vec::new();
+    for description in descriptions {
+        let Some(value) = get_described_raw_value(signal, description.id) else {
+            continue;
+        };
+        if !seen_values.insert(value) {
+            continue;
+        }
+        let name = enum_variant_name(&description.description);
+        if let Some(variant) = variants.iter_mut().find(|v| v.name == name) {
+            variant.values.push(value);
+        } else {
+            variants.push(EnumVariant {
+                name,
+                values: vec![value],
+            });
+        }
+    }
+    variants
+}
+
+/// Whether the variants use all values of the raw integer type, so that a fallback would be unreachable.
+fn covers_raw_type<'a>(
+    variants: impl IntoIterator<Item = &'a EnumVariant>,
+    signal: &Signal,
+) -> bool {
+    let count: usize = variants.into_iter().map(|v| v.values.len()).sum();
+    // Wider types have too many values to describe
+    count == 256 && signal.size == 8
 }
 
 impl Config<'_> {

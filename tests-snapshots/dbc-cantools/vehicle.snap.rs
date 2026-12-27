@@ -35224,10 +35224,7 @@ impl RtSbGpsStatus {
             12 => RtSbGpsStatusGpsStatus::LockCarrierSpeedAndPosition,
             11 => RtSbGpsStatusGpsStatus::LockDopplerSpeedAndPosition,
             10 => RtSbGpsStatusGpsStatus::LockPositionButNoSpeed,
-            9 => RtSbGpsStatusGpsStatus::Unused(9),
-            8 => RtSbGpsStatusGpsStatus::Unused(8),
-            7 => RtSbGpsStatusGpsStatus::Unused(7),
-            6 => RtSbGpsStatusGpsStatus::Unused(6),
+            v @ 6..=9 => RtSbGpsStatusGpsStatus::Unused(v),
             5 => RtSbGpsStatusGpsStatus::ExceededMaxSpeedOrAlt,
             4 => RtSbGpsStatusGpsStatus::SolutionFailed,
             3 => RtSbGpsStatusGpsStatus::SolutionAborted,
@@ -35272,9 +35269,7 @@ impl RtSbGpsStatus {
             RtSbGpsStatusGpsStatus::LockPositionButNoSpeed => {
                 self.set_gps_status_raw_val(10)
             }
-            RtSbGpsStatusGpsStatus::Unused(v @ (9 | 8 | 7 | 6)) => {
-                self.set_gps_status_raw_val(v)
-            }
+            RtSbGpsStatusGpsStatus::Unused(v @ 6..=9) => self.set_gps_status_raw_val(v),
             RtSbGpsStatusGpsStatus::Unused(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: RtSbGpsStatus::MESSAGE_ID,

@@ -55,11 +55,9 @@ impl Foo {
     #[inline(always)]
     pub fn foo(&self) -> FooFoo {
         match self.foo_raw_val() {
-            6 => FooFoo::Reserved(6),
-            5 => FooFoo::Reserved(5),
+            v @ (6 | 5) => FooFoo::Reserved(v),
             4 => FooFoo::Unused2,
-            3 => FooFoo::Unused(3),
-            2 => FooFoo::Unused(2),
+            v @ (3 | 2) => FooFoo::Unused(v),
             1 => FooFoo::XÄ,
             0 => FooFoo::WithSpace,
             -5 => FooFoo::ANegativeValue,

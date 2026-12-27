@@ -11,6 +11,12 @@ fn main() -> Result<()> {
 
     generate("example", "messages.rs", true, None)?;
     // Edge cases, which only have to compile without warnings, including unused code
+    generate(
+        "all-values-described",
+        "all_values_described.rs",
+        false,
+        None,
+    )?;
     generate("no-messages", "no_messages.rs", false, None)?;
     generate(
         "no-signals",

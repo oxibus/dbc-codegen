@@ -311,6 +311,8 @@ pub fn xtype(&self) -> BarType {
 Signals with value descriptions (`VAL_`) use a generated enum in `new()`, getters and setters:
 
 * The described values are raw, so the scaling and the DBC range do not apply to them. Values that do not fit into the signal are ignored.
+* A negative value of an unsigned signal, or a too large one of a signed signal, stands for the value with the same bits. For example, `-1` means that all bits are set.
+* If a value has several descriptions, the first one is used.
 * `_Other` holds the physical value of anything without a description.
 * If several values have the same description, its variant holds the raw value, e.g. `Reserved(u8)`. Setting it to a value with another description is an error.
 * Converting the enum with `From` returns the physical value.

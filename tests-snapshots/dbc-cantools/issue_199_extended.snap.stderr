@@ -56,9 +56,9 @@ error[E0425]: cannot find type `CruiseButtonsCruiseButtons` in this scope
      |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named enum `CruiseButtons2LkaGapButton` defined here
-    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2186:1
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2185:1
      |
-2186 | pub enum CruiseButtons2LkaGapButton {
+2185 | pub enum CruiseButtons2LkaGapButton {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
@@ -73,9 +73,9 @@ error[E0425]: cannot find type `CruiseButtonsCruiseButtons` in this scope
      |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named enum `CruiseButtons2LkaGapButton` defined here
-    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2186:1
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2185:1
      |
-2186 | pub enum CruiseButtons2LkaGapButton {
+2185 | pub enum CruiseButtons2LkaGapButton {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
@@ -90,9 +90,9 @@ error[E0425]: cannot find type `CruiseButtonsCruiseButtons` in this scope
      |                ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named enum `CruiseButtons2LkaGapButton` defined here
-    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2186:1
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2185:1
      |
-2186 | pub enum CruiseButtons2LkaGapButton {
+2185 | pub enum CruiseButtons2LkaGapButton {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
@@ -395,27 +395,27 @@ note: erroneous constant encountered
      |         ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2127:33
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2126:33
      |
-2127 |                     message_id: CruiseButtons2::MESSAGE_ID,
+2126 |                     message_id: CruiseButtons2::MESSAGE_ID,
      |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2139:29
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2138:29
      |
-2139 |                 message_id: CruiseButtons2::MESSAGE_ID,
+2138 |                 message_id: CruiseButtons2::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2166:15
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2165:15
      |
-2166 |         match Self::MESSAGE_ID {
+2165 |         match Self::MESSAGE_ID {
      |               ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2175:9
+    --> tests-snapshots/dbc-cantools/issue_199_extended.snap.rs:2174:9
      |
-2175 |         Self::MESSAGE_ID
+2174 |         Self::MESSAGE_ID
      |         ^^^^^^^^^^^^^^^^
 
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
