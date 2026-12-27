@@ -1329,7 +1329,7 @@ fn render_set_signal_multiplexer(
     )?;
     writeln!(
         w,
-        "/// contents of `value`, including the ones that were not set there."
+        "/// contents of `value`, including the ones that were not set there. Other signals are only changed\n/// if they overlap with them."
     )?;
     writeln!(w, "#[inline(always)]")?;
     writeln!(
@@ -2062,7 +2062,12 @@ impl Config<'_> {
             self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
             self.impl_serde.fmt_attr(w, "derive(Deserialize)")?;
             writeln!(w, "#[derive(Clone, Copy)]")?;
-            writeln!(w, "pub struct {struct_name} {{ raw: [u8; {}] }}", msg.size)?;
+            writeln!(w, "pub struct {struct_name} {{")?;
+            // Arrays of more than 32 bytes don't implement the `serde` traits
+            self.impl_serde
+                .fmt_attr(&mut *w, "serde(with = \"serde_bytes\")")?;
+            writeln!(w, "raw: [u8; {}],", msg.size)?;
+            writeln!(w, "}}")?;
             writeln!(w)?;
 
             writeln!(w, "impl Default for {struct_name} {{")?;

@@ -4,6 +4,7 @@
 use arbitrary::{Arbitrary as _, Unstructured};
 #[cfg(feature = "arb")]
 use can_messages::WideFloats;
+use can_messages::padding::{Padded, PaddedSelectorM0, PaddedSelectorM1};
 use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, BigEndianMultiplexor, BigEndianMultiplexorMuxM291,
     BoolMultiplexor, BoolMultiplexorMuxIndex, BoolMultiplexorMuxM1, CanError, ClashingNames, Dolor,
@@ -282,6 +283,40 @@ fn multiplexed_types_of_long_messages_have_a_default() {
     let mut m = MultiplexedCanFd::new(0).unwrap();
     m.set_m1(m1).unwrap();
     assert_eq!((m.raw()[0], m.raw()[63]), (1, 0xff));
+}
+
+/// `serde` only implements its traits for arrays of up to 32 items.
+#[test]
+#[cfg(feature = "serde")]
+fn long_messages_can_be_serialized() {
+    let mut m1 = MultiplexedCanFdSelectorM1::new();
+    m1.set_last(0x12).unwrap();
+    let mut m = MultiplexedCanFd::new(0).unwrap();
+    m.set_m1(m1).unwrap();
+
+    let json = serde_json::to_string(&m1).unwrap();
+    let m1: MultiplexedCanFdSelectorM1 = serde_json::from_str(&json).unwrap();
+    assert_eq!(m1.last(), 0x12);
+
+    let json = serde_json::to_string(&m).unwrap();
+    let restored: MultiplexedCanFd = serde_json::from_str(&json).unwrap();
+    assert_eq!(restored.raw(), m.raw());
+}
+
+/// Bits without a signal for the current multiplexor value are padded with ones.
+#[test]
+fn multiplexed_signals_are_padded() {
+    let mut m0 = PaddedSelectorM0::default();
+    m0.set_short(0x5).unwrap();
+    let mut m1 = PaddedSelectorM1::new();
+    m1.set_long(0x123).unwrap();
+
+    let mut m = Padded::new(0, 0xa).unwrap();
+    assert_eq!(m.raw(), &[0xa0, 0xff, 0xff, 0xff]);
+    m.set_m1(m1).unwrap();
+    assert_eq!(m.raw(), &[0xa1, 0x23, 0xf1, 0xff]);
+    m.set_m0(m0).unwrap();
+    assert_eq!(m.raw(), &[0xa0, 0xf5, 0xff, 0xff]);
 }
 
 #[test]

@@ -483,7 +483,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: BatteryVtBatteryVtIndexM0) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -494,7 +495,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: BatteryVtBatteryVtIndexM1) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -505,7 +507,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 2, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: BatteryVtBatteryVtIndexM2) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -516,7 +519,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 3, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m3(&mut self, value: BatteryVtBatteryVtIndexM3) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -527,7 +531,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 4, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m4(&mut self, value: BatteryVtBatteryVtIndexM4) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -538,7 +543,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 5, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m5(&mut self, value: BatteryVtBatteryVtIndexM5) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -549,7 +555,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 6, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m6(&mut self, value: BatteryVtBatteryVtIndexM6) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -560,7 +567,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 7, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m7(&mut self, value: BatteryVtBatteryVtIndexM7) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -571,7 +579,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 8, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m8(&mut self, value: BatteryVtBatteryVtIndexM8) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -582,7 +591,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 9, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m9(&mut self, value: BatteryVtBatteryVtIndexM9) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -593,7 +603,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 10, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m10(
         &mut self,
@@ -607,7 +618,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 11, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m11(
         &mut self,
@@ -621,7 +633,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 12, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m12(
         &mut self,
@@ -635,7 +648,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 13, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m13(
         &mut self,
@@ -649,7 +663,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 14, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m14(
         &mut self,
@@ -663,7 +678,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 15, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m15(
         &mut self,
@@ -677,7 +693,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 16, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m16(
         &mut self,
@@ -691,7 +708,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 17, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m17(
         &mut self,
@@ -705,7 +723,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 18, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m18(
         &mut self,
@@ -719,7 +738,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 19, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m19(
         &mut self,
@@ -733,7 +753,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 20, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m20(
         &mut self,
@@ -747,7 +768,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 21, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m21(
         &mut self,
@@ -761,7 +783,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 22, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m22(
         &mut self,
@@ -775,7 +798,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 23, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m23(
         &mut self,
@@ -789,7 +813,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 24, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m24(
         &mut self,
@@ -803,7 +828,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 25, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m25(
         &mut self,
@@ -817,7 +843,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 26, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m26(
         &mut self,
@@ -831,7 +858,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 27, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m27(
         &mut self,
@@ -845,7 +873,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 28, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m28(
         &mut self,
@@ -859,7 +888,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 29, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m29(
         &mut self,
@@ -873,7 +903,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 30, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m30(
         &mut self,
@@ -887,7 +918,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 31, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m31(
         &mut self,
@@ -901,7 +933,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 32, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m32(
         &mut self,
@@ -915,7 +948,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 33, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m33(
         &mut self,
@@ -929,7 +963,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 34, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m34(
         &mut self,
@@ -943,7 +978,8 @@ impl BatteryVt {
         Ok(())
     }
     /// Sets the raw value of `BATTERY_VT_INDEX` to 35, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m35(
         &mut self,

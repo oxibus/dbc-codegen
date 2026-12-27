@@ -111,7 +111,8 @@ impl ExtMuxMultipleValues {
         Ok(())
     }
     /// Sets the raw value of `MUX` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtMuxMultipleValuesMuxM0) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -119,7 +120,8 @@ impl ExtMuxMultipleValues {
         Ok(())
     }
     /// Sets the raw value of `MUX` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtMuxMultipleValuesMuxM1) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -127,7 +129,8 @@ impl ExtMuxMultipleValues {
         Ok(())
     }
     /// Sets the raw value of `MUX` to 2, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtMuxMultipleValuesMuxM2) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];

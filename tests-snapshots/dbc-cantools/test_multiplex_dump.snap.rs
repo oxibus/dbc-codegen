@@ -132,7 +132,8 @@ impl MuxedFrame {
         Ok(())
     }
     /// Sets the raw value of `MultiplexorSig` to 42, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m42(
         &mut self,

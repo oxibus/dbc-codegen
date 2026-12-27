@@ -92,7 +92,8 @@ impl Msg1 {
         Ok(())
     }
     /// Sets the raw value of `sig1` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: Msg1Sig1M1) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -100,7 +101,8 @@ impl Msg1 {
         Ok(())
     }
     /// Sets the raw value of `sig1` to 2, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: Msg1Sig1M2) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];

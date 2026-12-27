@@ -128,7 +128,8 @@ impl TestInput {
         Ok(())
     }
     /// Sets the raw value of `Test_input_Mux` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: TestInputTestInputMuxM0) -> Result<(), CanError> {
         self.raw[0] = value.raw[0];
@@ -137,7 +138,8 @@ impl TestInput {
         Ok(())
     }
     /// Sets the raw value of `Test_input_Mux` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: TestInputTestInputMuxM1) -> Result<(), CanError> {
         self.raw[0] = value.raw[0];
@@ -146,7 +148,8 @@ impl TestInput {
         Ok(())
     }
     /// Sets the raw value of `Test_input_Mux` to 2, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: TestInputTestInputMuxM2) -> Result<(), CanError> {
         self.raw[0] = value.raw[0];
@@ -155,7 +158,8 @@ impl TestInput {
         Ok(())
     }
     /// Sets the raw value of `Test_input_Mux` to 3, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m3(&mut self, value: TestInputTestInputMuxM3) -> Result<(), CanError> {
         self.raw[0] = value.raw[0];
@@ -547,7 +551,8 @@ impl TestOutput {
         Ok(())
     }
     /// Sets the raw value of `Test_output_Mux` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: TestOutputTestOutputMuxM0) -> Result<(), CanError> {
         self.raw[0] = value.raw[0];
@@ -556,7 +561,8 @@ impl TestOutput {
         Ok(())
     }
     /// Sets the raw value of `Test_output_Mux` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: TestOutputTestOutputMuxM1) -> Result<(), CanError> {
         self.raw[0] = value.raw[0];
@@ -565,7 +571,8 @@ impl TestOutput {
         Ok(())
     }
     /// Sets the raw value of `Test_output_Mux` to 2, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: TestOutputTestOutputMuxM2) -> Result<(), CanError> {
         self.raw[0] = value.raw[0];
@@ -574,7 +581,8 @@ impl TestOutput {
         Ok(())
     }
     /// Sets the raw value of `Test_output_Mux` to 3, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m3(&mut self, value: TestOutputTestOutputMuxM3) -> Result<(), CanError> {
         self.raw[0] = value.raw[0];

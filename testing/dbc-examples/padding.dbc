@@ -1,0 +1,13 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: ECU
+
+BO_ 1 Padded: 4 ECU
+ SG_ Selector M : 0|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Always : 4|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Short m0 : 8|4@1+ (1,0) [0|15] "" Vector__XXX
+ SG_ Long m1 : 8|12@1+ (1,0) [0|4095] "" Vector__XXX

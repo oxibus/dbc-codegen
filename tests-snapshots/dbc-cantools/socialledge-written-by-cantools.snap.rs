@@ -865,7 +865,8 @@ impl SensorSonars {
         Ok(())
     }
     /// Sets the raw value of `SENSOR_SONARS_mux` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(
         &mut self,
@@ -881,7 +882,8 @@ impl SensorSonars {
         Ok(())
     }
     /// Sets the raw value of `SENSOR_SONARS_mux` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(
         &mut self,

@@ -106,7 +106,8 @@ impl Shared {
         Ok(())
     }
     /// Sets the raw value of `S0` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: SharedS0M1) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -115,7 +116,8 @@ impl Shared {
         Ok(())
     }
     /// Sets the raw value of `S0` to 2, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: SharedS0M2) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -341,7 +343,8 @@ impl Normal {
         Ok(())
     }
     /// Sets the raw value of `S0` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: NormalS0M0) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -350,7 +353,8 @@ impl Normal {
         Ok(())
     }
     /// Sets the raw value of `S0` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: NormalS0M1) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -585,7 +589,8 @@ impl Extended {
         Ok(())
     }
     /// Sets the raw value of `S6` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -599,7 +604,8 @@ impl Extended {
         Ok(())
     }
     /// Sets the raw value of `S6` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -613,7 +619,8 @@ impl Extended {
         Ok(())
     }
     /// Sets the raw value of `S6` to 2, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -670,7 +677,8 @@ impl Extended {
         Ok(())
     }
     /// Sets the raw value of `S0` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedS0M0) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -684,7 +692,8 @@ impl Extended {
         Ok(())
     }
     /// Sets the raw value of `S0` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtendedS0M1) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -698,7 +707,8 @@ impl Extended {
         Ok(())
     }
     /// Sets the raw value of `S0` to 2, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtendedS0M2) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -1124,7 +1134,8 @@ impl ExtendedTypes {
         Ok(())
     }
     /// Sets the raw value of `S11` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedTypesS11M0) -> Result<(), CanError> {
         self.raw[1] = (self.raw[1] & 0xf0) | (value.raw[1] & 0x0f);
@@ -1137,7 +1148,8 @@ impl ExtendedTypes {
         Ok(())
     }
     /// Sets the raw value of `S11` to 5, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m5(&mut self, value: ExtendedTypesS11M5) -> Result<(), CanError> {
         self.raw[1] = (self.raw[1] & 0xf0) | (value.raw[1] & 0x0f);

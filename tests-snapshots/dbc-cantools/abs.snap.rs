@@ -2598,7 +2598,8 @@ impl Bremse52 {
         Ok(())
     }
     /// Sets the raw value of `Mplx_SW_Info` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: Bremse52MplxSwInfoM1) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -2612,7 +2613,8 @@ impl Bremse52 {
         Ok(())
     }
     /// Sets the raw value of `Mplx_SW_Info` to 2, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: Bremse52MplxSwInfoM2) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -2626,7 +2628,8 @@ impl Bremse52 {
         Ok(())
     }
     /// Sets the raw value of `Mplx_SW_Info` to 3, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m3(&mut self, value: Bremse52MplxSwInfoM3) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -2640,7 +2643,8 @@ impl Bremse52 {
         Ok(())
     }
     /// Sets the raw value of `Mplx_SW_Info` to 4, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m4(&mut self, value: Bremse52MplxSwInfoM4) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -2654,7 +2658,8 @@ impl Bremse52 {
         Ok(())
     }
     /// Sets the raw value of `Mplx_SW_Info` to 5, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m5(&mut self, value: Bremse52MplxSwInfoM5) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -2668,7 +2673,8 @@ impl Bremse52 {
         Ok(())
     }
     /// Sets the raw value of `Mplx_SW_Info` to 6, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m6(&mut self, value: Bremse52MplxSwInfoM6) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -2682,7 +2688,8 @@ impl Bremse52 {
         Ok(())
     }
     /// Sets the raw value of `Mplx_SW_Info` to 7, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m7(&mut self, value: Bremse52MplxSwInfoM7) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];

@@ -103,7 +103,8 @@ impl Message1 {
         Ok(())
     }
     /// Sets the raw value of `Multiplexor` to 8, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m8(&mut self, value: Message1MultiplexorM8) -> Result<(), CanError> {
         self.raw[2] = (self.raw[2] & 0x73) | (value.raw[2] & 0x8c);
@@ -113,7 +114,8 @@ impl Message1 {
         Ok(())
     }
     /// Sets the raw value of `Multiplexor` to 24, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m24(&mut self, value: Message1MultiplexorM24) -> Result<(), CanError> {
         self.raw[2] = (self.raw[2] & 0x73) | (value.raw[2] & 0x8c);

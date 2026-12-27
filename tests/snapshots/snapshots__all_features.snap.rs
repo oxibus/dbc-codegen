@@ -1754,7 +1754,8 @@ impl MultiplexTest {
         Ok(())
     }
     /// Sets the raw value of `Multiplexor` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: MultiplexTestMultiplexorM0) -> Result<(), CanError> {
         self.raw[1] = (self.raw[1] & 0x0f) | (value.raw[1] & 0xf0);
@@ -1764,7 +1765,8 @@ impl MultiplexTest {
         Ok(())
     }
     /// Sets the raw value of `Multiplexor` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: MultiplexTestMultiplexorM1) -> Result<(), CanError> {
         self.raw[1] = (self.raw[1] & 0x0f) | (value.raw[1] & 0xf0);
@@ -1896,6 +1898,7 @@ pub enum MultiplexTestMultiplexorIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct MultiplexTestMultiplexorM0 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 8],
 }
 impl Default for MultiplexTestMultiplexorM0 {
@@ -2020,6 +2023,7 @@ impl MultiplexTestMultiplexorM0 {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct MultiplexTestMultiplexorM1 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 8],
 }
 impl Default for MultiplexTestMultiplexorM1 {
@@ -2235,7 +2239,8 @@ impl MultiplexedBigEndian {
         Ok(())
     }
     /// Sets the raw value of `Selector` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(
         &mut self,
@@ -2247,7 +2252,8 @@ impl MultiplexedBigEndian {
         Ok(())
     }
     /// Sets the raw value of `Selector` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(
         &mut self,
@@ -2381,6 +2387,7 @@ pub enum MultiplexedBigEndianSelectorIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct MultiplexedBigEndianSelectorM0 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 3],
 }
 impl Default for MultiplexedBigEndianSelectorM0 {
@@ -2443,6 +2450,7 @@ impl MultiplexedBigEndianSelectorM0 {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct MultiplexedBigEndianSelectorM1 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 3],
 }
 impl Default for MultiplexedBigEndianSelectorM1 {
@@ -2581,7 +2589,8 @@ impl MultiplexedCanFd {
         Ok(())
     }
     /// Sets the raw value of `Selector` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: MultiplexedCanFdSelectorM1) -> Result<(), CanError> {
         self.raw[63] = value.raw[63];
@@ -2664,6 +2673,7 @@ pub enum MultiplexedCanFdSelectorIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct MultiplexedCanFdSelectorM1 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 64],
 }
 impl Default for MultiplexedCanFdSelectorM1 {
@@ -2821,7 +2831,8 @@ impl MultiplexedLayouts {
         Ok(())
     }
     /// Sets the raw value of `Selector` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(
         &mut self,
@@ -2834,7 +2845,8 @@ impl MultiplexedLayouts {
         Ok(())
     }
     /// Sets the raw value of `Selector` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(
         &mut self,
@@ -2847,7 +2859,8 @@ impl MultiplexedLayouts {
         Ok(())
     }
     /// Sets the raw value of `Selector` to 2, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(
         &mut self,
@@ -2978,6 +2991,7 @@ pub enum MultiplexedLayoutsSelectorIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct MultiplexedLayoutsSelectorM0 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 4],
 }
 impl Default for MultiplexedLayoutsSelectorM0 {
@@ -3037,6 +3051,7 @@ impl MultiplexedLayoutsSelectorM0 {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct MultiplexedLayoutsSelectorM1 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 4],
 }
 impl Default for MultiplexedLayoutsSelectorM1 {
@@ -3099,6 +3114,7 @@ impl MultiplexedLayoutsSelectorM1 {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct MultiplexedLayoutsSelectorM2 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 4],
 }
 impl Default for MultiplexedLayoutsSelectorM2 {
@@ -5219,7 +5235,8 @@ impl UnspecifiedLimits {
         Ok(())
     }
     /// Sets the raw value of `Selector` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(
         &mut self,
@@ -5448,6 +5465,7 @@ pub enum UnspecifiedLimitsSelectorIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct UnspecifiedLimitsSelectorM1 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 8],
 }
 impl Default for UnspecifiedLimitsSelectorM1 {
@@ -6699,7 +6717,8 @@ impl BoolMultiplexor {
         Ok(())
     }
     /// Sets the raw value of `Mux` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: BoolMultiplexorMuxM0) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -6707,7 +6726,8 @@ impl BoolMultiplexor {
         Ok(())
     }
     /// Sets the raw value of `Mux` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: BoolMultiplexorMuxM1) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -6791,6 +6811,7 @@ pub enum BoolMultiplexorMuxIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct BoolMultiplexorMuxM0 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 2],
 }
 impl Default for BoolMultiplexorMuxM0 {
@@ -6848,6 +6869,7 @@ impl BoolMultiplexorMuxM0 {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct BoolMultiplexorMuxM1 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 2],
 }
 impl Default for BoolMultiplexorMuxM1 {
@@ -6995,7 +7017,8 @@ impl IntScaledMultiplexor {
         Ok(())
     }
     /// Sets the raw value of `Mux` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: IntScaledMultiplexorMuxM0) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -7003,7 +7026,8 @@ impl IntScaledMultiplexor {
         Ok(())
     }
     /// Sets the raw value of `Mux` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: IntScaledMultiplexorMuxM1) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -7087,6 +7111,7 @@ pub enum IntScaledMultiplexorMuxIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct IntScaledMultiplexorMuxM0 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 2],
 }
 impl Default for IntScaledMultiplexorMuxM0 {
@@ -7144,6 +7169,7 @@ impl IntScaledMultiplexorMuxM0 {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct IntScaledMultiplexorMuxM1 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 2],
 }
 impl Default for IntScaledMultiplexorMuxM1 {
@@ -7288,7 +7314,8 @@ impl FloatScaledMultiplexor {
         Ok(())
     }
     /// Sets the raw value of `Mux` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(
         &mut self,
@@ -7299,7 +7326,8 @@ impl FloatScaledMultiplexor {
         Ok(())
     }
     /// Sets the raw value of `Mux` to 9, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m9(
         &mut self,
@@ -7386,6 +7414,7 @@ pub enum FloatScaledMultiplexorMuxIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct FloatScaledMultiplexorMuxM0 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 2],
 }
 impl Default for FloatScaledMultiplexorMuxM0 {
@@ -7443,6 +7472,7 @@ impl FloatScaledMultiplexorMuxM0 {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct FloatScaledMultiplexorMuxM9 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 2],
 }
 impl Default for FloatScaledMultiplexorMuxM9 {
@@ -7579,7 +7609,8 @@ impl BigEndianMultiplexor {
         Ok(())
     }
     /// Sets the raw value of `Mux` to 291, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m291(
         &mut self,
@@ -7665,6 +7696,7 @@ pub enum BigEndianMultiplexorMuxIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct BigEndianMultiplexorMuxM291 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 3],
 }
 impl Default for BigEndianMultiplexorMuxM291 {
@@ -7801,7 +7833,8 @@ impl SignedMultiplexor {
         Ok(())
     }
     /// Sets the raw value of `Mux` to 7, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m7(&mut self, value: SignedMultiplexorMuxM7) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -7884,6 +7917,7 @@ pub enum SignedMultiplexorMuxIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct SignedMultiplexorMuxM7 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 2],
 }
 impl Default for SignedMultiplexorMuxM7 {
@@ -8022,7 +8056,8 @@ impl ExtendedMultiplexor {
         Ok(())
     }
     /// Sets the raw value of `Mux` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedMultiplexorMuxM0) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -8106,6 +8141,7 @@ pub enum ExtendedMultiplexorMuxIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct ExtendedMultiplexorMuxM0 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 4],
 }
 impl Default for ExtendedMultiplexorMuxM0 {
@@ -10052,7 +10088,8 @@ impl MultiplexedEnum {
         Ok(())
     }
     /// Sets the raw value of `Mux` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: MultiplexedEnumMuxM1) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -10159,6 +10196,7 @@ pub enum MultiplexedEnumMuxIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct MultiplexedEnumMuxM1 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 2],
 }
 impl Default for MultiplexedEnumMuxM1 {
@@ -12705,7 +12743,8 @@ impl RepeatedEnum {
         Ok(())
     }
     /// Sets the raw value of `Selector` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: RepeatedEnumSelectorM0) -> Result<(), CanError> {
         self.raw[1] = (self.raw[1] & 0xfe) | (value.raw[1] & 0x01);
@@ -12713,7 +12752,8 @@ impl RepeatedEnum {
         Ok(())
     }
     /// Sets the raw value of `Selector` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: RepeatedEnumSelectorM1) -> Result<(), CanError> {
         self.raw[1] = (self.raw[1] & 0xfe) | (value.raw[1] & 0x01);
@@ -12818,6 +12858,7 @@ pub enum RepeatedEnumSelectorIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct RepeatedEnumSelectorM0 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 2],
 }
 impl Default for RepeatedEnumSelectorM0 {
@@ -12885,6 +12926,7 @@ impl RepeatedEnumSelectorM0 {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct RepeatedEnumSelectorM1 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 2],
 }
 impl Default for RepeatedEnumSelectorM1 {
@@ -13327,7 +13369,8 @@ impl X4multiplexedNameClash {
         Ok(())
     }
     /// Sets the raw value of `Selector` to 0, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(
         &mut self,
@@ -13339,7 +13382,8 @@ impl X4multiplexedNameClash {
         Ok(())
     }
     /// Sets the raw value of `Selector` to 1, and replaces all multiplexed signals with the
-    /// contents of `value`, including the ones that were not set there.
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(
         &mut self,
@@ -13427,6 +13471,7 @@ pub enum X4multiplexedNameClashSelectorIndex {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct X4multiplexedNameClashSelectorM0 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 4],
 }
 impl Default for X4multiplexedNameClashSelectorM0 {
@@ -13518,6 +13563,7 @@ impl X4multiplexedNameClashSelectorM0 {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 #[derive(Clone, Copy)]
 pub struct X4multiplexedNameClashSelectorM1 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
     raw: [u8; 4],
 }
 impl Default for X4multiplexedNameClashSelectorM1 {
