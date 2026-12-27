@@ -2,11 +2,13 @@
 
 #[cfg(feature = "arb")]
 use arbitrary::{Arbitrary as _, Unstructured};
+#[cfg(feature = "arb")]
+use can_messages::WideFloats;
 use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, BigEndianMultiplexor, BigEndianMultiplexorMuxM291,
     BoolMultiplexor, BoolMultiplexorMuxIndex, BoolMultiplexorMuxM1, CanError, ClashingNames, Dolor,
     DolorOneFloat, ExtendedMultiplexor, ExtendedMultiplexorMuxIndex, ExtendedMultiplexorMuxM0,
-    FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, Halves, InexactFactors,
+    FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, Halves, IeeeFloats, InexactFactors,
     IntScaledMultiplexor, IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, Messages,
     MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
     MultiplexedEnum, MultiplexedEnumLevel, MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1,
@@ -16,11 +18,11 @@ use can_messages::{
     RepeatedClash, RepeatedClashRaw2, RepeatedEnumFlag, RepeatedEnumSelectorM0,
     RepeatedEnumSelectorM1, RepeatedInverted, RepeatedInvertedValue, Result2, RoundedLimits,
     ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble, ScaledEnumsHalf, ScaledEnumsShifted,
-    ScaledEnumsSigned, ScaledEnumsTenth, ScaledSignals, ScaledSignalsState, SignedMultiplexor,
-    SignedMultiplexorMuxM7, SingleBits, SingleBitsInvertedEnum, SingleBitsSignedEnum,
-    TruncatedBeSignal, TruncatedLeSignal, UnspecifiedLimits, UnusualEnums, UnusualEnumsBit,
-    UnusualEnumsInverted, UnusualEnumsNegated, UnusualEnumsUndescribed, UnusualEnumsWide,
-    WithoutMultiplexor, X4multiplexedNameClash, X4multiplexedNameClashSelectorM0,
+    ScaledEnumsSigned, ScaledEnumsTenth, ScaledFloats, ScaledSignals, ScaledSignalsState,
+    SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits, SingleBitsInvertedEnum,
+    SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal, UnspecifiedLimits, UnusualEnums,
+    UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated, UnusualEnumsUndescribed,
+    UnusualEnumsWide, WithoutMultiplexor, X4multiplexedNameClash, X4multiplexedNameClashSelectorM0,
     X4multiplexedNameClashSelectorM1, no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
@@ -665,6 +667,49 @@ fn scaled_values_are_rounded_to_the_nearest_raw_value() {
     assert_eq!(m.tenth_raw_val(), -2);
 }
 
+#[test]
+fn ieee_floats() {
+    let mut m = IeeeFloats::new(1.5, -0.1, 11.0).unwrap();
+    assert_eq!((m.single(), m.double(), m.scaled()), (1.5, -0.1, 11.0));
+    assert_eq!(m.single_raw_val(), 1.5_f32.to_bits().cast_signed());
+    assert_eq!(m.raw()[8..16], (-0.1_f64).to_be_bytes());
+    assert_eq!(m.raw()[16..20], 2.0_f32.to_le_bytes());
+
+    // Without limits, all values are valid
+    m.set_single(f32::NAN).unwrap();
+    assert!(m.single().is_nan());
+    m.set_double(f64::MAX).unwrap();
+    assert_eq!(m.double(), f64::MAX);
+    assert_eq!(IeeeFloats::DOUBLE_MIN, f64::MIN);
+
+    assert_eq!(IeeeFloats::SCALED_MAX, 100.0);
+    for value in [100.5, f32::NAN] {
+        assert_eq!(
+            m.set_scaled(value),
+            Err(CanError::ParameterOutOfRange {
+                message_id: IeeeFloats::MESSAGE_ID
+            })
+        );
+    }
+    assert_eq!(m.scaled(), 11.0);
+}
+
+/// A finite value never turns into infinity because of the scaling.
+#[test]
+fn ieee_float_scaling_overflow_is_an_error() {
+    let mut m = ScaledFloats::new(1.5).unwrap();
+    assert_eq!(m.half_raw_val(), 3.0_f32.to_bits().cast_signed());
+    assert_eq!(
+        m.set_half(3.0e38),
+        Err(CanError::ParameterOutOfRange {
+            message_id: ScaledFloats::MESSAGE_ID
+        })
+    );
+    assert_eq!(m.half(), 1.5);
+    m.set_half(f32::INFINITY).unwrap();
+    assert_eq!(m.half(), f32::INFINITY);
+}
+
 /// Adding 0.5 before dropping the fraction would result in the next raw value for all of these.
 #[test]
 fn values_just_below_a_half_and_large_values_are_not_rounded_up() {
@@ -701,6 +746,8 @@ fn arbitrary_values_fit_into_signals() {
     for byte in 0..=u8::MAX {
         let bytes = [byte; 64];
         RangesWiderThanSignals::arbitrary(&mut Unstructured::new(&bytes)).unwrap();
+        IeeeFloats::arbitrary(&mut Unstructured::new(&bytes)).unwrap();
+        WideFloats::arbitrary(&mut Unstructured::new(&bytes)).unwrap();
     }
 }
 

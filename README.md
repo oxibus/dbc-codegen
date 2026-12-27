@@ -95,6 +95,7 @@ mod messages {
 
 Signals with a fractional factor or offset use `f32`, or `f64` if `f32` cannot represent all of their values.
 Setters round to the nearest raw value.
+Signals listed in `SIG_VALTYPE_` contain IEEE 754 floats, and also use `f32` or `f64`. Value descriptions of these signals are ignored.
 
 You will most likely want to interact with the generated `Messages` enum, and call `Messages::from_can_message(id, &payload)`.
 

@@ -47,6 +47,12 @@ pub enum Messages {
     UnspecifiedLimits(UnspecifiedLimits),
     /// InexactFactors
     InexactFactors(InexactFactors),
+    /// WideFloats
+    WideFloats(WideFloats),
+    /// IeeeFloats
+    IeeeFloats(IeeeFloats),
+    /// ScaledFloats
+    ScaledFloats(ScaledFloats),
     /// Halves
     Halves(Halves),
     /// BoolMultiplexor
@@ -151,6 +157,15 @@ impl Messages {
             }
             InexactFactors::MESSAGE_ID => {
                 Messages::InexactFactors(InexactFactors::try_from(payload)?)
+            }
+            WideFloats::MESSAGE_ID => {
+                Messages::WideFloats(WideFloats::try_from(payload)?)
+            }
+            IeeeFloats::MESSAGE_ID => {
+                Messages::IeeeFloats(IeeeFloats::try_from(payload)?)
+            }
+            ScaledFloats::MESSAGE_ID => {
+                Messages::ScaledFloats(ScaledFloats::try_from(payload)?)
             }
             Halves::MESSAGE_ID => Messages::Halves(Halves::try_from(payload)?),
             BoolMultiplexor::MESSAGE_ID => {
@@ -4703,6 +4718,653 @@ impl<'a> Arbitrary<'a> for InexactFactors {
                 u.float_in_range(-52432.5_f32..=52425_f32)?,
                 u.float_in_range(-13.4217728_f64..=13.4217727_f64)?,
             )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// WideFloats
+///
+/// - Standard ID: 1373 (0x55d)
+/// - Size: 12 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct WideFloats {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 12],
+}
+impl WideFloats {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x55d).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 12;
+    pub const SINGLE_MIN: f32 = -340000000000000000000000000000000000000_f32;
+    pub const SINGLE_MAX: f32 = 340000000000000000000000000000000000000_f32;
+    pub const DOUBLE_MIN: f64 = -170000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000_f64;
+    pub const DOUBLE_MAX: f64 = 170000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000_f64;
+    /// Constructs a new `WideFloats` message from values.
+    pub fn new(single: f32, double: f64) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 12] };
+        res.set_single(single)?;
+        res.set_double(double)?;
+        Ok(res)
+    }
+    /// Returns the raw `WideFloats` message payload.
+    pub fn raw(&self) -> &[u8; 12] {
+        &self.raw
+    }
+    /// Returns the value of `Single`.
+    ///
+    /// - Min: -340000000000000000000000000000000000000
+    /// - Max: 340000000000000000000000000000000000000
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn single(&self) -> f32 {
+        f32::from_bits(
+            u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+                | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24),
+        )
+    }
+    /// Returns the raw value of `Single`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 32 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn single_raw_val(&self) -> i32 {
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
+    }
+    /// Sets the raw value of `Single`.
+    #[inline(always)]
+    pub fn set_single_raw_val(&mut self, value: i32) {
+        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+    }
+    /// Sets the value of `Single`.
+    #[inline(always)]
+    pub fn set_single(&mut self, value: f32) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(-340000000000000000000000000000000000000_f32..=340000000000000000000000000000000000000_f32)
+            .contains(&value)
+        {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: WideFloats::MESSAGE_ID,
+            });
+        }
+        let value = value.to_bits();
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        Ok(())
+    }
+    /// Returns the value of `Double`.
+    ///
+    /// - Min: -170000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    /// - Max: 170000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn double(&self) -> f64 {
+        f64::from_bits(
+            u64::from(self.raw[4]) | (u64::from(self.raw[5]) << 8)
+                | (u64::from(self.raw[6]) << 16) | (u64::from(self.raw[7]) << 24)
+                | (u64::from(self.raw[8]) << 32) | (u64::from(self.raw[9]) << 40)
+                | (u64::from(self.raw[10]) << 48) | (u64::from(self.raw[11]) << 56),
+        )
+    }
+    /// Returns the raw value of `Double`.
+    ///
+    /// - Start bit: 32
+    /// - Signal size: 64 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn double_raw_val(&self) -> i64 {
+        (u64::from(self.raw[4]) | (u64::from(self.raw[5]) << 8)
+            | (u64::from(self.raw[6]) << 16) | (u64::from(self.raw[7]) << 24)
+            | (u64::from(self.raw[8]) << 32) | (u64::from(self.raw[9]) << 40)
+            | (u64::from(self.raw[10]) << 48) | (u64::from(self.raw[11]) << 56))
+            .cast_signed()
+    }
+    /// Sets the raw value of `Double`.
+    #[inline(always)]
+    pub fn set_double_raw_val(&mut self, value: i64) {
+        let value = u64::from_ne_bytes(value.to_ne_bytes());
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
+        self.raw[8] = (value >> 32).to_le_bytes()[0];
+        self.raw[9] = (value >> 40).to_le_bytes()[0];
+        self.raw[10] = (value >> 48).to_le_bytes()[0];
+        self.raw[11] = (value >> 56).to_le_bytes()[0];
+    }
+    /// Sets the value of `Double`.
+    #[inline(always)]
+    pub fn set_double(&mut self, value: f64) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(-170000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000_f64..=170000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000_f64)
+            .contains(&value)
+        {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: WideFloats::MESSAGE_ID,
+            });
+        }
+        let value = value.to_bits();
+        self.raw[4] = value.to_le_bytes()[0];
+        self.raw[5] = (value >> 8).to_le_bytes()[0];
+        self.raw[6] = (value >> 16).to_le_bytes()[0];
+        self.raw[7] = (value >> 24).to_le_bytes()[0];
+        self.raw[8] = (value >> 32).to_le_bytes()[0];
+        self.raw[9] = (value >> 40).to_le_bytes()[0];
+        self.raw[10] = (value >> 48).to_le_bytes()[0];
+        self.raw[11] = (value >> 56).to_le_bytes()[0];
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for WideFloats {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 12 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 12];
+        raw.copy_from_slice(&payload[..12]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for WideFloats {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for WideFloats {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("WideFloats")
+                .field("single", &self.single())
+                .field("double", &self.double())
+                .finish()
+        } else {
+            f.debug_tuple("WideFloats").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for WideFloats {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f, "WideFloats {{ Single={:?} Double={:?} }}", self.single(), self.double(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for WideFloats {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        WideFloats::new(
+                u
+                    .float_in_range(
+                        -340000000000000000000000000000000000000_f32..=340000000000000000000000000000000000000_f32,
+                    )?,
+                u
+                    .float_in_range(
+                        -170000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000_f64..=170000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000_f64,
+                    )?,
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// IeeeFloats
+///
+/// - Standard ID: 1362 (0x552)
+/// - Size: 24 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct IeeeFloats {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 24],
+}
+impl IeeeFloats {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x552).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 24;
+    pub const SINGLE_MIN: f32 = f32::MIN;
+    pub const SINGLE_MAX: f32 = f32::MAX;
+    pub const DOUBLE_MIN: f64 = f64::MIN;
+    pub const DOUBLE_MAX: f64 = f64::MAX;
+    pub const SCALED_MIN: f32 = -100_f32;
+    pub const SCALED_MAX: f32 = 100_f32;
+    /// Constructs a new `IeeeFloats` message from values.
+    pub fn new(single: f32, double: f64, scaled: f32) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 24] };
+        res.set_single(single)?;
+        res.set_double(double)?;
+        res.set_scaled(scaled)?;
+        Ok(res)
+    }
+    /// Returns the raw `IeeeFloats` message payload.
+    pub fn raw(&self) -> &[u8; 24] {
+        &self.raw
+    }
+    /// Returns the value of `Single`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn single(&self) -> f32 {
+        f32::from_bits(
+            u32::from(self.raw[0] >> 4) | (u32::from(self.raw[1]) << 4)
+                | (u32::from(self.raw[2]) << 12) | (u32::from(self.raw[3]) << 20)
+                | (u32::from(self.raw[4] & 0x0f) << 28),
+        )
+    }
+    /// Returns the raw value of `Single`.
+    ///
+    /// - Start bit: 4
+    /// - Signal size: 32 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn single_raw_val(&self) -> i32 {
+        (u32::from(self.raw[0] >> 4) | (u32::from(self.raw[1]) << 4)
+            | (u32::from(self.raw[2]) << 12) | (u32::from(self.raw[3]) << 20)
+            | (u32::from(self.raw[4] & 0x0f) << 28))
+            .cast_signed()
+    }
+    /// Sets the raw value of `Single`.
+    #[inline(always)]
+    pub fn set_single_raw_val(&mut self, value: i32) {
+        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[1] = (value >> 4).to_le_bytes()[0];
+        self.raw[2] = (value >> 12).to_le_bytes()[0];
+        self.raw[3] = (value >> 20).to_le_bytes()[0];
+        self.raw[4] = (self.raw[4] & 0xf0) | ((value >> 28).to_le_bytes()[0] & 0x0f);
+    }
+    /// Sets the value of `Single`.
+    #[inline(always)]
+    pub fn set_single(&mut self, value: f32) -> Result<(), CanError> {
+        let value = value.to_bits();
+        self.raw[0] = (self.raw[0] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[1] = (value >> 4).to_le_bytes()[0];
+        self.raw[2] = (value >> 12).to_le_bytes()[0];
+        self.raw[3] = (value >> 20).to_le_bytes()[0];
+        self.raw[4] = (self.raw[4] & 0xf0) | ((value >> 28).to_le_bytes()[0] & 0x0f);
+        Ok(())
+    }
+    /// Returns the value of `Double`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn double(&self) -> f64 {
+        f64::from_bits(
+            (u64::from(self.raw[8]) << 56) | (u64::from(self.raw[9]) << 48)
+                | (u64::from(self.raw[10]) << 40) | (u64::from(self.raw[11]) << 32)
+                | (u64::from(self.raw[12]) << 24) | (u64::from(self.raw[13]) << 16)
+                | (u64::from(self.raw[14]) << 8) | u64::from(self.raw[15]),
+        )
+    }
+    /// Returns the raw value of `Double`.
+    ///
+    /// - Start bit: 71
+    /// - Signal size: 64 bits
+    /// - Byte order: BigEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn double_raw_val(&self) -> i64 {
+        ((u64::from(self.raw[8]) << 56) | (u64::from(self.raw[9]) << 48)
+            | (u64::from(self.raw[10]) << 40) | (u64::from(self.raw[11]) << 32)
+            | (u64::from(self.raw[12]) << 24) | (u64::from(self.raw[13]) << 16)
+            | (u64::from(self.raw[14]) << 8) | u64::from(self.raw[15]))
+            .cast_signed()
+    }
+    /// Sets the raw value of `Double`.
+    #[inline(always)]
+    pub fn set_double_raw_val(&mut self, value: i64) {
+        let value = u64::from_ne_bytes(value.to_ne_bytes());
+        self.raw[8] = (value >> 56).to_le_bytes()[0];
+        self.raw[9] = (value >> 48).to_le_bytes()[0];
+        self.raw[10] = (value >> 40).to_le_bytes()[0];
+        self.raw[11] = (value >> 32).to_le_bytes()[0];
+        self.raw[12] = (value >> 24).to_le_bytes()[0];
+        self.raw[13] = (value >> 16).to_le_bytes()[0];
+        self.raw[14] = (value >> 8).to_le_bytes()[0];
+        self.raw[15] = value.to_le_bytes()[0];
+    }
+    /// Sets the value of `Double`.
+    #[inline(always)]
+    pub fn set_double(&mut self, value: f64) -> Result<(), CanError> {
+        let value = value.to_bits();
+        self.raw[8] = (value >> 56).to_le_bytes()[0];
+        self.raw[9] = (value >> 48).to_le_bytes()[0];
+        self.raw[10] = (value >> 40).to_le_bytes()[0];
+        self.raw[11] = (value >> 32).to_le_bytes()[0];
+        self.raw[12] = (value >> 24).to_le_bytes()[0];
+        self.raw[13] = (value >> 16).to_le_bytes()[0];
+        self.raw[14] = (value >> 8).to_le_bytes()[0];
+        self.raw[15] = value.to_le_bytes()[0];
+        Ok(())
+    }
+    /// Returns the value of `Scaled`.
+    ///
+    /// - Min: -100
+    /// - Max: 100
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 0.5
+    /// - Offset: 10
+    #[inline(always)]
+    pub fn scaled(&self) -> f32 {
+        let factor = 0.5_f32;
+        let offset = 10_f32;
+        f32::from_bits(
+            u32::from(self.raw[16]) | (u32::from(self.raw[17]) << 8)
+                | (u32::from(self.raw[18]) << 16) | (u32::from(self.raw[19]) << 24),
+        ) * factor + offset
+    }
+    /// Returns the raw value of `Scaled`.
+    ///
+    /// - Start bit: 128
+    /// - Signal size: 32 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn scaled_raw_val(&self) -> u32 {
+        u32::from(self.raw[16]) | (u32::from(self.raw[17]) << 8)
+            | (u32::from(self.raw[18]) << 16) | (u32::from(self.raw[19]) << 24)
+    }
+    /// Sets the raw value of `Scaled`.
+    #[inline(always)]
+    pub fn set_scaled_raw_val(&mut self, value: u32) {
+        self.raw[16] = value.to_le_bytes()[0];
+        self.raw[17] = (value >> 8).to_le_bytes()[0];
+        self.raw[18] = (value >> 16).to_le_bytes()[0];
+        self.raw[19] = (value >> 24).to_le_bytes()[0];
+    }
+    /// Sets the value of `Scaled`.
+    #[inline(always)]
+    pub fn set_scaled(&mut self, value: f32) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(-100_f32..=100_f32).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: IeeeFloats::MESSAGE_ID,
+            });
+        }
+        let factor = 0.5_f32;
+        let offset = 10_f32;
+        let raw = (value - offset) / factor;
+        if value.is_finite() && !raw.is_finite() {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: IeeeFloats::MESSAGE_ID,
+            });
+        }
+        let value = raw;
+        let value = value.to_bits();
+        self.raw[16] = value.to_le_bytes()[0];
+        self.raw[17] = (value >> 8).to_le_bytes()[0];
+        self.raw[18] = (value >> 16).to_le_bytes()[0];
+        self.raw[19] = (value >> 24).to_le_bytes()[0];
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for IeeeFloats {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 24 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 24];
+        raw.copy_from_slice(&payload[..24]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for IeeeFloats {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for IeeeFloats {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("IeeeFloats")
+                .field("single", &self.single())
+                .field("double", &self.double())
+                .field("scaled", &self.scaled())
+                .finish()
+        } else {
+            f.debug_tuple("IeeeFloats").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for IeeeFloats {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f, "IeeeFloats {{ Single={:?} Double={:?} Scaled={:?} }}", self.single(),
+            self.double(), self.scaled(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for IeeeFloats {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        IeeeFloats::new(
+                u.arbitrary::<f32>()?,
+                u.arbitrary::<f64>()?,
+                u.float_in_range(-100_f32..=100_f32)?,
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// ScaledFloats
+///
+/// - Standard ID: 1359 (0x54f)
+/// - Size: 4 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct ScaledFloats {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 4],
+}
+impl ScaledFloats {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x54f).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 4;
+    pub const HALF_MIN: f32 = f32::MIN;
+    pub const HALF_MAX: f32 = f32::MAX;
+    /// Constructs a new `ScaledFloats` message from values.
+    pub fn new(half: f32) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 4] };
+        res.set_half(half)?;
+        Ok(res)
+    }
+    /// Returns the raw `ScaledFloats` message payload.
+    pub fn raw(&self) -> &[u8; 4] {
+        &self.raw
+    }
+    /// Returns the value of `Half`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 0.5
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn half(&self) -> f32 {
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        f32::from_bits(
+            u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+                | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24),
+        ) * factor + offset
+    }
+    /// Returns the raw value of `Half`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 32 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn half_raw_val(&self) -> i32 {
+        (u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24))
+            .cast_signed()
+    }
+    /// Sets the raw value of `Half`.
+    #[inline(always)]
+    pub fn set_half_raw_val(&mut self, value: i32) {
+        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+    }
+    /// Sets the value of `Half`.
+    #[inline(always)]
+    pub fn set_half(&mut self, value: f32) -> Result<(), CanError> {
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        let raw = (value - offset) / factor;
+        if value.is_finite() && !raw.is_finite() {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledFloats::MESSAGE_ID,
+            });
+        }
+        let value = raw;
+        let value = value.to_bits();
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for ScaledFloats {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 4 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 4];
+        raw.copy_from_slice(&payload[..4]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for ScaledFloats {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for ScaledFloats {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("ScaledFloats").field("half", &self.half()).finish()
+        } else {
+            f.debug_tuple("ScaledFloats").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for ScaledFloats {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "ScaledFloats {{ Half={:?} }}", self.half(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for ScaledFloats {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        ScaledFloats::new(u.arbitrary::<f32>()?)
             .map_err(|_| arbitrary::Error::IncorrectFormat)
     }
 }
@@ -12384,10 +13046,10 @@ impl UnstructuredFloatExt<f32> for arbitrary::Unstructured<'_> {
         let min = range.start();
         let max = range.end();
         let steps = u32::MAX;
-        let factor = (max - min) / (steps as f32);
         let random_int: u32 = self.int_in_range(0..=steps)?;
-        let random = min + factor * (random_int as f32);
-        Ok(random)
+        let ratio = (random_int as f32) / (steps as f32);
+        let random = min * (1.0 - ratio) + max * ratio;
+        Ok(random.clamp(*min, *max))
     }
 }
 #[cfg(feature = "arb")]
@@ -12399,9 +13061,9 @@ impl UnstructuredFloatExt<f64> for arbitrary::Unstructured<'_> {
         let min = range.start();
         let max = range.end();
         let steps = u32::MAX;
-        let factor = (max - min) / (f64::from(steps));
         let random_int: u32 = self.int_in_range(0..=steps)?;
-        let random = min + factor * (f64::from(random_int));
-        Ok(random)
+        let ratio = (f64::from(random_int)) / (f64::from(steps));
+        let random = min * (1.0 - ratio) + max * ratio;
+        Ok(random.clamp(*min, *max))
     }
 }

@@ -27,8 +27,8 @@ use can_dbc::MultiplexIndicator::{
 };
 use can_dbc::ValueType::{Signed, Unsigned};
 use can_dbc::{
-    AttributeValue, AttributeValueForRelationType, Dbc, Message, MessageId, Signal, ValDescription,
-    ValueDescription,
+    AttributeValue, AttributeValueForRelationType, Dbc, Message, MessageId, Signal,
+    SignalExtendedValueType, ValDescription, ValueDescription,
 };
 use heck::ToSnakeCase;
 use quote::ToTokens;
@@ -220,6 +220,7 @@ impl Config<'_> {
         if self.debug_prints {
             eprintln!("{dbc:#?}");
         }
+        remove_float_descriptions(&mut dbc);
         names::make_names_unique(&mut dbc);
         let mut w = BufWriter::new(out);
 
@@ -285,6 +286,15 @@ impl Config<'_> {
                     signal.name,
                     msg.name,
                 );
+                if let Some(typ) = ieee_float_type(dbc, msg, signal) {
+                    let bits = if typ == ValType::F32 { 32 } else { 64 };
+                    ensure!(
+                        signal.size == bits && signal.multiplexer_indicator != Multiplexor,
+                        "signal `{}` of message `{}` is a {bits}-bit float, so it must have {bits} bits and cannot be a multiplexor",
+                        signal.name,
+                        msg.name,
+                    );
+                }
             }
         }
         self.render_root_enum(w, dbc)?;
@@ -418,12 +428,17 @@ impl Config<'_> {
             Self::render_cycle_time(&mut w, msg, dbc)?;
 
             for signal in &msg.signals {
-                let typ = ValType::from_signal(signal);
+                let typ = physical_type(dbc, msg, signal);
                 if typ != ValType::Bool {
                     let sig = signal.field_name().to_uppercase();
-                    let (min, max) = get_signal_limits(signal).context("signal limits")?;
-                    writeln!(w, "pub const {sig}_MIN: {typ} = {min}_{typ};")?;
-                    writeln!(w, "pub const {sig}_MAX: {typ} = {max}_{typ};")?;
+                    let (min, max) = if has_limits(signal) || !is_ieee_float(dbc, msg, signal) {
+                        let (min, max) = get_signal_limits(signal, typ).context("signal limits")?;
+                        (format!("{min}_{typ}"), format!("{max}_{typ}"))
+                    } else {
+                        (format!("{typ}::MIN"), format!("{typ}::MAX"))
+                    };
+                    writeln!(w, "pub const {sig}_MIN: {typ} = {min};")?;
+                    writeln!(w, "pub const {sig}_MAX: {typ} = {max};")?;
                 }
             }
             writeln!(w)?;
@@ -949,12 +964,17 @@ impl Config<'_> {
             writeln!(w, "}}")?;
             writeln!(w)?;
         } else {
-            let typ = ValType::from_signal(signal);
+            let typ = physical_type(dbc, msg, signal);
             let accessor = accessor_name(dbc, msg, signal);
             writeln!(w, "pub fn {accessor}(&self) -> {typ} {{")?;
             {
                 let mut w = PadAdapter::wrap(w);
-                signal_from_payload(&mut w, signal, msg).context("signal from payload")?;
+                if is_ieee_float(dbc, msg, signal) {
+                    ieee_float_from_payload(&mut w, signal, msg, typ)
+                } else {
+                    signal_from_payload(&mut w, signal, msg)
+                }
+                .context("signal from payload")?;
             }
             writeln!(w, "}}")?;
             writeln!(w)?;
@@ -984,7 +1004,7 @@ impl Config<'_> {
 
         let field = signal.field_name();
         let accessor = accessor_name(dbc, msg, signal);
-        let typ = ValType::from_signal(signal);
+        let typ = physical_type(dbc, msg, signal);
         let param_type = signal_pub_type(dbc, msg, signal);
         let variants = signal_variants(dbc, msg, signal);
 
@@ -999,7 +1019,7 @@ impl Config<'_> {
             if let Some(variants) = variants {
                 render_set_variant(&mut w, signal, msg, variants)?;
             } else {
-                self.render_set_signal_body(&mut w, signal, msg)?;
+                self.render_set_signal_body(&mut w, signal, dbc, msg)?;
             }
         }
         writeln!(w, "}}")?;
@@ -1014,7 +1034,7 @@ impl Config<'_> {
             )?;
             {
                 let mut w = PadAdapter::wrap(w);
-                self.render_set_signal_body(&mut w, signal, msg)?;
+                self.render_set_signal_body(&mut w, signal, dbc, msg)?;
             }
             writeln!(w, "}}")?;
             writeln!(w)?;
@@ -1027,8 +1047,10 @@ impl Config<'_> {
         &self,
         w: &mut impl Write,
         signal: &Signal,
+        dbc: &Dbc,
         msg: &Message,
     ) -> Result<()> {
+        let physical_typ = physical_type(dbc, msg, signal);
         // Without limits, `signal_to_payload` still checks that the value fits into the signal
         let has_check = signal.size != 1 && has_limits(signal);
         if has_check {
@@ -1037,8 +1059,8 @@ impl Config<'_> {
             }
 
             if let FeatureConfig::Gated(..) | FeatureConfig::Always = self.check_ranges {
-                let typ = ValType::from_signal(signal);
-                let (min, max) = get_signal_limits(signal).context("signal limits")?;
+                let typ = physical_typ;
+                let (min, max) = get_signal_limits(signal, typ).context("signal limits")?;
                 writeln!(w, "if !({min}_{typ}..={max}_{typ}).contains(&value) {{")?;
 
                 {
@@ -1052,6 +1074,9 @@ impl Config<'_> {
 
                 writeln!(w, r"}}")?;
             }
+        }
+        if is_ieee_float(dbc, msg, signal) {
+            return ieee_float_to_payload(w, signal, msg, physical_typ);
         }
         let range_checked = has_check && matches!(self.check_ranges, FeatureConfig::Always);
         signal_to_payload(&mut *w, signal, msg, range_checked).context("signal to payload")?;
@@ -1412,8 +1437,85 @@ fn signal_pub_type(dbc: &Dbc, msg: &Message, signal: &Signal) -> String {
     if signal_variants(dbc, msg, signal).is_some() {
         enum_name(msg, signal)
     } else {
-        ValType::from_signal(signal).to_string()
+        physical_type(dbc, msg, signal).to_string()
     }
+}
+
+/// The type of a signal that contains the bits of an IEEE 754 float, as listed in `SIG_VALTYPE_`.
+fn ieee_float_type(dbc: &Dbc, msg: &Message, signal: &Signal) -> Option<ValType> {
+    match dbc.extended_value_type_for_signal(msg.id, &signal.name)? {
+        SignalExtendedValueType::IEEEfloat32Bit => Some(ValType::F32),
+        SignalExtendedValueType::IEEEdouble64bit => Some(ValType::F64),
+        SignalExtendedValueType::SignedOrUnsignedInteger => None,
+    }
+}
+
+/// Value descriptions list integers, so they do not apply to signals that contain floats.
+fn remove_float_descriptions(dbc: &mut Dbc) {
+    let floats: Vec<_> = dbc
+        .signal_extended_value_type_list
+        .iter()
+        .filter(|v| {
+            v.signal_extended_value_type != SignalExtendedValueType::SignedOrUnsignedInteger
+        })
+        .map(|v| (v.message_id, v.signal_name.clone()))
+        .collect();
+    dbc.value_descriptions.retain(|v| {
+        !matches!(v, ValueDescription::Signal { message_id, name, .. }
+            if floats.iter().any(|(id, float)| id == message_id && float == name))
+    });
+}
+
+fn is_ieee_float(dbc: &Dbc, msg: &Message, signal: &Signal) -> bool {
+    ieee_float_type(dbc, msg, signal).is_some()
+}
+
+/// The type of the physical value, ignoring value descriptions.
+fn physical_type(dbc: &Dbc, msg: &Message, signal: &Signal) -> ValType {
+    ieee_float_type(dbc, msg, signal).unwrap_or_else(|| ValType::from_signal(signal))
+}
+
+fn ieee_float_from_payload(
+    w: &mut impl Write,
+    signal: &Signal,
+    msg: &Message,
+    typ: ValType,
+) -> Result<()> {
+    let value = format!("{typ}::from_bits({})", read_fn(signal, msg, false)?);
+    if is_unscaled(signal) {
+        writeln!(w, "{value}")?;
+    } else {
+        writeln!(w, "let factor = {};", typ.float_literal(signal.factor))?;
+        writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
+        writeln!(w, "{value} * factor + offset")?;
+    }
+    Ok(())
+}
+
+fn ieee_float_to_payload(
+    w: &mut impl Write,
+    signal: &Signal,
+    msg: &Message,
+    typ: ValType,
+) -> Result<()> {
+    if !is_unscaled(signal) {
+        writeln!(w, "let factor = {};", typ.float_literal(signal.factor))?;
+        writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
+        writeln!(w, "let raw = (value - offset) / factor;")?;
+        // Infinity and NaN are valid, but scaling must not turn a finite value into them
+        writeln!(w, "if value.is_finite() && !raw.is_finite() {{")?;
+        writeln!(
+            w,
+            "    return Err(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }});",
+            msg.type_name(),
+        )?;
+        writeln!(w, "}}")?;
+        writeln!(w, "let value = raw;")?;
+    }
+    writeln!(w, "let value = value.to_bits();")?;
+    pack_unsigned_bits(w, signal, msg)?;
+    writeln!(w, "Ok(())")?;
+    Ok(())
 }
 
 /// Value descriptions of a signal that uses an enum in its public API.
@@ -1636,7 +1738,11 @@ fn pack_bits(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
         let typ = ValType::from_signal_uint(signal);
         writeln!(w, "let value = {typ}::from_ne_bytes(value.to_ne_bytes());")?;
     }
+    pack_unsigned_bits(w, signal, msg)
+}
 
+/// Pack `value`, which already has an unsigned type, into the message payload.
+fn pack_unsigned_bits(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
     let (start, end) = start_end_bit(signal, msg)?;
     let size = IntSize::from_size(signal.size);
     bit_access::write_stmts(w, signal.byte_order, start, end, size)
@@ -1971,9 +2077,9 @@ impl Config<'_> {
                 let args = filtered_signals
                     .iter()
                     .map(|signal| {
-                        let value = signal_to_arbitrary(signal)?;
+                        let value = signal_to_arbitrary(dbc, msg, signal)?;
                         let is_enum_backed = signal_pub_type(dbc, msg, signal)
-                            != ValType::from_signal(signal).to_string();
+                            != physical_type(dbc, msg, signal).to_string();
                         Ok(if is_enum_backed {
                             format!("{}::Other({value})", enum_name(msg, signal))
                         } else {
@@ -2036,8 +2142,9 @@ impl core::fmt::Display for CanError {
     fn render_arbitrary_helpers(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
         let is_used = |typ| {
             get_relevant_messages(dbc)
-                .flat_map(arbitrary_signals)
-                .any(|signal| ValType::from_signal(signal) == typ)
+                .flat_map(|msg| arbitrary_signals(msg).map(move |signal| (msg, signal)))
+                .filter(|(msg, signal)| has_limits(signal) || !is_ieee_float(dbc, msg, signal))
+                .any(|(msg, signal)| physical_type(dbc, msg, signal) == typ)
         };
         let types = [
             (ValType::F32, "random_int as f32", "steps as f32"),
@@ -2064,10 +2171,11 @@ impl core::fmt::Display for CanError {
                 writeln!(w, "        let min = range.start();")?;
                 writeln!(w, "        let max = range.end();")?;
                 writeln!(w, "        let steps = u32::MAX;")?;
-                writeln!(w, "        let factor = (max - min) / ({steps});")?;
                 writeln!(w, "        let random_int: u32 = self.int_in_range(0..=steps)?;")?;
-                writeln!(w, "        let random = min + factor * ({random_int});")?;
-                writeln!(w, "        Ok(random)")?;
+                writeln!(w, "        let ratio = ({random_int}) / ({steps});")?;
+                // `max - min` could overflow, and the result could be rounded to be out of range
+                writeln!(w, "        let random = min * (1.0 - ratio) + max * ratio;")?;
+                writeln!(w, "        Ok(random.clamp(*min, *max))")?;
                 writeln!(w, "    }}")?;
                 writeln!(w, "}}")?;
                 writeln!(w)?;
@@ -2085,12 +2193,19 @@ fn arbitrary_signals(msg: &Message) -> impl Iterator<Item = &Signal> {
         .filter(|v| matches!(v.multiplexer_indicator, Plain | Multiplexor))
 }
 
-fn signal_to_arbitrary(signal: &Signal) -> Result<String> {
-    let typ = ValType::from_signal(signal);
+fn signal_to_arbitrary(dbc: &Dbc, msg: &Message, signal: &Signal) -> Result<String> {
+    let typ = physical_type(dbc, msg, signal);
     if typ == ValType::Bool {
         return Ok("u.int_in_range(0..=1)? == 1".to_string());
     }
-    let (min, max) = get_settable_limits(signal).context("signal limits")?;
+    let (min, max) = if !is_ieee_float(dbc, msg, signal) {
+        get_settable_limits(signal)
+    } else if has_limits(signal) {
+        get_signal_limits(signal, typ)
+    } else {
+        return Ok(format!("u.arbitrary::<{typ}>()?"));
+    }
+    .context("signal limits")?;
     Ok(if matches!(typ, ValType::F32 | ValType::F64) {
         format!("u.float_in_range({min}_{typ}..={max}_{typ})?")
     } else {

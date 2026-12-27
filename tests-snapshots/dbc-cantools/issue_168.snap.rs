@@ -53,10 +53,10 @@ impl Foo {
     pub const MESSAGE_SIZE: usize = 8;
     pub const FOO_MIN: f32 = 229.53_f32;
     pub const FOO_MAX: f32 = 270.47_f32;
-    pub const BAR_MIN: f64 = 0_f64;
-    pub const BAR_MAX: f64 = 5_f64;
+    pub const BAR_MIN: f32 = 0_f32;
+    pub const BAR_MAX: f32 = 5_f32;
     /// Constructs a new `Foo` message from values.
-    pub fn new(foo: f32, bar: f64) -> Result<Self, CanError> {
+    pub fn new(foo: f32, bar: f32) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
         res.set_foo(foo)?;
         res.set_bar(bar)?;
@@ -138,14 +138,14 @@ impl Foo {
     /// - Factor: 0.1
     /// - Offset: 0
     #[inline(always)]
-    pub fn bar(&self) -> f64 {
-        let signal = ((u32::from(self.raw[3] & 0x01) << 31)
-            | (u32::from(self.raw[4]) << 23) | (u32::from(self.raw[5]) << 15)
-            | (u32::from(self.raw[6]) << 7) | u32::from(self.raw[7] >> 1))
-            .cast_signed();
-        let factor = 0.1_f64;
-        let offset = 0_f64;
-        (signal as f64) * factor + offset
+    pub fn bar(&self) -> f32 {
+        let factor = 0.1_f32;
+        let offset = 0_f32;
+        f32::from_bits(
+            (u32::from(self.raw[3] & 0x01) << 31) | (u32::from(self.raw[4]) << 23)
+                | (u32::from(self.raw[5]) << 15) | (u32::from(self.raw[6]) << 7)
+                | u32::from(self.raw[7] >> 1),
+        ) * factor + offset
     }
     /// Returns the raw value of `Bar`.
     ///
@@ -172,22 +172,22 @@ impl Foo {
     }
     /// Sets the value of `Bar`.
     #[inline(always)]
-    pub fn set_bar(&mut self, value: f64) -> Result<(), CanError> {
-        if !(0_f64..=5_f64).contains(&value) {
+    pub fn set_bar(&mut self, value: f32) -> Result<(), CanError> {
+        if !(0_f32..=5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
             });
         }
-        let factor = 0.1_f64;
-        let offset = 0_f64;
-        let value = (value - offset) / factor;
-        if !(value > -2147483649_f64 && value < 2147483648_f64) {
+        let factor = 0.1_f32;
+        let offset = 0_f32;
+        let raw = (value - offset) / factor;
+        if value.is_finite() && !raw.is_finite() {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
             });
         }
-        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        let value = raw;
+        let value = value.to_bits();
         self.raw[3] = (self.raw[3] & 0xfe) | ((value >> 31).to_le_bytes()[0] & 0x01);
         self.raw[4] = (value >> 23).to_le_bytes()[0];
         self.raw[5] = (value >> 15).to_le_bytes()[0];
@@ -435,10 +435,10 @@ impl Bar {
         ExtendedId::new(0x12332).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 4;
-    pub const BINARY32_MIN: i32 = -2147483648_i32;
-    pub const BINARY32_MAX: i32 = 2147483647_i32;
+    pub const BINARY32_MIN: f32 = f32::MIN;
+    pub const BINARY32_MAX: f32 = f32::MAX;
     /// Constructs a new `Bar` message from values.
-    pub fn new(binary32: i32) -> Result<Self, CanError> {
+    pub fn new(binary32: f32) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 4] };
         res.set_binary32(binary32)?;
         Ok(res)
@@ -455,8 +455,11 @@ impl Bar {
     /// - Factor: 1
     /// - Offset: 0
     #[inline(always)]
-    pub fn binary32(&self) -> i32 {
-        self.binary32_raw_val()
+    pub fn binary32(&self) -> f32 {
+        f32::from_bits(
+            u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+                | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24),
+        )
     }
     /// Returns the raw value of `Binary32`.
     ///
@@ -481,8 +484,8 @@ impl Bar {
     }
     /// Sets the value of `Binary32`.
     #[inline(always)]
-    pub fn set_binary32(&mut self, value: i32) -> Result<(), CanError> {
-        let value = u32::from_ne_bytes(value.to_ne_bytes());
+    pub fn set_binary32(&mut self, value: f32) -> Result<(), CanError> {
+        let value = value.to_bits();
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         self.raw[2] = (value >> 16).to_le_bytes()[0];
