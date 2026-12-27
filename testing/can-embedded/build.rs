@@ -23,6 +23,7 @@ fn main() -> Result<()> {
         .impl_error(FeatureConfig::Gated("std"))
         .impl_arbitrary(FeatureConfig::Gated("arb"))
         .check_ranges(FeatureConfig::Always)
+        .error_signal_names(FeatureConfig::Gated("error_names"))
         .build()
         .write_to_file(path)
 }

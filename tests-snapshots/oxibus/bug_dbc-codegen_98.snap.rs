@@ -122,7 +122,7 @@ impl TestInput {
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
-                signal: "Test_input_Mux",
+                signal: Some("Test_input_Mux"),
             });
         }
         self.raw[7] = (self.raw[7] & 0xf0) | (value & 0x0f);
@@ -283,7 +283,7 @@ impl TestInputTestInputMuxM0 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
-                signal: "Var1",
+                signal: Some("Var1"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -338,7 +338,7 @@ impl TestInputTestInputMuxM1 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
-                signal: "Var2",
+                signal: Some("Var2"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -393,7 +393,7 @@ impl TestInputTestInputMuxM2 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
-                signal: "Var3",
+                signal: Some("Var3"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -448,7 +448,7 @@ impl TestInputTestInputMuxM3 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestInput::MESSAGE_ID,
-                signal: "Var4",
+                signal: Some("Var4"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -550,7 +550,7 @@ impl TestOutput {
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
-                signal: "Test_output_Mux",
+                signal: Some("Test_output_Mux"),
             });
         }
         self.raw[7] = (self.raw[7] & 0xf0) | (value & 0x0f);
@@ -711,7 +711,7 @@ impl TestOutputTestOutputMuxM0 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
-                signal: "Var5",
+                signal: Some("Var5"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -766,7 +766,7 @@ impl TestOutputTestOutputMuxM1 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
-                signal: "Var6",
+                signal: Some("Var6"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -821,7 +821,7 @@ impl TestOutputTestOutputMuxM2 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
-                signal: "Var7",
+                signal: Some("Var7"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -876,7 +876,7 @@ impl TestOutputTestOutputMuxM3 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestOutput::MESSAGE_ID,
-                signal: "Var8",
+                signal: Some("Var8"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -893,8 +893,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

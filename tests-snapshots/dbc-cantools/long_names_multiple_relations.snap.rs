@@ -173,7 +173,7 @@ impl MsgLongName5678912345678912 {
         if !(-131072..=131071).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345678912::MESSAGE_ID,
-                signal: "rx_twice_short",
+                signal: Some("rx_twice_short"),
             });
         }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
@@ -218,7 +218,7 @@ impl MsgLongName5678912345678912 {
         if !(-32..=31).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345678912::MESSAGE_ID,
-                signal: "Sig_used_twice_efgh_abcdefghi_ab",
+                signal: Some("Sig_used_twice_efgh_abcdefghi_ab"),
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -466,7 +466,7 @@ impl RxTx1 {
         if !(-256..=255).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RxTx1::MESSAGE_ID,
-                signal: "Sig_used_twice_efgh_abcdefg_0000",
+                signal: Some("Sig_used_twice_efgh_abcdefg_0000"),
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -1094,7 +1094,7 @@ impl MsgLongName5678912345670000 {
         if !(-2..=1).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345670000::MESSAGE_ID,
-                signal: "rx_twice_11111111111111111111111",
+                signal: Some("rx_twice_11111111111111111111111"),
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -1276,7 +1276,7 @@ impl MsgLongName5678912345670001 {
         if !(-32..=31).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345670001::MESSAGE_ID,
-                signal: "Sig_used_twice_efgh_abcdefg_0002",
+                signal: Some("Sig_used_twice_efgh_abcdefg_0002"),
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -1331,8 +1331,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

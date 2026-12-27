@@ -372,7 +372,7 @@ impl Message3 {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message3::MESSAGE_ID,
-                signal: "Signal3",
+                signal: Some("Signal3"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -427,8 +427,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

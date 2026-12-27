@@ -106,7 +106,7 @@ impl ExampleMessage {
         if !(229.52_f32..=270.47_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
-                signal: "Temperature",
+                signal: Some("Temperature"),
             });
         }
         let factor = 0.01_f32;
@@ -115,7 +115,7 @@ impl ExampleMessage {
         if !(value > -2048.5_f32 && value < 2047.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
-                signal: "Temperature",
+                signal: Some("Temperature"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -164,7 +164,7 @@ impl ExampleMessage {
         if !(0_f32..=5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
-                signal: "AverageRadius",
+                signal: Some("AverageRadius"),
             });
         }
         let factor = 0.1_f32;
@@ -173,7 +173,7 @@ impl ExampleMessage {
         if !(value > -0.5_f32 && value < 63.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
-                signal: "AverageRadius",
+                signal: Some("AverageRadius"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -302,8 +302,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

@@ -143,6 +143,8 @@ The generator config has the following flags that control what code gets generat
   A range of `[0|0]` means that the DBC file does not specify the limits.
   Setters always reject values that do not fit into the bits of the signal.
   Getters and `from_can_message` never check the range, because messages often use values outside of it, e.g. for "not available".
+- `error_signal_names`: stores the name of the signal in `CanError::ParameterOutOfRange`. (Enabled by default)
+  Disable it to make the binary smaller. The `signal` field is then `None`, so the code that handles errors stays the same.
 
 These implementations can be enabled, disabled, or placed behind feature guards, like so:
 
@@ -158,6 +160,16 @@ Config::builder()
 
     // this will disable range checks
     .check_ranges(FeatureConfig::Never);
+```
+
+To have signal names in debug builds only, without a feature, use the build profile in `build.rs`:
+
+```rust,no_run
+use dbc_codegen::{Config, FeatureConfig};
+
+let is_debug = std::env::var("PROFILE").unwrap() == "debug";
+Config::builder()
+    .error_signal_names(if is_debug { FeatureConfig::Always } else { FeatureConfig::Never });
 ```
 
 New messages have all unused bits set to 0. Use `padding_bit_value(true)` to set them to 1.
@@ -393,7 +405,7 @@ Changes marked with ⚠️ are **not** reported by the compiler. If you upgrade 
 
 **Errors:**
 
-- `CanError::ParameterOutOfRange` has a `signal` field with the name of the signal.
+- `CanError::ParameterOutOfRange` has a `signal` field with the name of the signal. Set `error_signal_names` to leave the names out.
 - The `multiplexor` of `CanError::InvalidMultiplexor` is an `i64`.
 - With `impl_defmt`, `CanError` implements `defmt::Format`. Remove your own implementation.
 

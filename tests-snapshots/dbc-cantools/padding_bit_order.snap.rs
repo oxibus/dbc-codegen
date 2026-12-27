@@ -98,7 +98,7 @@ impl Msg0 {
         if !(0_u16..=32767_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg0::MESSAGE_ID,
-                signal: "A",
+                signal: Some("A"),
             });
         }
         self.raw[0] = (self.raw[0] & 0x80) | ((value >> 8).to_le_bytes()[0] & 0x7f);
@@ -173,7 +173,7 @@ impl Msg0 {
         if !(0_u16..=32767_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg0::MESSAGE_ID,
-                signal: "C",
+                signal: Some("C"),
             });
         }
         self.raw[4] = (self.raw[4] & 0x80) | ((value >> 8).to_le_bytes()[0] & 0x7f);
@@ -350,7 +350,7 @@ impl Msg1 {
         if !(0_u16..=32767_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg1::MESSAGE_ID,
-                signal: "F",
+                signal: Some("F"),
             });
         }
         self.raw[0] = (self.raw[0] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
@@ -425,7 +425,7 @@ impl Msg1 {
         if !(0_u16..=32767_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg1::MESSAGE_ID,
-                signal: "H",
+                signal: Some("H"),
             });
         }
         self.raw[4] = (self.raw[4] & 0x01) | ((value.to_le_bytes()[0] << 1) & 0xfe);
@@ -534,7 +534,7 @@ impl Msg2 {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg2::MESSAGE_ID,
-                signal: "I",
+                signal: Some("I"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -573,7 +573,7 @@ impl Msg2 {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg2::MESSAGE_ID,
-                signal: "J",
+                signal: Some("J"),
             });
         }
         self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
@@ -612,7 +612,7 @@ impl Msg2 {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg2::MESSAGE_ID,
-                signal: "K",
+                signal: Some("K"),
             });
         }
         self.raw[1] = (self.raw[1] & 0xf0) | (value & 0x0f);
@@ -724,7 +724,7 @@ impl Msg3 {
         if !(0_u64..=18446744073709551615_u64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg3::MESSAGE_ID,
-                signal: "L",
+                signal: Some("L"),
             });
         }
         self.raw[0] = (value >> 56).to_le_bytes()[0];
@@ -843,7 +843,7 @@ impl Msg4 {
         if !(0_u64..=18446744073709551615_u64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg4::MESSAGE_ID,
-                signal: "M",
+                signal: Some("M"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -904,8 +904,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

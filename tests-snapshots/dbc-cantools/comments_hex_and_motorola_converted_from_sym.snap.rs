@@ -202,7 +202,7 @@ impl Msg1Sig1M1 {
         if !(0_u8..=1_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg1::MESSAGE_ID,
-                signal: "sig12",
+                signal: Some("sig12"),
             });
         }
         self.raw[1] = value;
@@ -257,7 +257,7 @@ impl Msg1Sig1M2 {
         if !(0_u8..=1_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Msg1::MESSAGE_ID,
-                signal: "sig22",
+                signal: Some("sig22"),
             });
         }
         self.raw[1] = value;
@@ -672,8 +672,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

@@ -429,7 +429,7 @@ impl CanMessage {
         if !(0_u64..=100_u64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanMessage::MESSAGE_ID,
-                signal: "Signal1",
+                signal: Some("Signal1"),
             });
         }
         let factor = 100;
@@ -442,7 +442,7 @@ impl CanMessage {
             .filter(|v| (0..=4294967295).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: CanMessage::MESSAGE_ID,
-                signal: "Signal1",
+                signal: Some("Signal1"),
             })?;
         let value = value as u32;
         self.raw[4] = value.to_le_bytes()[0];
@@ -543,8 +543,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

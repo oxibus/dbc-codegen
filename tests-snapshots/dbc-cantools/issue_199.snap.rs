@@ -826,7 +826,7 @@ impl SteeringWheelAngle {
         if !(-540_f32..=540_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SteeringWheelAngle::MESSAGE_ID,
-                signal: "SteeringWheelAngle",
+                signal: Some("SteeringWheelAngle"),
             });
         }
         let factor = 0.0625_f32;
@@ -835,7 +835,7 @@ impl SteeringWheelAngle {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SteeringWheelAngle::MESSAGE_ID,
-                signal: "SteeringWheelAngle",
+                signal: Some("SteeringWheelAngle"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -966,7 +966,7 @@ impl GearShifter {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: GearShifter::MESSAGE_ID,
-                signal: "GearShifter",
+                signal: Some("GearShifter"),
             });
         }
         self.raw[2] = (self.raw[2] & 0xfc) | (value & 0x03);
@@ -1197,7 +1197,7 @@ impl GasPedalRegenCruise {
         if !(0_u8..=254_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: GasPedalRegenCruise::MESSAGE_ID,
-                signal: "GasPedal",
+                signal: Some("GasPedal"),
             });
         }
         self.raw[5] = value;
@@ -1236,7 +1236,7 @@ impl GasPedalRegenCruise {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: GasPedalRegenCruise::MESSAGE_ID,
-                signal: "GearShifter2NotUsed",
+                signal: Some("GearShifter2NotUsed"),
             });
         }
         self.raw[6] = value;
@@ -1360,7 +1360,7 @@ impl BrakePedal {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BrakePedal::MESSAGE_ID,
-                signal: "BrakeLevel",
+                signal: Some("BrakeLevel"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xf9) | ((value << 1) & 0x06);
@@ -1399,7 +1399,7 @@ impl BrakePedal {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BrakePedal::MESSAGE_ID,
-                signal: "BrakeSensor",
+                signal: Some("BrakeSensor"),
             });
         }
         self.raw[1] = value;
@@ -1521,7 +1521,7 @@ impl WheelSpeed {
         if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
-                signal: "WheelSpeedFL",
+                signal: Some("WheelSpeedFL"),
             });
         }
         let factor = 0.01_f32;
@@ -1530,7 +1530,7 @@ impl WheelSpeed {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
-                signal: "WheelSpeedFL",
+                signal: Some("WheelSpeedFL"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1575,7 +1575,7 @@ impl WheelSpeed {
         if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
-                signal: "WheelSpeedFR",
+                signal: Some("WheelSpeedFR"),
             });
         }
         let factor = 0.01_f32;
@@ -1584,7 +1584,7 @@ impl WheelSpeed {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
-                signal: "WheelSpeedFR",
+                signal: Some("WheelSpeedFR"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1629,7 +1629,7 @@ impl WheelSpeed {
         if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
-                signal: "WheelSpeedRL",
+                signal: Some("WheelSpeedRL"),
             });
         }
         let factor = 0.01_f32;
@@ -1638,7 +1638,7 @@ impl WheelSpeed {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
-                signal: "WheelSpeedRL",
+                signal: Some("WheelSpeedRL"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1683,7 +1683,7 @@ impl WheelSpeed {
         if !(0_f32..=70_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
-                signal: "WheelSpeedRR",
+                signal: Some("WheelSpeedRR"),
             });
         }
         let factor = 0.01_f32;
@@ -1692,7 +1692,7 @@ impl WheelSpeed {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WheelSpeed::MESSAGE_ID,
-                signal: "WheelSpeedRR",
+                signal: Some("WheelSpeedRR"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1805,7 +1805,7 @@ impl VehicleSpeed {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
-                signal: "VehicleSpeed1",
+                signal: Some("VehicleSpeed1"),
             });
         }
         let factor = 0.01_f32;
@@ -1814,7 +1814,7 @@ impl VehicleSpeed {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
-                signal: "VehicleSpeed1",
+                signal: Some("VehicleSpeed1"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1859,7 +1859,7 @@ impl VehicleSpeed {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
-                signal: "VehicleSpeed2",
+                signal: Some("VehicleSpeed2"),
             });
         }
         let factor = 0.01_f32;
@@ -1868,7 +1868,7 @@ impl VehicleSpeed {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: VehicleSpeed::MESSAGE_ID,
-                signal: "VehicleSpeed2",
+                signal: Some("VehicleSpeed2"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -2006,13 +2006,13 @@ impl CruiseButtons {
         if !(0_u8..=12_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CruiseButtons::MESSAGE_ID,
-                signal: "CruiseButtons",
+                signal: Some("CruiseButtons"),
             });
         }
         if !(0..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CruiseButtons::MESSAGE_ID,
-                signal: "CruiseButtons",
+                signal: Some("CruiseButtons"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xf1) | ((value << 1) & 0x0e);
@@ -2167,7 +2167,7 @@ impl CruiseButtons2 {
         if !(0_u8..=2_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CruiseButtons2::MESSAGE_ID,
-                signal: "LKAGapButton",
+                signal: Some("LKAGapButton"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xfc) | (value & 0x03);
@@ -2241,8 +2241,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

@@ -1207,7 +1207,7 @@ impl RtSbInsVelBodyAxes {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
-                signal: "INS_Vel_Sideways_2D",
+                signal: Some("INS_Vel_Sideways_2D"),
             });
         }
         let factor = 0.0001_f64;
@@ -1216,7 +1216,7 @@ impl RtSbInsVelBodyAxes {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
-                signal: "INS_Vel_Sideways_2D",
+                signal: Some("INS_Vel_Sideways_2D"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -1272,7 +1272,7 @@ impl RtSbInsVelBodyAxes {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
-                signal: "INS_Vel_Forwards_2D",
+                signal: Some("INS_Vel_Forwards_2D"),
             });
         }
         let factor = 0.0001_f64;
@@ -1281,7 +1281,7 @@ impl RtSbInsVelBodyAxes {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
-                signal: "INS_Vel_Forwards_2D",
+                signal: Some("INS_Vel_Forwards_2D"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -1327,7 +1327,7 @@ impl RtSbInsVelBodyAxes {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
-                signal: "Accuracy_INS_Vel_Body",
+                signal: Some("Accuracy_INS_Vel_Body"),
             });
         }
         self.raw[1] = value;
@@ -1527,7 +1527,7 @@ impl RtDl1mk3Speed {
         if !(-20000_f64..=20000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Speed::MESSAGE_ID,
-                signal: "Speed",
+                signal: Some("Speed"),
             });
         }
         let factor = 0.00001_f64;
@@ -1536,7 +1536,7 @@ impl RtDl1mk3Speed {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Speed::MESSAGE_ID,
-                signal: "Speed",
+                signal: Some("Speed"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -1582,7 +1582,7 @@ impl RtDl1mk3Speed {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Speed::MESSAGE_ID,
-                signal: "Accuracy_Speed",
+                signal: Some("Accuracy_Speed"),
             });
         }
         self.raw[1] = value;
@@ -1735,7 +1735,7 @@ impl RtDl1mk3GpsTime {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
-                signal: "GPS_Week",
+                signal: Some("GPS_Week"),
             });
         }
         self.raw[6] = value.to_le_bytes()[0];
@@ -1785,7 +1785,7 @@ impl RtDl1mk3GpsTime {
         if !(0_f64..=604800_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
-                signal: "GPS_Time",
+                signal: Some("GPS_Time"),
             });
         }
         let factor = 0.001_f64;
@@ -1794,7 +1794,7 @@ impl RtDl1mk3GpsTime {
         if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
-                signal: "GPS_Time",
+                signal: Some("GPS_Time"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -1837,7 +1837,7 @@ impl RtDl1mk3GpsTime {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
-                signal: "Accuracy_GPS_Time",
+                signal: Some("Accuracy_GPS_Time"),
             });
         }
         self.raw[1] = value;
@@ -2029,7 +2029,7 @@ impl RtDl1mk3GpsPosLlh2 {
         if !(-1000_f64..=100000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Altitude",
+                signal: Some("GPS_Pos_LLH_Altitude"),
             });
         }
         let factor = 0.001_f64;
@@ -2038,7 +2038,7 @@ impl RtDl1mk3GpsPosLlh2 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Altitude",
+                signal: Some("GPS_Pos_LLH_Altitude"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -2093,7 +2093,7 @@ impl RtDl1mk3GpsPosLlh2 {
         if !(-180_f64..=180_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Longitude",
+                signal: Some("GPS_Pos_LLH_Longitude"),
             });
         }
         let factor = 0.0000001_f64;
@@ -2102,7 +2102,7 @@ impl RtDl1mk3GpsPosLlh2 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Longitude",
+                signal: Some("GPS_Pos_LLH_Longitude"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -2241,7 +2241,7 @@ impl RtDl1mk3GpsPosLlh1 {
         if !(-90_f64..=90_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Latitude",
+                signal: Some("GPS_Pos_LLH_Latitude"),
             });
         }
         let factor = 0.0000001_f64;
@@ -2250,7 +2250,7 @@ impl RtDl1mk3GpsPosLlh1 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Latitude",
+                signal: Some("GPS_Pos_LLH_Latitude"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -2299,7 +2299,7 @@ impl RtDl1mk3GpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Pos_LLH_Altitude",
+                signal: Some("Accuracy_GPS_Pos_LLH_Altitude"),
             });
         }
         self.raw[3] = value;
@@ -2343,7 +2343,7 @@ impl RtDl1mk3GpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Pos_LLH_Longitude",
+                signal: Some("Accuracy_GPS_Pos_LLH_Longitude"),
             });
         }
         self.raw[2] = value;
@@ -2387,7 +2387,7 @@ impl RtDl1mk3GpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Pos_LLH_Latitude",
+                signal: Some("Accuracy_GPS_Pos_LLH_Latitude"),
             });
         }
         self.raw[1] = value;
@@ -2630,7 +2630,7 @@ impl RtDl1mk3GpsSpeed {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
-                signal: "GPS_Speed_3D",
+                signal: Some("GPS_Speed_3D"),
             });
         }
         let factor = 0.0001_f64;
@@ -2639,7 +2639,7 @@ impl RtDl1mk3GpsSpeed {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
-                signal: "GPS_Speed_3D",
+                signal: Some("GPS_Speed_3D"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -2691,7 +2691,7 @@ impl RtDl1mk3GpsSpeed {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
-                signal: "GPS_Speed_2D",
+                signal: Some("GPS_Speed_2D"),
             });
         }
         let factor = 0.0001_f64;
@@ -2700,7 +2700,7 @@ impl RtDl1mk3GpsSpeed {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
-                signal: "GPS_Speed_2D",
+                signal: Some("GPS_Speed_2D"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -2745,7 +2745,7 @@ impl RtDl1mk3GpsSpeed {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
-                signal: "Accuracy_GPS_Speed",
+                signal: Some("Accuracy_GPS_Speed"),
             });
         }
         self.raw[1] = value;
@@ -2928,7 +2928,7 @@ impl RtIrTempTemp7 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp7::MESSAGE_ID,
-                signal: "IR_Temperature_7",
+                signal: Some("IR_Temperature_7"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3056,7 +3056,7 @@ impl RtIrTempTempRr2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
-                signal: "IR_Temperature_32",
+                signal: Some("IR_Temperature_32"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3106,7 +3106,7 @@ impl RtIrTempTempRr2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
-                signal: "IR_Temperature_31",
+                signal: Some("IR_Temperature_31"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3156,7 +3156,7 @@ impl RtIrTempTempRr2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
-                signal: "IR_Temperature_30",
+                signal: Some("IR_Temperature_30"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3206,7 +3206,7 @@ impl RtIrTempTempRr2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
-                signal: "IR_Temperature_29",
+                signal: Some("IR_Temperature_29"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3334,7 +3334,7 @@ impl RtIrTempTempRl2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
-                signal: "IR_Temperature_24",
+                signal: Some("IR_Temperature_24"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3384,7 +3384,7 @@ impl RtIrTempTempRl2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
-                signal: "IR_Temperature_23",
+                signal: Some("IR_Temperature_23"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3434,7 +3434,7 @@ impl RtIrTempTempRl2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
-                signal: "IR_Temperature_22",
+                signal: Some("IR_Temperature_22"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3484,7 +3484,7 @@ impl RtIrTempTempRl2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
-                signal: "IR_Temperature_21",
+                signal: Some("IR_Temperature_21"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3612,7 +3612,7 @@ impl RtIrTempTempFr2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
-                signal: "IR_Temperature_16",
+                signal: Some("IR_Temperature_16"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3662,7 +3662,7 @@ impl RtIrTempTempFr2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
-                signal: "IR_Temperature_15",
+                signal: Some("IR_Temperature_15"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3712,7 +3712,7 @@ impl RtIrTempTempFr2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
-                signal: "IR_Temperature_14",
+                signal: Some("IR_Temperature_14"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3762,7 +3762,7 @@ impl RtIrTempTempFr2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
-                signal: "IR_Temperature_13",
+                signal: Some("IR_Temperature_13"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3890,7 +3890,7 @@ impl RtIrTempTempFl2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
-                signal: "IR_Temperature_8",
+                signal: Some("IR_Temperature_8"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3940,7 +3940,7 @@ impl RtIrTempTempFl2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
-                signal: "IR_Temperature_7",
+                signal: Some("IR_Temperature_7"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -3990,7 +3990,7 @@ impl RtIrTempTempFl2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
-                signal: "IR_Temperature_6",
+                signal: Some("IR_Temperature_6"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4040,7 +4040,7 @@ impl RtIrTempTempFl2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
-                signal: "IR_Temperature_5",
+                signal: Some("IR_Temperature_5"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4168,7 +4168,7 @@ impl RtIrTempTempRr1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
-                signal: "IR_Temperature_28",
+                signal: Some("IR_Temperature_28"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4218,7 +4218,7 @@ impl RtIrTempTempRr1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
-                signal: "IR_Temperature_27",
+                signal: Some("IR_Temperature_27"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4268,7 +4268,7 @@ impl RtIrTempTempRr1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
-                signal: "IR_Temperature_26",
+                signal: Some("IR_Temperature_26"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4318,7 +4318,7 @@ impl RtIrTempTempRr1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
-                signal: "IR_Temperature_25",
+                signal: Some("IR_Temperature_25"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4446,7 +4446,7 @@ impl RtIrTempTempRl1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
-                signal: "IR_Temperature_20",
+                signal: Some("IR_Temperature_20"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4496,7 +4496,7 @@ impl RtIrTempTempRl1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
-                signal: "IR_Temperature_19",
+                signal: Some("IR_Temperature_19"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4546,7 +4546,7 @@ impl RtIrTempTempRl1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
-                signal: "IR_Temperature_18",
+                signal: Some("IR_Temperature_18"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4596,7 +4596,7 @@ impl RtIrTempTempRl1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
-                signal: "IR_Temperature_17",
+                signal: Some("IR_Temperature_17"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4724,7 +4724,7 @@ impl RtIrTempTempFr1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
-                signal: "IR_Temperature_12",
+                signal: Some("IR_Temperature_12"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4774,7 +4774,7 @@ impl RtIrTempTempFr1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
-                signal: "IR_Temperature_11",
+                signal: Some("IR_Temperature_11"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4824,7 +4824,7 @@ impl RtIrTempTempFr1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
-                signal: "IR_Temperature_10",
+                signal: Some("IR_Temperature_10"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -4874,7 +4874,7 @@ impl RtIrTempTempFr1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
-                signal: "IR_Temperature_9",
+                signal: Some("IR_Temperature_9"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5002,7 +5002,7 @@ impl RtIrTempTempFl1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
-                signal: "IR_Temperature_4",
+                signal: Some("IR_Temperature_4"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5052,7 +5052,7 @@ impl RtIrTempTempFl1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
-                signal: "IR_Temperature_3",
+                signal: Some("IR_Temperature_3"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5102,7 +5102,7 @@ impl RtIrTempTempFl1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
-                signal: "IR_Temperature_2",
+                signal: Some("IR_Temperature_2"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5152,7 +5152,7 @@ impl RtIrTempTempFl1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
-                signal: "IR_Temperature_1",
+                signal: Some("IR_Temperature_1"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5266,7 +5266,7 @@ impl RtIrTempTemp32 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp32::MESSAGE_ID,
-                signal: "IR_Temperature_32",
+                signal: Some("IR_Temperature_32"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5380,7 +5380,7 @@ impl RtIrTempTemp31 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp31::MESSAGE_ID,
-                signal: "IR_Temperature_31",
+                signal: Some("IR_Temperature_31"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5494,7 +5494,7 @@ impl RtIrTempTemp30 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp30::MESSAGE_ID,
-                signal: "IR_Temperature_30",
+                signal: Some("IR_Temperature_30"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5608,7 +5608,7 @@ impl RtIrTempTemp29 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp29::MESSAGE_ID,
-                signal: "IR_Temperature_29",
+                signal: Some("IR_Temperature_29"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5722,7 +5722,7 @@ impl RtIrTempTemp28 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp28::MESSAGE_ID,
-                signal: "IR_Temperature_28",
+                signal: Some("IR_Temperature_28"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5836,7 +5836,7 @@ impl RtIrTempTemp27 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp27::MESSAGE_ID,
-                signal: "IR_Temperature_27",
+                signal: Some("IR_Temperature_27"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5950,7 +5950,7 @@ impl RtIrTempTemp26 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp26::MESSAGE_ID,
-                signal: "IR_Temperature_26",
+                signal: Some("IR_Temperature_26"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6064,7 +6064,7 @@ impl RtIrTempTemp25 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp25::MESSAGE_ID,
-                signal: "IR_Temperature_25",
+                signal: Some("IR_Temperature_25"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6178,7 +6178,7 @@ impl RtIrTempTemp24 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp24::MESSAGE_ID,
-                signal: "IR_Temperature_24",
+                signal: Some("IR_Temperature_24"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6292,7 +6292,7 @@ impl RtIrTempTemp22 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp22::MESSAGE_ID,
-                signal: "IR_Temperature_22",
+                signal: Some("IR_Temperature_22"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6406,7 +6406,7 @@ impl RtIrTempTemp23 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp23::MESSAGE_ID,
-                signal: "IR_Temperature_23",
+                signal: Some("IR_Temperature_23"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6520,7 +6520,7 @@ impl RtIrTempTemp21 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp21::MESSAGE_ID,
-                signal: "IR_Temperature_21",
+                signal: Some("IR_Temperature_21"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6634,7 +6634,7 @@ impl RtIrTempTemp20 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp20::MESSAGE_ID,
-                signal: "IR_Temperature_20",
+                signal: Some("IR_Temperature_20"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6748,7 +6748,7 @@ impl RtIrTempTemp19 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp19::MESSAGE_ID,
-                signal: "IR_Temperature_19",
+                signal: Some("IR_Temperature_19"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6862,7 +6862,7 @@ impl RtIrTempTemp18 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp18::MESSAGE_ID,
-                signal: "IR_Temperature_18",
+                signal: Some("IR_Temperature_18"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -6976,7 +6976,7 @@ impl RtIrTempTemp16 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp16::MESSAGE_ID,
-                signal: "IR_Temperature_16",
+                signal: Some("IR_Temperature_16"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7090,7 +7090,7 @@ impl RtIrTempTemp15 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp15::MESSAGE_ID,
-                signal: "IR_Temperature_15",
+                signal: Some("IR_Temperature_15"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7204,7 +7204,7 @@ impl RtIrTempTemp14 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp14::MESSAGE_ID,
-                signal: "IR_Temperature_14",
+                signal: Some("IR_Temperature_14"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7318,7 +7318,7 @@ impl RtIrTempTemp13 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp13::MESSAGE_ID,
-                signal: "IR_Temperature_13",
+                signal: Some("IR_Temperature_13"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7432,7 +7432,7 @@ impl RtIrTempTemp12 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp12::MESSAGE_ID,
-                signal: "IR_Temperature_12",
+                signal: Some("IR_Temperature_12"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7546,7 +7546,7 @@ impl RtIrTempTemp11 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp11::MESSAGE_ID,
-                signal: "IR_Temperature_11",
+                signal: Some("IR_Temperature_11"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7660,7 +7660,7 @@ impl RtIrTempTemp10 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp10::MESSAGE_ID,
-                signal: "IR_Temperature_10",
+                signal: Some("IR_Temperature_10"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7774,7 +7774,7 @@ impl RtIrTempTemp8 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp8::MESSAGE_ID,
-                signal: "IR_Temperature_8",
+                signal: Some("IR_Temperature_8"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -7888,7 +7888,7 @@ impl RtIrTempTemp9 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp9::MESSAGE_ID,
-                signal: "IR_Temperature_9",
+                signal: Some("IR_Temperature_9"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8002,7 +8002,7 @@ impl RtIrTempTemp17 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp17::MESSAGE_ID,
-                signal: "IR_Temperature_17",
+                signal: Some("IR_Temperature_17"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8116,7 +8116,7 @@ impl RtIrTempTemp6 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp6::MESSAGE_ID,
-                signal: "IR_Temperature_6",
+                signal: Some("IR_Temperature_6"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8230,7 +8230,7 @@ impl RtIrTempTemp5 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp5::MESSAGE_ID,
-                signal: "IR_Temperature_5",
+                signal: Some("IR_Temperature_5"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8344,7 +8344,7 @@ impl RtIrTempTemp4 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp4::MESSAGE_ID,
-                signal: "IR_Temperature_4",
+                signal: Some("IR_Temperature_4"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8458,7 +8458,7 @@ impl RtIrTempTemp3 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp3::MESSAGE_ID,
-                signal: "IR_Temperature_3",
+                signal: Some("IR_Temperature_3"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8572,7 +8572,7 @@ impl RtIrTempTemp2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp2::MESSAGE_ID,
-                signal: "IR_Temperature_2",
+                signal: Some("IR_Temperature_2"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8686,7 +8686,7 @@ impl RtIrTempTemp1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtIrTempTemp1::MESSAGE_ID,
-                signal: "IR_Temperature_1",
+                signal: Some("IR_Temperature_1"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -8802,7 +8802,7 @@ impl RtSbTrigFinalCondition {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigFinalCondition::MESSAGE_ID,
-                signal: "Final_Speed",
+                signal: Some("Final_Speed"),
             });
         }
         let factor = 0.0001_f64;
@@ -8811,7 +8811,7 @@ impl RtSbTrigFinalCondition {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigFinalCondition::MESSAGE_ID,
-                signal: "Final_Speed",
+                signal: Some("Final_Speed"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -8972,7 +8972,7 @@ impl RtSbTrigInitialCondition {
         if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
-                signal: "MFDD_End_Threshold",
+                signal: Some("MFDD_End_Threshold"),
             });
         }
         self.raw[7] = value;
@@ -9011,7 +9011,7 @@ impl RtSbTrigInitialCondition {
         if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
-                signal: "MFDD_Start_Threshold",
+                signal: Some("MFDD_Start_Threshold"),
             });
         }
         self.raw[6] = value;
@@ -9058,7 +9058,7 @@ impl RtSbTrigInitialCondition {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
-                signal: "Initial_Heading",
+                signal: Some("Initial_Heading"),
             });
         }
         let factor = 0.01_f32;
@@ -9067,7 +9067,7 @@ impl RtSbTrigInitialCondition {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
-                signal: "Initial_Heading",
+                signal: Some("Initial_Heading"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -9118,7 +9118,7 @@ impl RtSbTrigInitialCondition {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
-                signal: "Initial_Speed",
+                signal: Some("Initial_Speed"),
             });
         }
         let factor = 0.0001_f64;
@@ -9127,7 +9127,7 @@ impl RtSbTrigInitialCondition {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
-                signal: "Initial_Speed",
+                signal: Some("Initial_Speed"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -9319,7 +9319,7 @@ impl RtSbTrigDirectDist {
         if !(0_f64..=4294967_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
-                signal: "Path_Distance_2D",
+                signal: Some("Path_Distance_2D"),
             });
         }
         let factor = 0.001_f64;
@@ -9328,7 +9328,7 @@ impl RtSbTrigDirectDist {
         if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
-                signal: "Path_Distance_2D",
+                signal: Some("Path_Distance_2D"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -9381,7 +9381,7 @@ impl RtSbTrigDirectDist {
         if !(0_f64..=4294967_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
-                signal: "Direct_Distance",
+                signal: Some("Direct_Distance"),
             });
         }
         let factor = 0.001_f64;
@@ -9390,7 +9390,7 @@ impl RtSbTrigDirectDist {
         if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
-                signal: "Direct_Distance",
+                signal: Some("Direct_Distance"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -9516,7 +9516,7 @@ impl RtSbTrigForwardDist {
         if !(-2147483.648_f64..=2147483.647_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
-                signal: "Deviation_Distance",
+                signal: Some("Deviation_Distance"),
             });
         }
         let factor = 0.001_f64;
@@ -9525,7 +9525,7 @@ impl RtSbTrigForwardDist {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
-                signal: "Deviation_Distance",
+                signal: Some("Deviation_Distance"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -9582,7 +9582,7 @@ impl RtSbTrigForwardDist {
         if !(-2147483.648_f64..=2147483.647_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
-                signal: "Forward_Distance",
+                signal: Some("Forward_Distance"),
             });
         }
         let factor = 0.001_f64;
@@ -9591,7 +9591,7 @@ impl RtSbTrigForwardDist {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
-                signal: "Forward_Distance",
+                signal: Some("Forward_Distance"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -9709,7 +9709,7 @@ impl RtSbTrigPathDist {
         if !(0_f64..=4294967_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigPathDist::MESSAGE_ID,
-                signal: "Path_Distance_3D",
+                signal: Some("Path_Distance_3D"),
             });
         }
         let factor = 0.001_f64;
@@ -9718,7 +9718,7 @@ impl RtSbTrigPathDist {
         if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigPathDist::MESSAGE_ID,
-                signal: "Path_Distance_3D",
+                signal: Some("Path_Distance_3D"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -9850,7 +9850,7 @@ impl RtSbTrigAccel {
         if !(0_f64..=167772_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
-                signal: "Triggered_Time",
+                signal: Some("Triggered_Time"),
             });
         }
         let factor = 0.01_f64;
@@ -9859,7 +9859,7 @@ impl RtSbTrigAccel {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
-                signal: "Triggered_Time",
+                signal: Some("Triggered_Time"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -9910,7 +9910,7 @@ impl RtSbTrigAccel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
-                signal: "Average_Accel",
+                signal: Some("Average_Accel"),
             });
         }
         let factor = 0.001_f32;
@@ -9919,7 +9919,7 @@ impl RtSbTrigAccel {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
-                signal: "Average_Accel",
+                signal: Some("Average_Accel"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -9969,7 +9969,7 @@ impl RtSbTrigAccel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
-                signal: "MFDD",
+                signal: Some("MFDD"),
             });
         }
         let factor = 0.001_f32;
@@ -9978,7 +9978,7 @@ impl RtSbTrigAccel {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
-                signal: "MFDD",
+                signal: Some("MFDD"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -10191,7 +10191,7 @@ impl RtDl1mk3MeasureTime12 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime12::MESSAGE_ID,
-                signal: "Measured_Time_12",
+                signal: Some("Measured_Time_12"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10298,7 +10298,7 @@ impl RtDl1mk3MeasureTime11 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime11::MESSAGE_ID,
-                signal: "Measured_Time_11",
+                signal: Some("Measured_Time_11"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10405,7 +10405,7 @@ impl RtDl1mk3MeasureTime10 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime10::MESSAGE_ID,
-                signal: "Measured_Time_10",
+                signal: Some("Measured_Time_10"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10512,7 +10512,7 @@ impl RtDl1mk3MeasureTime9 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime9::MESSAGE_ID,
-                signal: "Measured_Time_9",
+                signal: Some("Measured_Time_9"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10619,7 +10619,7 @@ impl RtDl1mk3MeasureTime8 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime8::MESSAGE_ID,
-                signal: "Measured_Time_8",
+                signal: Some("Measured_Time_8"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10726,7 +10726,7 @@ impl RtDl1mk3MeasureTime7 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime7::MESSAGE_ID,
-                signal: "Measured_Time_7",
+                signal: Some("Measured_Time_7"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10833,7 +10833,7 @@ impl RtDl1mk3MeasureTime6 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime6::MESSAGE_ID,
-                signal: "Measured_Time_6",
+                signal: Some("Measured_Time_6"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -10940,7 +10940,7 @@ impl RtDl1mk3MeasureTime5 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime5::MESSAGE_ID,
-                signal: "Measured_Time_5",
+                signal: Some("Measured_Time_5"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -11047,7 +11047,7 @@ impl RtDl1mk3MeasureTime4 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime4::MESSAGE_ID,
-                signal: "Measured_Time_4",
+                signal: Some("Measured_Time_4"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -11154,7 +11154,7 @@ impl RtDl1mk3MeasureTime3 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime3::MESSAGE_ID,
-                signal: "Measured_Time_3",
+                signal: Some("Measured_Time_3"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -11261,7 +11261,7 @@ impl RtDl1mk3MeasureTime2 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime2::MESSAGE_ID,
-                signal: "Measured_Time_2",
+                signal: Some("Measured_Time_2"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -11368,7 +11368,7 @@ impl RtDl1mk3MeasureTime1 {
         if !(0..=16777215).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3MeasureTime1::MESSAGE_ID,
-                signal: "Measured_Time_1",
+                signal: Some("Measured_Time_1"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -11577,7 +11577,7 @@ impl RtDl1mk3Freq4 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq4::MESSAGE_ID,
-                signal: "Frequency_4",
+                signal: Some("Frequency_4"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -11688,7 +11688,7 @@ impl RtDl1mk3Freq3 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq3::MESSAGE_ID,
-                signal: "Frequency_3",
+                signal: Some("Frequency_3"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -11799,7 +11799,7 @@ impl RtDl1mk3Freq2 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Freq2::MESSAGE_ID,
-                signal: "Frequency_2",
+                signal: Some("Frequency_2"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -11910,7 +11910,7 @@ impl RtDl1mk3Misc3 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc3::MESSAGE_ID,
-                signal: "Misc_3",
+                signal: Some("Misc_3"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12021,7 +12021,7 @@ impl RtDl1mk3Misc2 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc2::MESSAGE_ID,
-                signal: "Misc_2",
+                signal: Some("Misc_2"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12132,7 +12132,7 @@ impl RtDl1mk3Misc1 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Misc1::MESSAGE_ID,
-                signal: "Misc_1",
+                signal: Some("Misc_1"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12243,7 +12243,7 @@ impl RtDl1mk3Aux31 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux31::MESSAGE_ID,
-                signal: "AUX_31",
+                signal: Some("AUX_31"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12354,7 +12354,7 @@ impl RtDl1mk3Aux30 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux30::MESSAGE_ID,
-                signal: "AUX_30",
+                signal: Some("AUX_30"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12465,7 +12465,7 @@ impl RtDl1mk3Aux29 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux29::MESSAGE_ID,
-                signal: "AUX_29",
+                signal: Some("AUX_29"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12576,7 +12576,7 @@ impl RtDl1mk3Aux28 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux28::MESSAGE_ID,
-                signal: "AUX_28",
+                signal: Some("AUX_28"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12687,7 +12687,7 @@ impl RtDl1mk3Aux27 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux27::MESSAGE_ID,
-                signal: "AUX_27",
+                signal: Some("AUX_27"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12798,7 +12798,7 @@ impl RtDl1mk3Aux26 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux26::MESSAGE_ID,
-                signal: "AUX_26",
+                signal: Some("AUX_26"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -12909,7 +12909,7 @@ impl RtDl1mk3Aux25 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux25::MESSAGE_ID,
-                signal: "AUX_25",
+                signal: Some("AUX_25"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13020,7 +13020,7 @@ impl RtDl1mk3Aux24 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux24::MESSAGE_ID,
-                signal: "AUX_24",
+                signal: Some("AUX_24"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13131,7 +13131,7 @@ impl RtDl1mk3Aux23 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux23::MESSAGE_ID,
-                signal: "AUX_23",
+                signal: Some("AUX_23"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13245,7 +13245,7 @@ impl RtDl1mk3Aux22 {
             .filter(|v| (0..=65535).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux22::MESSAGE_ID,
-                signal: "AUX_22",
+                signal: Some("AUX_22"),
             })?;
         let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
@@ -13355,7 +13355,7 @@ impl RtDl1mk3Aux21 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux21::MESSAGE_ID,
-                signal: "AUX_21",
+                signal: Some("AUX_21"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13466,7 +13466,7 @@ impl RtDl1mk3Aux20 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux20::MESSAGE_ID,
-                signal: "AUX_20",
+                signal: Some("AUX_20"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13577,7 +13577,7 @@ impl RtDl1mk3Aux19 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux19::MESSAGE_ID,
-                signal: "AUX_19",
+                signal: Some("AUX_19"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13688,7 +13688,7 @@ impl RtDl1mk3Aux18 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux18::MESSAGE_ID,
-                signal: "AUX_18",
+                signal: Some("AUX_18"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13799,7 +13799,7 @@ impl RtDl1mk3Aux17 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux17::MESSAGE_ID,
-                signal: "AUX_17",
+                signal: Some("AUX_17"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -13910,7 +13910,7 @@ impl RtDl1mk3Aux16 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux16::MESSAGE_ID,
-                signal: "AUX_16",
+                signal: Some("AUX_16"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14021,7 +14021,7 @@ impl RtDl1mk3Aux15 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux15::MESSAGE_ID,
-                signal: "AUX_15",
+                signal: Some("AUX_15"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14132,7 +14132,7 @@ impl RtDl1mk3Aux14 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux14::MESSAGE_ID,
-                signal: "AUX_14",
+                signal: Some("AUX_14"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14243,7 +14243,7 @@ impl RtDl1mk3Aux13 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux13::MESSAGE_ID,
-                signal: "AUX_13",
+                signal: Some("AUX_13"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14354,7 +14354,7 @@ impl RtDl1mk3Aux12 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux12::MESSAGE_ID,
-                signal: "AUX_12",
+                signal: Some("AUX_12"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14465,7 +14465,7 @@ impl RtDl1mk3Aux11 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux11::MESSAGE_ID,
-                signal: "AUX_11",
+                signal: Some("AUX_11"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14576,7 +14576,7 @@ impl RtDl1mk3Aux9 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux9::MESSAGE_ID,
-                signal: "AUX_9",
+                signal: Some("AUX_9"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14687,7 +14687,7 @@ impl RtDl1mk3Aux10 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux10::MESSAGE_ID,
-                signal: "AUX_10",
+                signal: Some("AUX_10"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14798,7 +14798,7 @@ impl RtDl1mk3Aux8 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux8::MESSAGE_ID,
-                signal: "AUX_8",
+                signal: Some("AUX_8"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -14909,7 +14909,7 @@ impl RtDl1mk3Aux7 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux7::MESSAGE_ID,
-                signal: "AUX_7",
+                signal: Some("AUX_7"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -15020,7 +15020,7 @@ impl RtDl1mk3Aux6 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux6::MESSAGE_ID,
-                signal: "AUX_6",
+                signal: Some("AUX_6"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -15131,7 +15131,7 @@ impl RtDl1mk3Aux5 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux5::MESSAGE_ID,
-                signal: "AUX_5",
+                signal: Some("AUX_5"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -15242,7 +15242,7 @@ impl RtDl1mk3Aux4 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux4::MESSAGE_ID,
-                signal: "AUX_4",
+                signal: Some("AUX_4"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -15353,7 +15353,7 @@ impl RtDl1mk3Aux3 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux3::MESSAGE_ID,
-                signal: "AUX_3",
+                signal: Some("AUX_3"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -15464,7 +15464,7 @@ impl RtDl1mk3Aux2 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux2::MESSAGE_ID,
-                signal: "AUX_2",
+                signal: Some("AUX_2"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -15575,7 +15575,7 @@ impl RtDl1mk3Aux1 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Aux1::MESSAGE_ID,
-                signal: "AUX_1",
+                signal: Some("AUX_1"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -15689,7 +15689,7 @@ impl RtDl1mk3Pressure5 {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure5::MESSAGE_ID,
-                signal: "Pressure_5",
+                signal: Some("Pressure_5"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -15805,7 +15805,7 @@ impl RtDl1mk3Pressure4 {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure4::MESSAGE_ID,
-                signal: "Pressure_4",
+                signal: Some("Pressure_4"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -15921,7 +15921,7 @@ impl RtDl1mk3Pressure3 {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure3::MESSAGE_ID,
-                signal: "Pressure_3",
+                signal: Some("Pressure_3"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -16037,7 +16037,7 @@ impl RtDl1mk3Pressure2 {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure2::MESSAGE_ID,
-                signal: "Pressure_2",
+                signal: Some("Pressure_2"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -16153,7 +16153,7 @@ impl RtDl1mk3Pressure1 {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Pressure1::MESSAGE_ID,
-                signal: "Pressure_1",
+                signal: Some("Pressure_1"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -16268,7 +16268,7 @@ impl RtDl1mk3Angle3 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle3::MESSAGE_ID,
-                signal: "Angle_3",
+                signal: Some("Angle_3"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16382,7 +16382,7 @@ impl RtDl1mk3Angle2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle2::MESSAGE_ID,
-                signal: "Angle_2",
+                signal: Some("Angle_2"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16496,7 +16496,7 @@ impl RtDl1mk3Angle1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Angle1::MESSAGE_ID,
-                signal: "Angle_1",
+                signal: Some("Angle_1"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16610,7 +16610,7 @@ impl RtDl1mk3Temp25 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp25::MESSAGE_ID,
-                signal: "Temperature_25",
+                signal: Some("Temperature_25"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16724,7 +16724,7 @@ impl RtDl1mk3Temp24 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp24::MESSAGE_ID,
-                signal: "Temperature_24",
+                signal: Some("Temperature_24"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16838,7 +16838,7 @@ impl RtDl1mk3Temp23 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp23::MESSAGE_ID,
-                signal: "Temperature_23",
+                signal: Some("Temperature_23"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -16952,7 +16952,7 @@ impl RtDl1mk3Temp22 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp22::MESSAGE_ID,
-                signal: "Temperature_22",
+                signal: Some("Temperature_22"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17066,7 +17066,7 @@ impl RtDl1mk3Temp21 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp21::MESSAGE_ID,
-                signal: "Temperature_21",
+                signal: Some("Temperature_21"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17180,7 +17180,7 @@ impl RtDl1mk3Temp20 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp20::MESSAGE_ID,
-                signal: "Temperature_20",
+                signal: Some("Temperature_20"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17294,7 +17294,7 @@ impl RtDl1mk3Temp19 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp19::MESSAGE_ID,
-                signal: "Temperature_19",
+                signal: Some("Temperature_19"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17408,7 +17408,7 @@ impl RtDl1mk3Temp18 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp18::MESSAGE_ID,
-                signal: "Temperature_18",
+                signal: Some("Temperature_18"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17522,7 +17522,7 @@ impl RtDl1mk3Temp17 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp17::MESSAGE_ID,
-                signal: "Temperature_17",
+                signal: Some("Temperature_17"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17636,7 +17636,7 @@ impl RtDl1mk3Temp16 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp16::MESSAGE_ID,
-                signal: "Temperature_16",
+                signal: Some("Temperature_16"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17750,7 +17750,7 @@ impl RtDl1mk3Temp15 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp15::MESSAGE_ID,
-                signal: "Temperature_15",
+                signal: Some("Temperature_15"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17864,7 +17864,7 @@ impl RtDl1mk3Temp14 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp14::MESSAGE_ID,
-                signal: "Temperature_14",
+                signal: Some("Temperature_14"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -17978,7 +17978,7 @@ impl RtDl1mk3Temp13 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp13::MESSAGE_ID,
-                signal: "Temperature_13",
+                signal: Some("Temperature_13"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18092,7 +18092,7 @@ impl RtDl1mk3Temp12 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp12::MESSAGE_ID,
-                signal: "Temperature_12",
+                signal: Some("Temperature_12"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18206,7 +18206,7 @@ impl RtDl1mk3Temp11 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp11::MESSAGE_ID,
-                signal: "Temperature_11",
+                signal: Some("Temperature_11"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18320,7 +18320,7 @@ impl RtDl1mk3Temp10 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp10::MESSAGE_ID,
-                signal: "Temperature_10",
+                signal: Some("Temperature_10"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18434,7 +18434,7 @@ impl RtDl1mk3Temp9 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp9::MESSAGE_ID,
-                signal: "Temperature_9",
+                signal: Some("Temperature_9"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18548,7 +18548,7 @@ impl RtDl1mk3Temp8 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp8::MESSAGE_ID,
-                signal: "Temperature_8",
+                signal: Some("Temperature_8"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18662,7 +18662,7 @@ impl RtDl1mk3Temp7 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp7::MESSAGE_ID,
-                signal: "Temperature_7",
+                signal: Some("Temperature_7"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18776,7 +18776,7 @@ impl RtDl1mk3Temp6 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp6::MESSAGE_ID,
-                signal: "Temperature_6",
+                signal: Some("Temperature_6"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -18890,7 +18890,7 @@ impl RtDl1mk3Temp5 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp5::MESSAGE_ID,
-                signal: "Temperature_5",
+                signal: Some("Temperature_5"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -19004,7 +19004,7 @@ impl RtDl1mk3Temp4 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp4::MESSAGE_ID,
-                signal: "Temperature_4",
+                signal: Some("Temperature_4"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -19118,7 +19118,7 @@ impl RtDl1mk3Temp3 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp3::MESSAGE_ID,
-                signal: "Temperature_3",
+                signal: Some("Temperature_3"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -19232,7 +19232,7 @@ impl RtDl1mk3Temp2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp2::MESSAGE_ID,
-                signal: "Temperature_2",
+                signal: Some("Temperature_2"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -19346,7 +19346,7 @@ impl RtDl1mk3Temp1 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Temp1::MESSAGE_ID,
-                signal: "Temperature_1",
+                signal: Some("Temperature_1"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -19458,7 +19458,7 @@ impl RtDl1mk3Analog32 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog32::MESSAGE_ID,
-                signal: "Analog_32",
+                signal: Some("Analog_32"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -19569,7 +19569,7 @@ impl RtDl1mk3Analog31 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog31::MESSAGE_ID,
-                signal: "Analog_31",
+                signal: Some("Analog_31"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -19680,7 +19680,7 @@ impl RtDl1mk3Analog30 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog30::MESSAGE_ID,
-                signal: "Analog_30",
+                signal: Some("Analog_30"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -19791,7 +19791,7 @@ impl RtDl1mk3Analog29 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog29::MESSAGE_ID,
-                signal: "Analog_29",
+                signal: Some("Analog_29"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -19902,7 +19902,7 @@ impl RtDl1mk3Analog28 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog28::MESSAGE_ID,
-                signal: "Analog_28",
+                signal: Some("Analog_28"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20013,7 +20013,7 @@ impl RtDl1mk3Analog27 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog27::MESSAGE_ID,
-                signal: "Analog_27",
+                signal: Some("Analog_27"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20124,7 +20124,7 @@ impl RtDl1mk3Analog26 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog26::MESSAGE_ID,
-                signal: "Analog_26",
+                signal: Some("Analog_26"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20235,7 +20235,7 @@ impl RtDl1mk3Analog25 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog25::MESSAGE_ID,
-                signal: "Analog_25",
+                signal: Some("Analog_25"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20346,7 +20346,7 @@ impl RtDl1mk3Analog15 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog15::MESSAGE_ID,
-                signal: "Analog_15",
+                signal: Some("Analog_15"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20457,7 +20457,7 @@ impl RtDl1mk3Analog14 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog14::MESSAGE_ID,
-                signal: "Analog_14",
+                signal: Some("Analog_14"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20568,7 +20568,7 @@ impl RtDl1mk3Analog17 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog17::MESSAGE_ID,
-                signal: "Analog_17",
+                signal: Some("Analog_17"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20679,7 +20679,7 @@ impl RtDl1mk3Analog24 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog24::MESSAGE_ID,
-                signal: "Analog_24",
+                signal: Some("Analog_24"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20790,7 +20790,7 @@ impl RtDl1mk3Analog23 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog23::MESSAGE_ID,
-                signal: "Analog_23",
+                signal: Some("Analog_23"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -20901,7 +20901,7 @@ impl RtDl1mk3Analog22 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog22::MESSAGE_ID,
-                signal: "Analog_22",
+                signal: Some("Analog_22"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21012,7 +21012,7 @@ impl RtDl1mk3Analog21 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog21::MESSAGE_ID,
-                signal: "Analog_21",
+                signal: Some("Analog_21"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21123,7 +21123,7 @@ impl RtDl1mk3Analog20 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog20::MESSAGE_ID,
-                signal: "Analog_20",
+                signal: Some("Analog_20"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21234,7 +21234,7 @@ impl RtDl1mk3Analog19 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog19::MESSAGE_ID,
-                signal: "Analog_19",
+                signal: Some("Analog_19"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21345,7 +21345,7 @@ impl RtDl1mk3Analog16 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog16::MESSAGE_ID,
-                signal: "Analog_16",
+                signal: Some("Analog_16"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21456,7 +21456,7 @@ impl RtDl1mk3Analog18 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog18::MESSAGE_ID,
-                signal: "Analog_18",
+                signal: Some("Analog_18"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21567,7 +21567,7 @@ impl RtDl1mk3Analog12 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog12::MESSAGE_ID,
-                signal: "Analog_12",
+                signal: Some("Analog_12"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21678,7 +21678,7 @@ impl RtDl1mk3Analog11 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog11::MESSAGE_ID,
-                signal: "Analog_11",
+                signal: Some("Analog_11"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21789,7 +21789,7 @@ impl RtDl1mk3Analog10 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog10::MESSAGE_ID,
-                signal: "Analog_10",
+                signal: Some("Analog_10"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -21900,7 +21900,7 @@ impl RtDl1mk3Analog9 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog9::MESSAGE_ID,
-                signal: "Analog_9",
+                signal: Some("Analog_9"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22011,7 +22011,7 @@ impl RtDl1mk3Analog8 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog8::MESSAGE_ID,
-                signal: "Analog_8",
+                signal: Some("Analog_8"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22122,7 +22122,7 @@ impl RtDl1mk3Analog7 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog7::MESSAGE_ID,
-                signal: "Analog_7",
+                signal: Some("Analog_7"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22233,7 +22233,7 @@ impl RtDl1mk3Analog6 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog6::MESSAGE_ID,
-                signal: "Analog_6",
+                signal: Some("Analog_6"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22344,7 +22344,7 @@ impl RtDl1mk3Analog5 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog5::MESSAGE_ID,
-                signal: "Analog_5",
+                signal: Some("Analog_5"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22455,7 +22455,7 @@ impl RtDl1mk3Analog4 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog4::MESSAGE_ID,
-                signal: "Analog_4",
+                signal: Some("Analog_4"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22566,7 +22566,7 @@ impl RtDl1mk3Analog3 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog3::MESSAGE_ID,
-                signal: "Analog_3",
+                signal: Some("Analog_3"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22677,7 +22677,7 @@ impl RtDl1mk3Analog2 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog2::MESSAGE_ID,
-                signal: "Analog_2",
+                signal: Some("Analog_2"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22788,7 +22788,7 @@ impl RtDl1mk3Analog1 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Analog1::MESSAGE_ID,
-                signal: "Analog_1",
+                signal: Some("Analog_1"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -22921,7 +22921,7 @@ impl RtDl1mk3Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
-                signal: "Accel_Vertical",
+                signal: Some("Accel_Vertical"),
             });
         }
         let factor = 0.001_f32;
@@ -22930,7 +22930,7 @@ impl RtDl1mk3Accel {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
-                signal: "Accel_Vertical",
+                signal: Some("Accel_Vertical"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -22980,7 +22980,7 @@ impl RtDl1mk3Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
-                signal: "Accel_Lateral",
+                signal: Some("Accel_Lateral"),
             });
         }
         let factor = 0.001_f32;
@@ -22989,7 +22989,7 @@ impl RtDl1mk3Accel {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
-                signal: "Accel_Lateral",
+                signal: Some("Accel_Lateral"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23039,7 +23039,7 @@ impl RtDl1mk3Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
-                signal: "Accel_Longitudinal",
+                signal: Some("Accel_Longitudinal"),
             });
         }
         let factor = 0.001_f32;
@@ -23048,7 +23048,7 @@ impl RtDl1mk3Accel {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
-                signal: "Accel_Longitudinal",
+                signal: Some("Accel_Longitudinal"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23092,7 +23092,7 @@ impl RtDl1mk3Accel {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
-                signal: "Accuracy_Accel",
+                signal: Some("Accuracy_Accel"),
             });
         }
         self.raw[1] = value;
@@ -23321,7 +23321,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
-                signal: "Virtual_4_Slip",
+                signal: Some("Virtual_4_Slip"),
             });
         }
         let factor = 0.01_f32;
@@ -23330,7 +23330,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
-                signal: "Virtual_4_Slip",
+                signal: Some("Virtual_4_Slip"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23380,7 +23380,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
-                signal: "Virtual_4_Heading",
+                signal: Some("Virtual_4_Heading"),
             });
         }
         let factor = 0.01_f32;
@@ -23389,7 +23389,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
-                signal: "Virtual_4_Heading",
+                signal: Some("Virtual_4_Heading"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23443,7 +23443,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
-                signal: "Virtual_4_Vel_NED_D",
+                signal: Some("Virtual_4_Vel_NED_D"),
             });
         }
         let factor = 0.0001_f64;
@@ -23452,7 +23452,7 @@ impl RtSbInsVpt4VelNed2 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
-                signal: "Virtual_4_Vel_NED_D",
+                signal: Some("Virtual_4_Vel_NED_D"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -23578,7 +23578,7 @@ impl RtSbInsVpt4VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
-                signal: "Virtual_4_Vel_NED_E",
+                signal: Some("Virtual_4_Vel_NED_E"),
             });
         }
         let factor = 0.0001_f64;
@@ -23587,7 +23587,7 @@ impl RtSbInsVpt4VelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
-                signal: "Virtual_4_Vel_NED_E",
+                signal: Some("Virtual_4_Vel_NED_E"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -23643,7 +23643,7 @@ impl RtSbInsVpt4VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
-                signal: "Virtual_4_Vel_NED_N",
+                signal: Some("Virtual_4_Vel_NED_N"),
             });
         }
         let factor = 0.0001_f64;
@@ -23652,7 +23652,7 @@ impl RtSbInsVpt4VelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
-                signal: "Virtual_4_Vel_NED_N",
+                signal: Some("Virtual_4_Vel_NED_N"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -23778,7 +23778,7 @@ impl RtSbInsVpt4Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
-                signal: "Virtual_4_Offset_Z",
+                signal: Some("Virtual_4_Offset_Z"),
             });
         }
         let factor = 0.001_f32;
@@ -23787,7 +23787,7 @@ impl RtSbInsVpt4Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
-                signal: "Virtual_4_Offset_Z",
+                signal: Some("Virtual_4_Offset_Z"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23837,7 +23837,7 @@ impl RtSbInsVpt4Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
-                signal: "Virtual_4_Offset_Y",
+                signal: Some("Virtual_4_Offset_Y"),
             });
         }
         let factor = 0.001_f32;
@@ -23846,7 +23846,7 @@ impl RtSbInsVpt4Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
-                signal: "Virtual_4_Offset_Y",
+                signal: Some("Virtual_4_Offset_Y"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -23896,7 +23896,7 @@ impl RtSbInsVpt4Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
-                signal: "Virtual_4_Offset_X",
+                signal: Some("Virtual_4_Offset_X"),
             });
         }
         let factor = 0.001_f32;
@@ -23905,7 +23905,7 @@ impl RtSbInsVpt4Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
-                signal: "Virtual_4_Offset_X",
+                signal: Some("Virtual_4_Offset_X"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24029,7 +24029,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
-                signal: "Virtual_3_Slip",
+                signal: Some("Virtual_3_Slip"),
             });
         }
         let factor = 0.01_f32;
@@ -24038,7 +24038,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
-                signal: "Virtual_3_Slip",
+                signal: Some("Virtual_3_Slip"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24088,7 +24088,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
-                signal: "Virtual_3_Heading",
+                signal: Some("Virtual_3_Heading"),
             });
         }
         let factor = 0.01_f32;
@@ -24097,7 +24097,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
-                signal: "Virtual_3_Heading",
+                signal: Some("Virtual_3_Heading"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24151,7 +24151,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
-                signal: "Virtual_3_Vel_NED_D",
+                signal: Some("Virtual_3_Vel_NED_D"),
             });
         }
         let factor = 0.0001_f64;
@@ -24160,7 +24160,7 @@ impl RtSbInsVpt3VelNed2 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
-                signal: "Virtual_3_Vel_NED_D",
+                signal: Some("Virtual_3_Vel_NED_D"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -24286,7 +24286,7 @@ impl RtSbInsVpt3VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
-                signal: "Virtual_3_Vel_NED_E",
+                signal: Some("Virtual_3_Vel_NED_E"),
             });
         }
         let factor = 0.0001_f64;
@@ -24295,7 +24295,7 @@ impl RtSbInsVpt3VelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
-                signal: "Virtual_3_Vel_NED_E",
+                signal: Some("Virtual_3_Vel_NED_E"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -24351,7 +24351,7 @@ impl RtSbInsVpt3VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
-                signal: "Virtual_3_Vel_NED_N",
+                signal: Some("Virtual_3_Vel_NED_N"),
             });
         }
         let factor = 0.0001_f64;
@@ -24360,7 +24360,7 @@ impl RtSbInsVpt3VelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
-                signal: "Virtual_3_Vel_NED_N",
+                signal: Some("Virtual_3_Vel_NED_N"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -24486,7 +24486,7 @@ impl RtSbInsVpt3Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
-                signal: "Virtual_3_Offset_Z",
+                signal: Some("Virtual_3_Offset_Z"),
             });
         }
         let factor = 0.001_f32;
@@ -24495,7 +24495,7 @@ impl RtSbInsVpt3Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
-                signal: "Virtual_3_Offset_Z",
+                signal: Some("Virtual_3_Offset_Z"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24545,7 +24545,7 @@ impl RtSbInsVpt3Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
-                signal: "Virtual_3_Offset_Y",
+                signal: Some("Virtual_3_Offset_Y"),
             });
         }
         let factor = 0.001_f32;
@@ -24554,7 +24554,7 @@ impl RtSbInsVpt3Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
-                signal: "Virtual_3_Offset_Y",
+                signal: Some("Virtual_3_Offset_Y"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24604,7 +24604,7 @@ impl RtSbInsVpt3Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
-                signal: "Virtual_3_Offset_X",
+                signal: Some("Virtual_3_Offset_X"),
             });
         }
         let factor = 0.001_f32;
@@ -24613,7 +24613,7 @@ impl RtSbInsVpt3Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
-                signal: "Virtual_3_Offset_X",
+                signal: Some("Virtual_3_Offset_X"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24737,7 +24737,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
-                signal: "Virtual_2_Slip",
+                signal: Some("Virtual_2_Slip"),
             });
         }
         let factor = 0.01_f32;
@@ -24746,7 +24746,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
-                signal: "Virtual_2_Slip",
+                signal: Some("Virtual_2_Slip"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24796,7 +24796,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
-                signal: "Virtual_2_Heading",
+                signal: Some("Virtual_2_Heading"),
             });
         }
         let factor = 0.01_f32;
@@ -24805,7 +24805,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
-                signal: "Virtual_2_Heading",
+                signal: Some("Virtual_2_Heading"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -24859,7 +24859,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
-                signal: "Virtual_2_Vel_NED_D",
+                signal: Some("Virtual_2_Vel_NED_D"),
             });
         }
         let factor = 0.0001_f64;
@@ -24868,7 +24868,7 @@ impl RtSbInsVpt2VelNed2 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
-                signal: "Virtual_2_Vel_NED_D",
+                signal: Some("Virtual_2_Vel_NED_D"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -24994,7 +24994,7 @@ impl RtSbInsVpt2VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
-                signal: "Virtual_2_Vel_NED_E",
+                signal: Some("Virtual_2_Vel_NED_E"),
             });
         }
         let factor = 0.0001_f64;
@@ -25003,7 +25003,7 @@ impl RtSbInsVpt2VelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
-                signal: "Virtual_2_Vel_NED_E",
+                signal: Some("Virtual_2_Vel_NED_E"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -25059,7 +25059,7 @@ impl RtSbInsVpt2VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
-                signal: "Virtual_2_Vel_NED_N",
+                signal: Some("Virtual_2_Vel_NED_N"),
             });
         }
         let factor = 0.0001_f64;
@@ -25068,7 +25068,7 @@ impl RtSbInsVpt2VelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
-                signal: "Virtual_2_Vel_NED_N",
+                signal: Some("Virtual_2_Vel_NED_N"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -25194,7 +25194,7 @@ impl RtSbInsVpt2Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
-                signal: "Virtual_2_Offset_Z",
+                signal: Some("Virtual_2_Offset_Z"),
             });
         }
         let factor = 0.001_f32;
@@ -25203,7 +25203,7 @@ impl RtSbInsVpt2Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
-                signal: "Virtual_2_Offset_Z",
+                signal: Some("Virtual_2_Offset_Z"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25253,7 +25253,7 @@ impl RtSbInsVpt2Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
-                signal: "Virtual_2_Offset_Y",
+                signal: Some("Virtual_2_Offset_Y"),
             });
         }
         let factor = 0.001_f32;
@@ -25262,7 +25262,7 @@ impl RtSbInsVpt2Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
-                signal: "Virtual_2_Offset_Y",
+                signal: Some("Virtual_2_Offset_Y"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25312,7 +25312,7 @@ impl RtSbInsVpt2Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
-                signal: "Virtual_2_Offset_X",
+                signal: Some("Virtual_2_Offset_X"),
             });
         }
         let factor = 0.001_f32;
@@ -25321,7 +25321,7 @@ impl RtSbInsVpt2Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
-                signal: "Virtual_2_Offset_X",
+                signal: Some("Virtual_2_Offset_X"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25445,7 +25445,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
-                signal: "Virtual_1_Slip",
+                signal: Some("Virtual_1_Slip"),
             });
         }
         let factor = 0.01_f32;
@@ -25454,7 +25454,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
-                signal: "Virtual_1_Slip",
+                signal: Some("Virtual_1_Slip"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25504,7 +25504,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
-                signal: "Virtual_1_Heading",
+                signal: Some("Virtual_1_Heading"),
             });
         }
         let factor = 0.01_f32;
@@ -25513,7 +25513,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
-                signal: "Virtual_1_Heading",
+                signal: Some("Virtual_1_Heading"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25567,7 +25567,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
-                signal: "Virtual_1_Vel_NED_D",
+                signal: Some("Virtual_1_Vel_NED_D"),
             });
         }
         let factor = 0.0001_f64;
@@ -25576,7 +25576,7 @@ impl RtSbInsVpt1VelNed2 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
-                signal: "Virtual_1_Vel_NED_D",
+                signal: Some("Virtual_1_Vel_NED_D"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -25702,7 +25702,7 @@ impl RtSbInsVpt1VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
-                signal: "Virtual_1_Vel_NED_E",
+                signal: Some("Virtual_1_Vel_NED_E"),
             });
         }
         let factor = 0.0001_f64;
@@ -25711,7 +25711,7 @@ impl RtSbInsVpt1VelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
-                signal: "Virtual_1_Vel_NED_E",
+                signal: Some("Virtual_1_Vel_NED_E"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -25767,7 +25767,7 @@ impl RtSbInsVpt1VelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
-                signal: "Virtual_1_Vel_NED_N",
+                signal: Some("Virtual_1_Vel_NED_N"),
             });
         }
         let factor = 0.0001_f64;
@@ -25776,7 +25776,7 @@ impl RtSbInsVpt1VelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
-                signal: "Virtual_1_Vel_NED_N",
+                signal: Some("Virtual_1_Vel_NED_N"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -25902,7 +25902,7 @@ impl RtSbInsVpt1Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
-                signal: "Virtual_1_Offset_Z",
+                signal: Some("Virtual_1_Offset_Z"),
             });
         }
         let factor = 0.001_f32;
@@ -25911,7 +25911,7 @@ impl RtSbInsVpt1Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
-                signal: "Virtual_1_Offset_Z",
+                signal: Some("Virtual_1_Offset_Z"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -25961,7 +25961,7 @@ impl RtSbInsVpt1Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
-                signal: "Virtual_1_Offset_Y",
+                signal: Some("Virtual_1_Offset_Y"),
             });
         }
         let factor = 0.001_f32;
@@ -25970,7 +25970,7 @@ impl RtSbInsVpt1Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
-                signal: "Virtual_1_Offset_Y",
+                signal: Some("Virtual_1_Offset_Y"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -26020,7 +26020,7 @@ impl RtSbInsVpt1Offset {
         if !(-32.768_f32..=32.767002_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
-                signal: "Virtual_1_Offset_X",
+                signal: Some("Virtual_1_Offset_X"),
             });
         }
         let factor = 0.001_f32;
@@ -26029,7 +26029,7 @@ impl RtSbInsVpt1Offset {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
-                signal: "Virtual_1_Offset_X",
+                signal: Some("Virtual_1_Offset_X"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -26161,7 +26161,7 @@ impl RtSbInsSlip {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
-                signal: "INS_Squat",
+                signal: Some("INS_Squat"),
             });
         }
         let factor = 0.01_f32;
@@ -26170,7 +26170,7 @@ impl RtSbInsSlip {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
-                signal: "INS_Squat",
+                signal: Some("INS_Squat"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -26214,7 +26214,7 @@ impl RtSbInsSlip {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
-                signal: "Accuracy_INS_Squat",
+                signal: Some("Accuracy_INS_Squat"),
             });
         }
         self.raw[4] = value;
@@ -26261,7 +26261,7 @@ impl RtSbInsSlip {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
-                signal: "INS_Slip",
+                signal: Some("INS_Slip"),
             });
         }
         let factor = 0.01_f32;
@@ -26270,7 +26270,7 @@ impl RtSbInsSlip {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
-                signal: "INS_Slip",
+                signal: Some("INS_Slip"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -26314,7 +26314,7 @@ impl RtSbInsSlip {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsSlip::MESSAGE_ID,
-                signal: "Accuracy_INS_Slip",
+                signal: Some("Accuracy_INS_Slip"),
             });
         }
         self.raw[1] = value;
@@ -26507,7 +26507,7 @@ impl RtSbInsVelEcef2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
-                signal: "INS_Vel_ECEF_Z",
+                signal: Some("INS_Vel_ECEF_Z"),
             });
         }
         let factor = 0.0001_f64;
@@ -26516,7 +26516,7 @@ impl RtSbInsVelEcef2 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
-                signal: "INS_Vel_ECEF_Z",
+                signal: Some("INS_Vel_ECEF_Z"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -26572,7 +26572,7 @@ impl RtSbInsVelEcef2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
-                signal: "INS_Vel_ECEF_Y",
+                signal: Some("INS_Vel_ECEF_Y"),
             });
         }
         let factor = 0.0001_f64;
@@ -26581,7 +26581,7 @@ impl RtSbInsVelEcef2 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
-                signal: "INS_Vel_ECEF_Y",
+                signal: Some("INS_Vel_ECEF_Y"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -26789,7 +26789,7 @@ impl RtSbInsVelEcef1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
-                signal: "INS_Vel_ECEF_X",
+                signal: Some("INS_Vel_ECEF_X"),
             });
         }
         let factor = 0.0001_f64;
@@ -26798,7 +26798,7 @@ impl RtSbInsVelEcef1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
-                signal: "INS_Vel_ECEF_X",
+                signal: Some("INS_Vel_ECEF_X"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -26842,7 +26842,7 @@ impl RtSbInsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
-                signal: "Accuracy_INS_Vel_ECEF_Z",
+                signal: Some("Accuracy_INS_Vel_ECEF_Z"),
             });
         }
         self.raw[3] = value;
@@ -26881,7 +26881,7 @@ impl RtSbInsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
-                signal: "Accuracy_INS_Vel_ECEF_Y",
+                signal: Some("Accuracy_INS_Vel_ECEF_Y"),
             });
         }
         self.raw[2] = value;
@@ -26920,7 +26920,7 @@ impl RtSbInsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
-                signal: "Accuracy_INS_Vel_ECEF_X",
+                signal: Some("Accuracy_INS_Vel_ECEF_X"),
             });
         }
         self.raw[1] = value;
@@ -27079,7 +27079,7 @@ impl RtSbInsVelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed2::MESSAGE_ID,
-                signal: "INS_Vel_NED_D",
+                signal: Some("INS_Vel_NED_D"),
             });
         }
         let factor = 0.0001_f64;
@@ -27088,7 +27088,7 @@ impl RtSbInsVelNed2 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed2::MESSAGE_ID,
-                signal: "INS_Vel_NED_D",
+                signal: Some("INS_Vel_NED_D"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27132,7 +27132,7 @@ impl RtSbInsVelNed2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed2::MESSAGE_ID,
-                signal: "Accuracy_INS_Vel_D",
+                signal: Some("Accuracy_INS_Vel_D"),
             });
         }
         self.raw[1] = value;
@@ -27297,7 +27297,7 @@ impl RtSbInsVelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
-                signal: "INS_Vel_NED_E",
+                signal: Some("INS_Vel_NED_E"),
             });
         }
         let factor = 0.0001_f64;
@@ -27306,7 +27306,7 @@ impl RtSbInsVelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
-                signal: "INS_Vel_NED_E",
+                signal: Some("INS_Vel_NED_E"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27362,7 +27362,7 @@ impl RtSbInsVelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
-                signal: "INS_Vel_NED_N",
+                signal: Some("INS_Vel_NED_N"),
             });
         }
         let factor = 0.0001_f64;
@@ -27371,7 +27371,7 @@ impl RtSbInsVelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
-                signal: "INS_Vel_NED_N",
+                signal: Some("INS_Vel_NED_N"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27415,7 +27415,7 @@ impl RtSbInsVelNed1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
-                signal: "Accuracy_INS_Vel_NE",
+                signal: Some("Accuracy_INS_Vel_NE"),
             });
         }
         self.raw[1] = value;
@@ -27606,7 +27606,7 @@ impl RtSbInsPosEcef2 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
-                signal: "INS_Pos_ECEF_Z",
+                signal: Some("INS_Pos_ECEF_Z"),
             });
         }
         let factor = 0.01_f64;
@@ -27615,7 +27615,7 @@ impl RtSbInsPosEcef2 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
-                signal: "INS_Pos_ECEF_Z",
+                signal: Some("INS_Pos_ECEF_Z"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27672,7 +27672,7 @@ impl RtSbInsPosEcef2 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
-                signal: "INS_Pos_ECEF_Y",
+                signal: Some("INS_Pos_ECEF_Y"),
             });
         }
         let factor = 0.01_f64;
@@ -27681,7 +27681,7 @@ impl RtSbInsPosEcef2 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
-                signal: "INS_Pos_ECEF_Y",
+                signal: Some("INS_Pos_ECEF_Y"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27822,7 +27822,7 @@ impl RtSbInsPosEcef1 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
-                signal: "INS_Pos_ECEF_X",
+                signal: Some("INS_Pos_ECEF_X"),
             });
         }
         let factor = 0.01_f64;
@@ -27831,7 +27831,7 @@ impl RtSbInsPosEcef1 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
-                signal: "INS_Pos_ECEF_X",
+                signal: Some("INS_Pos_ECEF_X"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -27877,7 +27877,7 @@ impl RtSbInsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
-                signal: "Accuracy_INS_Pos_ECEF_Z",
+                signal: Some("Accuracy_INS_Pos_ECEF_Z"),
             });
         }
         self.raw[3] = value;
@@ -27918,7 +27918,7 @@ impl RtSbInsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
-                signal: "Accuracy_INS_Pos_ECEF_Y",
+                signal: Some("Accuracy_INS_Pos_ECEF_Y"),
             });
         }
         self.raw[2] = value;
@@ -27959,7 +27959,7 @@ impl RtSbInsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
-                signal: "Accuracy_INS_Pos_ECEF_X",
+                signal: Some("Accuracy_INS_Pos_ECEF_X"),
             });
         }
         self.raw[1] = value;
@@ -28187,7 +28187,7 @@ impl RtSbInsPosLlh2 {
         if !(-1000_f64..=100000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
-                signal: "INS_Pos_LLH_Altitude",
+                signal: Some("INS_Pos_LLH_Altitude"),
             });
         }
         let factor = 0.001_f64;
@@ -28196,7 +28196,7 @@ impl RtSbInsPosLlh2 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
-                signal: "INS_Pos_LLH_Altitude",
+                signal: Some("INS_Pos_LLH_Altitude"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -28251,7 +28251,7 @@ impl RtSbInsPosLlh2 {
         if !(-180_f64..=180_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
-                signal: "INS_Pos_LLH_Longitude",
+                signal: Some("INS_Pos_LLH_Longitude"),
             });
         }
         let factor = 0.0000001_f64;
@@ -28260,7 +28260,7 @@ impl RtSbInsPosLlh2 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
-                signal: "INS_Pos_LLH_Longitude",
+                signal: Some("INS_Pos_LLH_Longitude"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -28399,7 +28399,7 @@ impl RtSbInsPosLlh1 {
         if !(-90_f64..=90_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
-                signal: "INS_Pos_LLH_Latitude",
+                signal: Some("INS_Pos_LLH_Latitude"),
             });
         }
         let factor = 0.0000001_f64;
@@ -28408,7 +28408,7 @@ impl RtSbInsPosLlh1 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
-                signal: "INS_Pos_LLH_Latitude",
+                signal: Some("INS_Pos_LLH_Latitude"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -28457,7 +28457,7 @@ impl RtSbInsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
-                signal: "Accuracy_INS_Pos_LLH_Altitude",
+                signal: Some("Accuracy_INS_Pos_LLH_Altitude"),
             });
         }
         self.raw[3] = value;
@@ -28501,7 +28501,7 @@ impl RtSbInsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
-                signal: "Accuracy_INS_Pos_LLH_Longitude",
+                signal: Some("Accuracy_INS_Pos_LLH_Longitude"),
             });
         }
         self.raw[2] = value;
@@ -28545,7 +28545,7 @@ impl RtSbInsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
-                signal: "Accuracy_INS_Pos_LLH_Latitude",
+                signal: Some("Accuracy_INS_Pos_LLH_Latitude"),
             });
         }
         self.raw[1] = value;
@@ -28791,7 +28791,7 @@ impl RtSbInsHeadingGradient2 {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
-                signal: "INS_Gradient",
+                signal: Some("INS_Gradient"),
             });
         }
         let factor = 0.01_f32;
@@ -28800,7 +28800,7 @@ impl RtSbInsHeadingGradient2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
-                signal: "INS_Gradient",
+                signal: Some("INS_Gradient"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -28844,7 +28844,7 @@ impl RtSbInsHeadingGradient2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
-                signal: "Accuracy_INS_Gradient",
+                signal: Some("Accuracy_INS_Gradient"),
             });
         }
         self.raw[4] = value;
@@ -28889,7 +28889,7 @@ impl RtSbInsHeadingGradient2 {
         if !(0_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
-                signal: "INS_Heading_2",
+                signal: Some("INS_Heading_2"),
             });
         }
         let factor = 0.01_f32;
@@ -28898,7 +28898,7 @@ impl RtSbInsHeadingGradient2 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
-                signal: "INS_Heading_2",
+                signal: Some("INS_Heading_2"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -28941,7 +28941,7 @@ impl RtSbInsHeadingGradient2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
-                signal: "Accuracy_INS_Heading",
+                signal: Some("Accuracy_INS_Heading"),
             });
         }
         self.raw[1] = value;
@@ -29142,7 +29142,7 @@ impl RtSbInsHeadingGradient {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
-                signal: "INS_Gradient",
+                signal: Some("INS_Gradient"),
             });
         }
         let factor = 0.01_f32;
@@ -29151,7 +29151,7 @@ impl RtSbInsHeadingGradient {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
-                signal: "INS_Gradient",
+                signal: Some("INS_Gradient"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -29195,7 +29195,7 @@ impl RtSbInsHeadingGradient {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
-                signal: "Accuracy_INS_Gradient",
+                signal: Some("Accuracy_INS_Gradient"),
             });
         }
         self.raw[4] = value;
@@ -29242,7 +29242,7 @@ impl RtSbInsHeadingGradient {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
-                signal: "INS_Heading",
+                signal: Some("INS_Heading"),
             });
         }
         let factor = 0.01_f32;
@@ -29251,7 +29251,7 @@ impl RtSbInsHeadingGradient {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
-                signal: "INS_Heading",
+                signal: Some("INS_Heading"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -29295,7 +29295,7 @@ impl RtSbInsHeadingGradient {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
-                signal: "Accuracy_INS_Heading",
+                signal: Some("Accuracy_INS_Heading"),
             });
         }
         self.raw[1] = value;
@@ -29496,7 +29496,7 @@ impl RtSbInsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsStatus::MESSAGE_ID,
-                signal: "INS_Status",
+                signal: Some("INS_Status"),
             });
         }
         self.raw[0] = value;
@@ -29644,7 +29644,7 @@ impl RtSbInsAttitude {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
-                signal: "Attitude_Roll",
+                signal: Some("Attitude_Roll"),
             });
         }
         let factor = 0.01_f32;
@@ -29653,7 +29653,7 @@ impl RtSbInsAttitude {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
-                signal: "Attitude_Roll",
+                signal: Some("Attitude_Roll"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -29701,7 +29701,7 @@ impl RtSbInsAttitude {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
-                signal: "Attitude_Pitch",
+                signal: Some("Attitude_Pitch"),
             });
         }
         let factor = 0.01_f32;
@@ -29710,7 +29710,7 @@ impl RtSbInsAttitude {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
-                signal: "Attitude_Pitch",
+                signal: Some("Attitude_Pitch"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -29758,7 +29758,7 @@ impl RtSbInsAttitude {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
-                signal: "Attitude_Yaw",
+                signal: Some("Attitude_Yaw"),
             });
         }
         let factor = 0.01_f32;
@@ -29767,7 +29767,7 @@ impl RtSbInsAttitude {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
-                signal: "Attitude_Yaw",
+                signal: Some("Attitude_Yaw"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -29809,7 +29809,7 @@ impl RtSbInsAttitude {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
-                signal: "Accuracy_Attitude",
+                signal: Some("Accuracy_Attitude"),
             });
         }
         self.raw[1] = value;
@@ -30173,7 +30173,7 @@ impl RtSbOutputStatus {
         if !(0_f64..=604800_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbOutputStatus::MESSAGE_ID,
-                signal: "GPS_Time",
+                signal: Some("GPS_Time"),
             });
         }
         let factor = 0.001_f64;
@@ -30182,7 +30182,7 @@ impl RtSbOutputStatus {
         if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbOutputStatus::MESSAGE_ID,
-                signal: "GPS_Time",
+                signal: Some("GPS_Time"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -31026,7 +31026,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
-                signal: "GPS_Gradient",
+                signal: Some("GPS_Gradient"),
             });
         }
         let factor = 0.01_f32;
@@ -31035,7 +31035,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
-                signal: "GPS_Gradient",
+                signal: Some("GPS_Gradient"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -31079,7 +31079,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
-                signal: "Accuracy_GPS_Gradient",
+                signal: Some("Accuracy_GPS_Gradient"),
             });
         }
         self.raw[4] = value;
@@ -31124,7 +31124,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(0_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
-                signal: "GPS_Heading_2",
+                signal: Some("GPS_Heading_2"),
             });
         }
         let factor = 0.01_f32;
@@ -31133,7 +31133,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
-                signal: "GPS_Heading_2",
+                signal: Some("GPS_Heading_2"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -31176,7 +31176,7 @@ impl RtSbGpsHeadingGradient2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
-                signal: "Accuracy_GPS_Heading",
+                signal: Some("Accuracy_GPS_Heading"),
             });
         }
         self.raw[1] = value;
@@ -31371,7 +31371,7 @@ impl RtSbCumulativeDistance2 {
         if !(0_f64..=4294967_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
-                signal: "Cumulative_Distance",
+                signal: Some("Cumulative_Distance"),
             });
         }
         let factor = 0.001_f64;
@@ -31380,7 +31380,7 @@ impl RtSbCumulativeDistance2 {
         if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
-                signal: "Cumulative_Distance",
+                signal: Some("Cumulative_Distance"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -31430,7 +31430,7 @@ impl RtSbCumulativeDistance2 {
         if !(0_f64..=167772_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
-                signal: "Cumulative_Time",
+                signal: Some("Cumulative_Time"),
             });
         }
         let factor = 0.01_f64;
@@ -31439,7 +31439,7 @@ impl RtSbCumulativeDistance2 {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
-                signal: "Cumulative_Time",
+                signal: Some("Cumulative_Time"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -31639,7 +31639,7 @@ impl RtSbCumulativeDistance1 {
         if !(0_f64..=4294967_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
-                signal: "Cumulative_Distance",
+                signal: Some("Cumulative_Distance"),
             });
         }
         let factor = 0.001_f64;
@@ -31648,7 +31648,7 @@ impl RtSbCumulativeDistance1 {
         if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
-                signal: "Cumulative_Distance",
+                signal: Some("Cumulative_Distance"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -31698,7 +31698,7 @@ impl RtSbCumulativeDistance1 {
         if !(0_f64..=167772_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
-                signal: "Cumulative_Time",
+                signal: Some("Cumulative_Time"),
             });
         }
         let factor = 0.01_f64;
@@ -31707,7 +31707,7 @@ impl RtSbCumulativeDistance1 {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
-                signal: "Cumulative_Time",
+                signal: Some("Cumulative_Time"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -31914,7 +31914,7 @@ impl RtSbTriggerTimestamp {
         if !(0_f64..=604800_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
-                signal: "GPS_High_Resolution_Time",
+                signal: Some("GPS_High_Resolution_Time"),
             });
         }
         let factor = 0.000001_f64;
@@ -31923,7 +31923,7 @@ impl RtSbTriggerTimestamp {
         if !(value > -0.5_f64 && value < 1099511627775.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
-                signal: "GPS_High_Resolution_Time",
+                signal: Some("GPS_High_Resolution_Time"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u64;
@@ -32039,7 +32039,7 @@ impl RtSbTriggerTimestamp {
         if !(0_u8..=128_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
-                signal: "Trigger_Number",
+                signal: Some("Trigger_Number"),
             });
         }
         let factor = 1;
@@ -32049,7 +32049,7 @@ impl RtSbTriggerTimestamp {
             .filter(|v| (0..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
-                signal: "Trigger_Number",
+                signal: Some("Trigger_Number"),
             })?;
         self.raw[2] = (self.raw[2] & 0x80) | (value & 0x7f);
         Ok(())
@@ -32089,7 +32089,7 @@ impl RtSbTriggerTimestamp {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
-                signal: "Accuracy_Trigger_Timestamp",
+                signal: Some("Accuracy_Trigger_Timestamp"),
             });
         }
         self.raw[1] = value;
@@ -32275,7 +32275,7 @@ impl RtImu06GyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Roll",
+                signal: Some("Gyro_Rate_Roll"),
             });
         }
         let factor = 0.01_f32;
@@ -32284,7 +32284,7 @@ impl RtImu06GyroRates {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Roll",
+                signal: Some("Gyro_Rate_Roll"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -32334,7 +32334,7 @@ impl RtImu06GyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Pitch",
+                signal: Some("Gyro_Rate_Pitch"),
             });
         }
         let factor = 0.01_f32;
@@ -32343,7 +32343,7 @@ impl RtImu06GyroRates {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Pitch",
+                signal: Some("Gyro_Rate_Pitch"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -32393,7 +32393,7 @@ impl RtImu06GyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Yaw",
+                signal: Some("Gyro_Rate_Yaw"),
             });
         }
         let factor = 0.01_f32;
@@ -32402,7 +32402,7 @@ impl RtImu06GyroRates {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Yaw",
+                signal: Some("Gyro_Rate_Yaw"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -32678,7 +32678,7 @@ impl RtImu06Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
-                signal: "Accel_Vertical",
+                signal: Some("Accel_Vertical"),
             });
         }
         let factor = 0.001_f32;
@@ -32687,7 +32687,7 @@ impl RtImu06Accel {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
-                signal: "Accel_Vertical",
+                signal: Some("Accel_Vertical"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -32737,7 +32737,7 @@ impl RtImu06Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
-                signal: "Accel_Lateral",
+                signal: Some("Accel_Lateral"),
             });
         }
         let factor = 0.001_f32;
@@ -32746,7 +32746,7 @@ impl RtImu06Accel {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
-                signal: "Accel_Lateral",
+                signal: Some("Accel_Lateral"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -32796,7 +32796,7 @@ impl RtImu06Accel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
-                signal: "Accel_Longitudinal",
+                signal: Some("Accel_Longitudinal"),
             });
         }
         let factor = 0.001_f32;
@@ -32805,7 +32805,7 @@ impl RtImu06Accel {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
-                signal: "Accel_Longitudinal",
+                signal: Some("Accel_Longitudinal"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -32849,7 +32849,7 @@ impl RtImu06Accel {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtImu06Accel::MESSAGE_ID,
-                signal: "Accuracy_Accel",
+                signal: Some("Accuracy_Accel"),
             });
         }
         self.raw[1] = value;
@@ -33079,7 +33079,7 @@ impl RtSbSpeed {
         if !(-20000_f64..=20000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbSpeed::MESSAGE_ID,
-                signal: "Speed",
+                signal: Some("Speed"),
             });
         }
         let factor = 0.00001_f64;
@@ -33088,7 +33088,7 @@ impl RtSbSpeed {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbSpeed::MESSAGE_ID,
-                signal: "Speed",
+                signal: Some("Speed"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -33134,7 +33134,7 @@ impl RtSbSpeed {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbSpeed::MESSAGE_ID,
-                signal: "Accuracy_Speed",
+                signal: Some("Accuracy_Speed"),
             });
         }
         self.raw[1] = value;
@@ -33295,7 +33295,7 @@ impl RtSbRtkSlip {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
-                signal: "RTK_Baseline",
+                signal: Some("RTK_Baseline"),
             });
         }
         self.raw[6] = value.to_le_bytes()[0];
@@ -33343,7 +33343,7 @@ impl RtSbRtkSlip {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
-                signal: "RTK_Squat",
+                signal: Some("RTK_Squat"),
             });
         }
         let factor = 0.01_f32;
@@ -33352,7 +33352,7 @@ impl RtSbRtkSlip {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
-                signal: "RTK_Squat",
+                signal: Some("RTK_Squat"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33402,7 +33402,7 @@ impl RtSbRtkSlip {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
-                signal: "RTK_Slip",
+                signal: Some("RTK_Slip"),
             });
         }
         let factor = 0.01_f32;
@@ -33411,7 +33411,7 @@ impl RtSbRtkSlip {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
-                signal: "RTK_Slip",
+                signal: Some("RTK_Slip"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33453,7 +33453,7 @@ impl RtSbRtkSlip {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
-                signal: "Accuracy_RTK_Baseline",
+                signal: Some("Accuracy_RTK_Baseline"),
             });
         }
         self.raw[1] = value;
@@ -33692,7 +33692,7 @@ impl RtSbRtkAttitude {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
-                signal: "RTK_Attitude_Roll",
+                signal: Some("RTK_Attitude_Roll"),
             });
         }
         let factor = 0.01_f32;
@@ -33701,7 +33701,7 @@ impl RtSbRtkAttitude {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
-                signal: "RTK_Attitude_Roll",
+                signal: Some("RTK_Attitude_Roll"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33751,7 +33751,7 @@ impl RtSbRtkAttitude {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
-                signal: "RTK_Attitude_Pitch",
+                signal: Some("RTK_Attitude_Pitch"),
             });
         }
         let factor = 0.01_f32;
@@ -33760,7 +33760,7 @@ impl RtSbRtkAttitude {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
-                signal: "RTK_Attitude_Pitch",
+                signal: Some("RTK_Attitude_Pitch"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33810,7 +33810,7 @@ impl RtSbRtkAttitude {
         if !(-360_f32..=360_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
-                signal: "RTK_Attitude_Yaw",
+                signal: Some("RTK_Attitude_Yaw"),
             });
         }
         let factor = 0.01_f32;
@@ -33819,7 +33819,7 @@ impl RtSbRtkAttitude {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
-                signal: "RTK_Attitude_Yaw",
+                signal: Some("RTK_Attitude_Yaw"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -33863,7 +33863,7 @@ impl RtSbRtkAttitude {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
-                signal: "Accuracy_RTK_Attitude",
+                signal: Some("Accuracy_RTK_Attitude"),
             });
         }
         self.raw[1] = value;
@@ -34096,7 +34096,7 @@ impl RtSbGpsMcycleLean {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
-                signal: "GPS_Mcycle_Lean_Angle",
+                signal: Some("GPS_Mcycle_Lean_Angle"),
             });
         }
         let factor = 0.01_f32;
@@ -34105,7 +34105,7 @@ impl RtSbGpsMcycleLean {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
-                signal: "GPS_Mcycle_Lean_Angle",
+                signal: Some("GPS_Mcycle_Lean_Angle"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -34155,7 +34155,7 @@ impl RtSbGpsMcycleLean {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
-                signal: "GPS_Lateral_Accel",
+                signal: Some("GPS_Lateral_Accel"),
             });
         }
         let factor = 0.001_f32;
@@ -34164,7 +34164,7 @@ impl RtSbGpsMcycleLean {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
-                signal: "GPS_Lateral_Accel",
+                signal: Some("GPS_Lateral_Accel"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -34208,7 +34208,7 @@ impl RtSbGpsMcycleLean {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
-                signal: "Accuracy_GPS_Lateral_Accel",
+                signal: Some("Accuracy_GPS_Lateral_Accel"),
             });
         }
         self.raw[1] = value;
@@ -34446,7 +34446,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
-                signal: "RTK_Status",
+                signal: Some("RTK_Status"),
             });
         }
         self.raw[7] = value;
@@ -34487,7 +34487,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=16_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
-                signal: "GPS_nSv_RTK",
+                signal: Some("GPS_nSv_RTK"),
             });
         }
         self.raw[6] = value;
@@ -34528,7 +34528,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=16_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
-                signal: "GPS_nSv_2",
+                signal: Some("GPS_nSv_2"),
             });
         }
         self.raw[5] = value;
@@ -34569,7 +34569,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=16_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
-                signal: "GPS_nSv",
+                signal: Some("GPS_nSv"),
             });
         }
         self.raw[4] = value;
@@ -34608,7 +34608,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
-                signal: "Firmware_Version_Minor",
+                signal: Some("Firmware_Version_Minor"),
             });
         }
         self.raw[3] = value;
@@ -34650,7 +34650,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
-                signal: "Firmware_Version_Intermediate",
+                signal: Some("Firmware_Version_Intermediate"),
             });
         }
         self.raw[2] = value;
@@ -34689,7 +34689,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
-                signal: "Firmware_Version_Major",
+                signal: Some("Firmware_Version_Major"),
             });
         }
         self.raw[1] = value;
@@ -34754,7 +34754,7 @@ impl RtSbGpsStatus {
             RtSbGpsStatusGpsStatus::Unused(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: RtSbGpsStatus::MESSAGE_ID,
-                    signal: "GPS_Status",
+                    signal: Some("GPS_Status"),
                 });
             }
             RtSbGpsStatusGpsStatus::ExceededMaxSpeedOrAlt => 5,
@@ -34774,7 +34774,7 @@ impl RtSbGpsStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
-                signal: "GPS_Status",
+                signal: Some("GPS_Status"),
             });
         }
         self.raw[0] = value;
@@ -34950,7 +34950,7 @@ impl RtSbGpsPosEcef2 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
-                signal: "GPS_Pos_ECEF_Z",
+                signal: Some("GPS_Pos_ECEF_Z"),
             });
         }
         let factor = 0.01_f64;
@@ -34959,7 +34959,7 @@ impl RtSbGpsPosEcef2 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
-                signal: "GPS_Pos_ECEF_Z",
+                signal: Some("GPS_Pos_ECEF_Z"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -35016,7 +35016,7 @@ impl RtSbGpsPosEcef2 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
-                signal: "GPS_Pos_ECEF_Y",
+                signal: Some("GPS_Pos_ECEF_Y"),
             });
         }
         let factor = 0.01_f64;
@@ -35025,7 +35025,7 @@ impl RtSbGpsPosEcef2 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
-                signal: "GPS_Pos_ECEF_Y",
+                signal: Some("GPS_Pos_ECEF_Y"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -35166,7 +35166,7 @@ impl RtSbGpsPosEcef1 {
         if !(-10000000_f64..=10000000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
-                signal: "GPS_Pos_ECEF_X",
+                signal: Some("GPS_Pos_ECEF_X"),
             });
         }
         let factor = 0.01_f64;
@@ -35175,7 +35175,7 @@ impl RtSbGpsPosEcef1 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
-                signal: "GPS_Pos_ECEF_X",
+                signal: Some("GPS_Pos_ECEF_X"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -35221,7 +35221,7 @@ impl RtSbGpsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Pos_ECEF_Z",
+                signal: Some("Accuracy_GPS_Pos_ECEF_Z"),
             });
         }
         self.raw[3] = value;
@@ -35262,7 +35262,7 @@ impl RtSbGpsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Pos_ECEF_Y",
+                signal: Some("Accuracy_GPS_Pos_ECEF_Y"),
             });
         }
         self.raw[2] = value;
@@ -35303,7 +35303,7 @@ impl RtSbGpsPosEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Pos_ECEF_X",
+                signal: Some("Accuracy_GPS_Pos_ECEF_X"),
             });
         }
         self.raw[1] = value;
@@ -35531,7 +35531,7 @@ impl RtSbGpsPosLlh2 {
         if !(-1000_f64..=100000_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Altitude",
+                signal: Some("GPS_Pos_LLH_Altitude"),
             });
         }
         let factor = 0.001_f64;
@@ -35540,7 +35540,7 @@ impl RtSbGpsPosLlh2 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Altitude",
+                signal: Some("GPS_Pos_LLH_Altitude"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -35595,7 +35595,7 @@ impl RtSbGpsPosLlh2 {
         if !(-180_f64..=180_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Longitude",
+                signal: Some("GPS_Pos_LLH_Longitude"),
             });
         }
         let factor = 0.0000001_f64;
@@ -35604,7 +35604,7 @@ impl RtSbGpsPosLlh2 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Longitude",
+                signal: Some("GPS_Pos_LLH_Longitude"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -35743,7 +35743,7 @@ impl RtSbGpsPosLlh1 {
         if !(-90_f64..=90_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Latitude",
+                signal: Some("GPS_Pos_LLH_Latitude"),
             });
         }
         let factor = 0.0000001_f64;
@@ -35752,7 +35752,7 @@ impl RtSbGpsPosLlh1 {
         if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
-                signal: "GPS_Pos_LLH_Latitude",
+                signal: Some("GPS_Pos_LLH_Latitude"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -35801,7 +35801,7 @@ impl RtSbGpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Pos_LLH_Altitude",
+                signal: Some("Accuracy_GPS_Pos_LLH_Altitude"),
             });
         }
         self.raw[3] = value;
@@ -35845,7 +35845,7 @@ impl RtSbGpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Pos_LLH_Longitude",
+                signal: Some("Accuracy_GPS_Pos_LLH_Longitude"),
             });
         }
         self.raw[2] = value;
@@ -35889,7 +35889,7 @@ impl RtSbGpsPosLlh1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Pos_LLH_Latitude",
+                signal: Some("Accuracy_GPS_Pos_LLH_Latitude"),
             });
         }
         self.raw[1] = value;
@@ -36135,7 +36135,7 @@ impl RtSbGpsHeadingGradient {
         if !(-90_f32..=90_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
-                signal: "GPS_Gradient",
+                signal: Some("GPS_Gradient"),
             });
         }
         let factor = 0.01_f32;
@@ -36144,7 +36144,7 @@ impl RtSbGpsHeadingGradient {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
-                signal: "GPS_Gradient",
+                signal: Some("GPS_Gradient"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -36188,7 +36188,7 @@ impl RtSbGpsHeadingGradient {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
-                signal: "Accuracy_GPS_Gradient",
+                signal: Some("Accuracy_GPS_Gradient"),
             });
         }
         self.raw[4] = value;
@@ -36235,7 +36235,7 @@ impl RtSbGpsHeadingGradient {
         if !(-180_f32..=180_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
-                signal: "GPS_Heading",
+                signal: Some("GPS_Heading"),
             });
         }
         let factor = 0.01_f32;
@@ -36244,7 +36244,7 @@ impl RtSbGpsHeadingGradient {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
-                signal: "GPS_Heading",
+                signal: Some("GPS_Heading"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -36288,7 +36288,7 @@ impl RtSbGpsHeadingGradient {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
-                signal: "Accuracy_GPS_Heading",
+                signal: Some("Accuracy_GPS_Heading"),
             });
         }
         self.raw[1] = value;
@@ -36485,7 +36485,7 @@ impl RtSbGpsVelEcef2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
-                signal: "GPS_Vel_ECEF_Z",
+                signal: Some("GPS_Vel_ECEF_Z"),
             });
         }
         let factor = 0.0001_f64;
@@ -36494,7 +36494,7 @@ impl RtSbGpsVelEcef2 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
-                signal: "GPS_Vel_ECEF_Z",
+                signal: Some("GPS_Vel_ECEF_Z"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -36550,7 +36550,7 @@ impl RtSbGpsVelEcef2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
-                signal: "GPS_Vel_ECEF_Y",
+                signal: Some("GPS_Vel_ECEF_Y"),
             });
         }
         let factor = 0.0001_f64;
@@ -36559,7 +36559,7 @@ impl RtSbGpsVelEcef2 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
-                signal: "GPS_Vel_ECEF_Y",
+                signal: Some("GPS_Vel_ECEF_Y"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -36767,7 +36767,7 @@ impl RtSbGpsVelEcef1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
-                signal: "GPS_Vel_ECEF_X",
+                signal: Some("GPS_Vel_ECEF_X"),
             });
         }
         let factor = 0.0001_f64;
@@ -36776,7 +36776,7 @@ impl RtSbGpsVelEcef1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
-                signal: "GPS_Vel_ECEF_X",
+                signal: Some("GPS_Vel_ECEF_X"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -36820,7 +36820,7 @@ impl RtSbGpsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Vel_ECEF_Z",
+                signal: Some("Accuracy_GPS_Vel_ECEF_Z"),
             });
         }
         self.raw[3] = value;
@@ -36859,7 +36859,7 @@ impl RtSbGpsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Vel_ECEF_Y",
+                signal: Some("Accuracy_GPS_Vel_ECEF_Y"),
             });
         }
         self.raw[2] = value;
@@ -36898,7 +36898,7 @@ impl RtSbGpsVelEcef1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Vel_ECEF_X",
+                signal: Some("Accuracy_GPS_Vel_ECEF_X"),
             });
         }
         self.raw[1] = value;
@@ -37057,7 +37057,7 @@ impl RtSbGpsVelNed2 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed2::MESSAGE_ID,
-                signal: "GPS_Vel_NED_D",
+                signal: Some("GPS_Vel_NED_D"),
             });
         }
         let factor = 0.0001_f64;
@@ -37066,7 +37066,7 @@ impl RtSbGpsVelNed2 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed2::MESSAGE_ID,
-                signal: "GPS_Vel_NED_D",
+                signal: Some("GPS_Vel_NED_D"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -37110,7 +37110,7 @@ impl RtSbGpsVelNed2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed2::MESSAGE_ID,
-                signal: "Accuracy_GPS_Vel_D",
+                signal: Some("Accuracy_GPS_Vel_D"),
             });
         }
         self.raw[1] = value;
@@ -37275,7 +37275,7 @@ impl RtSbGpsVelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
-                signal: "GPS_Vel_NED_E",
+                signal: Some("GPS_Vel_NED_E"),
             });
         }
         let factor = 0.0001_f64;
@@ -37284,7 +37284,7 @@ impl RtSbGpsVelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
-                signal: "GPS_Vel_NED_E",
+                signal: Some("GPS_Vel_NED_E"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -37340,7 +37340,7 @@ impl RtSbGpsVelNed1 {
         if !(-838_f64..=838_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
-                signal: "GPS_Vel_NED_N",
+                signal: Some("GPS_Vel_NED_N"),
             });
         }
         let factor = 0.0001_f64;
@@ -37349,7 +37349,7 @@ impl RtSbGpsVelNed1 {
         if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
-                signal: "GPS_Vel_NED_N",
+                signal: Some("GPS_Vel_NED_N"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -37393,7 +37393,7 @@ impl RtSbGpsVelNed1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
-                signal: "Accuracy_GPS_Vel_NE",
+                signal: Some("Accuracy_GPS_Vel_NE"),
             });
         }
         self.raw[1] = value;
@@ -37591,7 +37591,7 @@ impl RtSbGpsSpeed {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
-                signal: "GPS_Speed_3D",
+                signal: Some("GPS_Speed_3D"),
             });
         }
         let factor = 0.0001_f64;
@@ -37600,7 +37600,7 @@ impl RtSbGpsSpeed {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
-                signal: "GPS_Speed_3D",
+                signal: Some("GPS_Speed_3D"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -37652,7 +37652,7 @@ impl RtSbGpsSpeed {
         if !(0_f64..=1675_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
-                signal: "GPS_Speed_2D",
+                signal: Some("GPS_Speed_2D"),
             });
         }
         let factor = 0.0001_f64;
@@ -37661,7 +37661,7 @@ impl RtSbGpsSpeed {
         if !(value > -0.5_f64 && value < 16777215.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
-                signal: "GPS_Speed_2D",
+                signal: Some("GPS_Speed_2D"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -37706,7 +37706,7 @@ impl RtSbGpsSpeed {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
-                signal: "Accuracy_GPS_Speed",
+                signal: Some("Accuracy_GPS_Speed"),
             });
         }
         self.raw[1] = value;
@@ -37896,7 +37896,7 @@ impl RtSbGpsTime {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
-                signal: "GPS_Week",
+                signal: Some("GPS_Week"),
             });
         }
         self.raw[6] = value.to_le_bytes()[0];
@@ -37946,7 +37946,7 @@ impl RtSbGpsTime {
         if !(0_f64..=604800_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
-                signal: "GPS_Time",
+                signal: Some("GPS_Time"),
             });
         }
         let factor = 0.001_f64;
@@ -37955,7 +37955,7 @@ impl RtSbGpsTime {
         if !(value > -0.5_f64 && value < 4294967295.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
-                signal: "GPS_Time",
+                signal: Some("GPS_Time"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -37998,7 +37998,7 @@ impl RtSbGpsTime {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsTime::MESSAGE_ID,
-                signal: "Accuracy_GPS_Time",
+                signal: Some("Accuracy_GPS_Time"),
             });
         }
         self.raw[1] = value;
@@ -38201,7 +38201,7 @@ impl RtSbAccel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
-                signal: "Accel_Vertical",
+                signal: Some("Accel_Vertical"),
             });
         }
         let factor = 0.001_f32;
@@ -38210,7 +38210,7 @@ impl RtSbAccel {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
-                signal: "Accel_Vertical",
+                signal: Some("Accel_Vertical"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -38260,7 +38260,7 @@ impl RtSbAccel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
-                signal: "Accel_Lateral",
+                signal: Some("Accel_Lateral"),
             });
         }
         let factor = 0.001_f32;
@@ -38269,7 +38269,7 @@ impl RtSbAccel {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
-                signal: "Accel_Lateral",
+                signal: Some("Accel_Lateral"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -38319,7 +38319,7 @@ impl RtSbAccel {
         if !(-65_f32..=65_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
-                signal: "Accel_Longitudinal",
+                signal: Some("Accel_Longitudinal"),
             });
         }
         let factor = 0.001_f32;
@@ -38328,7 +38328,7 @@ impl RtSbAccel {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
-                signal: "Accel_Longitudinal",
+                signal: Some("Accel_Longitudinal"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -38372,7 +38372,7 @@ impl RtSbAccel {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbAccel::MESSAGE_ID,
-                signal: "Accuracy_Accel",
+                signal: Some("Accuracy_Accel"),
             });
         }
         self.raw[1] = value;
@@ -38611,7 +38611,7 @@ impl RtSbGyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Roll",
+                signal: Some("Gyro_Rate_Roll"),
             });
         }
         let factor = 0.01_f32;
@@ -38620,7 +38620,7 @@ impl RtSbGyroRates {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Roll",
+                signal: Some("Gyro_Rate_Roll"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -38670,7 +38670,7 @@ impl RtSbGyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Pitch",
+                signal: Some("Gyro_Rate_Pitch"),
             });
         }
         let factor = 0.01_f32;
@@ -38679,7 +38679,7 @@ impl RtSbGyroRates {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Pitch",
+                signal: Some("Gyro_Rate_Pitch"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -38729,7 +38729,7 @@ impl RtSbGyroRates {
         if !(-327_f32..=327_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Yaw",
+                signal: Some("Gyro_Rate_Yaw"),
             });
         }
         let factor = 0.01_f32;
@@ -38738,7 +38738,7 @@ impl RtSbGyroRates {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGyroRates::MESSAGE_ID,
-                signal: "Gyro_Rate_Yaw",
+                signal: Some("Gyro_Rate_Yaw"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -38937,8 +38937,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

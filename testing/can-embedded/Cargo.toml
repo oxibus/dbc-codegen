@@ -7,6 +7,7 @@ publish = false
 
 [features]
 arb = ["dep:arbitrary"]
+error_names = []
 std = []
 
 [dependencies]

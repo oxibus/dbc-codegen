@@ -374,7 +374,7 @@ impl Foo {
         if !(0_f32..=63.999023_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
-                signal: "Voltage",
+                signal: Some("Voltage"),
             });
         }
         let factor = 0.000976562_f32;
@@ -383,7 +383,7 @@ impl Foo {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
-                signal: "Voltage",
+                signal: Some("Voltage"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -431,7 +431,7 @@ impl Foo {
         if !(-2048_f32..=2047.9375_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
-                signal: "Current",
+                signal: Some("Current"),
             });
         }
         let factor = 0.0625_f32;
@@ -440,7 +440,7 @@ impl Foo {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
-                signal: "Current",
+                signal: Some("Current"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -597,13 +597,13 @@ impl Bar {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
-                signal: "One",
+                signal: Some("One"),
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
-                signal: "One",
+                signal: Some("One"),
             });
         }
         self.raw[1] = (self.raw[1] & 0x3f) | ((value << 6) & 0xc0);
@@ -646,7 +646,7 @@ impl Bar {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
-                signal: "Two",
+                signal: Some("Two"),
             });
         }
         let factor = 0.39_f32;
@@ -655,7 +655,7 @@ impl Bar {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
-                signal: "Two",
+                signal: Some("Two"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -721,13 +721,13 @@ impl Bar {
         if !(0_u8..=7_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
-                signal: "Three",
+                signal: Some("Three"),
             });
         }
         if !(0..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
-                signal: "Three",
+                signal: Some("Three"),
             });
         }
         self.raw[1] = (self.raw[1] & 0xc7) | ((value << 3) & 0x38);
@@ -792,13 +792,13 @@ impl Bar {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
-                signal: "Four",
+                signal: Some("Four"),
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
-                signal: "Four",
+                signal: Some("Four"),
             });
         }
         self.raw[1] = (self.raw[1] & 0xf9) | ((value << 1) & 0x06);
@@ -1094,13 +1094,13 @@ impl X4wd {
         if !(0_u8..=7_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4wd::MESSAGE_ID,
-                signal: "_4DRIVE",
+                signal: Some("_4DRIVE"),
             });
         }
         if !(0..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4wd::MESSAGE_ID,
-                signal: "_4DRIVE",
+                signal: Some("_4DRIVE"),
             });
         }
         self.raw[1] = (self.raw[1] & 0xc7) | ((value << 3) & 0x38);
@@ -1271,13 +1271,13 @@ impl Amet {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
-                signal: "One",
+                signal: Some("One"),
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
-                signal: "One",
+                signal: Some("One"),
             });
         }
         self.raw[1] = (self.raw[1] & 0x3f) | ((value << 6) & 0xc0);
@@ -1320,7 +1320,7 @@ impl Amet {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
-                signal: "Two",
+                signal: Some("Two"),
             });
         }
         let factor = 0.39_f32;
@@ -1329,7 +1329,7 @@ impl Amet {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
-                signal: "Two",
+                signal: Some("Two"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -1370,13 +1370,13 @@ impl Amet {
         if !(0_u8..=7_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
-                signal: "Three",
+                signal: Some("Three"),
             });
         }
         if !(0..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
-                signal: "Three",
+                signal: Some("Three"),
             });
         }
         self.raw[2] = (self.raw[2] & 0xe3) | ((value << 2) & 0x1c);
@@ -1416,13 +1416,13 @@ impl Amet {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
-                signal: "Four",
+                signal: Some("Four"),
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
-                signal: "Four",
+                signal: Some("Four"),
             });
         }
         self.raw[3] = (self.raw[3] & 0x9f) | ((value << 5) & 0x60);
@@ -1629,7 +1629,7 @@ impl Dolor {
         if !(0_f32..=130_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Dolor::MESSAGE_ID,
-                signal: "OneFloat",
+                signal: Some("OneFloat"),
             });
         }
         let factor = 0.5_f32;
@@ -1638,7 +1638,7 @@ impl Dolor {
         if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Dolor::MESSAGE_ID,
-                signal: "OneFloat",
+                signal: Some("OneFloat"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1823,13 +1823,13 @@ impl MultiplexTest {
         if !(0_u8..=2_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
-                signal: "Multiplexor",
+                signal: Some("Multiplexor"),
             });
         }
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
-                signal: "Multiplexor",
+                signal: Some("Multiplexor"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -1892,7 +1892,7 @@ impl MultiplexTest {
         if !(0_u8..=4_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
-                signal: "UnmultiplexedSignal",
+                signal: Some("UnmultiplexedSignal"),
             });
         }
         self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
@@ -2031,7 +2031,7 @@ impl MultiplexTestMultiplexorM0 {
         if !(0_f32..=3_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
-                signal: "MultiplexedSignalZeroA",
+                signal: Some("MultiplexedSignalZeroA"),
             });
         }
         let factor = 0.1_f32;
@@ -2040,7 +2040,7 @@ impl MultiplexTestMultiplexorM0 {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
-                signal: "MultiplexedSignalZeroA",
+                signal: Some("MultiplexedSignalZeroA"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -2086,7 +2086,7 @@ impl MultiplexTestMultiplexorM0 {
         if !(0_f32..=3_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
-                signal: "MultiplexedSignalZeroB",
+                signal: Some("MultiplexedSignalZeroB"),
             });
         }
         let factor = 0.1_f32;
@@ -2095,7 +2095,7 @@ impl MultiplexTestMultiplexorM0 {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
-                signal: "MultiplexedSignalZeroB",
+                signal: Some("MultiplexedSignalZeroB"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -2160,7 +2160,7 @@ impl MultiplexTestMultiplexorM1 {
         if !(0_f32..=6_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
-                signal: "MultiplexedSignalOneA",
+                signal: Some("MultiplexedSignalOneA"),
             });
         }
         let factor = 0.1_f32;
@@ -2169,7 +2169,7 @@ impl MultiplexTestMultiplexorM1 {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
-                signal: "MultiplexedSignalOneA",
+                signal: Some("MultiplexedSignalOneA"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -2215,7 +2215,7 @@ impl MultiplexTestMultiplexorM1 {
         if !(0_f32..=6_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
-                signal: "MultiplexedSignalOneB",
+                signal: Some("MultiplexedSignalOneB"),
             });
         }
         let factor = 0.1_f32;
@@ -2224,7 +2224,7 @@ impl MultiplexTestMultiplexorM1 {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
-                signal: "MultiplexedSignalOneB",
+                signal: Some("MultiplexedSignalOneB"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -2323,7 +2323,7 @@ impl MultiplexedRanges {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedRanges::MESSAGE_ID,
-                signal: "Selector",
+                signal: Some("Selector"),
             });
         }
         self.raw[0] = value;
@@ -2492,7 +2492,7 @@ impl MultiplexedRangesSelectorM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedRanges::MESSAGE_ID,
-                signal: "Shared",
+                signal: Some("Shared"),
             });
         }
         self.raw[1] = value;
@@ -2551,7 +2551,7 @@ impl MultiplexedRangesSelectorM3 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedRanges::MESSAGE_ID,
-                signal: "Shared",
+                signal: Some("Shared"),
             });
         }
         self.raw[1] = value;
@@ -2610,7 +2610,7 @@ impl MultiplexedRangesSelectorM4 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedRanges::MESSAGE_ID,
-                signal: "Shared",
+                signal: Some("Shared"),
             });
         }
         self.raw[1] = value;
@@ -2650,7 +2650,7 @@ impl MultiplexedRangesSelectorM4 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedRanges::MESSAGE_ID,
-                signal: "Single",
+                signal: Some("Single"),
             });
         }
         self.raw[2] = value;
@@ -2734,7 +2734,7 @@ impl RangesClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesClash::MESSAGE_ID,
-                signal: "Selector",
+                signal: Some("Selector"),
             });
         }
         self.raw[0] = value;
@@ -3057,13 +3057,13 @@ impl MultiplexedBigEndian {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
-                signal: "Selector",
+                signal: Some("Selector"),
             });
         }
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
-                signal: "Selector",
+                signal: Some("Selector"),
             });
         }
         self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
@@ -3129,13 +3129,13 @@ impl MultiplexedBigEndian {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
-                signal: "Always",
+                signal: Some("Always"),
             });
         }
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
-                signal: "Always",
+                signal: Some("Always"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -3266,13 +3266,13 @@ impl MultiplexedBigEndianSelectorM0 {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
-                signal: "Short",
+                signal: Some("Short"),
             });
         }
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
-                signal: "Short",
+                signal: Some("Short"),
             });
         }
         self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
@@ -3332,13 +3332,13 @@ impl MultiplexedBigEndianSelectorM1 {
         if !(0_u16..=4095_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
-                signal: "Long",
+                signal: Some("Long"),
             });
         }
         if !(0..=4095).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
-                signal: "Long",
+                signal: Some("Long"),
             });
         }
         self.raw[1] = (value >> 4).to_le_bytes()[0];
@@ -3420,7 +3420,7 @@ impl MultiplexedCanFd {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedCanFd::MESSAGE_ID,
-                signal: "Selector",
+                signal: Some("Selector"),
             });
         }
         self.raw[0] = value;
@@ -3557,7 +3557,7 @@ impl MultiplexedCanFdSelectorM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedCanFd::MESSAGE_ID,
-                signal: "Last",
+                signal: Some("Last"),
             });
         }
         self.raw[63] = value;
@@ -3659,13 +3659,13 @@ impl MultiplexedLayouts {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
-                signal: "Selector",
+                signal: Some("Selector"),
             });
         }
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
-                signal: "Selector",
+                signal: Some("Selector"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -3748,7 +3748,7 @@ impl MultiplexedLayouts {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
-                signal: "Always",
+                signal: Some("Always"),
             });
         }
         self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
@@ -3880,7 +3880,7 @@ impl MultiplexedLayoutsSelectorM0 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
-                signal: "Short",
+                signal: Some("Short"),
             });
         }
         self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
@@ -3943,7 +3943,7 @@ impl MultiplexedLayoutsSelectorM1 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
-                signal: "Long",
+                signal: Some("Long"),
             });
         }
         self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
@@ -4004,7 +4004,7 @@ impl MultiplexedLayoutsSelectorM2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
-                signal: "OverlapsAlways",
+                signal: Some("OverlapsAlways"),
             });
         }
         self.raw[1] = value;
@@ -4094,7 +4094,7 @@ impl IntegerFactorOffset {
         if !(1_u16..=256_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
-                signal: "ByteWithOffset",
+                signal: Some("ByteWithOffset"),
             });
         }
         let factor = 1;
@@ -4104,7 +4104,7 @@ impl IntegerFactorOffset {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
-                signal: "ByteWithOffset",
+                signal: Some("ByteWithOffset"),
             })?;
         let value = value as u8;
         self.raw[0] = value;
@@ -4146,7 +4146,7 @@ impl IntegerFactorOffset {
         if !(0_u16..=1020_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
-                signal: "ByteWithFactor",
+                signal: Some("ByteWithFactor"),
             });
         }
         let factor = 4;
@@ -4159,7 +4159,7 @@ impl IntegerFactorOffset {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
-                signal: "ByteWithFactor",
+                signal: Some("ByteWithFactor"),
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -4201,7 +4201,7 @@ impl IntegerFactorOffset {
         if !(16_u16..=526_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
-                signal: "ByteWithBoth",
+                signal: Some("ByteWithBoth"),
             });
         }
         let factor = 2;
@@ -4214,7 +4214,7 @@ impl IntegerFactorOffset {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
-                signal: "ByteWithBoth",
+                signal: Some("ByteWithBoth"),
             })?;
         let value = value as u8;
         self.raw[2] = value;
@@ -4256,7 +4256,7 @@ impl IntegerFactorOffset {
         if !(0_i16..=255_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
-                signal: "ByteWithNegativeOffset",
+                signal: Some("ByteWithNegativeOffset"),
             });
         }
         let factor = 1;
@@ -4266,7 +4266,7 @@ impl IntegerFactorOffset {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
-                signal: "ByteWithNegativeOffset",
+                signal: Some("ByteWithNegativeOffset"),
             })?;
         let value = value as u8;
         self.raw[3] = value;
@@ -4308,7 +4308,7 @@ impl IntegerFactorOffset {
         if !(-127_i16..=127_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
-                signal: "ByteWithNegativeMin",
+                signal: Some("ByteWithNegativeMin"),
             });
         }
         let factor = 1;
@@ -4318,7 +4318,7 @@ impl IntegerFactorOffset {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
-                signal: "ByteWithNegativeMin",
+                signal: Some("ByteWithNegativeMin"),
             })?;
         let value = value as u8;
         self.raw[4] = value;
@@ -4477,7 +4477,7 @@ impl NegativeFactorTest {
         if !(-65535_i32..=0_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NegativeFactorTest::MESSAGE_ID,
-                signal: "UnsignedNegativeFactorSignal",
+                signal: Some("UnsignedNegativeFactorSignal"),
             });
         }
         let factor = -1;
@@ -4487,7 +4487,7 @@ impl NegativeFactorTest {
             .filter(|v| (0..=65535).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: NegativeFactorTest::MESSAGE_ID,
-                signal: "UnsignedNegativeFactorSignal",
+                signal: Some("UnsignedNegativeFactorSignal"),
             })?;
         let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
@@ -4531,13 +4531,13 @@ impl NegativeFactorTest {
         if !(-2_i16..=2_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NegativeFactorTest::MESSAGE_ID,
-                signal: "WidthMoreThanMinMax",
+                signal: Some("WidthMoreThanMinMax"),
             });
         }
         if !(-512..=511).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NegativeFactorTest::MESSAGE_ID,
-                signal: "WidthMoreThanMinMax",
+                signal: Some("WidthMoreThanMinMax"),
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -4709,7 +4709,7 @@ impl ScaledSignals {
         if !(-64_f32..=63.5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledSignals::MESSAGE_ID,
-                signal: "State",
+                signal: Some("State"),
             });
         }
         let factor = 0.5_f32;
@@ -4718,7 +4718,7 @@ impl ScaledSignals {
         if !(value > -128.5_f32 && value < 127.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledSignals::MESSAGE_ID,
-                signal: "State",
+                signal: Some("State"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i8;
@@ -4762,7 +4762,7 @@ impl ScaledSignals {
         if !(-32768_i16..=0_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledSignals::MESSAGE_ID,
-                signal: "Negated",
+                signal: Some("Negated"),
             });
         }
         let factor = -1;
@@ -4772,7 +4772,7 @@ impl ScaledSignals {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledSignals::MESSAGE_ID,
-                signal: "Negated",
+                signal: Some("Negated"),
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -4956,13 +4956,13 @@ impl RangesWiderThanSignals {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
-                signal: "Plain",
+                signal: Some("Plain"),
             });
         }
         if !(0..=4095).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
-                signal: "Plain",
+                signal: Some("Plain"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -5006,7 +5006,7 @@ impl RangesWiderThanSignals {
         if !(-32768_i16..=0_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
-                signal: "Negated",
+                signal: Some("Negated"),
             });
         }
         let factor = -1;
@@ -5016,7 +5016,7 @@ impl RangesWiderThanSignals {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
-                signal: "Negated",
+                signal: Some("Negated"),
             })?;
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
@@ -5064,7 +5064,7 @@ impl RangesWiderThanSignals {
         if !(-10000_f32..=10000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
-                signal: "Half",
+                signal: Some("Half"),
             });
         }
         let factor = 0.5_f32;
@@ -5073,7 +5073,7 @@ impl RangesWiderThanSignals {
         if !(value > -2048.5_f32 && value < 2047.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
-                signal: "Half",
+                signal: Some("Half"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5125,7 +5125,7 @@ impl RangesWiderThanSignals {
         if !(0_f64..=26843545.5_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
-                signal: "Tenth",
+                signal: Some("Tenth"),
             });
         }
         let factor = 0.1_f64;
@@ -5134,7 +5134,7 @@ impl RangesWiderThanSignals {
         if !(value > -0.5_f64 && value < 268435455.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
-                signal: "Tenth",
+                signal: Some("Tenth"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -5181,7 +5181,7 @@ impl RangesWiderThanSignals {
         if !(-128_i8..=127_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
-                signal: "Mirrored",
+                signal: Some("Mirrored"),
             });
         }
         let value = i16::from(value);
@@ -5192,7 +5192,7 @@ impl RangesWiderThanSignals {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
-                signal: "Mirrored",
+                signal: Some("Mirrored"),
             })?;
         let value = value as u8;
         self.raw[8] = value;
@@ -5346,7 +5346,7 @@ impl NarrowPhysicalTypes {
         if !(-128_i8..=127_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
-                signal: "Mirrored",
+                signal: Some("Mirrored"),
             });
         }
         let value = i16::from(value);
@@ -5357,7 +5357,7 @@ impl NarrowPhysicalTypes {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
-                signal: "Mirrored",
+                signal: Some("Mirrored"),
             })?;
         let value = value as u8;
         self.raw[0] = value;
@@ -5399,7 +5399,7 @@ impl NarrowPhysicalTypes {
         if !(-128_i8..=127_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
-                signal: "Centered",
+                signal: Some("Centered"),
             });
         }
         let value = i16::from(value);
@@ -5410,7 +5410,7 @@ impl NarrowPhysicalTypes {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
-                signal: "Centered",
+                signal: Some("Centered"),
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -5452,7 +5452,7 @@ impl NarrowPhysicalTypes {
         if !(-30000_i16..=21000_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
-                signal: "Steep",
+                signal: Some("Steep"),
             });
         }
         let value = i32::from(value);
@@ -5466,7 +5466,7 @@ impl NarrowPhysicalTypes {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
-                signal: "Steep",
+                signal: Some("Steep"),
             })?;
         let value = value as u8;
         self.raw[2] = value;
@@ -5620,7 +5620,7 @@ impl RoundedLimits {
         if !(0_u64..=18446744073709551615_u64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RoundedLimits::MESSAGE_ID,
-                signal: "Wide",
+                signal: Some("Wide"),
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -5679,7 +5679,7 @@ impl RoundedLimits {
         if !(-9223372036854775808_i64..=9223372036854775807_i64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RoundedLimits::MESSAGE_ID,
-                signal: "WideSigned",
+                signal: Some("WideSigned"),
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
@@ -5835,7 +5835,7 @@ impl LargeOffsets {
         if !(16777216_f64..=16777344_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
-                signal: "Half",
+                signal: Some("Half"),
             });
         }
         let factor = 0.5_f64;
@@ -5844,7 +5844,7 @@ impl LargeOffsets {
         if !(value > -0.5_f64 && value < 255.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
-                signal: "Half",
+                signal: Some("Half"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u8;
@@ -5887,7 +5887,7 @@ impl LargeOffsets {
         if !(0_u128..=36893488147419103232_u128).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
-                signal: "Wide",
+                signal: Some("Wide"),
             });
         }
         let factor = 1;
@@ -5897,7 +5897,7 @@ impl LargeOffsets {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
-                signal: "Wide",
+                signal: Some("Wide"),
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -5948,13 +5948,13 @@ impl LargeOffsets {
         if !(0_u128..=36893488147419103232_u128).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
-                signal: "WideNegated",
+                signal: Some("WideNegated"),
             });
         }
         let value = i128::try_from(value)
             .map_err(|_| CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
-                signal: "WideNegated",
+                signal: Some("WideNegated"),
             })?;
         let factor = -4294967297;
         let value = value
@@ -5966,7 +5966,7 @@ impl LargeOffsets {
             .filter(|v| (-2147483648..=2147483647).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
-                signal: "WideNegated",
+                signal: Some("WideNegated"),
             })?;
         let value = value as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
@@ -6135,7 +6135,7 @@ impl UnspecifiedLimits {
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnspecifiedLimits::MESSAGE_ID,
-                signal: "Selector",
+                signal: Some("Selector"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -6188,7 +6188,7 @@ impl UnspecifiedLimits {
         if !(-2048..=2047).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnspecifiedLimits::MESSAGE_ID,
-                signal: "Twelve",
+                signal: Some("Twelve"),
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -6237,7 +6237,7 @@ impl UnspecifiedLimits {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: UnspecifiedLimits::MESSAGE_ID,
-                signal: "Scaled",
+                signal: Some("Scaled"),
             })?;
         let value = value as u8;
         self.raw[2] = value;
@@ -6282,7 +6282,7 @@ impl UnspecifiedLimits {
         if !(value > -128.5_f32 && value < 127.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnspecifiedLimits::MESSAGE_ID,
-                signal: "Half",
+                signal: Some("Half"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i8;
@@ -6496,7 +6496,7 @@ impl InexactFactors {
         if !(0_f32..=65.535_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactFactors::MESSAGE_ID,
-                signal: "Milli",
+                signal: Some("Milli"),
             });
         }
         let factor = 0.001_f32;
@@ -6505,7 +6505,7 @@ impl InexactFactors {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactFactors::MESSAGE_ID,
-                signal: "Milli",
+                signal: Some("Milli"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -6558,7 +6558,7 @@ impl InexactFactors {
         if !(value > -524288.5_f32 && value < 524287.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactFactors::MESSAGE_ID,
-                signal: "Tenth",
+                signal: Some("Tenth"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i32;
@@ -6615,7 +6615,7 @@ impl InexactFactors {
         if !(value > -134217728.5_f64 && value < 134217727.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactFactors::MESSAGE_ID,
-                signal: "Degrees",
+                signal: Some("Degrees"),
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -6780,7 +6780,7 @@ impl InexactLimits {
         if !(-40_f32..=62.300003_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
-                signal: "Tenth",
+                signal: Some("Tenth"),
             });
         }
         let factor = 0.1_f32;
@@ -6789,7 +6789,7 @@ impl InexactLimits {
         if !(value > -0.5_f32 && value < 1023.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
-                signal: "Tenth",
+                signal: Some("Tenth"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -6836,7 +6836,7 @@ impl InexactLimits {
         if !(-142.3_f32..=-40_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
-                signal: "Negated",
+                signal: Some("Negated"),
             });
         }
         let factor = -0.1_f32;
@@ -6845,7 +6845,7 @@ impl InexactLimits {
         if !(value > -0.5_f32 && value < 1023.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
-                signal: "Negated",
+                signal: Some("Negated"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -6895,7 +6895,7 @@ impl InexactLimits {
         if !(0_f32..=511.9922_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
-                signal: "Rounded",
+                signal: Some("Rounded"),
             });
         }
         let factor = 0.0078125_f32;
@@ -6904,7 +6904,7 @@ impl InexactLimits {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
-                signal: "Rounded",
+                signal: Some("Rounded"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -6951,7 +6951,7 @@ impl InexactLimits {
         if !(0.25_f32..=10_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
-                signal: "Limited",
+                signal: Some("Limited"),
             });
         }
         let factor = 0.1_f32;
@@ -6960,7 +6960,7 @@ impl InexactLimits {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
-                signal: "Limited",
+                signal: Some("Limited"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -7126,7 +7126,7 @@ impl ScaledIntegers {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledIntegers::MESSAGE_ID,
-                signal: "Tens",
+                signal: Some("Tens"),
             })?;
         let value = value as u8;
         self.raw[0] = value;
@@ -7173,7 +7173,7 @@ impl ScaledIntegers {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledIntegers::MESSAGE_ID,
-                signal: "Negated",
+                signal: Some("Negated"),
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -7221,7 +7221,7 @@ impl ScaledIntegers {
             .filter(|v| (-128..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledIntegers::MESSAGE_ID,
-                signal: "Thirds",
+                signal: Some("Thirds"),
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -7270,7 +7270,7 @@ impl ScaledIntegers {
             .filter(|v| (-128..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledIntegers::MESSAGE_ID,
-                signal: "Full",
+                signal: Some("Full"),
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -7428,7 +7428,7 @@ impl WideFloats {
         {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WideFloats::MESSAGE_ID,
-                signal: "Single",
+                signal: Some("Single"),
             });
         }
         let value = value.to_bits();
@@ -7491,7 +7491,7 @@ impl WideFloats {
         {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WideFloats::MESSAGE_ID,
-                signal: "Double",
+                signal: Some("Double"),
             });
         }
         let value = value.to_bits();
@@ -7764,7 +7764,7 @@ impl IeeeFloats {
         if !(-100_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IeeeFloats::MESSAGE_ID,
-                signal: "Scaled",
+                signal: Some("Scaled"),
             });
         }
         let factor = 0.5_f32;
@@ -7773,7 +7773,7 @@ impl IeeeFloats {
         if value.is_finite() && !raw.is_finite() {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IeeeFloats::MESSAGE_ID,
-                signal: "Scaled",
+                signal: Some("Scaled"),
             });
         }
         let value = raw;
@@ -7931,7 +7931,7 @@ impl ScaledFloats {
         if value.is_finite() && !raw.is_finite() {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledFloats::MESSAGE_ID,
-                signal: "Half",
+                signal: Some("Half"),
             });
         }
         let value = raw;
@@ -8073,7 +8073,7 @@ impl Halves {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Halves::MESSAGE_ID,
-                signal: "Narrow",
+                signal: Some("Narrow"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -8130,7 +8130,7 @@ impl Halves {
         if !(value > -8_f64 && value < 9007199254741000_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Halves::MESSAGE_ID,
-                signal: "Wide",
+                signal: Some("Wide"),
             });
         }
         let value = (value + 0.49999999999999994_f64) as u64;
@@ -8433,7 +8433,7 @@ impl BoolMultiplexorMuxM0 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BoolMultiplexor::MESSAGE_ID,
-                signal: "A",
+                signal: Some("A"),
             });
         }
         self.raw[1] = value;
@@ -8492,7 +8492,7 @@ impl BoolMultiplexorMuxM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BoolMultiplexor::MESSAGE_ID,
-                signal: "B",
+                signal: Some("B"),
             });
         }
         self.raw[1] = value;
@@ -8580,7 +8580,7 @@ impl IntScaledMultiplexor {
         if !(0_u16..=510_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntScaledMultiplexor::MESSAGE_ID,
-                signal: "Mux",
+                signal: Some("Mux"),
             });
         }
         let factor = 2;
@@ -8593,7 +8593,7 @@ impl IntScaledMultiplexor {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntScaledMultiplexor::MESSAGE_ID,
-                signal: "Mux",
+                signal: Some("Mux"),
             })?;
         let value = value as u8;
         self.raw[0] = value;
@@ -8740,7 +8740,7 @@ impl IntScaledMultiplexorMuxM0 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntScaledMultiplexor::MESSAGE_ID,
-                signal: "A",
+                signal: Some("A"),
             });
         }
         self.raw[1] = value;
@@ -8799,7 +8799,7 @@ impl IntScaledMultiplexorMuxM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntScaledMultiplexor::MESSAGE_ID,
-                signal: "B",
+                signal: Some("B"),
             });
         }
         self.raw[1] = value;
@@ -8889,7 +8889,7 @@ impl FloatScaledMultiplexor {
         if !(value > -0.5_f32 && value < 15.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: FloatScaledMultiplexor::MESSAGE_ID,
-                signal: "Mux",
+                signal: Some("Mux"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -9044,7 +9044,7 @@ impl FloatScaledMultiplexorMuxM0 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: FloatScaledMultiplexor::MESSAGE_ID,
-                signal: "A",
+                signal: Some("A"),
             });
         }
         self.raw[1] = value;
@@ -9103,7 +9103,7 @@ impl FloatScaledMultiplexorMuxM9 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: FloatScaledMultiplexor::MESSAGE_ID,
-                signal: "B",
+                signal: Some("B"),
             });
         }
         self.raw[1] = value;
@@ -9183,13 +9183,13 @@ impl BigEndianMultiplexor {
         if !(0_u16..=4095_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BigEndianMultiplexor::MESSAGE_ID,
-                signal: "Mux",
+                signal: Some("Mux"),
             });
         }
         if !(0..=4095).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BigEndianMultiplexor::MESSAGE_ID,
-                signal: "Mux",
+                signal: Some("Mux"),
             });
         }
         self.raw[0] = (value >> 4).to_le_bytes()[0];
@@ -9330,7 +9330,7 @@ impl BigEndianMultiplexorMuxM291 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BigEndianMultiplexor::MESSAGE_ID,
-                signal: "A",
+                signal: Some("A"),
             });
         }
         self.raw[2] = value;
@@ -9410,13 +9410,13 @@ impl SignedMultiplexor {
         if !(-8_i8..=7_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SignedMultiplexor::MESSAGE_ID,
-                signal: "Mux",
+                signal: Some("Mux"),
             });
         }
         if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SignedMultiplexor::MESSAGE_ID,
-                signal: "Mux",
+                signal: Some("Mux"),
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -9554,7 +9554,7 @@ impl SignedMultiplexorMuxM7 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SignedMultiplexor::MESSAGE_ID,
-                signal: "A",
+                signal: Some("A"),
             });
         }
         self.raw[1] = value;
@@ -9841,7 +9841,7 @@ impl ClashingNames {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ClashingNames::MESSAGE_ID,
-                signal: "Res",
+                signal: Some("Res"),
             });
         }
         self.raw[0] = value;
@@ -9881,7 +9881,7 @@ impl ClashingNames {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ClashingNames::MESSAGE_ID,
-                signal: "U",
+                signal: Some("U"),
             });
         }
         self.raw[1] = value;
@@ -9921,7 +9921,7 @@ impl ClashingNames {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ClashingNames::MESSAGE_ID,
-                signal: "ID",
+                signal: Some("ID"),
             });
         }
         self.raw[2] = value;
@@ -10452,7 +10452,7 @@ impl ScaledBits {
         if !(1_u8..=2_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledBits::MESSAGE_ID,
-                signal: "OneOrTwo",
+                signal: Some("OneOrTwo"),
             });
         }
         let value = i16::from(value);
@@ -10463,7 +10463,7 @@ impl ScaledBits {
             .filter(|v| (-1..=0).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledBits::MESSAGE_ID,
-                signal: "OneOrTwo",
+                signal: Some("OneOrTwo"),
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -10506,7 +10506,7 @@ impl ScaledBits {
         if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledBits::MESSAGE_ID,
-                signal: "Percent",
+                signal: Some("Percent"),
             });
         }
         let factor = 100;
@@ -10519,7 +10519,7 @@ impl ScaledBits {
             .filter(|v| (0..=1).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledBits::MESSAGE_ID,
-                signal: "Percent",
+                signal: Some("Percent"),
             })?;
         self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -10562,7 +10562,7 @@ impl ScaledBits {
         if !(value > -0.5_f32 && value < 1.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledBits::MESSAGE_ID,
-                signal: "Tenth",
+                signal: Some("Tenth"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -10755,7 +10755,7 @@ impl ScaledEnums {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
-                signal: "Half",
+                signal: Some("Half"),
             });
         }
         let factor = 0.5_f32;
@@ -10764,7 +10764,7 @@ impl ScaledEnums {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
-                signal: "Half",
+                signal: Some("Half"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -10818,7 +10818,7 @@ impl ScaledEnums {
             ScaledEnumsTenth::Reserved(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: ScaledEnums::MESSAGE_ID,
-                    signal: "Tenth",
+                    signal: Some("Tenth"),
                 });
             }
             ScaledEnumsTenth::On => 8,
@@ -10836,7 +10836,7 @@ impl ScaledEnums {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
-                signal: "Tenth",
+                signal: Some("Tenth"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -10893,7 +10893,7 @@ impl ScaledEnums {
             ScaledEnumsDouble::Reserved(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: ScaledEnums::MESSAGE_ID,
-                    signal: "Double",
+                    signal: Some("Double"),
                 });
             }
             ScaledEnumsDouble::Other(v) => return self.set_double_phys_val(v),
@@ -10908,7 +10908,7 @@ impl ScaledEnums {
         if !(10_u16..=500_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
-                signal: "Double",
+                signal: Some("Double"),
             });
         }
         let factor = 2;
@@ -10921,7 +10921,7 @@ impl ScaledEnums {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
-                signal: "Double",
+                signal: Some("Double"),
             })?;
         let value = value as u8;
         self.raw[2] = value;
@@ -10985,7 +10985,7 @@ impl ScaledEnums {
         if !(-100_i8..=100_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
-                signal: "Signed",
+                signal: Some("Signed"),
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -11047,13 +11047,13 @@ impl ScaledEnums {
         if !(0_u8..=1_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
-                signal: "Bits",
+                signal: Some("Bits"),
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
-                signal: "Bits",
+                signal: Some("Bits"),
             });
         }
         self.raw[4] = (self.raw[4] & 0xfc) | (value & 0x03);
@@ -11118,7 +11118,7 @@ impl ScaledEnums {
         if !(0_i8..=10_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
-                signal: "Shifted",
+                signal: Some("Shifted"),
             });
         }
         let factor = 1;
@@ -11128,7 +11128,7 @@ impl ScaledEnums {
             .filter(|v| (0..=63).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
-                signal: "Shifted",
+                signal: Some("Shifted"),
             })?;
         let value = value as u8;
         self.raw[4] = (self.raw[4] & 0x03) | ((value << 2) & 0xfc);
@@ -11449,7 +11449,7 @@ impl UnusualEnums {
             UnusualEnumsBit::Any(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: UnusualEnums::MESSAGE_ID,
-                    signal: "Bit",
+                    signal: Some("Bit"),
                 });
             }
             UnusualEnumsBit::Other(v) => return self.set_bit_phys_val(v),
@@ -11508,7 +11508,7 @@ impl UnusualEnums {
             UnusualEnumsInverted::Any(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: UnusualEnums::MESSAGE_ID,
-                    signal: "Inverted",
+                    signal: Some("Inverted"),
                 });
             }
             UnusualEnumsInverted::Other(v) => return self.set_inverted_phys_val(v),
@@ -11572,13 +11572,13 @@ impl UnusualEnums {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnusualEnums::MESSAGE_ID,
-                signal: "Undescribed",
+                signal: Some("Undescribed"),
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnusualEnums::MESSAGE_ID,
-                signal: "Undescribed",
+                signal: Some("Undescribed"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xf3) | ((value << 2) & 0x0c);
@@ -11641,7 +11641,7 @@ impl UnusualEnums {
         if !(-250_i16..=0_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnusualEnums::MESSAGE_ID,
-                signal: "Negated",
+                signal: Some("Negated"),
             });
         }
         let factor = -1;
@@ -11651,7 +11651,7 @@ impl UnusualEnums {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: UnusualEnums::MESSAGE_ID,
-                signal: "Negated",
+                signal: Some("Negated"),
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -12062,7 +12062,7 @@ impl XSelf {
             XSelfLevel::Plus5v(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: XSelf::MESSAGE_ID,
-                    signal: "Level",
+                    signal: Some("Level"),
                 });
             }
             XSelfLevel::Minus5v => 1,
@@ -12071,7 +12071,7 @@ impl XSelf {
             XSelfLevel::NotUsed(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: XSelf::MESSAGE_ID,
-                    signal: "Level",
+                    signal: Some("Level"),
                 });
             }
             XSelfLevel::XOther => 6,
@@ -12463,7 +12463,7 @@ impl MultiplexedEnum {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedEnum::MESSAGE_ID,
-                signal: "Mux",
+                signal: Some("Mux"),
             });
         }
         self.raw[0] = value;
@@ -12648,7 +12648,7 @@ impl MultiplexedEnumMuxM1 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedEnum::MESSAGE_ID,
-                signal: "Level",
+                signal: Some("Level"),
             });
         }
         let factor = 0.5_f32;
@@ -12657,7 +12657,7 @@ impl MultiplexedEnumMuxM1 {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedEnum::MESSAGE_ID,
-                signal: "Level",
+                signal: Some("Level"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -12734,7 +12734,7 @@ impl LargerIntsWithOffsets {
         if !(-1000_i16..=3000_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargerIntsWithOffsets::MESSAGE_ID,
-                signal: "Twelve",
+                signal: Some("Twelve"),
             });
         }
         let factor = 1;
@@ -12744,7 +12744,7 @@ impl LargerIntsWithOffsets {
             .filter(|v| (0..=4095).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: LargerIntsWithOffsets::MESSAGE_ID,
-                signal: "Twelve",
+                signal: Some("Twelve"),
             })?;
         let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
@@ -12791,7 +12791,7 @@ impl LargerIntsWithOffsets {
         if !(-1000_i32..=64535_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargerIntsWithOffsets::MESSAGE_ID,
-                signal: "Sixteen",
+                signal: Some("Sixteen"),
             });
         }
         let factor = 1;
@@ -12801,7 +12801,7 @@ impl LargerIntsWithOffsets {
             .filter(|v| (0..=65535).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: LargerIntsWithOffsets::MESSAGE_ID,
-                signal: "Sixteen",
+                signal: Some("Sixteen"),
             })?;
         let value = value as u16;
         self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
@@ -12970,7 +12970,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
-                signal: "Value",
+                signal: Some("Value"),
             });
         }
         self.raw[0] = value;
@@ -13014,7 +13014,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
-                signal: "VALUE_2",
+                signal: Some("VALUE_2"),
             });
         }
         self.raw[1] = value;
@@ -13056,7 +13056,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
-                signal: "value_raw_val_2",
+                signal: Some("value_raw_val_2"),
             });
         }
         self.raw[2] = value;
@@ -13098,7 +13098,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
-                signal: "Raw_2",
+                signal: Some("Raw_2"),
             });
         }
         self.raw[3] = value;
@@ -13140,7 +13140,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
-                signal: "New_2",
+                signal: Some("New_2"),
             });
         }
         self.raw[4] = value;
@@ -13203,7 +13203,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
-                signal: "State_2",
+                signal: Some("State_2"),
             });
         }
         self.raw[5] = value;
@@ -13245,7 +13245,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
-                signal: "try_from_2",
+                signal: Some("try_from_2"),
             });
         }
         self.raw[6] = value;
@@ -13421,7 +13421,7 @@ impl NameClash2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash2::MESSAGE_ID,
-                signal: "Value",
+                signal: Some("Value"),
             });
         }
         self.raw[0] = value;
@@ -13551,7 +13551,7 @@ impl NameClashState {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClashState::MESSAGE_ID,
-                signal: "Value",
+                signal: Some("Value"),
             });
         }
         self.raw[0] = value;
@@ -13683,7 +13683,7 @@ impl Result2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Result2::MESSAGE_ID,
-                signal: "Value",
+                signal: Some("Value"),
             });
         }
         self.raw[0] = value;
@@ -13815,7 +13815,7 @@ impl Option2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Option2::MESSAGE_ID,
-                signal: "Value",
+                signal: Some("Value"),
             });
         }
         self.raw[0] = value;
@@ -13955,7 +13955,7 @@ impl NumberClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NumberClash::MESSAGE_ID,
-                signal: "Value",
+                signal: Some("Value"),
             });
         }
         self.raw[0] = value;
@@ -14016,7 +14016,7 @@ impl NumberClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NumberClash::MESSAGE_ID,
-                signal: "VALUE_3",
+                signal: Some("VALUE_3"),
             });
         }
         self.raw[1] = value;
@@ -14075,7 +14075,7 @@ impl NumberClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NumberClash::MESSAGE_ID,
-                signal: "VALUE_2",
+                signal: Some("VALUE_2"),
             });
         }
         self.raw[2] = value;
@@ -14256,7 +14256,7 @@ impl NumberClash3 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NumberClash3::MESSAGE_ID,
-                signal: "Value",
+                signal: Some("Value"),
             });
         }
         self.raw[0] = value;
@@ -14386,7 +14386,7 @@ impl NumberClash2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NumberClash2::MESSAGE_ID,
-                signal: "Value",
+                signal: Some("Value"),
             });
         }
         self.raw[0] = value;
@@ -14833,7 +14833,7 @@ impl RepeatedClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RepeatedClash::MESSAGE_ID,
-                signal: "Raw_2",
+                signal: Some("Raw_2"),
             });
         }
         self.raw[0] = value;
@@ -14875,7 +14875,7 @@ impl RepeatedClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RepeatedClash::MESSAGE_ID,
-                signal: "Raw_3",
+                signal: Some("Raw_3"),
             });
         }
         self.raw[1] = value;
@@ -15046,7 +15046,7 @@ impl RepeatedEnum {
         if !(0_u8..=1_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RepeatedEnum::MESSAGE_ID,
-                signal: "Selector",
+                signal: Some("Selector"),
             });
         }
         self.raw[0] = value;
@@ -15636,7 +15636,7 @@ impl X4multiplexedNameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4multiplexedNameClash::MESSAGE_ID,
-                signal: "M0_2",
+                signal: Some("M0_2"),
             });
         }
         self.raw[0] = value;
@@ -15692,7 +15692,7 @@ impl X4multiplexedNameClash {
         if !(0_u8..=1_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4multiplexedNameClash::MESSAGE_ID,
-                signal: "Selector",
+                signal: Some("Selector"),
             });
         }
         self.raw[1] = value;
@@ -15881,7 +15881,7 @@ impl X4multiplexedNameClashSelectorM0 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4multiplexedNameClash::MESSAGE_ID,
-                signal: "Value",
+                signal: Some("Value"),
             });
         }
         self.raw[3] = value;
@@ -15976,7 +15976,7 @@ impl X4multiplexedNameClashSelectorM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4multiplexedNameClash::MESSAGE_ID,
-                signal: "VALUE_2",
+                signal: Some("VALUE_2"),
             });
         }
         self.raw[3] = value;
@@ -16137,13 +16137,13 @@ impl TruncatedBeSignal {
         if !(-100_i16..=100_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TruncatedBeSignal::MESSAGE_ID,
-                signal: "Foo",
+                signal: Some("Foo"),
             });
         }
         if !(-2048..=2047).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TruncatedBeSignal::MESSAGE_ID,
-                signal: "Foo",
+                signal: Some("Foo"),
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -16279,13 +16279,13 @@ impl TruncatedLeSignal {
         if !(-100_i16..=100_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TruncatedLeSignal::MESSAGE_ID,
-                signal: "Foo",
+                signal: Some("Foo"),
             });
         }
         if !(-2048..=2047).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TruncatedLeSignal::MESSAGE_ID,
-                signal: "Foo",
+                signal: Some("Foo"),
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -16417,13 +16417,13 @@ impl MsgExtendedId {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgExtendedId::MESSAGE_ID,
-                signal: "Dummy",
+                signal: Some("Dummy"),
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgExtendedId::MESSAGE_ID,
-                signal: "Dummy",
+                signal: Some("Dummy"),
             });
         }
         self.raw[1] = (self.raw[1] & 0x3f) | ((value << 6) & 0xc0);
@@ -16499,8 +16499,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -16538,7 +16539,7 @@ impl defmt::Format for CanError {
             }
             Self::ParameterOutOfRange { message_id, signal } => {
                 defmt::write!(
-                    f, "ParameterOutOfRange {{ message_id: {}, signal: {=str} }}",
+                    f, "ParameterOutOfRange {{ message_id: {}, signal: {} }}",
                     FormatId(message_id), signal
                 );
             }
