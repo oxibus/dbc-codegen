@@ -113,12 +113,6 @@ impl Aft1psi2 {
         let factor = 0.1_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f32 && value < 65535.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Aft1psi2::MESSAGE_ID,
-                signal: "HtrRes",
-            });
-        }
         let value = (value + 0.49999997_f32) as u16;
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -223,12 +217,6 @@ impl Aft1psi2 {
         let factor = 0.03125_f32;
         let offset = -273_f32;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f32 && value < 65535.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Aft1psi2::MESSAGE_ID,
-                signal: "Temp",
-            });
-        }
         let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];

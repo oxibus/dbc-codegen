@@ -38,7 +38,7 @@ pub use crate::feature_config::FeatureConfig;
 use crate::signal_type::{
     F64_EXACT_BITS, IntSize, ValType, get_described_raw_value, get_float_bits, get_int_limits,
     get_int_scaling, get_scaling_type, get_settable_limits, get_setter_limits, get_signal_limits,
-    get_signal_raw_range, has_limits, is_inverted_bit, is_unscaled,
+    get_signal_raw_range, has_limits, is_inverted_bit, is_unscaled, setter_limits_fit,
 };
 use crate::utils::{
     MessageExt as _, SignalExt as _, enum_name, is_screaming_snake_case, is_valid_ident,
@@ -1631,16 +1631,22 @@ fn signal_to_payload(
             let margin = (float_bits - F64_EXACT_BITS)
                 .clamp(-1.0, MAX_EXTRA_BITS)
                 .exp2();
-            let above = typ.float_literal(low as f64 - margin);
-            let below = typ.float_literal(high as f64 + margin);
+            let above = low as f64 - margin;
+            let below = high as f64 + margin;
+            let known_to_fit =
+                range_checked && setter_limits_fit(signal, typ, above, below).unwrap_or(false);
             writeln!(w, "let factor = {};", typ.float_literal(signal.factor))?;
             writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
             writeln!(w, "let value = (value - offset) / factor;")?;
-            // Negated to also reject NaN
-            writeln!(
-                w,
-                "if !(value > {above} && value < {below}) {{ return Err({err}); }}"
-            )?;
+            if !known_to_fit {
+                let above = typ.float_literal(above);
+                let below = typ.float_literal(below);
+                // Negated to also reject NaN
+                writeln!(
+                    w,
+                    "if !(value > {above} && value < {below}) {{ return Err({err}); }}"
+                )?;
+            }
             // Round to the nearest raw value, because `round()` is not available in `no_std`.
             // The conversion drops the fraction, and clamps the value to the integer type.
             // Adding exactly 0.5 can round the sum up to the next integer, for values just below a half
@@ -1656,7 +1662,7 @@ fn signal_to_payload(
                 half.to_string()
             };
             writeln!(w, "let value = (value + {half}) as {raw_typ};")?;
-            if !matches!(signal.size, 8 | 16 | 32 | 64) {
+            if !known_to_fit && !matches!(signal.size, 8 | 16 | 32 | 64) {
                 writeln!(w, "let value = value.clamp({low}, {high});")?;
             }
         }
