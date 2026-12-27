@@ -217,8 +217,7 @@ impl ControlCmd {
     /// - Receivers: Actuator
     #[inline(always)]
     pub fn target_mode(&self) -> ControlCmdTargetMode {
-        let signal = self.raw[1] & 0x07;
-        match signal {
+        match self.target_mode_raw_val() {
             0 => ControlCmdTargetMode::Off,
             1 => ControlCmdTargetMode::Assist,
             2 => ControlCmdTargetMode::PositionRelative,
@@ -252,7 +251,18 @@ impl ControlCmd {
         &mut self,
         value: ControlCmdTargetMode,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            ControlCmdTargetMode::Off => self.set_target_mode_raw_val(0),
+            ControlCmdTargetMode::Assist => self.set_target_mode_raw_val(1),
+            ControlCmdTargetMode::PositionRelative => self.set_target_mode_raw_val(2),
+            ControlCmdTargetMode::Torque => self.set_target_mode_raw_val(3),
+            ControlCmdTargetMode::PositionAbsolute => self.set_target_mode_raw_val(4),
+            ControlCmdTargetMode::_Other(v) => self.set_target_mode_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_target_mode_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
@@ -483,6 +493,7 @@ pub enum ControlCmdTargetMode {
     PositionRelative,
     Torque,
     PositionAbsolute,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<ControlCmdTargetMode> for u8 {

@@ -8,10 +8,14 @@ use can_messages::{
     ExtendedMultiplexor, ExtendedMultiplexorMuxIndex, ExtendedMultiplexorMuxM0,
     FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, IntScaledMultiplexor,
     IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, Messages, MsgExtendedId,
-    MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, NarrowPhysicalTypes,
-    NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals, ScaledSignalsState,
-    SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits, SingleBitsInvertedEnum,
-    SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal, no_signals,
+    MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, MultiplexedEnum,
+    MultiplexedEnumLevel, MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1, NarrowPhysicalTypes,
+    NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledEnums, ScaledEnumsBits,
+    ScaledEnumsDouble, ScaledEnumsHalf, ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth,
+    ScaledSignals, ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits,
+    SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal,
+    UnusualEnums, UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated,
+    UnusualEnumsUndescribed, UnusualEnumsWide, no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
@@ -335,6 +339,153 @@ fn scaled_signed_enum_matches_raw_values() {
     assert_eq!(state(0xff), ScaledSignalsState::Invalid);
     assert_eq!(state(1), ScaledSignalsState::On);
     assert_eq!(state(0xfd), ScaledSignalsState::_Other(-1.5));
+}
+
+/// Value descriptions list raw values, so neither the scaling nor the DBC range applies to them.
+#[test]
+fn described_values_are_symmetrical() {
+    use ScaledEnumsBits as Bits;
+    use ScaledEnumsDouble as Double;
+    use ScaledEnumsHalf as Half;
+    use ScaledEnumsShifted as Shifted;
+    use ScaledEnumsSigned as Signed;
+    use ScaledEnumsTenth as Tenth;
+    let mut m = ScaledEnums::try_from([0; 5].as_slice()).unwrap();
+
+    for (value, raw, physical) in [
+        (Half::Off, 0, 0.0),
+        (Half::On, 2, 1.0),
+        (Half::Max, 4, 2.0),
+        (Half::Invalid, 255, 127.5),
+        (Half::_Other(1.5), 3, 1.5),
+    ] {
+        m.set_half(value).unwrap();
+        assert_eq!((m.half(), m.half_raw_val()), (value, raw));
+        assert_eq!(f32::from(value), physical);
+    }
+
+    // The physical value of 3 is rounded, and converting it back results in 2
+    for (value, raw, physical) in [
+        (Tenth::Reserved(3), 3, -4.7),
+        (Tenth::Reserved(7), 7, -4.3),
+        (Tenth::On, 8, -4.2),
+    ] {
+        m.set_tenth(value).unwrap();
+        assert_eq!((m.tenth(), m.tenth_raw_val()), (value, raw));
+        assert_eq!(f32::from(value), physical);
+    }
+
+    for (value, raw, physical) in [
+        (Double::Off, 0, 10),
+        (Double::On, 1, 12),
+        (Double::Reserved(254), 254, 518),
+        (Double::Reserved(255), 255, 520),
+        (Double::_Other(14), 2, 14),
+    ] {
+        m.set_double(value).unwrap();
+        assert_eq!((m.double(), m.double_raw_val()), (value, raw));
+        assert_eq!(u16::from(value), physical);
+    }
+
+    for (value, raw, physical) in [
+        (Shifted::Off, 0, -3),
+        (Shifted::On, 1, -2),
+        (Shifted::Invalid, 63, 60),
+        (Shifted::_Other(0), 3, 0),
+    ] {
+        m.set_shifted(value).unwrap();
+        assert_eq!((m.shifted(), m.shifted_raw_val()), (value, raw));
+        assert_eq!(i8::from(value), physical);
+    }
+
+    // The file lists the bits of negative values as if the signal was unsigned
+    for (value, raw) in [
+        (Signed::Low, -2),
+        (Signed::On, 1),
+        (Signed::Invalid, -1),
+        (Signed::_Other(-100), -100),
+    ] {
+        m.set_signed(value).unwrap();
+        assert_eq!((m.signed(), m.signed_raw_val()), (value, raw));
+        assert_eq!(i8::from(value), raw);
+    }
+
+    // The opposite: a negative value of an unsigned signal
+    for (value, raw) in [(Bits::Invalid, 3), (Bits::On, 2), (Bits::_Other(1), 1)] {
+        m.set_bits(value).unwrap();
+        assert_eq!((m.bits(), m.bits_raw_val()), (value, raw));
+        assert_eq!(u8::from(value), raw);
+    }
+}
+
+#[test]
+fn unusual_enums_are_symmetrical() {
+    use UnusualEnumsBit as Bit;
+    use UnusualEnumsInverted as Inverted;
+    use UnusualEnumsNegated as Negated;
+    use UnusualEnumsUndescribed as Undescribed;
+    use UnusualEnumsWide as Wide;
+    let mut m = UnusualEnums::try_from([0; 10].as_slice()).unwrap();
+
+    for raw in [0, 1] {
+        m.set_bit(Bit::Any(raw)).unwrap();
+        m.set_inverted(Inverted::Any(raw)).unwrap();
+        assert_eq!((m.bit(), m.inverted()), (Bit::Any(raw), Inverted::Any(raw)));
+        assert_eq!((m.bit_raw_val(), m.inverted_raw_val()), (raw, raw));
+        assert_eq!(bool::from(m.bit()), raw == 1);
+        assert_eq!(bool::from(m.inverted()), raw == 0);
+    }
+
+    // None of the descriptions fit, so there are no variants for them
+    m.set_undescribed(Undescribed::_Other(3)).unwrap();
+    let Undescribed::_Other(value) = m.undescribed();
+    assert_eq!(value, 3);
+
+    for (value, raw, physical) in [
+        (Negated::Off, 0, 0),
+        (Negated::Invalid, 255, -255),
+        (Negated::_Other(-7), 7, -7),
+    ] {
+        m.set_negated(value).unwrap();
+        assert_eq!((m.negated(), m.negated_raw_val()), (value, raw));
+        assert_eq!(i16::from(value), physical);
+    }
+
+    for (value, raw) in [(Wide::Min, i64::MIN), (Wide::Invalid, -1)] {
+        m.set_wide(value).unwrap();
+        assert_eq!((m.wide(), m.wide_raw_val()), (value, raw));
+        assert_eq!(i64::from(value), raw);
+    }
+}
+
+#[test]
+fn multiplexed_enum() {
+    use MultiplexedEnumLevel as Level;
+    for (value, raw) in [
+        (Level::On, 2),
+        (Level::Invalid, 255),
+        (Level::_Other(1.5), 3),
+    ] {
+        let mut m1 = MultiplexedEnumMuxM1::new();
+        m1.set_level(value).unwrap();
+        let mut m = MultiplexedEnum::new(0).unwrap();
+        m.set_m1(m1).unwrap();
+        assert_eq!(m.raw(), &[1, raw]);
+        let MultiplexedEnumMuxIndex::M1(m1) = m.mux_multiplexed().unwrap();
+        assert_eq!(m1.level(), value);
+    }
+}
+
+/// Setting these would be read back as another variant.
+#[test]
+fn undescribed_values_of_duplicate_descriptions_are_an_error() {
+    let err = Err(CanError::ParameterOutOfRange {
+        message_id: ScaledEnums::MESSAGE_ID,
+    });
+    let mut m = ScaledEnums::try_from([9; 5].as_slice()).unwrap();
+    assert_eq!(m.set_tenth(ScaledEnumsTenth::Reserved(8)), err);
+    assert_eq!(m.set_double(ScaledEnumsDouble::Reserved(2)), err);
+    assert_eq!(m.raw(), &[9; 5]);
 }
 
 #[test]

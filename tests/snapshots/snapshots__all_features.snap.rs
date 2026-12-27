@@ -59,6 +59,12 @@ pub enum Messages {
     ClashingNames(ClashingNames),
     /// SingleBits
     SingleBits(SingleBits),
+    /// ScaledEnums
+    ScaledEnums(ScaledEnums),
+    /// UnusualEnums
+    UnusualEnums(UnusualEnums),
+    /// MultiplexedEnum
+    MultiplexedEnum(MultiplexedEnum),
     /// LargerIntsWithOffsets
     LargerIntsWithOffsets(LargerIntsWithOffsets),
     /// MsgWithoutSignals
@@ -131,6 +137,15 @@ impl Messages {
             }
             SingleBits::MESSAGE_ID => {
                 Messages::SingleBits(SingleBits::try_from(payload)?)
+            }
+            ScaledEnums::MESSAGE_ID => {
+                Messages::ScaledEnums(ScaledEnums::try_from(payload)?)
+            }
+            UnusualEnums::MESSAGE_ID => {
+                Messages::UnusualEnums(UnusualEnums::try_from(payload)?)
+            }
+            MultiplexedEnum::MESSAGE_ID => {
+                Messages::MultiplexedEnum(MultiplexedEnum::try_from(payload)?)
             }
             LargerIntsWithOffsets::MESSAGE_ID => {
                 Messages::LargerIntsWithOffsets(
@@ -512,8 +527,7 @@ impl Bar {
     /// - Receivers: Dolor
     #[inline(always)]
     pub fn three(&self) -> BarThree {
-        let signal = (self.raw[1] >> 3) & 0x07;
-        match signal {
+        match self.three_raw_val() {
             0 => BarThree::Off,
             1 => BarThree::On,
             2 => BarThree::Oner,
@@ -543,7 +557,17 @@ impl Bar {
     /// Sets the value of `Three`.
     #[inline(always)]
     pub fn set_three(&mut self, value: BarThree) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            BarThree::Off => self.set_three_raw_val(0),
+            BarThree::On => self.set_three_raw_val(1),
+            BarThree::Oner => self.set_three_raw_val(2),
+            BarThree::Onest => self.set_three_raw_val(3),
+            BarThree::_Other(v) => self.set_three_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_three_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=7_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -566,8 +590,7 @@ impl Bar {
     /// - Receivers: Dolor
     #[inline(always)]
     pub fn four(&self) -> BarFour {
-        let signal = (self.raw[1] >> 1) & 0x03;
-        match signal {
+        match self.four_raw_val() {
             0 => BarFour::Off,
             1 => BarFour::On,
             2 => BarFour::Oner,
@@ -597,7 +620,17 @@ impl Bar {
     /// Sets the value of `Four`.
     #[inline(always)]
     pub fn set_four(&mut self, value: BarFour) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            BarFour::Off => self.set_four_raw_val(0),
+            BarFour::On => self.set_four_raw_val(1),
+            BarFour::Oner => self.set_four_raw_val(2),
+            BarFour::Onest => self.set_four_raw_val(3),
+            BarFour::_Other(v) => self.set_four_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_four_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -620,8 +653,7 @@ impl Bar {
     /// - Receivers: Dolor
     #[inline(always)]
     pub fn xtype(&self) -> BarType {
-        let signal = (self.raw[3] >> 6) & 0x01;
-        match signal {
+        match self.xtype_raw_val() {
             0 => BarType::X0off,
             1 => BarType::X1on,
             _ => BarType::_Other(self.xtype_phys_val()),
@@ -649,7 +681,15 @@ impl Bar {
     /// Sets the value of `Type`.
     #[inline(always)]
     pub fn set_xtype(&mut self, value: BarType) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            BarType::X0off => self.set_xtype_raw_val(0),
+            BarType::X1on => self.set_xtype_raw_val(1),
+            BarType::_Other(v) => self.set_xtype_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_xtype_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[3] = (self.raw[3] & 0xbf) | ((value << 6) & 0x40);
         Ok(())
@@ -741,6 +781,7 @@ pub enum BarThree {
     On,
     Oner,
     Onest,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<BarThree> for u8 {
@@ -765,6 +806,7 @@ pub enum BarFour {
     On,
     Oner,
     Onest,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<BarFour> for u8 {
@@ -787,6 +829,7 @@ impl From<BarFour> for u8 {
 pub enum BarType {
     X0off,
     X1on,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<BarType> for bool {
@@ -835,8 +878,7 @@ impl X4wd {
     /// - Receivers: Dolor
     #[inline(always)]
     pub fn x4drive(&self) -> X4wd4drive {
-        let signal = (self.raw[1] >> 3) & 0x07;
-        match signal {
+        match self.x4drive_raw_val() {
             0 => X4wd4drive::Off,
             1 => X4wd4drive::X2wd,
             2 => X4wd4drive::X4wd,
@@ -866,7 +908,17 @@ impl X4wd {
     /// Sets the value of `_4DRIVE`.
     #[inline(always)]
     pub fn set_x4drive(&mut self, value: X4wd4drive) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            X4wd4drive::Off => self.set_x4drive_raw_val(0),
+            X4wd4drive::X2wd => self.set_x4drive_raw_val(1),
+            X4wd4drive::X4wd => self.set_x4drive_raw_val(2),
+            X4wd4drive::All => self.set_x4drive_raw_val(3),
+            X4wd4drive::_Other(v) => self.set_x4drive_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_x4drive_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=7_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -953,6 +1005,7 @@ pub enum X4wd4drive {
     X2wd,
     X4wd,
     All,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<X4wd4drive> for u8 {
@@ -1341,9 +1394,7 @@ impl Dolor {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn one_float(&self) -> DolorOneFloat {
-        let signal = (u16::from(self.raw[0] & 0x01) << 11)
-            | (u16::from(self.raw[1]) << 3) | u16::from(self.raw[2] >> 5);
-        match signal {
+        match self.one_float_raw_val() {
             3 => DolorOneFloat::Dolor,
             5 => DolorOneFloat::Other,
             _ => DolorOneFloat::_Other(self.one_float_phys_val()),
@@ -1378,7 +1429,15 @@ impl Dolor {
     /// Sets the value of `OneFloat`.
     #[inline(always)]
     pub fn set_one_float(&mut self, value: DolorOneFloat) -> Result<(), CanError> {
-        let value = f32::from(value);
+        match value {
+            DolorOneFloat::Dolor => self.set_one_float_raw_val(3),
+            DolorOneFloat::Other => self.set_one_float_raw_val(5),
+            DolorOneFloat::_Other(v) => self.set_one_float_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_one_float_phys_val(&mut self, value: f32) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_f32..=130_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -1469,15 +1528,19 @@ impl<'a> Arbitrary<'a> for Dolor {
 pub enum DolorOneFloat {
     Dolor,
     Other,
+    /// The physical value, if the raw value has no description.
     _Other(f32),
 }
 impl From<DolorOneFloat> for f32 {
     fn from(val: DolorOneFloat) -> f32 {
-        match val {
-            DolorOneFloat::Dolor => 3_f32,
-            DolorOneFloat::Other => 5_f32,
-            DolorOneFloat::_Other(x) => x,
-        }
+        let signal: u16 = match val {
+            DolorOneFloat::Dolor => 3,
+            DolorOneFloat::Other => 5,
+            DolorOneFloat::_Other(x) => return x,
+        };
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        (signal as f32) * factor + offset
     }
 }
 /// MultiplexTest
@@ -2578,8 +2641,7 @@ impl ScaledSignals {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn state(&self) -> ScaledSignalsState {
-        let signal = self.raw[0].cast_signed();
-        match signal {
+        match self.state_raw_val() {
             -1 => ScaledSignalsState::Invalid,
             0 => ScaledSignalsState::Off,
             1 => ScaledSignalsState::On,
@@ -2612,7 +2674,16 @@ impl ScaledSignals {
     /// Sets the value of `State`.
     #[inline(always)]
     pub fn set_state(&mut self, value: ScaledSignalsState) -> Result<(), CanError> {
-        let value = f32::from(value);
+        match value {
+            ScaledSignalsState::Invalid => self.set_state_raw_val(-1),
+            ScaledSignalsState::Off => self.set_state_raw_val(0),
+            ScaledSignalsState::On => self.set_state_raw_val(1),
+            ScaledSignalsState::_Other(v) => self.set_state_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_state_phys_val(&mut self, value: f32) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(-64_f32..=63.5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -2762,16 +2833,20 @@ pub enum ScaledSignalsState {
     Invalid,
     Off,
     On,
+    /// The physical value, if the raw value has no description.
     _Other(f32),
 }
 impl From<ScaledSignalsState> for f32 {
     fn from(val: ScaledSignalsState) -> f32 {
-        match val {
-            ScaledSignalsState::Invalid => -1_f32,
-            ScaledSignalsState::Off => 0_f32,
-            ScaledSignalsState::On => 1_f32,
-            ScaledSignalsState::_Other(x) => x,
-        }
+        let signal: i8 = match val {
+            ScaledSignalsState::Invalid => -1,
+            ScaledSignalsState::Off => 0,
+            ScaledSignalsState::On => 1,
+            ScaledSignalsState::_Other(x) => return x,
+        };
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        (signal as f32) * factor + offset
     }
 }
 /// RangesWiderThanSignals
@@ -5726,8 +5801,7 @@ impl SingleBits {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn inverted_enum(&self) -> SingleBitsInvertedEnum {
-        let signal = (self.raw[0] >> 1) & 0x01;
-        match signal {
+        match self.inverted_enum_raw_val() {
             0 => SingleBitsInvertedEnum::Active,
             1 => SingleBitsInvertedEnum::Idle,
             _ => SingleBitsInvertedEnum::_Other(self.inverted_enum_phys_val()),
@@ -5758,7 +5832,15 @@ impl SingleBits {
         &mut self,
         value: SingleBitsInvertedEnum,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            SingleBitsInvertedEnum::Active => self.set_inverted_enum_raw_val(0),
+            SingleBitsInvertedEnum::Idle => self.set_inverted_enum_raw_val(1),
+            SingleBitsInvertedEnum::_Other(v) => self.set_inverted_enum_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_inverted_enum_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = !value as u8;
         self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -5807,8 +5889,7 @@ impl SingleBits {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn signed_enum(&self) -> SingleBitsSignedEnum {
-        let signal = (((self.raw[0] >> 3) & 0x01).cast_signed() << 7) >> 7;
-        match signal {
+        match self.signed_enum_raw_val() {
             -1 => SingleBitsSignedEnum::On,
             0 => SingleBitsSignedEnum::Off,
             _ => SingleBitsSignedEnum::_Other(self.signed_enum_phys_val()),
@@ -5840,7 +5921,15 @@ impl SingleBits {
         &mut self,
         value: SingleBitsSignedEnum,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            SingleBitsSignedEnum::On => self.set_signed_enum_raw_val(-1),
+            SingleBitsSignedEnum::Off => self.set_signed_enum_raw_val(0),
+            SingleBitsSignedEnum::_Other(v) => self.set_signed_enum_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_signed_enum_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xf7) | ((value << 3) & 0x08);
@@ -6007,6 +6096,7 @@ impl<'a> Arbitrary<'a> for SingleBits {
 pub enum SingleBitsInvertedEnum {
     Active,
     Idle,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<SingleBitsInvertedEnum> for bool {
@@ -6027,6 +6117,7 @@ impl From<SingleBitsInvertedEnum> for bool {
 pub enum SingleBitsSignedEnum {
     On,
     Off,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<SingleBitsSignedEnum> for bool {
@@ -6036,6 +6127,1461 @@ impl From<SingleBitsSignedEnum> for bool {
             SingleBitsSignedEnum::Off => false,
             SingleBitsSignedEnum::_Other(x) => x,
         }
+    }
+}
+/// ScaledEnums
+///
+/// - Standard ID: 1354 (0x54a)
+/// - Size: 5 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct ScaledEnums {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 5],
+}
+impl ScaledEnums {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x54a).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 5;
+    pub const HALF_MIN: f32 = 0_f32;
+    pub const HALF_MAX: f32 = 100_f32;
+    pub const TENTH_MIN: f32 = 0_f32;
+    pub const TENTH_MAX: f32 = 0_f32;
+    pub const DOUBLE_MIN: u16 = 10_u16;
+    pub const DOUBLE_MAX: u16 = 500_u16;
+    pub const SIGNED_MIN: i8 = -100_i8;
+    pub const SIGNED_MAX: i8 = 100_i8;
+    pub const BITS_MIN: u8 = 0_u8;
+    pub const BITS_MAX: u8 = 1_u8;
+    pub const SHIFTED_MIN: i8 = 0_i8;
+    pub const SHIFTED_MAX: i8 = 10_i8;
+    /// Constructs a new `ScaledEnums` message from values.
+    pub fn new(
+        half: ScaledEnumsHalf,
+        tenth: ScaledEnumsTenth,
+        double: ScaledEnumsDouble,
+        signed: ScaledEnumsSigned,
+        bits: ScaledEnumsBits,
+        shifted: ScaledEnumsShifted,
+    ) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 5] };
+        res.set_half(half)?;
+        res.set_tenth(tenth)?;
+        res.set_double(double)?;
+        res.set_signed(signed)?;
+        res.set_bits(bits)?;
+        res.set_shifted(shifted)?;
+        Ok(res)
+    }
+    /// Returns the raw `ScaledEnums` message payload.
+    pub fn raw(&self) -> &[u8; 5] {
+        &self.raw
+    }
+    /// Returns the value of `Half`.
+    ///
+    /// - Min: 0
+    /// - Max: 100
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn half(&self) -> ScaledEnumsHalf {
+        match self.half_raw_val() {
+            0 => ScaledEnumsHalf::Off,
+            2 => ScaledEnumsHalf::On,
+            4 => ScaledEnumsHalf::Max,
+            255 => ScaledEnumsHalf::Invalid,
+            _ => ScaledEnumsHalf::_Other(self.half_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn half_phys_val(&self) -> f32 {
+        let signal = self.raw[0];
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        (signal as f32) * factor + offset
+    }
+    /// Returns the raw value of `Half`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn half_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Half`.
+    #[inline(always)]
+    pub fn set_half_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Half`.
+    #[inline(always)]
+    pub fn set_half(&mut self, value: ScaledEnumsHalf) -> Result<(), CanError> {
+        match value {
+            ScaledEnumsHalf::Off => self.set_half_raw_val(0),
+            ScaledEnumsHalf::On => self.set_half_raw_val(2),
+            ScaledEnumsHalf::Max => self.set_half_raw_val(4),
+            ScaledEnumsHalf::Invalid => self.set_half_raw_val(255),
+            ScaledEnumsHalf::_Other(v) => self.set_half_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_half_phys_val(&mut self, value: f32) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_f32..=100_f32).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledEnums::MESSAGE_ID,
+            });
+        }
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 256_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledEnums::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
+        self.raw[0] = value;
+        Ok(())
+    }
+    /// Returns the value of `Tenth`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn tenth(&self) -> ScaledEnumsTenth {
+        match self.tenth_raw_val() {
+            v @ (3 | 7) => ScaledEnumsTenth::Reserved(v),
+            8 => ScaledEnumsTenth::On,
+            _ => ScaledEnumsTenth::_Other(self.tenth_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn tenth_phys_val(&self) -> f32 {
+        let signal = self.raw[1];
+        let factor = 0.1_f32;
+        let offset = -5_f32;
+        (signal as f32) * factor + offset
+    }
+    /// Returns the raw value of `Tenth`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn tenth_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `Tenth`.
+    #[inline(always)]
+    pub fn set_tenth_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Sets the value of `Tenth`.
+    #[inline(always)]
+    pub fn set_tenth(&mut self, value: ScaledEnumsTenth) -> Result<(), CanError> {
+        match value {
+            ScaledEnumsTenth::Reserved(v @ (3 | 7)) => self.set_tenth_raw_val(v),
+            ScaledEnumsTenth::Reserved(_) => {
+                return Err(CanError::ParameterOutOfRange {
+                    message_id: ScaledEnums::MESSAGE_ID,
+                });
+            }
+            ScaledEnumsTenth::On => self.set_tenth_raw_val(8),
+            ScaledEnumsTenth::_Other(v) => self.set_tenth_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_tenth_phys_val(&mut self, value: f32) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_f32..=0_f32).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledEnums::MESSAGE_ID,
+            });
+        }
+        let factor = 0.1_f32;
+        let offset = -5_f32;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 256_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledEnums::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
+        self.raw[1] = value;
+        Ok(())
+    }
+    /// Returns the value of `Double`.
+    ///
+    /// - Min: 10
+    /// - Max: 500
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn double(&self) -> ScaledEnumsDouble {
+        match self.double_raw_val() {
+            0 => ScaledEnumsDouble::Off,
+            1 => ScaledEnumsDouble::On,
+            v @ (254 | 255) => ScaledEnumsDouble::Reserved(v),
+            _ => ScaledEnumsDouble::_Other(self.double_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn double_phys_val(&self) -> u16 {
+        let signal = self.raw[2];
+        let factor = 2;
+        u16::from(signal).saturating_mul(factor).saturating_add(10)
+    }
+    /// Returns the raw value of `Double`.
+    ///
+    /// - Start bit: 16
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn double_raw_val(&self) -> u8 {
+        self.raw[2]
+    }
+    /// Sets the raw value of `Double`.
+    #[inline(always)]
+    pub fn set_double_raw_val(&mut self, value: u8) {
+        self.raw[2] = value;
+    }
+    /// Sets the value of `Double`.
+    #[inline(always)]
+    pub fn set_double(&mut self, value: ScaledEnumsDouble) -> Result<(), CanError> {
+        match value {
+            ScaledEnumsDouble::Off => self.set_double_raw_val(0),
+            ScaledEnumsDouble::On => self.set_double_raw_val(1),
+            ScaledEnumsDouble::Reserved(v @ (254 | 255)) => self.set_double_raw_val(v),
+            ScaledEnumsDouble::Reserved(_) => {
+                return Err(CanError::ParameterOutOfRange {
+                    message_id: ScaledEnums::MESSAGE_ID,
+                });
+            }
+            ScaledEnumsDouble::_Other(v) => self.set_double_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_double_phys_val(&mut self, value: u16) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(10_u16..=500_u16).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledEnums::MESSAGE_ID,
+            });
+        }
+        let factor = 2;
+        let value = value
+            .checked_sub(10)
+            .and_then(|v| v.checked_div(factor))
+            .filter(|v| (0..=255).contains(v))
+            .ok_or(CanError::ParameterOutOfRange {
+                message_id: ScaledEnums::MESSAGE_ID,
+            })?;
+        let value = value as u8;
+        self.raw[2] = value;
+        Ok(())
+    }
+    /// Returns the value of `Signed`.
+    ///
+    /// - Min: -100
+    /// - Max: 100
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn signed(&self) -> ScaledEnumsSigned {
+        match self.signed_raw_val() {
+            -2 => ScaledEnumsSigned::Low,
+            1 => ScaledEnumsSigned::On,
+            -1 => ScaledEnumsSigned::Invalid,
+            _ => ScaledEnumsSigned::_Other(self.signed_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn signed_phys_val(&self) -> i8 {
+        self.signed_raw_val()
+    }
+    /// Returns the raw value of `Signed`.
+    ///
+    /// - Start bit: 24
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn signed_raw_val(&self) -> i8 {
+        self.raw[3].cast_signed()
+    }
+    /// Sets the raw value of `Signed`.
+    #[inline(always)]
+    pub fn set_signed_raw_val(&mut self, value: i8) {
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[3] = value;
+    }
+    /// Sets the value of `Signed`.
+    #[inline(always)]
+    pub fn set_signed(&mut self, value: ScaledEnumsSigned) -> Result<(), CanError> {
+        match value {
+            ScaledEnumsSigned::Low => self.set_signed_raw_val(-2),
+            ScaledEnumsSigned::On => self.set_signed_raw_val(1),
+            ScaledEnumsSigned::Invalid => self.set_signed_raw_val(-1),
+            ScaledEnumsSigned::_Other(v) => self.set_signed_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_signed_phys_val(&mut self, value: i8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(-100_i8..=100_i8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledEnums::MESSAGE_ID,
+            });
+        }
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[3] = value;
+        Ok(())
+    }
+    /// Returns the value of `Bits`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn bits(&self) -> ScaledEnumsBits {
+        match self.bits_raw_val() {
+            3 => ScaledEnumsBits::Invalid,
+            2 => ScaledEnumsBits::On,
+            _ => ScaledEnumsBits::_Other(self.bits_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn bits_phys_val(&self) -> u8 {
+        self.bits_raw_val()
+    }
+    /// Returns the raw value of `Bits`.
+    ///
+    /// - Start bit: 32
+    /// - Signal size: 2 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bits_raw_val(&self) -> u8 {
+        self.raw[4] & 0x03
+    }
+    /// Sets the raw value of `Bits`.
+    #[inline(always)]
+    pub fn set_bits_raw_val(&mut self, value: u8) {
+        self.raw[4] = (self.raw[4] & 0xfc) | (value & 0x03);
+    }
+    /// Sets the value of `Bits`.
+    #[inline(always)]
+    pub fn set_bits(&mut self, value: ScaledEnumsBits) -> Result<(), CanError> {
+        match value {
+            ScaledEnumsBits::Invalid => self.set_bits_raw_val(3),
+            ScaledEnumsBits::On => self.set_bits_raw_val(2),
+            ScaledEnumsBits::_Other(v) => self.set_bits_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_bits_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=1_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledEnums::MESSAGE_ID,
+            });
+        }
+        if !(0..=3).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledEnums::MESSAGE_ID,
+            });
+        }
+        self.raw[4] = (self.raw[4] & 0xfc) | (value & 0x03);
+        Ok(())
+    }
+    /// Returns the value of `Shifted`.
+    ///
+    /// - Min: 0
+    /// - Max: 10
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn shifted(&self) -> ScaledEnumsShifted {
+        match self.shifted_raw_val() {
+            0 => ScaledEnumsShifted::Off,
+            1 => ScaledEnumsShifted::On,
+            63 => ScaledEnumsShifted::Invalid,
+            _ => ScaledEnumsShifted::_Other(self.shifted_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn shifted_phys_val(&self) -> i8 {
+        let signal = self.raw[4] >> 2;
+        let factor = 1;
+        signal.cast_signed().saturating_mul(factor).saturating_sub(3)
+    }
+    /// Returns the raw value of `Shifted`.
+    ///
+    /// - Start bit: 34
+    /// - Signal size: 6 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn shifted_raw_val(&self) -> u8 {
+        self.raw[4] >> 2
+    }
+    /// Sets the raw value of `Shifted`.
+    #[inline(always)]
+    pub fn set_shifted_raw_val(&mut self, value: u8) {
+        self.raw[4] = (self.raw[4] & 0x03) | ((value << 2) & 0xfc);
+    }
+    /// Sets the value of `Shifted`.
+    #[inline(always)]
+    pub fn set_shifted(&mut self, value: ScaledEnumsShifted) -> Result<(), CanError> {
+        match value {
+            ScaledEnumsShifted::Off => self.set_shifted_raw_val(0),
+            ScaledEnumsShifted::On => self.set_shifted_raw_val(1),
+            ScaledEnumsShifted::Invalid => self.set_shifted_raw_val(63),
+            ScaledEnumsShifted::_Other(v) => self.set_shifted_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_shifted_phys_val(&mut self, value: i8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_i8..=10_i8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledEnums::MESSAGE_ID,
+            });
+        }
+        let factor = 1;
+        let value = value
+            .checked_add(3)
+            .and_then(|v| v.checked_div(factor))
+            .filter(|v| (0..=63).contains(v))
+            .ok_or(CanError::ParameterOutOfRange {
+                message_id: ScaledEnums::MESSAGE_ID,
+            })?;
+        let value = value as u8;
+        self.raw[4] = (self.raw[4] & 0x03) | ((value << 2) & 0xfc);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for ScaledEnums {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 5 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 5];
+        raw.copy_from_slice(&payload[..5]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for ScaledEnums {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for ScaledEnums {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("ScaledEnums")
+                .field("half", &self.half())
+                .field("tenth", &self.tenth())
+                .field("double", &self.double())
+                .field("signed", &self.signed())
+                .field("bits", &self.bits())
+                .field("shifted", &self.shifted())
+                .finish()
+        } else {
+            f.debug_tuple("ScaledEnums").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for ScaledEnums {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f,
+            "ScaledEnums {{ Half={:?} Tenth={:?} Double={:?} Signed={:?} Bits={:?} Shifted={:?} }}",
+            self.half(), self.tenth(), self.double(), self.signed(), self.bits(), self
+            .shifted(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for ScaledEnums {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        ScaledEnums::new(
+                ScaledEnumsHalf::_Other(u.float_in_range(0_f32..=100_f32)?),
+                ScaledEnumsTenth::_Other(u.float_in_range(0_f32..=0_f32)?),
+                ScaledEnumsDouble::_Other(u.int_in_range(10..=500)?),
+                ScaledEnumsSigned::_Other(u.int_in_range(-100..=100)?),
+                ScaledEnumsBits::_Other(u.int_in_range(0..=1)?),
+                ScaledEnumsShifted::_Other(u.int_in_range(0..=10)?),
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for Half
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum ScaledEnumsHalf {
+    Off,
+    On,
+    Max,
+    Invalid,
+    /// The physical value, if the raw value has no description.
+    _Other(f32),
+}
+impl From<ScaledEnumsHalf> for f32 {
+    fn from(val: ScaledEnumsHalf) -> f32 {
+        let signal: u8 = match val {
+            ScaledEnumsHalf::Off => 0,
+            ScaledEnumsHalf::On => 2,
+            ScaledEnumsHalf::Max => 4,
+            ScaledEnumsHalf::Invalid => 255,
+            ScaledEnumsHalf::_Other(x) => return x,
+        };
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        (signal as f32) * factor + offset
+    }
+}
+/// Defined values for Tenth
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum ScaledEnumsTenth {
+    /// The raw value, because several values have this description.
+    Reserved(u8),
+    On,
+    /// The physical value, if the raw value has no description.
+    _Other(f32),
+}
+impl From<ScaledEnumsTenth> for f32 {
+    fn from(val: ScaledEnumsTenth) -> f32 {
+        let signal: u8 = match val {
+            ScaledEnumsTenth::Reserved(v) => v,
+            ScaledEnumsTenth::On => 8,
+            ScaledEnumsTenth::_Other(x) => return x,
+        };
+        let factor = 0.1_f32;
+        let offset = -5_f32;
+        (signal as f32) * factor + offset
+    }
+}
+/// Defined values for Double
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum ScaledEnumsDouble {
+    Off,
+    On,
+    /// The raw value, because several values have this description.
+    Reserved(u8),
+    /// The physical value, if the raw value has no description.
+    _Other(u16),
+}
+impl From<ScaledEnumsDouble> for u16 {
+    fn from(val: ScaledEnumsDouble) -> u16 {
+        let signal: u8 = match val {
+            ScaledEnumsDouble::Off => 0,
+            ScaledEnumsDouble::On => 1,
+            ScaledEnumsDouble::Reserved(v) => v,
+            ScaledEnumsDouble::_Other(x) => return x,
+        };
+        let factor = 2;
+        u16::from(signal).saturating_mul(factor).saturating_add(10)
+    }
+}
+/// Defined values for Signed
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum ScaledEnumsSigned {
+    Low,
+    On,
+    Invalid,
+    /// The physical value, if the raw value has no description.
+    _Other(i8),
+}
+impl From<ScaledEnumsSigned> for i8 {
+    fn from(val: ScaledEnumsSigned) -> i8 {
+        match val {
+            ScaledEnumsSigned::Low => -2,
+            ScaledEnumsSigned::On => 1,
+            ScaledEnumsSigned::Invalid => -1,
+            ScaledEnumsSigned::_Other(x) => x,
+        }
+    }
+}
+/// Defined values for Shifted
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum ScaledEnumsShifted {
+    Off,
+    On,
+    Invalid,
+    /// The physical value, if the raw value has no description.
+    _Other(i8),
+}
+impl From<ScaledEnumsShifted> for i8 {
+    fn from(val: ScaledEnumsShifted) -> i8 {
+        let signal: u8 = match val {
+            ScaledEnumsShifted::Off => 0,
+            ScaledEnumsShifted::On => 1,
+            ScaledEnumsShifted::Invalid => 63,
+            ScaledEnumsShifted::_Other(x) => return x,
+        };
+        let factor = 1;
+        signal.cast_signed().saturating_mul(factor).saturating_sub(3)
+    }
+}
+/// Defined values for Bits
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum ScaledEnumsBits {
+    Invalid,
+    On,
+    /// The physical value, if the raw value has no description.
+    _Other(u8),
+}
+impl From<ScaledEnumsBits> for u8 {
+    fn from(val: ScaledEnumsBits) -> u8 {
+        match val {
+            ScaledEnumsBits::Invalid => 3,
+            ScaledEnumsBits::On => 2,
+            ScaledEnumsBits::_Other(x) => x,
+        }
+    }
+}
+/// UnusualEnums
+///
+/// - Standard ID: 1364 (0x554)
+/// - Size: 10 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct UnusualEnums {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 10],
+}
+impl UnusualEnums {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x554).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 10;
+    pub const UNDESCRIBED_MIN: u8 = 0_u8;
+    pub const UNDESCRIBED_MAX: u8 = 3_u8;
+    pub const NEGATED_MIN: i16 = -250_i16;
+    pub const NEGATED_MAX: i16 = 0_i16;
+    pub const WIDE_MIN: i64 = 0_i64;
+    pub const WIDE_MAX: i64 = 0_i64;
+    /// Constructs a new `UnusualEnums` message from values.
+    pub fn new(
+        bit: UnusualEnumsBit,
+        inverted: UnusualEnumsInverted,
+        undescribed: UnusualEnumsUndescribed,
+        negated: UnusualEnumsNegated,
+        wide: UnusualEnumsWide,
+    ) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 10] };
+        res.set_bit(bit)?;
+        res.set_inverted(inverted)?;
+        res.set_undescribed(undescribed)?;
+        res.set_negated(negated)?;
+        res.set_wide(wide)?;
+        Ok(res)
+    }
+    /// Returns the raw `UnusualEnums` message payload.
+    pub fn raw(&self) -> &[u8; 10] {
+        &self.raw
+    }
+    /// Returns the value of `Bit`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn bit(&self) -> UnusualEnumsBit {
+        match self.bit_raw_val() {
+            v @ (0 | 1) => UnusualEnumsBit::Any(v),
+            _ => UnusualEnumsBit::_Other(self.bit_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn bit_phys_val(&self) -> bool {
+        self.bit_raw_val() == 1
+    }
+    /// Returns the raw value of `Bit`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn bit_raw_val(&self) -> u8 {
+        self.raw[0] & 0x01
+    }
+    /// Sets the raw value of `Bit`.
+    #[inline(always)]
+    pub fn set_bit_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `Bit`.
+    #[inline(always)]
+    pub fn set_bit(&mut self, value: UnusualEnumsBit) -> Result<(), CanError> {
+        match value {
+            UnusualEnumsBit::Any(v @ (0 | 1)) => self.set_bit_raw_val(v),
+            UnusualEnumsBit::Any(_) => {
+                return Err(CanError::ParameterOutOfRange {
+                    message_id: UnusualEnums::MESSAGE_ID,
+                });
+            }
+            UnusualEnumsBit::_Other(v) => self.set_bit_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_bit_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+        let value = value as u8;
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+    /// Returns the value of `Inverted`.
+    ///
+    /// - Min: 0
+    /// - Max: 1
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn inverted(&self) -> UnusualEnumsInverted {
+        match self.inverted_raw_val() {
+            v @ (0 | 1) => UnusualEnumsInverted::Any(v),
+            _ => UnusualEnumsInverted::_Other(self.inverted_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn inverted_phys_val(&self) -> bool {
+        self.inverted_raw_val() == 0
+    }
+    /// Returns the raw value of `Inverted`.
+    ///
+    /// - Start bit: 1
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn inverted_raw_val(&self) -> u8 {
+        (self.raw[0] >> 1) & 0x01
+    }
+    /// Sets the raw value of `Inverted`.
+    #[inline(always)]
+    pub fn set_inverted_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
+    }
+    /// Sets the value of `Inverted`.
+    #[inline(always)]
+    pub fn set_inverted(&mut self, value: UnusualEnumsInverted) -> Result<(), CanError> {
+        match value {
+            UnusualEnumsInverted::Any(v @ (0 | 1)) => self.set_inverted_raw_val(v),
+            UnusualEnumsInverted::Any(_) => {
+                return Err(CanError::ParameterOutOfRange {
+                    message_id: UnusualEnums::MESSAGE_ID,
+                });
+            }
+            UnusualEnumsInverted::_Other(v) => self.set_inverted_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_inverted_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+        let value = !value as u8;
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
+        Ok(())
+    }
+    /// Returns the value of `Undescribed`.
+    ///
+    /// - Min: 0
+    /// - Max: 3
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn undescribed(&self) -> UnusualEnumsUndescribed {
+        UnusualEnumsUndescribed::_Other(self.undescribed_phys_val())
+    }
+    #[inline(always)]
+    fn undescribed_phys_val(&self) -> u8 {
+        self.undescribed_raw_val()
+    }
+    /// Returns the raw value of `Undescribed`.
+    ///
+    /// - Start bit: 2
+    /// - Signal size: 2 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn undescribed_raw_val(&self) -> u8 {
+        (self.raw[0] >> 2) & 0x03
+    }
+    /// Sets the raw value of `Undescribed`.
+    #[inline(always)]
+    pub fn set_undescribed_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xf3) | ((value << 2) & 0x0c);
+    }
+    /// Sets the value of `Undescribed`.
+    #[inline(always)]
+    pub fn set_undescribed(
+        &mut self,
+        value: UnusualEnumsUndescribed,
+    ) -> Result<(), CanError> {
+        match value {
+            UnusualEnumsUndescribed::_Other(v) => self.set_undescribed_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_undescribed_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=3_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: UnusualEnums::MESSAGE_ID,
+            });
+        }
+        if !(0..=3).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: UnusualEnums::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = (self.raw[0] & 0xf3) | ((value << 2) & 0x0c);
+        Ok(())
+    }
+    /// Returns the value of `Negated`.
+    ///
+    /// - Min: -250
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn negated(&self) -> UnusualEnumsNegated {
+        match self.negated_raw_val() {
+            0 => UnusualEnumsNegated::Off,
+            255 => UnusualEnumsNegated::Invalid,
+            _ => UnusualEnumsNegated::_Other(self.negated_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn negated_phys_val(&self) -> i16 {
+        let signal = self.raw[1];
+        let factor = -1;
+        i16::from(signal).saturating_mul(factor).saturating_add(0)
+    }
+    /// Returns the raw value of `Negated`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn negated_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `Negated`.
+    #[inline(always)]
+    pub fn set_negated_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Sets the value of `Negated`.
+    #[inline(always)]
+    pub fn set_negated(&mut self, value: UnusualEnumsNegated) -> Result<(), CanError> {
+        match value {
+            UnusualEnumsNegated::Off => self.set_negated_raw_val(0),
+            UnusualEnumsNegated::Invalid => self.set_negated_raw_val(255),
+            UnusualEnumsNegated::_Other(v) => self.set_negated_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_negated_phys_val(&mut self, value: i16) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(-250_i16..=0_i16).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: UnusualEnums::MESSAGE_ID,
+            });
+        }
+        let factor = -1;
+        let value = value
+            .checked_sub(0)
+            .and_then(|v| v.checked_div(factor))
+            .filter(|v| (0..=255).contains(v))
+            .ok_or(CanError::ParameterOutOfRange {
+                message_id: UnusualEnums::MESSAGE_ID,
+            })?;
+        let value = value as u8;
+        self.raw[1] = value;
+        Ok(())
+    }
+    /// Returns the value of `Wide`.
+    ///
+    /// - Min: 0
+    /// - Max: 0
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn wide(&self) -> UnusualEnumsWide {
+        match self.wide_raw_val() {
+            -9223372036854775808 => UnusualEnumsWide::Min,
+            -1 => UnusualEnumsWide::Invalid,
+            _ => UnusualEnumsWide::_Other(self.wide_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn wide_phys_val(&self) -> i64 {
+        self.wide_raw_val()
+    }
+    /// Returns the raw value of `Wide`.
+    ///
+    /// - Start bit: 16
+    /// - Signal size: 64 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn wide_raw_val(&self) -> i64 {
+        (u64::from(self.raw[2]) | (u64::from(self.raw[3]) << 8)
+            | (u64::from(self.raw[4]) << 16) | (u64::from(self.raw[5]) << 24)
+            | (u64::from(self.raw[6]) << 32) | (u64::from(self.raw[7]) << 40)
+            | (u64::from(self.raw[8]) << 48) | (u64::from(self.raw[9]) << 56))
+            .cast_signed()
+    }
+    /// Sets the raw value of `Wide`.
+    #[inline(always)]
+    pub fn set_wide_raw_val(&mut self, value: i64) {
+        let value = u64::from_ne_bytes(value.to_ne_bytes());
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
+        self.raw[6] = (value >> 32).to_le_bytes()[0];
+        self.raw[7] = (value >> 40).to_le_bytes()[0];
+        self.raw[8] = (value >> 48).to_le_bytes()[0];
+        self.raw[9] = (value >> 56).to_le_bytes()[0];
+    }
+    /// Sets the value of `Wide`.
+    #[inline(always)]
+    pub fn set_wide(&mut self, value: UnusualEnumsWide) -> Result<(), CanError> {
+        match value {
+            UnusualEnumsWide::Min => self.set_wide_raw_val(-9223372036854775808),
+            UnusualEnumsWide::Invalid => self.set_wide_raw_val(-1),
+            UnusualEnumsWide::_Other(v) => self.set_wide_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_wide_phys_val(&mut self, value: i64) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_i64..=0_i64).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: UnusualEnums::MESSAGE_ID,
+            });
+        }
+        let value = u64::from_ne_bytes(value.to_ne_bytes());
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (value >> 16).to_le_bytes()[0];
+        self.raw[5] = (value >> 24).to_le_bytes()[0];
+        self.raw[6] = (value >> 32).to_le_bytes()[0];
+        self.raw[7] = (value >> 40).to_le_bytes()[0];
+        self.raw[8] = (value >> 48).to_le_bytes()[0];
+        self.raw[9] = (value >> 56).to_le_bytes()[0];
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for UnusualEnums {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 10 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 10];
+        raw.copy_from_slice(&payload[..10]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for UnusualEnums {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for UnusualEnums {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("UnusualEnums")
+                .field("bit", &self.bit())
+                .field("inverted", &self.inverted())
+                .field("undescribed", &self.undescribed())
+                .field("negated", &self.negated())
+                .field("wide", &self.wide())
+                .finish()
+        } else {
+            f.debug_tuple("UnusualEnums").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for UnusualEnums {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f,
+            "UnusualEnums {{ Bit={:?} Inverted={:?} Undescribed={:?} Negated={:?} Wide={:?} }}",
+            self.bit(), self.inverted(), self.undescribed(), self.negated(), self.wide(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for UnusualEnums {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        UnusualEnums::new(
+                UnusualEnumsBit::_Other(u.int_in_range(0..=1)? == 1),
+                UnusualEnumsInverted::_Other(u.int_in_range(0..=1)? == 1),
+                UnusualEnumsUndescribed::_Other(u.int_in_range(0..=3)?),
+                UnusualEnumsNegated::_Other(u.int_in_range(-250..=0)?),
+                UnusualEnumsWide::_Other(u.int_in_range(0..=0)?),
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for Bit
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum UnusualEnumsBit {
+    /// The raw value, because several values have this description.
+    Any(u8),
+    /// The physical value, if the raw value has no description.
+    _Other(bool),
+}
+impl From<UnusualEnumsBit> for bool {
+    fn from(val: UnusualEnumsBit) -> bool {
+        match val {
+            UnusualEnumsBit::Any(v) => v != 0,
+            UnusualEnumsBit::_Other(x) => x,
+        }
+    }
+}
+/// Defined values for Inverted
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum UnusualEnumsInverted {
+    /// The raw value, because several values have this description.
+    Any(u8),
+    /// The physical value, if the raw value has no description.
+    _Other(bool),
+}
+impl From<UnusualEnumsInverted> for bool {
+    fn from(val: UnusualEnumsInverted) -> bool {
+        match val {
+            UnusualEnumsInverted::Any(v) => v == 0,
+            UnusualEnumsInverted::_Other(x) => x,
+        }
+    }
+}
+/// Defined values for Undescribed
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum UnusualEnumsUndescribed {
+    /// The physical value, if the raw value has no description.
+    _Other(u8),
+}
+impl From<UnusualEnumsUndescribed> for u8 {
+    fn from(val: UnusualEnumsUndescribed) -> u8 {
+        match val {
+            UnusualEnumsUndescribed::_Other(x) => x,
+        }
+    }
+}
+/// Defined values for Negated
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum UnusualEnumsNegated {
+    Off,
+    Invalid,
+    /// The physical value, if the raw value has no description.
+    _Other(i16),
+}
+impl From<UnusualEnumsNegated> for i16 {
+    fn from(val: UnusualEnumsNegated) -> i16 {
+        let signal: u8 = match val {
+            UnusualEnumsNegated::Off => 0,
+            UnusualEnumsNegated::Invalid => 255,
+            UnusualEnumsNegated::_Other(x) => return x,
+        };
+        let factor = -1;
+        i16::from(signal).saturating_mul(factor).saturating_add(0)
+    }
+}
+/// Defined values for Wide
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum UnusualEnumsWide {
+    Min,
+    Invalid,
+    /// The physical value, if the raw value has no description.
+    _Other(i64),
+}
+impl From<UnusualEnumsWide> for i64 {
+    fn from(val: UnusualEnumsWide) -> i64 {
+        match val {
+            UnusualEnumsWide::Min => -9223372036854775808,
+            UnusualEnumsWide::Invalid => -1,
+            UnusualEnumsWide::_Other(x) => x,
+        }
+    }
+}
+/// MultiplexedEnum
+///
+/// - Standard ID: 1365 (0x555)
+/// - Size: 2 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct MultiplexedEnum {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 2],
+}
+impl MultiplexedEnum {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x555).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 2;
+    pub const MUX_MIN: u8 = 0_u8;
+    pub const MUX_MAX: u8 = 255_u8;
+    pub const LEVEL_MIN: f32 = 0_f32;
+    pub const LEVEL_MAX: f32 = 100_f32;
+    /// Constructs a new `MultiplexedEnum` message from values.
+    pub fn new(mux: u8) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 2] };
+        res.set_mux(mux)?;
+        Ok(res)
+    }
+    /// Returns the raw `MultiplexedEnum` message payload.
+    pub fn raw(&self) -> &[u8; 2] {
+        &self.raw
+    }
+    /// Returns the raw value of `Mux`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn mux_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Mux`.
+    #[allow(dead_code)]
+    #[inline(always)]
+    fn set_mux_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Selects the active multiplexed sub-message for `Mux`.
+    pub fn mux_multiplexed(&mut self) -> Result<MultiplexedEnumMuxIndex, CanError> {
+        match self.mux_raw_val() {
+            1 => {
+                Ok(
+                    MultiplexedEnumMuxIndex::M1(MultiplexedEnumMuxM1 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            index => {
+                Err(CanError::InvalidMultiplexor {
+                    message_id: MultiplexedEnum::MESSAGE_ID,
+                    multiplexor: index.into(),
+                })
+            }
+        }
+    }
+    /// Sets the value of `Mux`.
+    #[inline(always)]
+    fn set_mux(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=255_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedEnum::MESSAGE_ID,
+            });
+        }
+        self.raw[0] = value;
+        Ok(())
+    }
+    /// Sets the value of `Mux`.
+    #[inline(always)]
+    pub fn set_m1(&mut self, value: MultiplexedEnumMuxM1) -> Result<(), CanError> {
+        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
+            *dst |= *src;
+        }
+        self.set_mux_raw_val(1);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for MultiplexedEnum {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 2 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 2];
+        raw.copy_from_slice(&payload[..2]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for MultiplexedEnum {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for MultiplexedEnum {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("MultiplexedEnum").finish()
+        } else {
+            f.debug_tuple("MultiplexedEnum").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for MultiplexedEnum {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "MultiplexedEnum {{ }}",);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for MultiplexedEnum {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        MultiplexedEnum::new(u.int_in_range(0..=255)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for Level
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum MultiplexedEnumLevel {
+    On,
+    Invalid,
+    /// The physical value, if the raw value has no description.
+    _Other(f32),
+}
+impl From<MultiplexedEnumLevel> for f32 {
+    fn from(val: MultiplexedEnumLevel) -> f32 {
+        let signal: u8 = match val {
+            MultiplexedEnumLevel::On => 2,
+            MultiplexedEnumLevel::Invalid => 255,
+            MultiplexedEnumLevel::_Other(x) => return x,
+        };
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        (signal as f32) * factor + offset
+    }
+}
+/// Defined values for multiplexed signal MultiplexedEnum
+#[derive(Clone, Copy)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum MultiplexedEnumMuxIndex {
+    M1(MultiplexedEnumMuxM1),
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+#[derive(Clone, Copy, Default)]
+pub struct MultiplexedEnumMuxM1 {
+    raw: [u8; 2],
+}
+impl MultiplexedEnumMuxM1 {
+    pub fn new() -> Self {
+        Self { raw: [0u8; 2] }
+    }
+    /// Returns the value of `Level`.
+    ///
+    /// - Min: 0
+    /// - Max: 100
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn level(&self) -> MultiplexedEnumLevel {
+        match self.level_raw_val() {
+            2 => MultiplexedEnumLevel::On,
+            255 => MultiplexedEnumLevel::Invalid,
+            _ => MultiplexedEnumLevel::_Other(self.level_phys_val()),
+        }
+    }
+    #[inline(always)]
+    fn level_phys_val(&self) -> f32 {
+        let signal = self.raw[1];
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        (signal as f32) * factor + offset
+    }
+    /// Returns the raw value of `Level`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn level_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `Level`.
+    #[inline(always)]
+    pub fn set_level_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Sets the value of `Level`.
+    #[inline(always)]
+    pub fn set_level(&mut self, value: MultiplexedEnumLevel) -> Result<(), CanError> {
+        match value {
+            MultiplexedEnumLevel::On => self.set_level_raw_val(2),
+            MultiplexedEnumLevel::Invalid => self.set_level_raw_val(255),
+            MultiplexedEnumLevel::_Other(v) => self.set_level_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_level_phys_val(&mut self, value: f32) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_f32..=100_f32).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedEnum::MESSAGE_ID,
+            });
+        }
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 256_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: MultiplexedEnum::MESSAGE_ID,
+            });
+        }
+        let value = value as u8;
+        self.raw[1] = value;
+        Ok(())
     }
 }
 /// LargerIntsWithOffsets

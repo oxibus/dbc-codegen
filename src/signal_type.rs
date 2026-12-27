@@ -113,6 +113,22 @@ pub(crate) fn get_signal_raw_range(signal: &Signal) -> Option<(i128, i128)> {
     })
 }
 
+/// The raw value that a value description refers to, or `None` if it does not fit into the signal's bits.
+/// Files often list the bits of a negative value as an unsigned number, or `-1` for all bits of an unsigned signal.
+pub(crate) fn get_described_raw_value(signal: &Signal, described: i64) -> Option<i128> {
+    let (low, high) = get_signal_raw_range(signal)?;
+    let count = high.checked_sub(low)?.checked_add(1)?;
+    let signed_low = count.checked_div(-2)?;
+    let value = i128::from(described);
+    if !(signed_low..count).contains(&value) {
+        return None;
+    }
+    value
+        .checked_sub(low)?
+        .checked_rem_euclid(count)?
+        .checked_add(low)
+}
+
 /// Using the signal's parameters, find the range of values that it spans,
 /// or `None` if converting between raw and physical values can overflow `i128`.
 fn get_signal_value_range(signal: &Signal) -> Option<(i128, i128)> {
@@ -338,6 +354,26 @@ mod tests {
             None,
             "0 bit signal should be invalid",
         );
+    }
+
+    #[test]
+    fn test_get_described_raw_value() {
+        let raw = |sign, size, value| get_described_raw_value(&signal(sign, size, 1, 0), value);
+        assert_eq!(raw(Unsigned, 8, 255), Some(255));
+        assert_eq!(raw(Unsigned, 8, 256), None);
+        assert_eq!(raw(Unsigned, 8, -1), Some(255));
+        assert_eq!(raw(Unsigned, 8, -128), Some(128));
+        assert_eq!(raw(Unsigned, 8, -129), None);
+        assert_eq!(raw(Signed, 8, 127), Some(127));
+        assert_eq!(raw(Signed, 8, 128), Some(-128));
+        assert_eq!(raw(Signed, 8, 255), Some(-1));
+        assert_eq!(raw(Signed, 8, 256), None);
+        assert_eq!(raw(Signed, 8, -128), Some(-128));
+        assert_eq!(raw(Signed, 8, -129), None);
+        assert_eq!(raw(Unsigned, 1, -1), Some(1));
+        assert_eq!(raw(Signed, 1, 1), Some(-1));
+        assert_eq!(raw(Unsigned, 64, -1), Some(u64::MAX.into()));
+        assert_eq!(raw(Signed, 64, i64::MIN), Some(i64::MIN.into()));
     }
 
     #[test]

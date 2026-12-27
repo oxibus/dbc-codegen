@@ -201,7 +201,6 @@ fn all_features() {
 
 static BAD_TESTS: &[&str] = &[
     //
-    "empty_choice.snap.rs",
     "issue_184_extended_mux_cascaded_dumped.snap.rs",
     "issue_184_extended_mux_independent_multiplexors.snap.rs",
     "issue_184_extended_mux_independent_multiplexors_dumped.snap.rs",
@@ -215,12 +214,8 @@ static BAD_TESTS: &[&str] = &[
     "ford_lincoln_base_pt.snap.rs",
     "gm_global_a_lowspeed.snap.rs",
     "vw_meb.snap.rs",
-    "vw_mlb.snap.rs",
     "vw_mqbevo.snap.rs",
-    /* generator/chrysler */ "_stellantis_common.snap.rs",
     /* generator/honda */ "_bosch_2018.snap.rs",
-    /* generator/hyundai */ "hyundai_canfd.snap.rs",
-    /* generator/nissan */ "nissan_x_trail_2017.snap.rs",
     /* generator/subaru */ "_subaru_preglobal_2015.snap.rs",
 ];
 

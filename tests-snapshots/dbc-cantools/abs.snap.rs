@@ -4929,8 +4929,7 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_fl(&self) -> Bremse53DiagFl {
-        let signal = self.raw[4] & 0x03;
-        match signal {
+        match self.diag_fl_raw_val() {
             2 => Bremse53DiagFl::SignalError,
             1 => Bremse53DiagFl::LineError,
             0 => Bremse53DiagFl::SignalOk,
@@ -4959,7 +4958,16 @@ impl Bremse53 {
     /// Sets the value of `Diag_FL`.
     #[inline(always)]
     pub fn set_diag_fl(&mut self, value: Bremse53DiagFl) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Bremse53DiagFl::SignalError => self.set_diag_fl_raw_val(2),
+            Bremse53DiagFl::LineError => self.set_diag_fl_raw_val(1),
+            Bremse53DiagFl::SignalOk => self.set_diag_fl_raw_val(0),
+            Bremse53DiagFl::_Other(v) => self.set_diag_fl_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_diag_fl_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -4979,8 +4987,7 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_fr(&self) -> Bremse53DiagFr {
-        let signal = (self.raw[4] >> 2) & 0x03;
-        match signal {
+        match self.diag_fr_raw_val() {
             2 => Bremse53DiagFr::SignalError,
             1 => Bremse53DiagFr::LineError,
             0 => Bremse53DiagFr::SignalOk,
@@ -5009,7 +5016,16 @@ impl Bremse53 {
     /// Sets the value of `Diag_FR`.
     #[inline(always)]
     pub fn set_diag_fr(&mut self, value: Bremse53DiagFr) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Bremse53DiagFr::SignalError => self.set_diag_fr_raw_val(2),
+            Bremse53DiagFr::LineError => self.set_diag_fr_raw_val(1),
+            Bremse53DiagFr::SignalOk => self.set_diag_fr_raw_val(0),
+            Bremse53DiagFr::_Other(v) => self.set_diag_fr_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_diag_fr_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -5029,8 +5045,7 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_rl(&self) -> Bremse53DiagRl {
-        let signal = (self.raw[4] >> 4) & 0x03;
-        match signal {
+        match self.diag_rl_raw_val() {
             2 => Bremse53DiagRl::SignalError,
             1 => Bremse53DiagRl::LineError,
             0 => Bremse53DiagRl::SignalOk,
@@ -5059,7 +5074,16 @@ impl Bremse53 {
     /// Sets the value of `Diag_RL`.
     #[inline(always)]
     pub fn set_diag_rl(&mut self, value: Bremse53DiagRl) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Bremse53DiagRl::SignalError => self.set_diag_rl_raw_val(2),
+            Bremse53DiagRl::LineError => self.set_diag_rl_raw_val(1),
+            Bremse53DiagRl::SignalOk => self.set_diag_rl_raw_val(0),
+            Bremse53DiagRl::_Other(v) => self.set_diag_rl_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_diag_rl_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -5079,8 +5103,7 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_rr(&self) -> Bremse53DiagRr {
-        let signal = self.raw[4] >> 6;
-        match signal {
+        match self.diag_rr_raw_val() {
             2 => Bremse53DiagRr::SignalError,
             1 => Bremse53DiagRr::LineError,
             0 => Bremse53DiagRr::SignalOk,
@@ -5109,7 +5132,16 @@ impl Bremse53 {
     /// Sets the value of `Diag_RR`.
     #[inline(always)]
     pub fn set_diag_rr(&mut self, value: Bremse53DiagRr) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Bremse53DiagRr::SignalError => self.set_diag_rr_raw_val(2),
+            Bremse53DiagRr::LineError => self.set_diag_rr_raw_val(1),
+            Bremse53DiagRr::SignalOk => self.set_diag_rr_raw_val(0),
+            Bremse53DiagRr::_Other(v) => self.set_diag_rr_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_diag_rr_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -5344,8 +5376,7 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn abs_fault_info(&self) -> Bremse53AbsFaultInfo {
-        let signal = self.raw[5] >> 6;
-        match signal {
+        match self.abs_fault_info_raw_val() {
             2 => Bremse53AbsFaultInfo::ActiveFaultsStored,
             1 => Bremse53AbsFaultInfo::InactiveFaultsStored,
             0 => Bremse53AbsFaultInfo::NoFaultsStored,
@@ -5377,7 +5408,20 @@ impl Bremse53 {
         &mut self,
         value: Bremse53AbsFaultInfo,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Bremse53AbsFaultInfo::ActiveFaultsStored => {
+                self.set_abs_fault_info_raw_val(2)
+            }
+            Bremse53AbsFaultInfo::InactiveFaultsStored => {
+                self.set_abs_fault_info_raw_val(1)
+            }
+            Bremse53AbsFaultInfo::NoFaultsStored => self.set_abs_fault_info_raw_val(0),
+            Bremse53AbsFaultInfo::_Other(v) => self.set_abs_fault_info_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_abs_fault_info_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -5488,6 +5532,7 @@ pub enum Bremse53DiagFl {
     SignalError,
     LineError,
     SignalOk,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<Bremse53DiagFl> for u8 {
@@ -5506,6 +5551,7 @@ pub enum Bremse53DiagFr {
     SignalError,
     LineError,
     SignalOk,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<Bremse53DiagFr> for u8 {
@@ -5524,6 +5570,7 @@ pub enum Bremse53DiagRl {
     SignalError,
     LineError,
     SignalOk,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<Bremse53DiagRl> for u8 {
@@ -5542,6 +5589,7 @@ pub enum Bremse53DiagRr {
     SignalError,
     LineError,
     SignalOk,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<Bremse53DiagRr> for u8 {
@@ -5560,6 +5608,7 @@ pub enum Bremse53AbsFaultInfo {
     ActiveFaultsStored,
     InactiveFaultsStored,
     NoFaultsStored,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<Bremse53AbsFaultInfo> for u8 {

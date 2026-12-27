@@ -80,8 +80,7 @@ impl DriverHeartbeat {
     /// - Receivers: SENSOR, MOTOR
     #[inline(always)]
     pub fn driver_heartbeat_cmd(&self) -> DriverHeartbeatDriverHeartbeatCmd {
-        let signal = self.raw[0];
-        match signal {
+        match self.driver_heartbeat_cmd_raw_val() {
             2 => DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdReboot,
             1 => DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdSync,
             0 => DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdNoop,
@@ -117,7 +116,24 @@ impl DriverHeartbeat {
         &mut self,
         value: DriverHeartbeatDriverHeartbeatCmd,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdReboot => {
+                self.set_driver_heartbeat_cmd_raw_val(2)
+            }
+            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdSync => {
+                self.set_driver_heartbeat_cmd_raw_val(1)
+            }
+            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdNoop => {
+                self.set_driver_heartbeat_cmd_raw_val(0)
+            }
+            DriverHeartbeatDriverHeartbeatCmd::_Other(v) => {
+                self.set_driver_heartbeat_cmd_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_driver_heartbeat_cmd_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: DriverHeartbeat::MESSAGE_ID,
@@ -171,6 +187,7 @@ pub enum DriverHeartbeatDriverHeartbeatCmd {
     DriverHeartbeatCmdReboot,
     DriverHeartbeatCmdSync,
     DriverHeartbeatCmdNoop,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<DriverHeartbeatDriverHeartbeatCmd> for u8 {
@@ -232,8 +249,7 @@ impl IoDebug {
     /// - Receivers: DBG
     #[inline(always)]
     pub fn io_debug_test_enum(&self) -> IoDebugIoDebugTestEnum {
-        let signal = self.raw[1];
-        match signal {
+        match self.io_debug_test_enum_raw_val() {
             2 => IoDebugIoDebugTestEnum::IoDebugTest2EnumTwo,
             1 => IoDebugIoDebugTestEnum::IoDebugTest2EnumOne,
             _ => IoDebugIoDebugTestEnum::_Other(self.io_debug_test_enum_phys_val()),
@@ -264,7 +280,19 @@ impl IoDebug {
         &mut self,
         value: IoDebugIoDebugTestEnum,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            IoDebugIoDebugTestEnum::IoDebugTest2EnumTwo => {
+                self.set_io_debug_test_enum_raw_val(2)
+            }
+            IoDebugIoDebugTestEnum::IoDebugTest2EnumOne => {
+                self.set_io_debug_test_enum_raw_val(1)
+            }
+            IoDebugIoDebugTestEnum::_Other(v) => self.set_io_debug_test_enum_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_io_debug_test_enum_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IoDebug::MESSAGE_ID,
@@ -445,6 +473,7 @@ impl embedded_can::Frame for IoDebug {
 pub enum IoDebugIoDebugTestEnum {
     IoDebugTest2EnumTwo,
     IoDebugTest2EnumOne,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<IoDebugIoDebugTestEnum> for u8 {

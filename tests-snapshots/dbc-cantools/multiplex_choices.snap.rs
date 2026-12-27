@@ -170,6 +170,7 @@ impl embedded_can::Frame for Message1 {
 pub enum Message1BitL {
     Off,
     On,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<Message1BitL> for bool {
@@ -187,6 +188,7 @@ pub enum Message1Multiplexor {
     Multiplexor8,
     Multiplexor16,
     Multiplexor24,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<Message1Multiplexor> for u8 {
@@ -221,8 +223,7 @@ impl Message1MultiplexorM8 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn bit_l(&self) -> Message1BitL {
-        let signal = self.raw[3] & 0x01;
-        match signal {
+        match self.bit_l_raw_val() {
             0 => Message1BitL::Off,
             1 => Message1BitL::On,
             _ => Message1BitL::_Other(self.bit_l_phys_val()),
@@ -250,7 +251,15 @@ impl Message1MultiplexorM8 {
     /// Sets the value of `BIT_L`.
     #[inline(always)]
     pub fn set_bit_l(&mut self, value: Message1BitL) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            Message1BitL::Off => self.set_bit_l_raw_val(0),
+            Message1BitL::On => self.set_bit_l_raw_val(1),
+            Message1BitL::_Other(v) => self.set_bit_l_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_bit_l_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
         Ok(())
@@ -748,6 +757,7 @@ pub enum Message2Multiplexor {
     Multiplexor8,
     Multiplexor16,
     Multiplexor24,
+    /// The physical value, if the raw value has no description.
     _Other(u8),
 }
 impl From<Message2Multiplexor> for u8 {

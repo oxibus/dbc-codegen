@@ -179,8 +179,7 @@ impl ExampleMessage {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn enable(&self) -> ExampleMessageEnable {
-        let signal = self.raw[0] >> 7;
-        match signal {
+        match self.enable_raw_val() {
             0 => ExampleMessageEnable::Disabled,
             1 => ExampleMessageEnable::Enabled,
             _ => ExampleMessageEnable::_Other(self.enable_phys_val()),
@@ -208,7 +207,15 @@ impl ExampleMessage {
     /// Sets the value of `Enable`.
     #[inline(always)]
     pub fn set_enable(&mut self, value: ExampleMessageEnable) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            ExampleMessageEnable::Disabled => self.set_enable_raw_val(0),
+            ExampleMessageEnable::Enabled => self.set_enable_raw_val(1),
+            ExampleMessageEnable::_Other(v) => self.set_enable_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_enable_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
@@ -257,6 +264,7 @@ impl embedded_can::Frame for ExampleMessage {
 pub enum ExampleMessageEnable {
     Disabled,
     Enabled,
+    /// The physical value, if the raw value has no description.
     _Other(bool),
 }
 impl From<ExampleMessageEnable> for bool {
