@@ -78,10 +78,15 @@ pub fn node_field_name(name: &str) -> String {
 }
 
 pub fn sanitize_name(x: &str, prefix: &str, to_case: fn(&str) -> String) -> String {
-    if keywords::is_keyword(x) || !x.starts_with(|c: char| c.is_ascii_alphabetic()) {
-        format!("{prefix}{}", to_case(x))
+    // Unlike Rust, `heck` treats all numeric characters as a part of the name, e.g. `²`
+    let name = to_case(x).replace(|c| !unicode_ident::is_xid_continue(c), "");
+    if keywords::is_keyword(x)
+        || keywords::is_generated_keyword(&name)
+        || !x.starts_with(|c: char| c.is_ascii_alphabetic())
+    {
+        format!("{prefix}{name}")
     } else {
-        to_case(x)
+        name
     }
 }
 
@@ -133,7 +138,24 @@ pub fn is_valid_type_path(s: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{is_screaming_snake_case, is_valid_ident, is_valid_type_path};
+    use super::{is_screaming_snake_case, is_valid_ident, is_valid_type_path, sanitize_name};
+    use heck::{ToPascalCase, ToSnakeCase};
+
+    #[test]
+    fn sanitized_names() {
+        let field = |name| sanitize_name(name, "x", ToSnakeCase::to_snake_case);
+        assert_eq!(field("Speed"), "speed");
+        assert_eq!(field("Gen"), "xgen");
+        assert_eq!(field("type_"), "xtype");
+        assert_eq!(field("_4Drive"), "x4drive");
+        let variant = |name| sanitize_name(name, "X", ToPascalCase::to_pascal_case);
+        assert_eq!(variant("Self_"), "XSelf");
+        assert_eq!(variant("Gen"), "Gen");
+        assert_eq!(variant("False."), "False");
+        assert_eq!(variant("m/s²"), "MS");
+        assert_eq!(variant("²"), "X");
+        assert_eq!(variant("geöffnet"), "Geöffnet");
+    }
 
     #[test]
     fn idents() {

@@ -15,7 +15,8 @@ mod pad;
 mod signal_type;
 mod utils;
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::hash_map::Entry;
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs::OpenOptions;
 use std::io::{BufWriter, Write};
 use std::path::Path;
@@ -1172,7 +1173,16 @@ impl Config<'_> {
         writeln!(w, "pub enum {type_name} {{")?;
         {
             let mut w = PadAdapter::wrap(w);
-            for EnumVariant { name, values } in &variants {
+            for EnumVariant {
+                name,
+                description,
+                is_renamed,
+                values,
+            } in &variants
+            {
+                if *is_renamed {
+                    writeln!(w, "/// Renamed from {description:?} to avoid a name clash.")?;
+                }
                 match values {
                     DescribedValues::Single(_) => writeln!(w, "{name},")?,
                     DescribedValues::Several(_) => {
@@ -1211,7 +1221,7 @@ impl Config<'_> {
                 writeln!(w, "{assign}match val {{")?;
                 {
                     let mut w = PadAdapter::wrap(&mut w);
-                    for EnumVariant { name, values } in &variants {
+                    for EnumVariant { name, values, .. } in &variants {
                         match values {
                             DescribedValues::Single(value) => {
                                 let literal = if is_bool {
@@ -1889,8 +1899,11 @@ fn render_raw_accessors(w: &mut impl Write, signal: &Signal, msg: &Message) -> R
 }
 
 /// Enum variant with the raw values that have its description.
-struct EnumVariant {
+struct EnumVariant<'a> {
     name: String,
+    description: &'a str,
+    /// The name has a number, because another description results in the same name.
+    is_renamed: bool,
     values: DescribedValues,
 }
 
@@ -1924,10 +1937,12 @@ fn any_of_pattern(values: &BTreeSet<i128>) -> String {
     format!("({})", values.join(" | "))
 }
 
-/// Group the described values by the name of their variant.
+/// Group the described values by their description, ignoring differences in case, spaces and
+/// underscores that do not matter for the name of the variant.
 /// Skips values that the signal cannot have, and all but the first description of the same value.
-fn enum_variants(descriptions: &[ValDescription], signal: &Signal) -> Vec<EnumVariant> {
+fn enum_variants<'a>(descriptions: &'a [ValDescription], signal: &Signal) -> Vec<EnumVariant<'a>> {
     let mut seen_values = BTreeSet::new();
+    let mut indexes: HashMap<_, usize> = HashMap::new();
     let mut variants: Vec<EnumVariant> = Vec::new();
     for description in descriptions {
         let Some(value) = get_described_raw_value(signal, description.id) else {
@@ -1936,14 +1951,44 @@ fn enum_variants(descriptions: &[ValDescription], signal: &Signal) -> Vec<EnumVa
         if !seen_values.insert(value) {
             continue;
         }
-        let name = value_variant_name(&description.description);
-        if let Some(variant) = variants.iter_mut().find(|v| v.name == name) {
-            variant.values.insert(value);
-        } else {
-            variants.push(EnumVariant {
-                name,
-                values: DescribedValues::Single(value),
-            });
+        let description = description.description.as_str();
+        let name = value_variant_name(description);
+        let words = description
+            .replace(|c: char| c.is_whitespace() || c == '_', "")
+            .to_lowercase();
+        match indexes.entry((name.clone(), words)) {
+            Entry::Occupied(index) => variants[*index.get()].values.insert(value),
+            Entry::Vacant(entry) => {
+                entry.insert(variants.len());
+                variants.push(EnumVariant {
+                    name,
+                    description,
+                    is_renamed: false,
+                    values: DescribedValues::Single(value),
+                });
+            }
+        }
+    }
+
+    // Rust names have no symbols, so e.g. `+5V` and `-5V` need a number. It must not result in the
+    // name of another variant.
+    let mut used: HashSet<String> = variants.iter().map(|v| v.name.clone()).collect();
+    let mut numbers = HashMap::new();
+    for variant in &mut variants {
+        let numbers = match numbers.entry(variant.name.clone()) {
+            Entry::Occupied(entry) => entry.into_mut(),
+            Entry::Vacant(entry) => {
+                // The first variant with this name keeps it
+                entry.insert(2_u64..);
+                continue;
+            }
+        };
+        let name = numbers
+            .map(|v| value_variant_name(&format!("{}_{v}", variant.description)))
+            .find(|v| used.insert(v.clone()));
+        if let Some(name) = name {
+            variant.name = name;
+            variant.is_renamed = true;
         }
     }
     variants

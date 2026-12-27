@@ -27,7 +27,8 @@ use can_messages::{
     SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal,
     UnspecifiedLimits, UnusualEnums, UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated,
     UnusualEnumsUndescribed, UnusualEnumsWide, WithoutMultiplexor, X4multiplexedNameClash,
-    X4multiplexedNameClashSelectorM0, X4multiplexedNameClashSelectorM1, no_signals,
+    X4multiplexedNameClashSelectorM0, X4multiplexedNameClashSelectorM1, XSelf, XSelfLevel,
+    no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
@@ -564,6 +565,33 @@ fn described_values_are_symmetrical() {
         m.set_bits(value).unwrap();
         assert_eq!((m.bits(), m.bits_raw_val()), (value, raw));
         assert_eq!(u8::from(value), raw);
+    }
+}
+
+#[test]
+fn names_that_are_not_valid_in_rust() {
+    use XSelfLevel as Level;
+    let mut m = XSelf::new(1, 2, Level::X5v2).unwrap();
+    assert_eq!((m.xgen(), m.xtype(), m.level_raw_val()), (1, 2, 1));
+    for (value, raw) in [
+        (Level::X5v(0), 0),
+        (Level::X5v2, 1),
+        (Level::X5v(2), 2),
+        (Level::MS, 3),
+        (Level::NotUsed(4), 4),
+        (Level::NotUsed(5), 5),
+        (Level::XOther, 6),
+        (Level::X, 7),
+        (Level::Mode, 8),
+        // `Mode2` is the name of the next description
+        (Level::Mode3, 9),
+        (Level::Mode2, 10),
+        (Level::Ab, 11),
+        (Level::AB, 12),
+        (Level::Other(13), 13),
+    ] {
+        m.set_level(value).unwrap();
+        assert_eq!((m.level(), m.level_raw_val()), (value, raw));
     }
 }
 

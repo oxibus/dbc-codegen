@@ -30,6 +30,7 @@ prettyplease = "0.3.0"
 quote = "1.0.45"
 syn = "3.0.6"
 typed-builder = "0.23.0"
+unicode-ident = "1.0.24"
 
 [dev-dependencies]
 embedded-can = "0.4.1"

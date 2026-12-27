@@ -2087,7 +2087,8 @@ impl CruiseButtons2 {
     #[inline(always)]
     pub fn lka_gap_button(&self) -> CruiseButtons2LkaGapButton {
         match self.lka_gap_button_raw_val() {
-            v @ (1 | 2) => CruiseButtons2LkaGapButton::X(v),
+            2 => CruiseButtons2LkaGapButton::X,
+            1 => CruiseButtons2LkaGapButton::X2,
             0 => CruiseButtons2LkaGapButton::None,
             _ => CruiseButtons2LkaGapButton::Other(self.lka_gap_button_phys_val()),
         }
@@ -2122,14 +2123,8 @@ impl CruiseButtons2 {
         value: CruiseButtons2LkaGapButton,
     ) -> Result<(), CanError> {
         match value {
-            CruiseButtons2LkaGapButton::X(v @ (1 | 2)) => {
-                self.set_lka_gap_button_raw_val(v)
-            }
-            CruiseButtons2LkaGapButton::X(_) => {
-                return Err(CanError::ParameterOutOfRange {
-                    message_id: CruiseButtons2::MESSAGE_ID,
-                });
-            }
+            CruiseButtons2LkaGapButton::X => self.set_lka_gap_button_raw_val(2),
+            CruiseButtons2LkaGapButton::X2 => self.set_lka_gap_button_raw_val(1),
             CruiseButtons2LkaGapButton::None => self.set_lka_gap_button_raw_val(0),
             CruiseButtons2LkaGapButton::Other(v) => self.set_lka_gap_button_phys_val(v)?,
         }
@@ -2188,8 +2183,9 @@ impl embedded_can::Frame for CruiseButtons2 {
 /// Defined values for LKAGapButton
 #[derive(Clone, Copy, PartialEq)]
 pub enum CruiseButtons2LkaGapButton {
-    /// The raw value, because several values have this description.
-    X(u8),
+    X,
+    /// Renamed from "??" to avoid a name clash.
+    X2,
     None,
     /// The physical value, if the raw value has no description.
     Other(u8),
@@ -2197,7 +2193,8 @@ pub enum CruiseButtons2LkaGapButton {
 impl From<CruiseButtons2LkaGapButton> for u8 {
     fn from(val: CruiseButtons2LkaGapButton) -> u8 {
         match val {
-            CruiseButtons2LkaGapButton::X(v) => v,
+            CruiseButtons2LkaGapButton::X => 2,
+            CruiseButtons2LkaGapButton::X2 => 1,
             CruiseButtons2LkaGapButton::None => 0,
             CruiseButtons2LkaGapButton::Other(x) => x,
         }

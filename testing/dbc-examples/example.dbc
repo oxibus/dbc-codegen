@@ -182,6 +182,11 @@ BO_ 1364 UnusualEnums: 10 Sit
  SG_ Negated : 8|8@1+ (-1,0) [-250|0] "" Vector__XXX
  SG_ Wide : 16|64@1- (1,0) [0|0] "" Vector__XXX
 
+BO_ 1392 Self_: 3 Sit
+ SG_ Gen : 0|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ type_ : 8|8@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ Level : 16|8@1+ (1,0) [0|0] "" Vector__XXX
+
 BO_ 1365 MultiplexedEnum: 2 Sit
  SG_ Mux M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
  SG_ Level m1 : 8|8@1+ (0.5,0) [0|100] "" Vector__XXX
@@ -295,6 +300,7 @@ VAL_ 1364 Inverted 0 "Any" 1 "Any";
 VAL_ 1364 Undescribed 4 "Ignored" -3 "Ignored";
 VAL_ 1364 Negated 0 "Off" 255 "Invalid";
 VAL_ 1364 Wide -9223372036854775808 "Min" -1 "Invalid";
+VAL_ 1392 Level 0 "+5V" 1 "-5V" 2 "+5V" 3 "m/s²" 4 "Not used" 5 "NOT_USED" 6 "Other" 7 "²" 8 "Mode" 9 "Mode*" 10 "Mode 2" 11 "ab" 12 "a_b";
 VAL_ 1365 Level 2 "On" 255 "Invalid";
 VAL_ 1362 Single 0 "Zero";
 
