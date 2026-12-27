@@ -176,7 +176,7 @@ impl embedded_can::Frame for TestMessage1 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -274,6 +274,7 @@ impl TestMessage2 {
         if !(0..=32767).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
+                signal: "Signal4",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -315,6 +316,7 @@ impl TestMessage2 {
         if !(0..=32767).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
+                signal: "Signal5",
             });
         }
         self.raw[1] = (self.raw[1] & 0x7f) | ((value.to_le_bytes()[0] << 7) & 0x80);
@@ -357,6 +359,7 @@ impl TestMessage2 {
         if !(0..=32767).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
+                signal: "Signal6",
             });
         }
         self.raw[3] = (self.raw[3] & 0x3f) | ((value.to_le_bytes()[0] << 6) & 0xc0);
@@ -399,6 +402,7 @@ impl TestMessage2 {
         if !(0..=32767).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
+                signal: "Signal7",
             });
         }
         self.raw[5] = (self.raw[5] & 0x1f) | ((value.to_le_bytes()[0] << 5) & 0xe0);
@@ -441,6 +445,7 @@ impl TestMessage2 {
         if !(0..=32767).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TestMessage2::MESSAGE_ID,
+                signal: "Signal8",
             });
         }
         self.raw[7] = (self.raw[7] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
@@ -466,7 +471,7 @@ impl embedded_can::Frame for TestMessage2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -496,6 +501,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -503,7 +510,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {

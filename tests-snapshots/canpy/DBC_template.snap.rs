@@ -80,7 +80,7 @@ impl CanMultiplexed {
     }
     /// Selects the active multiplexed sub-message for `Multiplexer`.
     pub fn multiplexer_multiplexed(
-        &mut self,
+        &self,
     ) -> Result<CanMultiplexedMultiplexerIndex, CanError> {
         match self.multiplexer_raw_val() {
             0 => {
@@ -153,7 +153,7 @@ impl embedded_can::Frame for CanMultiplexed {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -427,6 +427,7 @@ impl CanMessage {
         if !(0_u64..=100_u64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanMessage::MESSAGE_ID,
+                signal: "Signal1",
             });
         }
         let factor = 100;
@@ -439,6 +440,7 @@ impl CanMessage {
             .filter(|v| (0..=4294967295).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: CanMessage::MESSAGE_ID,
+                signal: "Signal1",
             })?;
         let value = value as u32;
         self.raw[4] = value.to_le_bytes()[0];
@@ -509,7 +511,7 @@ impl embedded_can::Frame for CanMessage {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -539,6 +541,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -546,7 +550,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {

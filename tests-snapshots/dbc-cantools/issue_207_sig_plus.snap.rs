@@ -88,6 +88,7 @@ impl MyMsg {
         if !(-128_i16..=127_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
+                signal: "myExtraSigWithPlus",
             });
         }
         let factor = 1;
@@ -97,6 +98,7 @@ impl MyMsg {
             .filter(|v| (-128..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
+                signal: "myExtraSigWithPlus",
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -139,6 +141,7 @@ impl MyMsg {
         if !(-128_i16..=127_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
+                signal: "myNormalSig",
             });
         }
         let factor = 1;
@@ -148,6 +151,7 @@ impl MyMsg {
             .filter(|v| (-128..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
+                signal: "myNormalSig",
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -172,7 +176,7 @@ impl embedded_can::Frame for MyMsg {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -202,6 +206,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -209,7 +215,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {

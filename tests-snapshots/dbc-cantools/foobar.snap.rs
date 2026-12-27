@@ -110,6 +110,7 @@ impl Foo {
         if !(229.53_f32..=270.47_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
+                signal: "Foo",
             });
         }
         let factor = 0.01_f32;
@@ -118,6 +119,7 @@ impl Foo {
         if !(value > -2048.5_f32 && value < 2047.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
+                signal: "Foo",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -177,6 +179,7 @@ impl Foo {
         if !(0_f32..=5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
+                signal: "Bar",
             });
         }
         let factor = 0.1_f32;
@@ -185,6 +188,7 @@ impl Foo {
         if value.is_finite() && !raw.is_finite() {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
+                signal: "Bar",
             });
         }
         let value = raw;
@@ -214,7 +218,7 @@ impl embedded_can::Frame for Foo {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -301,6 +305,7 @@ impl Fum {
         if !(0_i16..=10_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Fum::MESSAGE_ID,
+                signal: "Fum",
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -364,6 +369,7 @@ impl Fum {
         if !(0_i16..=8_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Fum::MESSAGE_ID,
+                signal: "Fam",
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -389,7 +395,7 @@ impl embedded_can::Frame for Fum {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -517,7 +523,7 @@ impl embedded_can::Frame for Bar {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -684,7 +690,7 @@ impl embedded_can::Frame for CanFd {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -768,6 +774,7 @@ impl Foobar {
         if !(0_i16..=1_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foobar::MESSAGE_ID,
+                signal: "ACC_02_CRC",
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -793,7 +800,7 @@ impl embedded_can::Frame for Foobar {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -823,6 +830,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -830,7 +839,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {

@@ -1080,11 +1080,7 @@ impl Config<'_> {
 
                 {
                     let mut w = PadAdapter::wrap(&mut *w);
-                    let typ = msg.type_name();
-                    writeln!(
-                        w,
-                        r"return Err(CanError::ParameterOutOfRange {{ message_id: {typ}::MESSAGE_ID }});",
-                    )?;
+                    writeln!(w, "return Err({});", out_of_range_error(msg, signal))?;
                 }
 
                 writeln!(w, r"}}")?;
@@ -1117,7 +1113,7 @@ impl Config<'_> {
         )?;
         writeln!(
             w,
-            "pub fn {field}_multiplexed(&mut self) -> Result<{typ}, CanError> {{"
+            "pub fn {field}_multiplexed(&self) -> Result<{typ}, CanError> {{"
         )?;
 
         let multiplexed_signals = multiplexed_signals(dbc, msg, signal)?;
@@ -1137,14 +1133,16 @@ impl Config<'_> {
                         multiplexed_name = multiplexed_enum_variant_name(msg, signal, *idx)?,
                     )?;
                 }
-                let to_u16 = match ValType::from_signal_int(signal) {
-                    ValType::UnsignedInt(IntSize::Size8) => "index.into()",
-                    ValType::UnsignedInt(IntSize::Size16) => "index",
-                    _ => "u16::try_from(index).unwrap_or(u16::MAX)",
+                let to_i64 = match ValType::from_signal_int(signal) {
+                    ValType::SignedInt(IntSize::Size64) => "index",
+                    ValType::UnsignedInt(IntSize::Size64) => {
+                        "i64::try_from(index).unwrap_or(i64::MAX)"
+                    }
+                    _ => "index.into()",
                 };
                 writeln!(
                     w,
-                    "index => Err(CanError::InvalidMultiplexor {{ message_id: {}::MESSAGE_ID, multiplexor: {to_u16} }}),",
+                    "index => Err(CanError::InvalidMultiplexor {{ message_id: {}::MESSAGE_ID, multiplexor: {to_i64} }}),",
                     msg.type_name(),
                 )?;
             }
@@ -1378,8 +1376,8 @@ fn render_set_variant(
                     )?;
                     writeln!(
                         w,
-                        "{enum_type}::{name}(_) => return Err(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}),",
-                        msg.type_name(),
+                        "{enum_type}::{name}(_) => return Err({}),",
+                        out_of_range_error(msg, signal),
                     )?;
                 }
             }
@@ -1617,11 +1615,7 @@ fn ieee_float_to_payload(
         writeln!(w, "let raw = (value - offset) / factor;")?;
         // Infinity and NaN are valid, but scaling must not turn a finite value into them
         writeln!(w, "if value.is_finite() && !raw.is_finite() {{")?;
-        writeln!(
-            w,
-            "    return Err(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }});",
-            msg.type_name(),
-        )?;
+        writeln!(w, "    return Err({});", out_of_range_error(msg, signal))?;
         writeln!(w, "}}")?;
         writeln!(w, "let value = raw;")?;
     }
@@ -1716,6 +1710,15 @@ fn read_fn(signal: &Signal, msg: &Message, signed: bool) -> Result<String> {
     bit_access::read_expr(signal.byte_order, start, end, size, signed)
 }
 
+/// Expression creating the error for a value that the signal cannot have.
+fn out_of_range_error(msg: &Message, signal: &Signal) -> String {
+    format!(
+        "CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID, signal: {:?} }}",
+        msg.type_name(),
+        signal.name,
+    )
+}
+
 /// Keeps the raw limits finite, even if the factor is zero.
 const MAX_EXTRA_BITS: f64 = 100.0;
 
@@ -1731,10 +1734,7 @@ fn signal_to_payload(
         get_signal_raw_range(signal).context("only signals of 1 to 64 bits are supported")?;
     let typ = ValType::from_signal(signal);
     let raw_typ = ValType::from_signal_int(signal);
-    let err = format!(
-        "CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}",
-        msg.type_name(),
-    );
+    let err = out_of_range_error(msg, signal);
     match typ {
         ValType::Bool => {
             // Map boolean to byte so we can pack it
@@ -2017,7 +2017,7 @@ impl embedded_can::Frame for {0} {{
     }}
 
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {{
-        unimplemented!()
+        None
     }}
 
     fn is_extended(&self) -> bool {{
@@ -2279,6 +2279,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -2286,7 +2288,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 
@@ -2317,14 +2319,19 @@ impl core::fmt::Display for CanError {
 
         match self {
             Self::UnknownMessageId(id) => { defmt::write!(f, "UnknownMessageId({})", FormatId(id)); }
-            Self::ParameterOutOfRange { message_id } => {
-                defmt::write!(f, "ParameterOutOfRange {{ message_id: {} }}", FormatId(message_id));
+            Self::ParameterOutOfRange { message_id, signal } => {
+                defmt::write!(
+                    f,
+                    "ParameterOutOfRange {{ message_id: {}, signal: {=str} }}",
+                    FormatId(message_id),
+                    signal
+                );
             }
             Self::InvalidPayloadSize => { defmt::write!(f, "InvalidPayloadSize"); }
             Self::InvalidMultiplexor { message_id, multiplexor } => {
                 defmt::write!(
                     f,
-                    "InvalidMultiplexor {{ message_id: {}, multiplexor: {=u16} }}",
+                    "InvalidMultiplexor {{ message_id: {}, multiplexor: {=i64} }}",
                     FormatId(message_id),
                     multiplexor
                 );

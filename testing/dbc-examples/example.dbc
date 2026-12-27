@@ -166,6 +166,10 @@ BO_ 1356 SignedMultiplexor: 2 Sit
  SG_ Mux M : 0|4@1- (1,0) [-8|7] "" Vector__XXX
  SG_ A m7 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
 
+BO_ 1393 WideMultiplexor: 5 Sit
+ SG_ Mux M : 0|32@1+ (1,0) [0|0] "" Vector__XXX
+ SG_ A m70000 : 32|8@1+ (1,0) [0|0] "" Vector__XXX
+
 BO_ 1353 ClashingNames: 3 Sit
  SG_ Res : 0|8@1+ (1,0) [0|255] "" Vector__XXX
  SG_ U : 8|8@1+ (1,0) [0|255] "" Vector__XXX

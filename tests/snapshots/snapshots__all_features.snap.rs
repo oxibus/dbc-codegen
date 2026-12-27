@@ -79,6 +79,8 @@ pub enum Messages {
     BigEndianMultiplexor(BigEndianMultiplexor),
     /// SignedMultiplexor
     SignedMultiplexor(SignedMultiplexor),
+    /// WideMultiplexor
+    WideMultiplexor(WideMultiplexor),
     /// ClashingNames
     ClashingNames(ClashingNames),
     /// SingleBits
@@ -221,6 +223,9 @@ impl Messages {
             }
             SignedMultiplexor::MESSAGE_ID => {
                 Messages::SignedMultiplexor(SignedMultiplexor::try_from(payload)?)
+            }
+            WideMultiplexor::MESSAGE_ID => {
+                Messages::WideMultiplexor(WideMultiplexor::try_from(payload)?)
             }
             ClashingNames::MESSAGE_ID => {
                 Messages::ClashingNames(ClashingNames::try_from(payload)?)
@@ -369,6 +374,7 @@ impl Foo {
         if !(0_f32..=63.999023_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
+                signal: "Voltage",
             });
         }
         let factor = 0.000976562_f32;
@@ -377,6 +383,7 @@ impl Foo {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
+                signal: "Voltage",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -424,6 +431,7 @@ impl Foo {
         if !(-2048_f32..=2047.9375_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
+                signal: "Current",
             });
         }
         let factor = 0.0625_f32;
@@ -432,6 +440,7 @@ impl Foo {
         if !(value > -32768.5_f32 && value < 32767.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
+                signal: "Current",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -458,7 +467,7 @@ impl embedded_can::Frame for Foo {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -588,11 +597,13 @@ impl Bar {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
+                signal: "One",
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
+                signal: "One",
             });
         }
         self.raw[1] = (self.raw[1] & 0x3f) | ((value << 6) & 0xc0);
@@ -635,6 +646,7 @@ impl Bar {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
+                signal: "Two",
             });
         }
         let factor = 0.39_f32;
@@ -643,6 +655,7 @@ impl Bar {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
+                signal: "Two",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -707,11 +720,13 @@ impl Bar {
         if !(0_u8..=7_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
+                signal: "Three",
             });
         }
         if !(0..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
+                signal: "Three",
             });
         }
         self.raw[1] = (self.raw[1] & 0xc7) | ((value << 3) & 0x38);
@@ -775,11 +790,13 @@ impl Bar {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
+                signal: "Four",
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bar::MESSAGE_ID,
+                signal: "Four",
             });
         }
         self.raw[1] = (self.raw[1] & 0xf9) | ((value << 1) & 0x06);
@@ -857,7 +874,7 @@ impl embedded_can::Frame for Bar {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1073,11 +1090,13 @@ impl X4wd {
         if !(0_u8..=7_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4wd::MESSAGE_ID,
+                signal: "_4DRIVE",
             });
         }
         if !(0..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4wd::MESSAGE_ID,
+                signal: "_4DRIVE",
             });
         }
         self.raw[1] = (self.raw[1] & 0xc7) | ((value << 3) & 0x38);
@@ -1101,7 +1120,7 @@ impl embedded_can::Frame for X4wd {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1248,11 +1267,13 @@ impl Amet {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
+                signal: "One",
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
+                signal: "One",
             });
         }
         self.raw[1] = (self.raw[1] & 0x3f) | ((value << 6) & 0xc0);
@@ -1295,6 +1316,7 @@ impl Amet {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
+                signal: "Two",
             });
         }
         let factor = 0.39_f32;
@@ -1303,6 +1325,7 @@ impl Amet {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
+                signal: "Two",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -1343,11 +1366,13 @@ impl Amet {
         if !(0_u8..=7_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
+                signal: "Three",
             });
         }
         if !(0..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
+                signal: "Three",
             });
         }
         self.raw[2] = (self.raw[2] & 0xe3) | ((value << 2) & 0x1c);
@@ -1387,11 +1412,13 @@ impl Amet {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
+                signal: "Four",
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Amet::MESSAGE_ID,
+                signal: "Four",
             });
         }
         self.raw[3] = (self.raw[3] & 0x9f) | ((value << 5) & 0x60);
@@ -1449,7 +1476,7 @@ impl embedded_can::Frame for Amet {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1597,6 +1624,7 @@ impl Dolor {
         if !(0_f32..=130_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Dolor::MESSAGE_ID,
+                signal: "OneFloat",
             });
         }
         let factor = 0.5_f32;
@@ -1605,6 +1633,7 @@ impl Dolor {
         if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Dolor::MESSAGE_ID,
+                signal: "OneFloat",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1632,7 +1661,7 @@ impl embedded_can::Frame for Dolor {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1757,7 +1786,7 @@ impl MultiplexTest {
     }
     /// Selects the active multiplexed sub-message for `Multiplexor`.
     pub fn multiplexor_multiplexed(
-        &mut self,
+        &self,
     ) -> Result<MultiplexTestMultiplexorIndex, CanError> {
         match self.multiplexor_raw_val() {
             0 => {
@@ -1789,11 +1818,13 @@ impl MultiplexTest {
         if !(0_u8..=2_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
+                signal: "Multiplexor",
             });
         }
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
+                signal: "Multiplexor",
             });
         }
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -1856,6 +1887,7 @@ impl MultiplexTest {
         if !(0_u8..=4_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
+                signal: "UnmultiplexedSignal",
             });
         }
         self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
@@ -1880,7 +1912,7 @@ impl embedded_can::Frame for MultiplexTest {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -1994,6 +2026,7 @@ impl MultiplexTestMultiplexorM0 {
         if !(0_f32..=3_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
+                signal: "MultiplexedSignalZeroA",
             });
         }
         let factor = 0.1_f32;
@@ -2002,6 +2035,7 @@ impl MultiplexTestMultiplexorM0 {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
+                signal: "MultiplexedSignalZeroA",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -2047,6 +2081,7 @@ impl MultiplexTestMultiplexorM0 {
         if !(0_f32..=3_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
+                signal: "MultiplexedSignalZeroB",
             });
         }
         let factor = 0.1_f32;
@@ -2055,6 +2090,7 @@ impl MultiplexTestMultiplexorM0 {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
+                signal: "MultiplexedSignalZeroB",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -2119,6 +2155,7 @@ impl MultiplexTestMultiplexorM1 {
         if !(0_f32..=6_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
+                signal: "MultiplexedSignalOneA",
             });
         }
         let factor = 0.1_f32;
@@ -2127,6 +2164,7 @@ impl MultiplexTestMultiplexorM1 {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
+                signal: "MultiplexedSignalOneA",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -2172,6 +2210,7 @@ impl MultiplexTestMultiplexorM1 {
         if !(0_f32..=6_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
+                signal: "MultiplexedSignalOneB",
             });
         }
         let factor = 0.1_f32;
@@ -2180,6 +2219,7 @@ impl MultiplexTestMultiplexorM1 {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexTest::MESSAGE_ID,
+                signal: "MultiplexedSignalOneB",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -2239,7 +2279,7 @@ impl MultiplexedRanges {
     }
     /// Selects the active multiplexed sub-message for `Selector`.
     pub fn selector_multiplexed(
-        &mut self,
+        &self,
     ) -> Result<MultiplexedRangesSelectorIndex, CanError> {
         match self.selector_raw_val() {
             1 => {
@@ -2278,6 +2318,7 @@ impl MultiplexedRanges {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedRanges::MESSAGE_ID,
+                signal: "Selector",
             });
         }
         self.raw[0] = value;
@@ -2340,7 +2381,7 @@ impl embedded_can::Frame for MultiplexedRanges {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2446,6 +2487,7 @@ impl MultiplexedRangesSelectorM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedRanges::MESSAGE_ID,
+                signal: "Shared",
             });
         }
         self.raw[1] = value;
@@ -2504,6 +2546,7 @@ impl MultiplexedRangesSelectorM3 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedRanges::MESSAGE_ID,
+                signal: "Shared",
             });
         }
         self.raw[1] = value;
@@ -2562,6 +2605,7 @@ impl MultiplexedRangesSelectorM4 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedRanges::MESSAGE_ID,
+                signal: "Shared",
             });
         }
         self.raw[1] = value;
@@ -2601,6 +2645,7 @@ impl MultiplexedRangesSelectorM4 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedRanges::MESSAGE_ID,
+                signal: "Single",
             });
         }
         self.raw[2] = value;
@@ -2653,9 +2698,7 @@ impl RangesClash {
         self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `Selector`.
-    pub fn selector_multiplexed(
-        &mut self,
-    ) -> Result<RangesClashSelectorIndex, CanError> {
+    pub fn selector_multiplexed(&self) -> Result<RangesClashSelectorIndex, CanError> {
         match self.selector_raw_val() {
             1 => {
                 Ok(
@@ -2686,6 +2729,7 @@ impl RangesClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesClash::MESSAGE_ID,
+                signal: "Selector",
             });
         }
         self.raw[0] = value;
@@ -2727,7 +2771,7 @@ impl embedded_can::Frame for RangesClash {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -2976,7 +3020,7 @@ impl MultiplexedBigEndian {
     }
     /// Selects the active multiplexed sub-message for `Selector`.
     pub fn selector_multiplexed(
-        &mut self,
+        &self,
     ) -> Result<MultiplexedBigEndianSelectorIndex, CanError> {
         match self.selector_raw_val() {
             0 => {
@@ -3008,11 +3052,13 @@ impl MultiplexedBigEndian {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
+                signal: "Selector",
             });
         }
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
+                signal: "Selector",
             });
         }
         self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
@@ -3078,11 +3124,13 @@ impl MultiplexedBigEndian {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
+                signal: "Always",
             });
         }
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
+                signal: "Always",
             });
         }
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -3106,7 +3154,7 @@ impl embedded_can::Frame for MultiplexedBigEndian {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -3213,11 +3261,13 @@ impl MultiplexedBigEndianSelectorM0 {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
+                signal: "Short",
             });
         }
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
+                signal: "Short",
             });
         }
         self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
@@ -3277,11 +3327,13 @@ impl MultiplexedBigEndianSelectorM1 {
         if !(0_u16..=4095_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
+                signal: "Long",
             });
         }
         if !(0..=4095).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedBigEndian::MESSAGE_ID,
+                signal: "Long",
             });
         }
         self.raw[1] = (value >> 4).to_le_bytes()[0];
@@ -3338,7 +3390,7 @@ impl MultiplexedCanFd {
     }
     /// Selects the active multiplexed sub-message for `Selector`.
     pub fn selector_multiplexed(
-        &mut self,
+        &self,
     ) -> Result<MultiplexedCanFdSelectorIndex, CanError> {
         match self.selector_raw_val() {
             1 => {
@@ -3363,6 +3415,7 @@ impl MultiplexedCanFd {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedCanFd::MESSAGE_ID,
+                signal: "Selector",
             });
         }
         self.raw[0] = value;
@@ -3395,7 +3448,7 @@ impl embedded_can::Frame for MultiplexedCanFd {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -3499,6 +3552,7 @@ impl MultiplexedCanFdSelectorM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedCanFd::MESSAGE_ID,
+                signal: "Last",
             });
         }
         self.raw[63] = value;
@@ -3561,7 +3615,7 @@ impl MultiplexedLayouts {
     }
     /// Selects the active multiplexed sub-message for `Selector`.
     pub fn selector_multiplexed(
-        &mut self,
+        &self,
     ) -> Result<MultiplexedLayoutsSelectorIndex, CanError> {
         match self.selector_raw_val() {
             0 => {
@@ -3600,11 +3654,13 @@ impl MultiplexedLayouts {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
+                signal: "Selector",
             });
         }
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
+                signal: "Selector",
             });
         }
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -3687,6 +3743,7 @@ impl MultiplexedLayouts {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
+                signal: "Always",
             });
         }
         self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
@@ -3711,7 +3768,7 @@ impl embedded_can::Frame for MultiplexedLayouts {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -3818,6 +3875,7 @@ impl MultiplexedLayoutsSelectorM0 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
+                signal: "Short",
             });
         }
         self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
@@ -3880,6 +3938,7 @@ impl MultiplexedLayoutsSelectorM1 {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
+                signal: "Long",
             });
         }
         self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
@@ -3940,6 +3999,7 @@ impl MultiplexedLayoutsSelectorM2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedLayouts::MESSAGE_ID,
+                signal: "OverlapsAlways",
             });
         }
         self.raw[1] = value;
@@ -4029,6 +4089,7 @@ impl IntegerFactorOffset {
         if !(1_u16..=256_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
+                signal: "ByteWithOffset",
             });
         }
         let factor = 1;
@@ -4038,6 +4099,7 @@ impl IntegerFactorOffset {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
+                signal: "ByteWithOffset",
             })?;
         let value = value as u8;
         self.raw[0] = value;
@@ -4079,6 +4141,7 @@ impl IntegerFactorOffset {
         if !(0_u16..=1020_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
+                signal: "ByteWithFactor",
             });
         }
         let factor = 4;
@@ -4091,6 +4154,7 @@ impl IntegerFactorOffset {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
+                signal: "ByteWithFactor",
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -4132,6 +4196,7 @@ impl IntegerFactorOffset {
         if !(16_u16..=526_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
+                signal: "ByteWithBoth",
             });
         }
         let factor = 2;
@@ -4144,6 +4209,7 @@ impl IntegerFactorOffset {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
+                signal: "ByteWithBoth",
             })?;
         let value = value as u8;
         self.raw[2] = value;
@@ -4185,6 +4251,7 @@ impl IntegerFactorOffset {
         if !(0_i16..=255_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
+                signal: "ByteWithNegativeOffset",
             });
         }
         let factor = 1;
@@ -4194,6 +4261,7 @@ impl IntegerFactorOffset {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
+                signal: "ByteWithNegativeOffset",
             })?;
         let value = value as u8;
         self.raw[3] = value;
@@ -4235,6 +4303,7 @@ impl IntegerFactorOffset {
         if !(-127_i16..=127_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
+                signal: "ByteWithNegativeMin",
             });
         }
         let factor = 1;
@@ -4244,6 +4313,7 @@ impl IntegerFactorOffset {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntegerFactorOffset::MESSAGE_ID,
+                signal: "ByteWithNegativeMin",
             })?;
         let value = value as u8;
         self.raw[4] = value;
@@ -4267,7 +4337,7 @@ impl embedded_can::Frame for IntegerFactorOffset {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -4402,6 +4472,7 @@ impl NegativeFactorTest {
         if !(-65535_i32..=0_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NegativeFactorTest::MESSAGE_ID,
+                signal: "UnsignedNegativeFactorSignal",
             });
         }
         let factor = -1;
@@ -4411,6 +4482,7 @@ impl NegativeFactorTest {
             .filter(|v| (0..=65535).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: NegativeFactorTest::MESSAGE_ID,
+                signal: "UnsignedNegativeFactorSignal",
             })?;
         let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
@@ -4454,11 +4526,13 @@ impl NegativeFactorTest {
         if !(-2_i16..=2_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NegativeFactorTest::MESSAGE_ID,
+                signal: "WidthMoreThanMinMax",
             });
         }
         if !(-512..=511).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NegativeFactorTest::MESSAGE_ID,
+                signal: "WidthMoreThanMinMax",
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -4484,7 +4558,7 @@ impl embedded_can::Frame for NegativeFactorTest {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -4629,6 +4703,7 @@ impl ScaledSignals {
         if !(-64_f32..=63.5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledSignals::MESSAGE_ID,
+                signal: "State",
             });
         }
         let factor = 0.5_f32;
@@ -4637,6 +4712,7 @@ impl ScaledSignals {
         if !(value > -128.5_f32 && value < 127.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledSignals::MESSAGE_ID,
+                signal: "State",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i8;
@@ -4680,6 +4756,7 @@ impl ScaledSignals {
         if !(-32768_i16..=0_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledSignals::MESSAGE_ID,
+                signal: "Negated",
             });
         }
         let factor = -1;
@@ -4689,6 +4766,7 @@ impl ScaledSignals {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledSignals::MESSAGE_ID,
+                signal: "Negated",
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -4712,7 +4790,7 @@ impl embedded_can::Frame for ScaledSignals {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -4872,11 +4950,13 @@ impl RangesWiderThanSignals {
         if !(0_u16..=65535_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
+                signal: "Plain",
             });
         }
         if !(0..=4095).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
+                signal: "Plain",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -4920,6 +5000,7 @@ impl RangesWiderThanSignals {
         if !(-32768_i16..=0_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
+                signal: "Negated",
             });
         }
         let factor = -1;
@@ -4929,6 +5010,7 @@ impl RangesWiderThanSignals {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
+                signal: "Negated",
             })?;
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
@@ -4976,6 +5058,7 @@ impl RangesWiderThanSignals {
         if !(-10000_f32..=10000_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
+                signal: "Half",
             });
         }
         let factor = 0.5_f32;
@@ -4984,6 +5067,7 @@ impl RangesWiderThanSignals {
         if !(value > -2048.5_f32 && value < 2047.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
+                signal: "Half",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -5035,6 +5119,7 @@ impl RangesWiderThanSignals {
         if !(0_f64..=26843545.5_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
+                signal: "Tenth",
             });
         }
         let factor = 0.1_f64;
@@ -5043,6 +5128,7 @@ impl RangesWiderThanSignals {
         if !(value > -0.5_f64 && value < 268435455.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
+                signal: "Tenth",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u32;
@@ -5089,6 +5175,7 @@ impl RangesWiderThanSignals {
         if !(-128_i8..=127_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
+                signal: "Mirrored",
             });
         }
         let value = i16::from(value);
@@ -5099,6 +5186,7 @@ impl RangesWiderThanSignals {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
+                signal: "Mirrored",
             })?;
         let value = value as u8;
         self.raw[8] = value;
@@ -5122,7 +5210,7 @@ impl embedded_can::Frame for RangesWiderThanSignals {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5252,6 +5340,7 @@ impl NarrowPhysicalTypes {
         if !(-128_i8..=127_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
+                signal: "Mirrored",
             });
         }
         let value = i16::from(value);
@@ -5262,6 +5351,7 @@ impl NarrowPhysicalTypes {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
+                signal: "Mirrored",
             })?;
         let value = value as u8;
         self.raw[0] = value;
@@ -5303,6 +5393,7 @@ impl NarrowPhysicalTypes {
         if !(-128_i8..=127_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
+                signal: "Centered",
             });
         }
         let value = i16::from(value);
@@ -5313,6 +5404,7 @@ impl NarrowPhysicalTypes {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
+                signal: "Centered",
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -5354,6 +5446,7 @@ impl NarrowPhysicalTypes {
         if !(-30000_i16..=21000_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
+                signal: "Steep",
             });
         }
         let value = i32::from(value);
@@ -5367,6 +5460,7 @@ impl NarrowPhysicalTypes {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: NarrowPhysicalTypes::MESSAGE_ID,
+                signal: "Steep",
             })?;
         let value = value as u8;
         self.raw[2] = value;
@@ -5390,7 +5484,7 @@ impl embedded_can::Frame for NarrowPhysicalTypes {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5520,6 +5614,7 @@ impl RoundedLimits {
         if !(0_u64..=18446744073709551615_u64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RoundedLimits::MESSAGE_ID,
+                signal: "Wide",
             });
         }
         self.raw[0] = value.to_le_bytes()[0];
@@ -5578,6 +5673,7 @@ impl RoundedLimits {
         if !(-9223372036854775808_i64..=9223372036854775807_i64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RoundedLimits::MESSAGE_ID,
+                signal: "WideSigned",
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
@@ -5609,7 +5705,7 @@ impl embedded_can::Frame for RoundedLimits {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -5733,6 +5829,7 @@ impl LargeOffsets {
         if !(16777216_f64..=16777344_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
+                signal: "Half",
             });
         }
         let factor = 0.5_f64;
@@ -5741,6 +5838,7 @@ impl LargeOffsets {
         if !(value > -0.5_f64 && value < 255.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
+                signal: "Half",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u8;
@@ -5783,6 +5881,7 @@ impl LargeOffsets {
         if !(0_u128..=36893488147419103232_u128).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
+                signal: "Wide",
             });
         }
         let factor = 1;
@@ -5792,6 +5891,7 @@ impl LargeOffsets {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
+                signal: "Wide",
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -5842,11 +5942,13 @@ impl LargeOffsets {
         if !(0_u128..=36893488147419103232_u128).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
+                signal: "WideNegated",
             });
         }
         let value = i128::try_from(value)
             .map_err(|_| CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
+                signal: "WideNegated",
             })?;
         let factor = -4294967297;
         let value = value
@@ -5858,6 +5960,7 @@ impl LargeOffsets {
             .filter(|v| (-2147483648..=2147483647).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
+                signal: "WideNegated",
             })?;
         let value = value as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
@@ -5885,7 +5988,7 @@ impl embedded_can::Frame for LargeOffsets {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -6002,7 +6105,7 @@ impl UnspecifiedLimits {
     }
     /// Selects the active multiplexed sub-message for `Selector`.
     pub fn selector_multiplexed(
-        &mut self,
+        &self,
     ) -> Result<UnspecifiedLimitsSelectorIndex, CanError> {
         match self.selector_raw_val() {
             1 => {
@@ -6026,6 +6129,7 @@ impl UnspecifiedLimits {
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnspecifiedLimits::MESSAGE_ID,
+                signal: "Selector",
             });
         }
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -6078,6 +6182,7 @@ impl UnspecifiedLimits {
         if !(-2048..=2047).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnspecifiedLimits::MESSAGE_ID,
+                signal: "Twelve",
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -6126,6 +6231,7 @@ impl UnspecifiedLimits {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: UnspecifiedLimits::MESSAGE_ID,
+                signal: "Scaled",
             })?;
         let value = value as u8;
         self.raw[2] = value;
@@ -6170,6 +6276,7 @@ impl UnspecifiedLimits {
         if !(value > -128.5_f32 && value < 127.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnspecifiedLimits::MESSAGE_ID,
+                signal: "Half",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i8;
@@ -6195,7 +6302,7 @@ impl embedded_can::Frame for UnspecifiedLimits {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -6383,6 +6490,7 @@ impl InexactFactors {
         if !(0_f32..=65.535_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactFactors::MESSAGE_ID,
+                signal: "Milli",
             });
         }
         let factor = 0.001_f32;
@@ -6391,6 +6499,7 @@ impl InexactFactors {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactFactors::MESSAGE_ID,
+                signal: "Milli",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -6443,6 +6552,7 @@ impl InexactFactors {
         if !(value > -524288.5_f32 && value < 524287.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactFactors::MESSAGE_ID,
+                signal: "Tenth",
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i32;
@@ -6499,6 +6609,7 @@ impl InexactFactors {
         if !(value > -134217728.5_f64 && value < 134217727.5_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactFactors::MESSAGE_ID,
+                signal: "Degrees",
             });
         }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
@@ -6528,7 +6639,7 @@ impl embedded_can::Frame for InexactFactors {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -6663,6 +6774,7 @@ impl InexactLimits {
         if !(-40_f32..=62.300003_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
+                signal: "Tenth",
             });
         }
         let factor = 0.1_f32;
@@ -6671,6 +6783,7 @@ impl InexactLimits {
         if !(value > -0.5_f32 && value < 1023.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
+                signal: "Tenth",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -6717,6 +6830,7 @@ impl InexactLimits {
         if !(-142.3_f32..=-40_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
+                signal: "Negated",
             });
         }
         let factor = -0.1_f32;
@@ -6725,6 +6839,7 @@ impl InexactLimits {
         if !(value > -0.5_f32 && value < 1023.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
+                signal: "Negated",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -6774,6 +6889,7 @@ impl InexactLimits {
         if !(0_f32..=511.9922_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
+                signal: "Rounded",
             });
         }
         let factor = 0.0078125_f32;
@@ -6782,6 +6898,7 @@ impl InexactLimits {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
+                signal: "Rounded",
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -6828,6 +6945,7 @@ impl InexactLimits {
         if !(0.25_f32..=10_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
+                signal: "Limited",
             });
         }
         let factor = 0.1_f32;
@@ -6836,6 +6954,7 @@ impl InexactLimits {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: InexactLimits::MESSAGE_ID,
+                signal: "Limited",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -6861,7 +6980,7 @@ impl embedded_can::Frame for InexactLimits {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7001,6 +7120,7 @@ impl ScaledIntegers {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledIntegers::MESSAGE_ID,
+                signal: "Tens",
             })?;
         let value = value as u8;
         self.raw[0] = value;
@@ -7047,6 +7167,7 @@ impl ScaledIntegers {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledIntegers::MESSAGE_ID,
+                signal: "Negated",
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -7094,6 +7215,7 @@ impl ScaledIntegers {
             .filter(|v| (-128..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledIntegers::MESSAGE_ID,
+                signal: "Thirds",
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -7142,6 +7264,7 @@ impl ScaledIntegers {
             .filter(|v| (-128..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledIntegers::MESSAGE_ID,
+                signal: "Full",
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -7166,7 +7289,7 @@ impl embedded_can::Frame for ScaledIntegers {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7299,6 +7422,7 @@ impl WideFloats {
         {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WideFloats::MESSAGE_ID,
+                signal: "Single",
             });
         }
         let value = value.to_bits();
@@ -7361,6 +7485,7 @@ impl WideFloats {
         {
             return Err(CanError::ParameterOutOfRange {
                 message_id: WideFloats::MESSAGE_ID,
+                signal: "Double",
             });
         }
         let value = value.to_bits();
@@ -7392,7 +7517,7 @@ impl embedded_can::Frame for WideFloats {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7633,6 +7758,7 @@ impl IeeeFloats {
         if !(-100_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IeeeFloats::MESSAGE_ID,
+                signal: "Scaled",
             });
         }
         let factor = 0.5_f32;
@@ -7641,6 +7767,7 @@ impl IeeeFloats {
         if value.is_finite() && !raw.is_finite() {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IeeeFloats::MESSAGE_ID,
+                signal: "Scaled",
             });
         }
         let value = raw;
@@ -7669,7 +7796,7 @@ impl embedded_can::Frame for IeeeFloats {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7798,6 +7925,7 @@ impl ScaledFloats {
         if value.is_finite() && !raw.is_finite() {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledFloats::MESSAGE_ID,
+                signal: "Half",
             });
         }
         let value = raw;
@@ -7826,7 +7954,7 @@ impl embedded_can::Frame for ScaledFloats {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -7939,6 +8067,7 @@ impl Halves {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Halves::MESSAGE_ID,
+                signal: "Narrow",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -7995,6 +8124,7 @@ impl Halves {
         if !(value > -8_f64 && value < 9007199254741000_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Halves::MESSAGE_ID,
+                signal: "Wide",
             });
         }
         let value = (value + 0.49999999999999994_f64) as u64;
@@ -8026,7 +8156,7 @@ impl embedded_can::Frame for Halves {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8125,7 +8255,7 @@ impl BoolMultiplexor {
         self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
     /// Selects the active multiplexed sub-message for `Mux`.
-    pub fn mux_multiplexed(&mut self) -> Result<BoolMultiplexorMuxIndex, CanError> {
+    pub fn mux_multiplexed(&self) -> Result<BoolMultiplexorMuxIndex, CanError> {
         match self.mux_raw_val() {
             0 => {
                 Ok(
@@ -8192,7 +8322,7 @@ impl embedded_can::Frame for BoolMultiplexor {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8297,6 +8427,7 @@ impl BoolMultiplexorMuxM0 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BoolMultiplexor::MESSAGE_ID,
+                signal: "A",
             });
         }
         self.raw[1] = value;
@@ -8355,6 +8486,7 @@ impl BoolMultiplexorMuxM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BoolMultiplexor::MESSAGE_ID,
+                signal: "B",
             });
         }
         self.raw[1] = value;
@@ -8411,7 +8543,7 @@ impl IntScaledMultiplexor {
         self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `Mux`.
-    pub fn mux_multiplexed(&mut self) -> Result<IntScaledMultiplexorMuxIndex, CanError> {
+    pub fn mux_multiplexed(&self) -> Result<IntScaledMultiplexorMuxIndex, CanError> {
         match self.mux_raw_val() {
             0 => {
                 Ok(
@@ -8442,6 +8574,7 @@ impl IntScaledMultiplexor {
         if !(0_u16..=510_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntScaledMultiplexor::MESSAGE_ID,
+                signal: "Mux",
             });
         }
         let factor = 2;
@@ -8454,6 +8587,7 @@ impl IntScaledMultiplexor {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: IntScaledMultiplexor::MESSAGE_ID,
+                signal: "Mux",
             })?;
         let value = value as u8;
         self.raw[0] = value;
@@ -8495,7 +8629,7 @@ impl embedded_can::Frame for IntScaledMultiplexor {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8600,6 +8734,7 @@ impl IntScaledMultiplexorMuxM0 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntScaledMultiplexor::MESSAGE_ID,
+                signal: "A",
             });
         }
         self.raw[1] = value;
@@ -8658,6 +8793,7 @@ impl IntScaledMultiplexorMuxM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IntScaledMultiplexor::MESSAGE_ID,
+                signal: "B",
             });
         }
         self.raw[1] = value;
@@ -8714,9 +8850,7 @@ impl FloatScaledMultiplexor {
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
     }
     /// Selects the active multiplexed sub-message for `Mux`.
-    pub fn mux_multiplexed(
-        &mut self,
-    ) -> Result<FloatScaledMultiplexorMuxIndex, CanError> {
+    pub fn mux_multiplexed(&self) -> Result<FloatScaledMultiplexorMuxIndex, CanError> {
         match self.mux_raw_val() {
             0 => {
                 Ok(
@@ -8749,6 +8883,7 @@ impl FloatScaledMultiplexor {
         if !(value > -0.5_f32 && value < 15.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: FloatScaledMultiplexor::MESSAGE_ID,
+                signal: "Mux",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -8798,7 +8933,7 @@ impl embedded_can::Frame for FloatScaledMultiplexor {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -8903,6 +9038,7 @@ impl FloatScaledMultiplexorMuxM0 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: FloatScaledMultiplexor::MESSAGE_ID,
+                signal: "A",
             });
         }
         self.raw[1] = value;
@@ -8961,6 +9097,7 @@ impl FloatScaledMultiplexorMuxM9 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: FloatScaledMultiplexor::MESSAGE_ID,
+                signal: "B",
             });
         }
         self.raw[1] = value;
@@ -9016,7 +9153,7 @@ impl BigEndianMultiplexor {
         self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
     }
     /// Selects the active multiplexed sub-message for `Mux`.
-    pub fn mux_multiplexed(&mut self) -> Result<BigEndianMultiplexorMuxIndex, CanError> {
+    pub fn mux_multiplexed(&self) -> Result<BigEndianMultiplexorMuxIndex, CanError> {
         match self.mux_raw_val() {
             291 => {
                 Ok(
@@ -9028,7 +9165,7 @@ impl BigEndianMultiplexor {
             index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: BigEndianMultiplexor::MESSAGE_ID,
-                    multiplexor: index,
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -9040,11 +9177,13 @@ impl BigEndianMultiplexor {
         if !(0_u16..=4095_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BigEndianMultiplexor::MESSAGE_ID,
+                signal: "Mux",
             });
         }
         if !(0..=4095).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BigEndianMultiplexor::MESSAGE_ID,
+                signal: "Mux",
             });
         }
         self.raw[0] = (value >> 4).to_le_bytes()[0];
@@ -9081,7 +9220,7 @@ impl embedded_can::Frame for BigEndianMultiplexor {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -9185,6 +9324,7 @@ impl BigEndianMultiplexorMuxM291 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: BigEndianMultiplexor::MESSAGE_ID,
+                signal: "A",
             });
         }
         self.raw[2] = value;
@@ -9240,7 +9380,7 @@ impl SignedMultiplexor {
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
     }
     /// Selects the active multiplexed sub-message for `Mux`.
-    pub fn mux_multiplexed(&mut self) -> Result<SignedMultiplexorMuxIndex, CanError> {
+    pub fn mux_multiplexed(&self) -> Result<SignedMultiplexorMuxIndex, CanError> {
         match self.mux_raw_val() {
             7 => {
                 Ok(
@@ -9252,7 +9392,7 @@ impl SignedMultiplexor {
             index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: SignedMultiplexor::MESSAGE_ID,
-                    multiplexor: u16::try_from(index).unwrap_or(u16::MAX),
+                    multiplexor: index.into(),
                 })
             }
         }
@@ -9264,11 +9404,13 @@ impl SignedMultiplexor {
         if !(-8_i8..=7_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SignedMultiplexor::MESSAGE_ID,
+                signal: "Mux",
             });
         }
         if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SignedMultiplexor::MESSAGE_ID,
+                signal: "Mux",
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -9302,7 +9444,7 @@ impl embedded_can::Frame for SignedMultiplexor {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -9406,9 +9548,221 @@ impl SignedMultiplexorMuxM7 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SignedMultiplexor::MESSAGE_ID,
+                signal: "A",
             });
         }
         self.raw[1] = value;
+        Ok(())
+    }
+}
+/// WideMultiplexor
+///
+/// - Standard ID: 1393 (0x571)
+/// - Size: 5 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct WideMultiplexor {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 5],
+}
+impl WideMultiplexor {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x571).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 5;
+    pub const MUX_MIN: u32 = 0_u32;
+    pub const MUX_MAX: u32 = 4294967295_u32;
+    pub const A_MIN: u8 = 0_u8;
+    pub const A_MAX: u8 = 255_u8;
+    /// Constructs a new `WideMultiplexor` message from values.
+    pub fn new(mux: u32) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 5] };
+        res.set_mux(mux)?;
+        Ok(res)
+    }
+    /// Returns the raw `WideMultiplexor` message payload.
+    pub fn raw(&self) -> &[u8; 5] {
+        &self.raw
+    }
+    /// Returns the raw value of `Mux`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 32 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn mux_raw_val(&self) -> u32 {
+        u32::from(self.raw[0]) | (u32::from(self.raw[1]) << 8)
+            | (u32::from(self.raw[2]) << 16) | (u32::from(self.raw[3]) << 24)
+    }
+    /// Sets the raw value of `Mux`.
+    #[allow(dead_code)]
+    #[inline(always)]
+    fn set_mux_raw_val(&mut self, value: u32) {
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+    }
+    /// Selects the active multiplexed sub-message for `Mux`.
+    pub fn mux_multiplexed(&self) -> Result<WideMultiplexorMuxIndex, CanError> {
+        match self.mux_raw_val() {
+            70000 => {
+                Ok(
+                    WideMultiplexorMuxIndex::M70000(WideMultiplexorMuxM70000 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            index => {
+                Err(CanError::InvalidMultiplexor {
+                    message_id: WideMultiplexor::MESSAGE_ID,
+                    multiplexor: index.into(),
+                })
+            }
+        }
+    }
+    /// Sets the value of `Mux`.
+    #[inline(always)]
+    fn set_mux(&mut self, value: u32) -> Result<(), CanError> {
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        Ok(())
+    }
+    /// Sets the raw value of `Mux` to 70000, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
+    #[inline(always)]
+    pub fn set_m70000(
+        &mut self,
+        value: WideMultiplexorMuxM70000,
+    ) -> Result<(), CanError> {
+        self.raw[4] = value.raw[4];
+        self.set_mux_raw_val(70000);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for WideMultiplexor {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 5 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 5];
+        raw.copy_from_slice(&payload[..5]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for WideMultiplexor {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        None
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for WideMultiplexor {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("WideMultiplexor").finish()
+        } else {
+            f.debug_tuple("WideMultiplexor").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for WideMultiplexor {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "WideMultiplexor {{ }}",);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for WideMultiplexor {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        WideMultiplexor::new(u.int_in_range(0..=4294967295)?)
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for multiplexed signal WideMultiplexor
+#[derive(Clone, Copy)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum WideMultiplexorMuxIndex {
+    M70000(WideMultiplexorMuxM70000),
+}
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+#[derive(Clone, Copy)]
+pub struct WideMultiplexorMuxM70000 {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 5],
+}
+impl Default for WideMultiplexorMuxM70000 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+impl WideMultiplexorMuxM70000 {
+    pub fn new() -> Self {
+        Self { raw: [0x00; 5] }
+    }
+    /// Returns the value of `A`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn a(&self) -> u8 {
+        self.a_raw_val()
+    }
+    /// Returns the raw value of `A`.
+    ///
+    /// - Start bit: 32
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn a_raw_val(&self) -> u8 {
+        self.raw[4]
+    }
+    /// Sets the raw value of `A`.
+    #[inline(always)]
+    pub fn set_a_raw_val(&mut self, value: u8) {
+        self.raw[4] = value;
+    }
+    /// Sets the value of `A`.
+    #[inline(always)]
+    pub fn set_a(&mut self, value: u8) -> Result<(), CanError> {
+        self.raw[4] = value;
         Ok(())
     }
 }
@@ -9481,6 +9835,7 @@ impl ClashingNames {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ClashingNames::MESSAGE_ID,
+                signal: "Res",
             });
         }
         self.raw[0] = value;
@@ -9520,6 +9875,7 @@ impl ClashingNames {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ClashingNames::MESSAGE_ID,
+                signal: "U",
             });
         }
         self.raw[1] = value;
@@ -9559,6 +9915,7 @@ impl ClashingNames {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ClashingNames::MESSAGE_ID,
+                signal: "ID",
             });
         }
         self.raw[2] = value;
@@ -9582,7 +9939,7 @@ impl embedded_can::Frame for ClashingNames {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -9913,7 +10270,7 @@ impl embedded_can::Frame for SingleBits {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -10087,6 +10444,7 @@ impl ScaledBits {
         if !(1_u8..=2_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledBits::MESSAGE_ID,
+                signal: "OneOrTwo",
             });
         }
         let value = i16::from(value);
@@ -10097,6 +10455,7 @@ impl ScaledBits {
             .filter(|v| (-1..=0).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledBits::MESSAGE_ID,
+                signal: "OneOrTwo",
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -10139,6 +10498,7 @@ impl ScaledBits {
         if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledBits::MESSAGE_ID,
+                signal: "Percent",
             });
         }
         let factor = 100;
@@ -10151,6 +10511,7 @@ impl ScaledBits {
             .filter(|v| (0..=1).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledBits::MESSAGE_ID,
+                signal: "Percent",
             })?;
         self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -10193,6 +10554,7 @@ impl ScaledBits {
         if !(value > -0.5_f32 && value < 1.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledBits::MESSAGE_ID,
+                signal: "Tenth",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -10218,7 +10580,7 @@ impl embedded_can::Frame for ScaledBits {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -10384,6 +10746,7 @@ impl ScaledEnums {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
+                signal: "Half",
             });
         }
         let factor = 0.5_f32;
@@ -10392,6 +10755,7 @@ impl ScaledEnums {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
+                signal: "Half",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -10445,6 +10809,7 @@ impl ScaledEnums {
             ScaledEnumsTenth::Reserved(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: ScaledEnums::MESSAGE_ID,
+                    signal: "Tenth",
                 });
             }
             ScaledEnumsTenth::On => self.set_tenth_raw_val(8),
@@ -10461,6 +10826,7 @@ impl ScaledEnums {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
+                signal: "Tenth",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -10517,6 +10883,7 @@ impl ScaledEnums {
             ScaledEnumsDouble::Reserved(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: ScaledEnums::MESSAGE_ID,
+                    signal: "Double",
                 });
             }
             ScaledEnumsDouble::Other(v) => self.set_double_phys_val(v)?,
@@ -10530,6 +10897,7 @@ impl ScaledEnums {
         if !(10_u16..=500_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
+                signal: "Double",
             });
         }
         let factor = 2;
@@ -10542,6 +10910,7 @@ impl ScaledEnums {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
+                signal: "Double",
             })?;
         let value = value as u8;
         self.raw[2] = value;
@@ -10604,6 +10973,7 @@ impl ScaledEnums {
         if !(-100_i8..=100_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
+                signal: "Signed",
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -10664,11 +11034,13 @@ impl ScaledEnums {
         if !(0_u8..=1_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
+                signal: "Bits",
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
+                signal: "Bits",
             });
         }
         self.raw[4] = (self.raw[4] & 0xfc) | (value & 0x03);
@@ -10732,6 +11104,7 @@ impl ScaledEnums {
         if !(0_i8..=10_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
+                signal: "Shifted",
             });
         }
         let factor = 1;
@@ -10741,6 +11114,7 @@ impl ScaledEnums {
             .filter(|v| (0..=63).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: ScaledEnums::MESSAGE_ID,
+                signal: "Shifted",
             })?;
         let value = value as u8;
         self.raw[4] = (self.raw[4] & 0x03) | ((value << 2) & 0xfc);
@@ -10764,7 +11138,7 @@ impl embedded_can::Frame for ScaledEnums {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11061,6 +11435,7 @@ impl UnusualEnums {
             UnusualEnumsBit::Any(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: UnusualEnums::MESSAGE_ID,
+                    signal: "Bit",
                 });
             }
             UnusualEnumsBit::Other(v) => self.set_bit_phys_val(v)?,
@@ -11118,6 +11493,7 @@ impl UnusualEnums {
             UnusualEnumsInverted::Any(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: UnusualEnums::MESSAGE_ID,
+                    signal: "Inverted",
                 });
             }
             UnusualEnumsInverted::Other(v) => self.set_inverted_phys_val(v)?,
@@ -11182,11 +11558,13 @@ impl UnusualEnums {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnusualEnums::MESSAGE_ID,
+                signal: "Undescribed",
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnusualEnums::MESSAGE_ID,
+                signal: "Undescribed",
             });
         }
         self.raw[0] = (self.raw[0] & 0xf3) | ((value << 2) & 0x0c);
@@ -11248,6 +11626,7 @@ impl UnusualEnums {
         if !(-250_i16..=0_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: UnusualEnums::MESSAGE_ID,
+                signal: "Negated",
             });
         }
         let factor = -1;
@@ -11257,6 +11636,7 @@ impl UnusualEnums {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: UnusualEnums::MESSAGE_ID,
+                signal: "Negated",
             })?;
         let value = value as u8;
         self.raw[1] = value;
@@ -11352,7 +11732,7 @@ impl embedded_can::Frame for UnusualEnums {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11666,6 +12046,7 @@ impl XSelf {
             XSelfLevel::Plus5v(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: XSelf::MESSAGE_ID,
+                    signal: "Level",
                 });
             }
             XSelfLevel::Minus5v => self.set_level_raw_val(1),
@@ -11674,6 +12055,7 @@ impl XSelf {
             XSelfLevel::NotUsed(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: XSelf::MESSAGE_ID,
+                    signal: "Level",
                 });
             }
             XSelfLevel::XOther => self.set_level_raw_val(6),
@@ -11711,7 +12093,7 @@ impl embedded_can::Frame for XSelf {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -11925,7 +12307,7 @@ impl embedded_can::Frame for WideEnum {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12039,7 +12421,7 @@ impl MultiplexedEnum {
         self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `Mux`.
-    pub fn mux_multiplexed(&mut self) -> Result<MultiplexedEnumMuxIndex, CanError> {
+    pub fn mux_multiplexed(&self) -> Result<MultiplexedEnumMuxIndex, CanError> {
         match self.mux_raw_val() {
             1 => {
                 Ok(
@@ -12063,6 +12445,7 @@ impl MultiplexedEnum {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedEnum::MESSAGE_ID,
+                signal: "Mux",
             });
         }
         self.raw[0] = value;
@@ -12095,7 +12478,7 @@ impl embedded_can::Frame for MultiplexedEnum {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12246,6 +12629,7 @@ impl MultiplexedEnumMuxM1 {
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedEnum::MESSAGE_ID,
+                signal: "Level",
             });
         }
         let factor = 0.5_f32;
@@ -12254,6 +12638,7 @@ impl MultiplexedEnumMuxM1 {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MultiplexedEnum::MESSAGE_ID,
+                signal: "Level",
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -12330,6 +12715,7 @@ impl LargerIntsWithOffsets {
         if !(-1000_i16..=3000_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargerIntsWithOffsets::MESSAGE_ID,
+                signal: "Twelve",
             });
         }
         let factor = 1;
@@ -12339,6 +12725,7 @@ impl LargerIntsWithOffsets {
             .filter(|v| (0..=4095).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: LargerIntsWithOffsets::MESSAGE_ID,
+                signal: "Twelve",
             })?;
         let value = value as u16;
         self.raw[0] = value.to_le_bytes()[0];
@@ -12385,6 +12772,7 @@ impl LargerIntsWithOffsets {
         if !(-1000_i32..=64535_i32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargerIntsWithOffsets::MESSAGE_ID,
+                signal: "Sixteen",
             });
         }
         let factor = 1;
@@ -12394,6 +12782,7 @@ impl LargerIntsWithOffsets {
             .filter(|v| (0..=65535).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: LargerIntsWithOffsets::MESSAGE_ID,
+                signal: "Sixteen",
             })?;
         let value = value as u16;
         self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
@@ -12419,7 +12808,7 @@ impl embedded_can::Frame for LargerIntsWithOffsets {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -12562,6 +12951,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
+                signal: "Value",
             });
         }
         self.raw[0] = value;
@@ -12605,6 +12995,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
+                signal: "VALUE_2",
             });
         }
         self.raw[1] = value;
@@ -12646,6 +13037,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
+                signal: "value_raw_val_2",
             });
         }
         self.raw[2] = value;
@@ -12687,6 +13079,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
+                signal: "Raw_2",
             });
         }
         self.raw[3] = value;
@@ -12728,6 +13121,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
+                signal: "New_2",
             });
         }
         self.raw[4] = value;
@@ -12789,6 +13183,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
+                signal: "State_2",
             });
         }
         self.raw[5] = value;
@@ -12830,6 +13225,7 @@ impl NameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash::MESSAGE_ID,
+                signal: "try_from_2",
             });
         }
         self.raw[6] = value;
@@ -12853,7 +13249,7 @@ impl embedded_can::Frame for NameClash {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13005,6 +13401,7 @@ impl NameClash2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClash2::MESSAGE_ID,
+                signal: "Value",
             });
         }
         self.raw[0] = value;
@@ -13028,7 +13425,7 @@ impl embedded_can::Frame for NameClash2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13134,6 +13531,7 @@ impl NameClashState {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NameClashState::MESSAGE_ID,
+                signal: "Value",
             });
         }
         self.raw[0] = value;
@@ -13157,7 +13555,7 @@ impl embedded_can::Frame for NameClashState {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13265,6 +13663,7 @@ impl Result2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Result2::MESSAGE_ID,
+                signal: "Value",
             });
         }
         self.raw[0] = value;
@@ -13288,7 +13687,7 @@ impl embedded_can::Frame for Result2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13396,6 +13795,7 @@ impl Option2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Option2::MESSAGE_ID,
+                signal: "Value",
             });
         }
         self.raw[0] = value;
@@ -13419,7 +13819,7 @@ impl embedded_can::Frame for Option2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13535,6 +13935,7 @@ impl NumberClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NumberClash::MESSAGE_ID,
+                signal: "Value",
             });
         }
         self.raw[0] = value;
@@ -13594,6 +13995,7 @@ impl NumberClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NumberClash::MESSAGE_ID,
+                signal: "VALUE_3",
             });
         }
         self.raw[1] = value;
@@ -13651,6 +14053,7 @@ impl NumberClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NumberClash::MESSAGE_ID,
+                signal: "VALUE_2",
             });
         }
         self.raw[2] = value;
@@ -13674,7 +14077,7 @@ impl embedded_can::Frame for NumberClash {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13831,6 +14234,7 @@ impl NumberClash3 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NumberClash3::MESSAGE_ID,
+                signal: "Value",
             });
         }
         self.raw[0] = value;
@@ -13854,7 +14258,7 @@ impl embedded_can::Frame for NumberClash3 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -13960,6 +14364,7 @@ impl NumberClash2 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: NumberClash2::MESSAGE_ID,
+                signal: "Value",
             });
         }
         self.raw[0] = value;
@@ -13983,7 +14388,7 @@ impl embedded_can::Frame for NumberClash2 {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14239,7 +14644,7 @@ impl embedded_can::Frame for PhysValClash {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14404,6 +14809,7 @@ impl RepeatedClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RepeatedClash::MESSAGE_ID,
+                signal: "Raw_2",
             });
         }
         self.raw[0] = value;
@@ -14445,6 +14851,7 @@ impl RepeatedClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RepeatedClash::MESSAGE_ID,
+                signal: "Raw_3",
             });
         }
         self.raw[1] = value;
@@ -14468,7 +14875,7 @@ impl embedded_can::Frame for RepeatedClash {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -14584,9 +14991,7 @@ impl RepeatedEnum {
         self.raw[0] = value;
     }
     /// Selects the active multiplexed sub-message for `Selector`.
-    pub fn selector_multiplexed(
-        &mut self,
-    ) -> Result<RepeatedEnumSelectorIndex, CanError> {
+    pub fn selector_multiplexed(&self) -> Result<RepeatedEnumSelectorIndex, CanError> {
         match self.selector_raw_val() {
             0 => {
                 Ok(
@@ -14617,6 +15022,7 @@ impl RepeatedEnum {
         if !(0_u8..=1_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RepeatedEnum::MESSAGE_ID,
+                signal: "Selector",
             });
         }
         self.raw[0] = value;
@@ -14658,7 +15064,7 @@ impl embedded_can::Frame for RepeatedEnum {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15055,7 +15461,7 @@ impl embedded_can::Frame for RepeatedInverted {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15203,6 +15609,7 @@ impl X4multiplexedNameClash {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4multiplexedNameClash::MESSAGE_ID,
+                signal: "M0_2",
             });
         }
         self.raw[0] = value;
@@ -15226,7 +15633,7 @@ impl X4multiplexedNameClash {
     }
     /// Selects the active multiplexed sub-message for `Selector`.
     pub fn selector_multiplexed(
-        &mut self,
+        &self,
     ) -> Result<X4multiplexedNameClashSelectorIndex, CanError> {
         match self.selector_raw_val() {
             0 => {
@@ -15258,6 +15665,7 @@ impl X4multiplexedNameClash {
         if !(0_u8..=1_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4multiplexedNameClash::MESSAGE_ID,
+                signal: "Selector",
             });
         }
         self.raw[1] = value;
@@ -15307,7 +15715,7 @@ impl embedded_can::Frame for X4multiplexedNameClash {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15446,6 +15854,7 @@ impl X4multiplexedNameClashSelectorM0 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4multiplexedNameClash::MESSAGE_ID,
+                signal: "Value",
             });
         }
         self.raw[3] = value;
@@ -15540,6 +15949,7 @@ impl X4multiplexedNameClashSelectorM1 {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: X4multiplexedNameClash::MESSAGE_ID,
+                signal: "VALUE_2",
             });
         }
         self.raw[3] = value;
@@ -15590,7 +16000,7 @@ impl embedded_can::Frame for MsgWithoutSignals {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15700,11 +16110,13 @@ impl TruncatedBeSignal {
         if !(-100_i16..=100_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TruncatedBeSignal::MESSAGE_ID,
+                signal: "Foo",
             });
         }
         if !(-2048..=2047).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TruncatedBeSignal::MESSAGE_ID,
+                signal: "Foo",
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -15731,7 +16143,7 @@ impl embedded_can::Frame for TruncatedBeSignal {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15840,11 +16252,13 @@ impl TruncatedLeSignal {
         if !(-100_i16..=100_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TruncatedLeSignal::MESSAGE_ID,
+                signal: "Foo",
             });
         }
         if !(-2048..=2047).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TruncatedLeSignal::MESSAGE_ID,
+                signal: "Foo",
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -15870,7 +16284,7 @@ impl embedded_can::Frame for TruncatedLeSignal {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -15976,11 +16390,13 @@ impl MsgExtendedId {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgExtendedId::MESSAGE_ID,
+                signal: "Dummy",
             });
         }
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgExtendedId::MESSAGE_ID,
+                signal: "Dummy",
             });
         }
         self.raw[1] = (self.raw[1] & 0x3f) | ((value << 6) & 0xc0);
@@ -16004,7 +16420,7 @@ impl embedded_can::Frame for MsgExtendedId {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
     fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
+        None
     }
     fn is_extended(&self) -> bool {
         match Self::MESSAGE_ID {
@@ -16056,6 +16472,8 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash
+        signal: &'static str,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -16063,7 +16481,7 @@ pub enum CanError {
         /// dbc message id
         message_id: embedded_can::Id,
         /// Multiplexor value not defined in the dbc
-        multiplexor: u16,
+        multiplexor: i64,
     },
 }
 impl core::fmt::Display for CanError {
@@ -16091,9 +16509,10 @@ impl defmt::Format for CanError {
             Self::UnknownMessageId(id) => {
                 defmt::write!(f, "UnknownMessageId({})", FormatId(id));
             }
-            Self::ParameterOutOfRange { message_id } => {
+            Self::ParameterOutOfRange { message_id, signal } => {
                 defmt::write!(
-                    f, "ParameterOutOfRange {{ message_id: {} }}", FormatId(message_id)
+                    f, "ParameterOutOfRange {{ message_id: {}, signal: {=str} }}",
+                    FormatId(message_id), signal
                 );
             }
             Self::InvalidPayloadSize => {
@@ -16101,7 +16520,7 @@ impl defmt::Format for CanError {
             }
             Self::InvalidMultiplexor { message_id, multiplexor } => {
                 defmt::write!(
-                    f, "InvalidMultiplexor {{ message_id: {}, multiplexor: {=u16} }}",
+                    f, "InvalidMultiplexor {{ message_id: {}, multiplexor: {=i64} }}",
                     FormatId(message_id), multiplexor
                 );
             }
