@@ -20,6 +20,7 @@ path = "src/main.rs"
 doc = false
 
 [dependencies]
+can-dbc.workspace = true
 clap = { workspace = true, features = ["derive"] }
 dbc-codegen.workspace = true
 exitcode.workspace = true

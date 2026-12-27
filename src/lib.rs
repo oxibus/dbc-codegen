@@ -16,7 +16,7 @@ mod signal_type;
 mod utils;
 
 use std::collections::{BTreeMap, BTreeSet};
-use std::fs::OpenOptions;
+use std::fs;
 use std::io::{BufWriter, Write};
 use std::path::Path;
 
@@ -861,8 +861,7 @@ impl Config<'_> {
         Ok(())
     }
 
-    /// Emit the cycle time as a constant for messages that have an assigned
-    /// `GenMsgCycleTime` (`BA_`) attribute.
+    /// Emit the cycle time as a constant for messages that have one.
     fn render_cycle_time(w: &mut impl Write, msg: &Message, dbc: &Dbc) -> Result<()> {
         let Some(ms) = message_cycle_time_ms(dbc, msg.id) else {
             return Ok(());
@@ -2491,13 +2490,22 @@ fn attr_value_literal(value: &AttributeValue) -> String {
     }
 }
 
-/// Cycle time in milliseconds from an assigned `GenMsgCycleTime` (`BA_`)
-/// attribute, if it is present and a non-negative integer that fits within a `u32`.
+/// Cycle time in milliseconds from the `GenMsgCycleTime` attribute (`BA_`) or its default value
+/// (`BA_DEF_DEF_`), if it is a non-negative integer that fits within a `u32`.
 fn message_cycle_time_ms(dbc: &Dbc, id: MessageId) -> Option<u32> {
-    match dbc.message_attribute(id, "GenMsgCycleTime")? {
+    let to_ms = |value: &AttributeValue| match value {
         AttributeValue::Uint(v) => u32::try_from(*v).ok(),
         AttributeValue::Int(v) => u32::try_from(*v).ok(),
         AttributeValue::Double(_) | AttributeValue::String(_) => None,
+    };
+    let name = "GenMsgCycleTime";
+    match dbc.message_attribute(id, name) {
+        Some(value) => to_ms(value),
+        // Most files have a default of 0, which means that messages are not cyclic
+        None => dbc
+            .attribute_default(name)
+            .and_then(to_ms)
+            .filter(|v| *v > 0),
     }
 }
 
@@ -2523,13 +2531,10 @@ impl Config<'_> {
 
     /// Generate Rust structs matching DBC input description and write to file at `path`
     pub fn write_to_file<P: AsRef<Path>>(self, path: P) -> Result<()> {
-        let file = OpenOptions::new()
-            .write(true)
-            .truncate(true)
-            .create(true)
-            .open(path.as_ref())?;
-
-        self.write(file)
+        let path = path.as_ref();
+        // Generate everything first to keep the existing file in case of an error
+        let code = self.generate()?;
+        fs::write(path, code).with_context(|| format!("could not write `{}`", path.display()))
     }
 
     /// Initial value of all payload bytes in new messages.
