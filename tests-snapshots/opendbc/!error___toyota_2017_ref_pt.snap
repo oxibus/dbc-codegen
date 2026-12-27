@@ -1,0 +1,12 @@
+---
+source: tests/snapshots.rs
+---
+Error {
+    context: "could not generate Rust code",
+    source: Error {
+        context: "could not parse DBC file",
+        source: MessageIdOutOfRange(
+            1075054137,
+        ),
+    },
+}

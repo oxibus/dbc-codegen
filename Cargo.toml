@@ -24,7 +24,7 @@ std = []
 
 [dependencies]
 anyhow = "1.0.101"
-can-dbc = "10.0.0"
+can-dbc = "11.0.0"
 heck = "0.5.0"
 prettyplease = "0.3.0"
 quote = "1.0.45"
@@ -36,7 +36,6 @@ embedded-can = "0.4.1"
 insta = "1.48.0"
 test_each_file = "0.3.6"
 trybuild = "1.0.115"
-walkdir = "3.1.1"
 
 [lints.rust]
 unsafe_code = "forbid"

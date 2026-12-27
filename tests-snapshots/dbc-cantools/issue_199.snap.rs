@@ -75,7 +75,7 @@ impl Messages {
 }
 /// DriverDoorStatus
 ///
-/// - Standard ID: 0 (0x0)
+/// - Extended ID: 274923520 (0x10630000)
 /// - Size: 1 bytes
 /// - Transmitter: GMLAN
 #[derive(Clone, Copy)]
@@ -83,7 +83,9 @@ pub struct DriverDoorStatus {
     raw: [u8; 1],
 }
 impl DriverDoorStatus {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
+    pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
+        ExtendedId::new(0x10630000).unwrap(),
+    );
     pub const MESSAGE_SIZE: usize = 1;
     /// Constructs a new `DriverDoorStatus` message from values.
     pub fn new(
@@ -224,7 +226,7 @@ impl From<DriverDoorStatusDriverDoorOpened> for bool {
 }
 /// Chime
 ///
-/// - Standard ID: 0 (0x0)
+/// - Extended ID: 272629760 (0x10400000)
 /// - Size: 5 bytes
 /// - Transmitter: NEO
 #[derive(Clone, Copy)]
@@ -232,7 +234,9 @@ pub struct Chime {
     raw: [u8; 5],
 }
 impl Chime {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
+    pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
+        ExtendedId::new(0x10400000).unwrap(),
+    );
     pub const MESSAGE_SIZE: usize = 5;
     pub const CHIME_TYPE_MIN: u8 = 0_u8;
     pub const CHIME_TYPE_MAX: u8 = 255_u8;
@@ -463,26 +467,9 @@ impl embedded_can::Frame for Chime {
         &self.raw
     }
 }
-/// Defined values for DriverDoorOpened
-#[derive(Clone, Copy, PartialEq)]
-pub enum ChimeDriverDoorOpened {
-    Opened,
-    Closed,
-    /// The physical value, if the raw value has no description.
-    Other(bool),
-}
-impl From<ChimeDriverDoorOpened> for bool {
-    fn from(val: ChimeDriverDoorOpened) -> bool {
-        match val {
-            ChimeDriverDoorOpened::Opened => true,
-            ChimeDriverDoorOpened::Closed => false,
-            ChimeDriverDoorOpened::Other(x) => x,
-        }
-    }
-}
 /// BlinkerStatus
 ///
-/// - Standard ID: 49152 (0xc000)
+/// - Extended ID: 270581760 (0x1020c000)
 /// - Size: 5 bytes
 /// - Transmitter: GMLAN
 #[derive(Clone, Copy)]
@@ -490,8 +477,8 @@ pub struct BlinkerStatus {
     raw: [u8; 5],
 }
 impl BlinkerStatus {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-        StandardId::new(0xc000).unwrap(),
+    pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
+        ExtendedId::new(0x1020c000).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 5;
     /// Constructs a new `BlinkerStatus` message from values.
@@ -770,7 +757,7 @@ impl From<BlinkerStatusBlinkerLight> for bool {
 }
 /// SteeringWheelAngle
 ///
-/// - Standard ID: 0 (0x0)
+/// - Extended ID: 270794752 (0x10240000)
 /// - Size: 8 bytes
 /// - Transmitter: GMLAN
 #[derive(Clone, Copy)]
@@ -778,7 +765,9 @@ pub struct SteeringWheelAngle {
     raw: [u8; 8],
 }
 impl SteeringWheelAngle {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
+    pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
+        ExtendedId::new(0x10240000).unwrap(),
+    );
     pub const MESSAGE_SIZE: usize = 8;
     pub const STEERING_WHEEL_ANGLE_MIN: f32 = -540_f32;
     pub const STEERING_WHEEL_ANGLE_MAX: f32 = 540_f32;
@@ -886,26 +875,9 @@ impl embedded_can::Frame for SteeringWheelAngle {
         &self.raw
     }
 }
-/// Defined values for DriverDoorOpened
-#[derive(Clone, Copy, PartialEq)]
-pub enum SteeringWheelAngleDriverDoorOpened {
-    Opened,
-    Closed,
-    /// The physical value, if the raw value has no description.
-    Other(bool),
-}
-impl From<SteeringWheelAngleDriverDoorOpened> for bool {
-    fn from(val: SteeringWheelAngleDriverDoorOpened) -> bool {
-        match val {
-            SteeringWheelAngleDriverDoorOpened::Opened => true,
-            SteeringWheelAngleDriverDoorOpened::Closed => false,
-            SteeringWheelAngleDriverDoorOpened::Other(x) => x,
-        }
-    }
-}
 /// GearShifter
 ///
-/// - Standard ID: 49152 (0xc000)
+/// - Extended ID: 271368192 (0x102cc000)
 /// - Size: 8 bytes
 /// - Transmitter: GMLAN
 #[derive(Clone, Copy)]
@@ -913,8 +885,8 @@ pub struct GearShifter {
     raw: [u8; 8],
 }
 impl GearShifter {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-        StandardId::new(0xc000).unwrap(),
+    pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
+        ExtendedId::new(0x102cc000).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const GEAR_SHIFTER_MIN: u8 = 0_u8;
@@ -1029,60 +1001,26 @@ impl embedded_can::Frame for GearShifter {
         &self.raw
     }
 }
-/// Defined values for RightBlinker
+/// Defined values for GearShifter
 #[derive(Clone, Copy, PartialEq)]
-pub enum GearShifterRightBlinker {
-    Active,
-    Inactive,
+pub enum GearShifterGearShifter {
+    Park,
+    DriveLow,
     /// The physical value, if the raw value has no description.
-    Other(bool),
+    Other(u8),
 }
-impl From<GearShifterRightBlinker> for bool {
-    fn from(val: GearShifterRightBlinker) -> bool {
+impl From<GearShifterGearShifter> for u8 {
+    fn from(val: GearShifterGearShifter) -> u8 {
         match val {
-            GearShifterRightBlinker::Active => true,
-            GearShifterRightBlinker::Inactive => false,
-            GearShifterRightBlinker::Other(x) => x,
-        }
-    }
-}
-/// Defined values for LeftBlinker
-#[derive(Clone, Copy, PartialEq)]
-pub enum GearShifterLeftBlinker {
-    Active,
-    Inactive,
-    /// The physical value, if the raw value has no description.
-    Other(bool),
-}
-impl From<GearShifterLeftBlinker> for bool {
-    fn from(val: GearShifterLeftBlinker) -> bool {
-        match val {
-            GearShifterLeftBlinker::Active => true,
-            GearShifterLeftBlinker::Inactive => false,
-            GearShifterLeftBlinker::Other(x) => x,
-        }
-    }
-}
-/// Defined values for BlinkerLight
-#[derive(Clone, Copy, PartialEq)]
-pub enum GearShifterBlinkerLight {
-    Active,
-    Inactive,
-    /// The physical value, if the raw value has no description.
-    Other(bool),
-}
-impl From<GearShifterBlinkerLight> for bool {
-    fn from(val: GearShifterBlinkerLight) -> bool {
-        match val {
-            GearShifterBlinkerLight::Active => true,
-            GearShifterBlinkerLight::Inactive => false,
-            GearShifterBlinkerLight::Other(x) => x,
+            GearShifterGearShifter::Park => 3,
+            GearShifterGearShifter::DriveLow => 0,
+            GearShifterGearShifter::Other(x) => x,
         }
     }
 }
 /// GasPedalRegenCruise
 ///
-/// - Standard ID: 40960 (0xa000)
+/// - Extended ID: 271360000 (0x102ca000)
 /// - Size: 8 bytes
 /// - Transmitter: GMLAN
 #[derive(Clone, Copy)]
@@ -1090,8 +1028,8 @@ pub struct GasPedalRegenCruise {
     raw: [u8; 8],
 }
 impl GasPedalRegenCruise {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-        StandardId::new(0xa000).unwrap(),
+    pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
+        ExtendedId::new(0x102ca000).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const GAS_PEDAL_MIN: u8 = 0_u8;
@@ -1353,7 +1291,7 @@ impl From<GasPedalRegenCruiseCruiseControlActive> for bool {
 }
 /// BrakePedal
 ///
-/// - Standard ID: 0 (0x0)
+/// - Extended ID: 270860288 (0x10250000)
 /// - Size: 2 bytes
 /// - Transmitter: GMLAN
 #[derive(Clone, Copy)]
@@ -1361,7 +1299,9 @@ pub struct BrakePedal {
     raw: [u8; 2],
 }
 impl BrakePedal {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
+    pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
+        ExtendedId::new(0x10250000).unwrap(),
+    );
     pub const MESSAGE_SIZE: usize = 2;
     pub const BRAKE_LEVEL_MIN: u8 = 0_u8;
     pub const BRAKE_LEVEL_MAX: u8 = 3_u8;
@@ -1493,26 +1433,9 @@ impl embedded_can::Frame for BrakePedal {
         &self.raw
     }
 }
-/// Defined values for DriverDoorOpened
-#[derive(Clone, Copy, PartialEq)]
-pub enum BrakePedalDriverDoorOpened {
-    Opened,
-    Closed,
-    /// The physical value, if the raw value has no description.
-    Other(bool),
-}
-impl From<BrakePedalDriverDoorOpened> for bool {
-    fn from(val: BrakePedalDriverDoorOpened) -> bool {
-        match val {
-            BrakePedalDriverDoorOpened::Opened => true,
-            BrakePedalDriverDoorOpened::Closed => false,
-            BrakePedalDriverDoorOpened::Other(x) => x,
-        }
-    }
-}
 /// WheelSpeed
 ///
-/// - Standard ID: 32768 (0x8000)
+/// - Extended ID: 275480576 (0x106b8000)
 /// - Size: 8 bytes
 /// - Transmitter: GMLAN
 #[derive(Clone, Copy)]
@@ -1520,8 +1443,8 @@ pub struct WheelSpeed {
     raw: [u8; 8],
 }
 impl WheelSpeed {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-        StandardId::new(0x8000).unwrap(),
+    pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
+        ExtendedId::new(0x106b8000).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const WHEEL_SPEED_FL_MIN: f32 = 0_f32;
@@ -1799,7 +1722,7 @@ impl embedded_can::Frame for WheelSpeed {
 }
 /// VehicleSpeed
 ///
-/// - Standard ID: 0 (0x0)
+/// - Extended ID: 270598144 (0x10210000)
 /// - Size: 8 bytes
 /// - Transmitter: GMLAN
 #[derive(Clone, Copy)]
@@ -1807,7 +1730,9 @@ pub struct VehicleSpeed {
     raw: [u8; 8],
 }
 impl VehicleSpeed {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
+    pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
+        ExtendedId::new(0x10210000).unwrap(),
+    );
     pub const MESSAGE_SIZE: usize = 8;
     pub const VEHICLE_SPEED1_MIN: f32 = 0_f32;
     pub const VEHICLE_SPEED1_MAX: f32 = 100_f32;
@@ -1967,26 +1892,9 @@ impl embedded_can::Frame for VehicleSpeed {
         &self.raw
     }
 }
-/// Defined values for DriverDoorOpened
-#[derive(Clone, Copy, PartialEq)]
-pub enum VehicleSpeedDriverDoorOpened {
-    Opened,
-    Closed,
-    /// The physical value, if the raw value has no description.
-    Other(bool),
-}
-impl From<VehicleSpeedDriverDoorOpened> for bool {
-    fn from(val: VehicleSpeedDriverDoorOpened) -> bool {
-        match val {
-            VehicleSpeedDriverDoorOpened::Opened => true,
-            VehicleSpeedDriverDoorOpened::Closed => false,
-            VehicleSpeedDriverDoorOpened::Other(x) => x,
-        }
-    }
-}
 /// CruiseButtons
 ///
-/// - Standard ID: 32768 (0x8000)
+/// - Extended ID: 276135936 (0x10758000)
 /// - Size: 3 bytes
 /// - Transmitter: GMLAN
 #[derive(Clone, Copy)]
@@ -1994,8 +1902,8 @@ pub struct CruiseButtons {
     raw: [u8; 3],
 }
 impl CruiseButtons {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-        StandardId::new(0x8000).unwrap(),
+    pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
+        ExtendedId::new(0x10758000).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 3;
     pub const CRUISE_BUTTONS_MIN: u8 = 0_u8;
@@ -2121,9 +2029,32 @@ impl embedded_can::Frame for CruiseButtons {
         &self.raw
     }
 }
+/// Defined values for CruiseButtons
+#[derive(Clone, Copy, PartialEq)]
+pub enum CruiseButtonsCruiseButtons {
+    Cancel,
+    Main,
+    Set,
+    Resume,
+    None,
+    /// The physical value, if the raw value has no description.
+    Other(u8),
+}
+impl From<CruiseButtonsCruiseButtons> for u8 {
+    fn from(val: CruiseButtonsCruiseButtons) -> u8 {
+        match val {
+            CruiseButtonsCruiseButtons::Cancel => 6,
+            CruiseButtonsCruiseButtons::Main => 5,
+            CruiseButtonsCruiseButtons::Set => 3,
+            CruiseButtonsCruiseButtons::Resume => 2,
+            CruiseButtonsCruiseButtons::None => 1,
+            CruiseButtonsCruiseButtons::Other(x) => x,
+        }
+    }
+}
 /// CruiseButtons2
 ///
-/// - Standard ID: 24576 (0x6000)
+/// - Extended ID: 276127744 (0x10756000)
 /// - Size: 1 bytes
 /// - Transmitter: GMLAN
 #[derive(Clone, Copy)]
@@ -2131,8 +2062,8 @@ pub struct CruiseButtons2 {
     raw: [u8; 1],
 }
 impl CruiseButtons2 {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-        StandardId::new(0x6000).unwrap(),
+    pub const MESSAGE_ID: embedded_can::Id = Id::Extended(
+        ExtendedId::new(0x10756000).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 1;
     pub const LKA_GAP_BUTTON_MIN: u8 = 0_u8;
