@@ -373,13 +373,21 @@ impl Config<'_> {
 
     fn render_message(&self, w: &mut impl Write, msg: &Message, dbc: &Dbc) -> Result<()> {
         check_multiplexing(dbc, msg)?;
+        let (id_doc, id_expr) = match msg.id {
+            MessageId::Standard(id) => (
+                format!("Standard ID: {id} (0x{id:x})"),
+                format!("Id::Standard(StandardId::new({id:#x}).unwrap())"),
+            ),
+            MessageId::Extended(id) => (
+                format!("Extended ID: {id} (0x{id:x})"),
+                format!("Id::Extended(ExtendedId::new({id:#x}).unwrap())"),
+            ),
+            MessageId::IndependentSignals => bail!("message `{}` has no CAN ID", msg.name),
+        };
 
         writeln!(w, "/// {}", msg.name)?;
         writeln!(w, "///")?;
-        match msg.id {
-            MessageId::Standard(id) => writeln!(w, "/// - Standard ID: {id} (0x{id:x})"),
-            MessageId::Extended(id) => writeln!(w, "/// - Extended ID: {id} (0x{id:x})"),
-        }?;
+        writeln!(w, "/// - {id_doc}")?;
         writeln!(w, "/// - Size: {} bytes", msg.size)?;
         if let Some(transmitter) = &msg.transmitter {
             writeln!(w, "/// - Transmitter: {transmitter}")?;
@@ -408,16 +416,7 @@ impl Config<'_> {
         {
             let mut w = PadAdapter::wrap(w);
 
-            writeln!(
-                w,
-                "pub const MESSAGE_ID: embedded_can::Id = {};",
-                match msg.id {
-                    MessageId::Standard(id) =>
-                        format!("Id::Standard(StandardId::new({id:#x}).unwrap())"),
-                    MessageId::Extended(id) =>
-                        format!("Id::Extended(ExtendedId::new({id:#x}).unwrap())"),
-                }
-            )?;
+            writeln!(w, "pub const MESSAGE_ID: embedded_can::Id = {id_expr};")?;
             writeln!(w)?;
 
             writeln!(w, "pub const MESSAGE_SIZE: usize = {};", msg.size)?;
@@ -2359,7 +2358,7 @@ fn get_relevant_messages(dbc: &Dbc) -> impl Iterator<Item = &Message> {
 
 fn message_ignored(message: &Message) -> bool {
     // DBC internal message containing signals unassigned to any real message
-    message.name == "VECTOR__INDEPENDENT_SIG_MSG"
+    message.id == MessageId::IndependentSignals || message.name == "VECTOR__INDEPENDENT_SIG_MSG"
 }
 
 /// Fail if the message has several multiplexors, because the generated code would miss some signals.
