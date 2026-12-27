@@ -1,6 +1,9 @@
-use std::path::PathBuf;
+use std::borrow::Cow;
+use std::io;
+use std::path::{Path, PathBuf};
 use std::process::exit;
 
+use can_dbc::decode_cp1252;
 use clap::Parser;
 use dbc_codegen::Config;
 
@@ -19,9 +22,19 @@ struct Cli {
     debug: bool,
 }
 
+/// Read a DBC file. Many tools save them as Windows-1252 instead of UTF-8.
+fn read_dbc(path: &Path) -> io::Result<String> {
+    let bytes = std::fs::read(path)?;
+    String::from_utf8(bytes).or_else(|e| {
+        decode_cp1252(e.as_bytes())
+            .map(Cow::into_owned)
+            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidData, e))
+    })
+}
+
 fn main() {
     let args = Cli::parse();
-    let dbc_file = std::fs::read_to_string(&args.dbc_path).unwrap_or_else(|e| {
+    let dbc_file = read_dbc(&args.dbc_path).unwrap_or_else(|e| {
         eprintln!("could not read `{}`: {e}", args.dbc_path.display());
         exit(exitcode::NOINPUT);
     });
