@@ -30,6 +30,7 @@ prettyplease.workspace = true
 quote.workspace = true
 syn.workspace = true
 typed-builder.workspace = true
+unicode-ident.workspace = true
 
 [dev-dependencies]
 embedded-can.workspace = true
@@ -93,3 +94,4 @@ syn = "3.0.6"
 test_each_file = "0.3.6"
 trybuild = "1.0.115"
 typed-builder = "0.23.0"
+unicode-ident = "1.0.24"

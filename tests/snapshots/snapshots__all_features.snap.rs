@@ -85,6 +85,8 @@ pub enum Messages {
     ScaledEnums(ScaledEnums),
     /// UnusualEnums
     UnusualEnums(UnusualEnums),
+    /// Self_
+    XSelf(XSelf),
     /// WideEnum
     WideEnum(WideEnum),
     /// MultiplexedEnum
@@ -225,6 +227,7 @@ impl Messages {
             UnusualEnums::MESSAGE_ID => {
                 Messages::UnusualEnums(UnusualEnums::try_from(payload)?)
             }
+            XSelf::MESSAGE_ID => Messages::XSelf(XSelf::try_from(payload)?),
             WideEnum::MESSAGE_ID => Messages::WideEnum(WideEnum::try_from(payload)?),
             MultiplexedEnum::MESSAGE_ID => {
                 Messages::MultiplexedEnum(MultiplexedEnum::try_from(payload)?)
@@ -10834,6 +10837,299 @@ impl From<UnusualEnumsWide> for i64 {
             UnusualEnumsWide::Min => -9223372036854775808,
             UnusualEnumsWide::Invalid => -1,
             UnusualEnumsWide::Other(x) => x,
+        }
+    }
+}
+/// Self_
+///
+/// - Standard ID: 1392 (0x570)
+/// - Size: 3 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct XSelf {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 3],
+}
+impl XSelf {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x570).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 3;
+    pub const XGEN_MIN: u8 = 0_u8;
+    pub const XGEN_MAX: u8 = 255_u8;
+    pub const XTYPE_MIN: u8 = 0_u8;
+    pub const XTYPE_MAX: u8 = 255_u8;
+    pub const LEVEL_MIN: u8 = 0_u8;
+    pub const LEVEL_MAX: u8 = 255_u8;
+    /// Constructs a new `Self_` message from values.
+    pub fn new(xgen: u8, xtype: u8, level: XSelfLevel) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 3] };
+        res.set_xgen(xgen)?;
+        res.set_xtype(xtype)?;
+        res.set_level(level)?;
+        Ok(res)
+    }
+    /// Returns the raw `Self_` message payload.
+    pub fn raw(&self) -> &[u8; 3] {
+        &self.raw
+    }
+    /// Returns the value of `Gen`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn xgen(&self) -> u8 {
+        self.xgen_raw_val()
+    }
+    /// Returns the raw value of `Gen`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn xgen_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Gen`.
+    #[inline(always)]
+    pub fn set_xgen_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Gen`.
+    #[inline(always)]
+    pub fn set_xgen(&mut self, value: u8) -> Result<(), CanError> {
+        self.raw[0] = value;
+        Ok(())
+    }
+    /// Returns the value of `type_`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn xtype(&self) -> u8 {
+        self.xtype_raw_val()
+    }
+    /// Returns the raw value of `type_`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn xtype_raw_val(&self) -> u8 {
+        self.raw[1]
+    }
+    /// Sets the raw value of `type_`.
+    #[inline(always)]
+    pub fn set_xtype_raw_val(&mut self, value: u8) {
+        self.raw[1] = value;
+    }
+    /// Sets the value of `type_`.
+    #[inline(always)]
+    pub fn set_xtype(&mut self, value: u8) -> Result<(), CanError> {
+        self.raw[1] = value;
+        Ok(())
+    }
+    /// Returns the value of `Level`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn level(&self) -> XSelfLevel {
+        match self.level_raw_val() {
+            v @ (0 | 2) => XSelfLevel::Plus5v(v),
+            1 => XSelfLevel::Minus5v,
+            3 => XSelfLevel::MS,
+            v @ (4 | 5) => XSelfLevel::NotUsed(v),
+            6 => XSelfLevel::XOther,
+            7 => XSelfLevel::X,
+            8 => XSelfLevel::Mode,
+            9 => XSelfLevel::Mode3,
+            10 => XSelfLevel::Mode2,
+            11 => XSelfLevel::Ab,
+            12 => XSelfLevel::AB,
+            _ => XSelfLevel::Other(self.level_phys_val()),
+        }
+    }
+    /// Returns the physical value of `Level`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn level_phys_val(&self) -> u8 {
+        self.level_raw_val()
+    }
+    /// Returns the raw value of `Level`.
+    ///
+    /// - Start bit: 16
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn level_raw_val(&self) -> u8 {
+        self.raw[2]
+    }
+    /// Sets the raw value of `Level`.
+    #[inline(always)]
+    pub fn set_level_raw_val(&mut self, value: u8) {
+        self.raw[2] = value;
+    }
+    /// Sets the value of `Level`.
+    #[inline(always)]
+    pub fn set_level(&mut self, value: XSelfLevel) -> Result<(), CanError> {
+        match value {
+            XSelfLevel::Plus5v(v @ (0 | 2)) => self.set_level_raw_val(v),
+            XSelfLevel::Plus5v(_) => {
+                return Err(CanError::ParameterOutOfRange {
+                    message_id: XSelf::MESSAGE_ID,
+                });
+            }
+            XSelfLevel::Minus5v => self.set_level_raw_val(1),
+            XSelfLevel::MS => self.set_level_raw_val(3),
+            XSelfLevel::NotUsed(v @ (4 | 5)) => self.set_level_raw_val(v),
+            XSelfLevel::NotUsed(_) => {
+                return Err(CanError::ParameterOutOfRange {
+                    message_id: XSelf::MESSAGE_ID,
+                });
+            }
+            XSelfLevel::XOther => self.set_level_raw_val(6),
+            XSelfLevel::X => self.set_level_raw_val(7),
+            XSelfLevel::Mode => self.set_level_raw_val(8),
+            XSelfLevel::Mode3 => self.set_level_raw_val(9),
+            XSelfLevel::Mode2 => self.set_level_raw_val(10),
+            XSelfLevel::Ab => self.set_level_raw_val(11),
+            XSelfLevel::AB => self.set_level_raw_val(12),
+            XSelfLevel::Other(v) => self.set_level_phys_val(v)?,
+        }
+        Ok(())
+    }
+    /// Sets the physical value of `Level`.
+    #[inline(always)]
+    pub fn set_level_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+        self.raw[2] = value;
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for XSelf {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 3 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 3];
+        raw.copy_from_slice(&payload[..3]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for XSelf {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for XSelf {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("XSelf")
+                .field("xgen", &self.xgen())
+                .field("xtype", &self.xtype())
+                .field("level", &self.level())
+                .finish()
+        } else {
+            f.debug_tuple("XSelf").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for XSelf {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f, "XSelf {{ Gen={:?} type_={:?} Level={:?} }}", self.xgen(), self.xtype(),
+            self.level(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for XSelf {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        XSelf::new(
+                u.int_in_range(0..=255)?,
+                u.int_in_range(0..=255)?,
+                XSelfLevel::Other(u.int_in_range(0..=255)?),
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for Level
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum XSelfLevel {
+    /// The raw value, because several values have this description.
+    Plus5v(u8),
+    Minus5v,
+    MS,
+    /// The raw value, because several values have this description.
+    NotUsed(u8),
+    XOther,
+    X,
+    Mode,
+    /// Renamed from "Mode*" to avoid a name clash.
+    Mode3,
+    Mode2,
+    Ab,
+    AB,
+    /// The physical value, if the raw value has no description.
+    Other(u8),
+}
+impl From<XSelfLevel> for u8 {
+    fn from(val: XSelfLevel) -> u8 {
+        match val {
+            XSelfLevel::Plus5v(v) => v,
+            XSelfLevel::Minus5v => 1,
+            XSelfLevel::MS => 3,
+            XSelfLevel::NotUsed(v) => v,
+            XSelfLevel::XOther => 6,
+            XSelfLevel::X => 7,
+            XSelfLevel::Mode => 8,
+            XSelfLevel::Mode3 => 9,
+            XSelfLevel::Mode2 => 10,
+            XSelfLevel::Ab => 11,
+            XSelfLevel::AB => 12,
+            XSelfLevel::Other(x) => x,
         }
     }
 }
