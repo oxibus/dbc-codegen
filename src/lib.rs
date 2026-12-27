@@ -15,7 +15,7 @@ mod pad;
 mod signal_type;
 mod utils;
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs;
 use std::io::{BufWriter, Write};
 use std::path::Path;
@@ -216,6 +216,11 @@ impl Config<'_> {
         if self.debug_prints {
             eprintln!("{dbc:#?}");
         }
+        // DBC internal message containing signals unassigned to any real message
+        dbc.messages.retain(|v| {
+            v.id != MessageId::IndependentSignals && v.name != "VECTOR__INDEPENDENT_SIG_MSG"
+        });
+        check_unique_ids(&dbc)?;
         remove_float_descriptions(&mut dbc);
         names::make_names_unique(&mut dbc);
         let mut w = BufWriter::new(out);
@@ -238,7 +243,7 @@ impl Config<'_> {
         writeln!(w, "#[allow(unused_imports)]")?;
         writeln!(w, "use embedded_can::{{Id, StandardId, ExtendedId}};")?;
 
-        if get_relevant_messages(&dbc).next().is_some() {
+        if !dbc.messages.is_empty() {
             self.impl_arbitrary.fmt_cfg(&mut w, |w| {
                 writeln!(w, "use arbitrary::{{Arbitrary, Unstructured}};")
             })?;
@@ -266,7 +271,7 @@ impl Config<'_> {
     }
 
     fn render_dbc(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
-        for msg in get_relevant_messages(dbc) {
+        for msg in &dbc.messages {
             for signal in &msg.signals {
                 // Checked before any `ValType::from_signal`, which cannot represent such sizes.
                 ensure!(
@@ -275,6 +280,12 @@ impl Config<'_> {
                     signal.name,
                     msg.name,
                     signal.size,
+                );
+                ensure!(
+                    signal.factor.is_finite() && signal.offset.is_finite(),
+                    "factor or offset of signal `{}` of message `{}` is too large",
+                    signal.name,
+                    msg.name,
                 );
                 ensure!(
                     ValType::try_from_signal(signal).is_some(),
@@ -295,7 +306,7 @@ impl Config<'_> {
         }
         self.render_root_enum(w, dbc)?;
 
-        for msg in get_relevant_messages(dbc) {
+        for msg in &dbc.messages {
             self.render_message(w, msg, dbc)
                 .with_context(|| format!("write message `{}`", msg.name))?;
             writeln!(w)?;
@@ -315,7 +326,7 @@ impl Config<'_> {
         writeln!(w, "pub enum Messages {{")?;
         {
             let mut w = PadAdapter::wrap(w);
-            for msg in get_relevant_messages(dbc) {
+            for msg in &dbc.messages {
                 writeln!(w, "/// {}", msg.name)?;
                 writeln!(w, "{0}({0}),", msg.type_name())?;
             }
@@ -329,8 +340,7 @@ impl Config<'_> {
             let mut w = PadAdapter::wrap(w);
             writeln!(w, "/// Read message from CAN frame")?;
             writeln!(w, "#[inline(never)]")?;
-            let messages: Vec<_> = get_relevant_messages(dbc).collect();
-            let payload = if messages.is_empty() {
+            let payload = if dbc.messages.is_empty() {
                 "_payload"
             } else {
                 "payload"
@@ -342,14 +352,14 @@ impl Config<'_> {
 
             {
                 let mut w = PadAdapter::wrap(&mut w);
-                if messages.is_empty() {
+                if dbc.messages.is_empty() {
                     writeln!(w, "Err(CanError::UnknownMessageId(id))")?;
                 } else {
                     writeln!(w)?;
                     writeln!(w, "let res = match id {{")?;
                     {
                         let mut w = PadAdapter::wrap(&mut w);
-                        for msg in messages {
+                        for msg in &dbc.messages {
                             writeln!(
                                 w,
                                 "{0}::MESSAGE_ID => Messages::{0}({0}::try_from(payload)?),",
@@ -393,10 +403,7 @@ impl Config<'_> {
             writeln!(w, "/// - Transmitter: {transmitter}")?;
         }
         if let Some(comment) = dbc.message_comment(msg.id) {
-            writeln!(w, "///")?;
-            for line in comment.trim().lines() {
-                writeln!(w, "/// {line}")?;
-            }
+            render_comment(w, comment)?;
         }
         writeln!(w, "#[derive(Clone, Copy)]")?;
         self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
@@ -553,6 +560,8 @@ impl Config<'_> {
         self.impl_arbitrary
             .fmt_cfg(&mut *w, |w| self.render_arbitrary(w, dbc, msg))?;
 
+        // Files can repeat the descriptions, and the getters and setters use the first ones
+        let mut described = HashSet::new();
         let enums_for_this_message = dbc.value_descriptions.iter().filter_map(|x| {
             if let ValueDescription::Signal {
                 message_id,
@@ -560,7 +569,7 @@ impl Config<'_> {
                 value_descriptions,
             } = x
             {
-                if *message_id != msg.id {
+                if *message_id != msg.id || !described.insert(name) {
                     return None;
                 }
                 dbc.signal_by_name(*message_id, name)
@@ -683,7 +692,9 @@ impl Config<'_> {
         // that colliding const names are rejected here instead of producing code
         // that fails to build. Using a BTree to ensure deterministic output.
         let mut used: BTreeSet<String> = BTreeSet::new();
-        used.insert("MESSAGE_ID".to_string());
+        for name in ["MESSAGE_ID", "MESSAGE_SIZE", "MESSAGE_CYCLE_TIME_MS"] {
+            used.insert(name.to_string());
+        }
         for signal in &msg.signals {
             if ValType::from_signal(signal) != ValType::Bool {
                 let sig = signal.field_name().to_uppercase();
@@ -882,10 +893,7 @@ impl Config<'_> {
         let kind = value_kind(&accessor, &fn_name);
         writeln!(w, "/// Returns the {kind} of `{}`.", signal.name)?;
         if let Some(comment) = dbc.signal_comment(msg.id, &signal.name) {
-            writeln!(w, "///")?;
-            for line in comment.trim().lines() {
-                writeln!(w, "/// {line}")?;
-            }
+            render_comment(w, comment)?;
         }
         writeln!(w, "///")?;
         if has_limits(signal) {
@@ -1995,6 +2003,16 @@ impl embedded_can::Frame for {0} {{
     }
 }
 
+/// Add the comment of a DBC file to the documentation.
+fn render_comment(w: &mut impl Write, comment: &str) -> Result<()> {
+    writeln!(w, "///")?;
+    // Unlike `lines()`, Rust does not allow a single `\r` in documentation
+    for line in comment.trim().lines().flat_map(|v| v.split('\r')) {
+        writeln!(w, "/// {line}")?;
+    }
+    Ok(())
+}
+
 fn render_debug_impl(w: &mut impl Write, dbc: &Dbc, msg: &Message) -> Result<()> {
     let typ = msg.type_name();
     writeln!(w, r"impl core::fmt::Debug for {typ} {{")?;
@@ -2279,7 +2297,8 @@ impl core::fmt::Display for CanError {
 
     fn render_arbitrary_helpers(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
         let is_used = |typ| {
-            get_relevant_messages(dbc)
+            dbc.messages
+                .iter()
                 .flat_map(|msg| arbitrary_signals(msg).map(move |signal| (msg, signal)))
                 .filter(|(msg, signal)| has_limits(signal) || !is_ieee_float(dbc, msg, signal))
                 .any(|(msg, signal)| physical_type(dbc, msg, signal) == typ)
@@ -2351,16 +2370,23 @@ fn signal_to_arbitrary(dbc: &Dbc, msg: &Message, signal: &Signal) -> Result<Stri
     })
 }
 
-fn get_relevant_messages(dbc: &Dbc) -> impl Iterator<Item = &Message> {
-    dbc.messages.iter().filter(|v| !message_ignored(v))
+/// Fail if several messages have the same ID, because only the first one could ever be received.
+fn check_unique_ids(dbc: &Dbc) -> Result<()> {
+    let mut names = HashMap::new();
+    for msg in &dbc.messages {
+        if let Some(first) = names.insert(msg.id, &msg.name) {
+            bail!(
+                "messages `{first}` and `{}` have the same ID {:#x}",
+                msg.name,
+                msg.id.raw(),
+            );
+        }
+    }
+    Ok(())
 }
 
-fn message_ignored(message: &Message) -> bool {
-    // DBC internal message containing signals unassigned to any real message
-    message.id == MessageId::IndependentSignals || message.name == "VECTOR__INDEPENDENT_SIG_MSG"
-}
-
-/// Fail if the message has several multiplexors, because the generated code would miss some signals.
+/// Fail if the message has several multiplexors, or multiplexed signals without one, because the
+/// generated code would miss some signals.
 fn check_multiplexing(dbc: &Dbc, msg: &Message) -> Result<()> {
     let is_main = |s: &&Signal| s.multiplexer_indicator == Multiplexor;
     let multiplexor = msg.signals.iter().find(is_main).map(|s| &s.name);
@@ -2373,6 +2399,17 @@ fn check_multiplexing(dbc: &Dbc, msg: &Message) -> Result<()> {
         bail!(
             "extended multiplexing is not supported: signal `{}` is an additional multiplexor",
             additional.name,
+        );
+    }
+    if multiplexor.is_none()
+        && let Some(signal) = msg
+            .signals
+            .iter()
+            .find(|s| matches!(s.multiplexer_indicator, MultiplexedSignal(_)))
+    {
+        bail!(
+            "signal `{}` is multiplexed, but the message has no multiplexor",
+            signal.name,
         );
     }
     for mux in dbc

@@ -105,8 +105,6 @@ pub enum Messages {
     NumberClash3(NumberClash3),
     /// NumberClash2
     NumberClash2(NumberClash2),
-    /// WithoutMultiplexor
-    WithoutMultiplexor(WithoutMultiplexor),
     /// PhysValClash
     PhysValClash(PhysValClash),
     /// RepeatedClash
@@ -248,9 +246,6 @@ impl Messages {
             }
             NumberClash2::MESSAGE_ID => {
                 Messages::NumberClash2(NumberClash2::try_from(payload)?)
-            }
-            WithoutMultiplexor::MESSAGE_ID => {
-                Messages::WithoutMultiplexor(WithoutMultiplexor::try_from(payload)?)
             }
             PhysValClash::MESSAGE_ID => {
                 Messages::PhysValClash(PhysValClash::try_from(payload)?)
@@ -12839,137 +12834,6 @@ impl defmt::Format for NumberClash2 {
 impl<'a> Arbitrary<'a> for NumberClash2 {
     fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
         NumberClash2::new(u.int_in_range(0..=255)?)
-            .map_err(|_| arbitrary::Error::IncorrectFormat)
-    }
-}
-/// WithoutMultiplexor
-///
-/// - Standard ID: 1372 (0x55c)
-/// - Size: 2 bytes
-/// - Transmitter: Sit
-#[derive(Clone, Copy)]
-#[cfg_attr(feature = "serde", derive(Serialize))]
-#[cfg_attr(feature = "serde", derive(Deserialize))]
-pub struct WithoutMultiplexor {
-    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
-    raw: [u8; 2],
-}
-impl WithoutMultiplexor {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-        StandardId::new(0x55c).unwrap(),
-    );
-    pub const MESSAGE_SIZE: usize = 2;
-    pub const M0_MIN: u8 = 0_u8;
-    pub const M0_MAX: u8 = 255_u8;
-    pub const NEW_MIN: u8 = 0_u8;
-    pub const NEW_MAX: u8 = 255_u8;
-    /// Constructs a new `WithoutMultiplexor` message from values.
-    pub fn new(m0: u8) -> Result<Self, CanError> {
-        let mut res = Self { raw: [0x00; 2] };
-        res.set_m0(m0)?;
-        Ok(res)
-    }
-    /// Returns the raw `WithoutMultiplexor` message payload.
-    pub fn raw(&self) -> &[u8; 2] {
-        &self.raw
-    }
-    /// Returns the value of `M0`.
-    ///
-    /// - Min: 0
-    /// - Max: 255
-    /// - Unit: Not specified
-    /// - Receivers: Vector__XXX
-    /// - Factor: 1
-    /// - Offset: 0
-    #[inline(always)]
-    pub fn m0(&self) -> u8 {
-        self.m0_raw_val()
-    }
-    /// Returns the raw value of `M0`.
-    ///
-    /// - Start bit: 0
-    /// - Signal size: 8 bits
-    /// - Byte order: LittleEndian
-    /// - Value type: Unsigned
-    #[inline(always)]
-    pub fn m0_raw_val(&self) -> u8 {
-        self.raw[0]
-    }
-    /// Sets the raw value of `M0`.
-    #[inline(always)]
-    pub fn set_m0_raw_val(&mut self, value: u8) {
-        self.raw[0] = value;
-    }
-    /// Sets the value of `M0`.
-    #[inline(always)]
-    pub fn set_m0(&mut self, value: u8) -> Result<(), CanError> {
-        #[cfg(feature = "range_checks")]
-        if !(0_u8..=255_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: WithoutMultiplexor::MESSAGE_ID,
-            });
-        }
-        self.raw[0] = value;
-        Ok(())
-    }
-}
-impl core::convert::TryFrom<&[u8]> for WithoutMultiplexor {
-    type Error = CanError;
-    #[inline(always)]
-    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
-        if payload.len() != 2 {
-            return Err(CanError::InvalidPayloadSize);
-        }
-        let mut raw = [0u8; 2];
-        raw.copy_from_slice(&payload[..2]);
-        Ok(Self { raw })
-    }
-}
-impl embedded_can::Frame for WithoutMultiplexor {
-    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
-        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
-    }
-    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
-    }
-    fn is_extended(&self) -> bool {
-        match Self::MESSAGE_ID {
-            Id::Standard(_) => false,
-            Id::Extended(_) => true,
-        }
-    }
-    fn is_remote_frame(&self) -> bool {
-        false
-    }
-    fn id(&self) -> Id {
-        Self::MESSAGE_ID
-    }
-    fn dlc(&self) -> usize {
-        self.raw.len()
-    }
-    fn data(&self) -> &[u8] {
-        &self.raw
-    }
-}
-impl core::fmt::Debug for WithoutMultiplexor {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        if f.alternate() {
-            f.debug_struct("WithoutMultiplexor").field("m0", &self.m0()).finish()
-        } else {
-            f.debug_tuple("WithoutMultiplexor").field(&self.raw).finish()
-        }
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for WithoutMultiplexor {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "WithoutMultiplexor {{ M0={:?} }}", self.m0(),);
-    }
-}
-#[cfg(feature = "arb")]
-impl<'a> Arbitrary<'a> for WithoutMultiplexor {
-    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
-        WithoutMultiplexor::new(u.int_in_range(0..=255)?)
             .map_err(|_| arbitrary::Error::IncorrectFormat)
     }
 }
