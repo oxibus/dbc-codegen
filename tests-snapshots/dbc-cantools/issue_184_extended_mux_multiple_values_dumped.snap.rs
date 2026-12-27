@@ -36,14 +36,14 @@ pub struct ExtMuxMultipleValues {
 impl ExtMuxMultipleValues {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(ExtendedId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const MUXED_0_3_4_5_MIN: i8 = 0_i8;
-    pub const MUXED_0_3_4_5_MAX: i8 = 0_i8;
-    pub const MUXED_1_MIN: i8 = 0_i8;
-    pub const MUXED_1_MAX: i8 = 0_i8;
-    pub const MUXED_2_MIN: i8 = 0_i8;
-    pub const MUXED_2_MAX: i8 = 0_i8;
-    pub const MUX_MIN: i8 = 0_i8;
-    pub const MUX_MAX: i8 = 0_i8;
+    pub const MUXED_0_3_4_5_MIN: i8 = -128_i8;
+    pub const MUXED_0_3_4_5_MAX: i8 = 127_i8;
+    pub const MUXED_1_MIN: i8 = -128_i8;
+    pub const MUXED_1_MAX: i8 = 127_i8;
+    pub const MUXED_2_MIN: i8 = -128_i8;
+    pub const MUXED_2_MAX: i8 = 127_i8;
+    pub const MUX_MIN: i8 = -128_i8;
+    pub const MUX_MAX: i8 = 127_i8;
     /// Constructs a new `ext_MUX_multiple_values` message from values.
     pub fn new(mux: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -95,6 +95,27 @@ impl ExtMuxMultipleValues {
                     }),
                 )
             }
+            3 => {
+                Ok(
+                    ExtMuxMultipleValuesMuxIndex::M3(ExtMuxMultipleValuesMuxM3 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            4 => {
+                Ok(
+                    ExtMuxMultipleValuesMuxIndex::M4(ExtMuxMultipleValuesMuxM4 {
+                        raw: self.raw,
+                    }),
+                )
+            }
+            5 => {
+                Ok(
+                    ExtMuxMultipleValuesMuxIndex::M5(ExtMuxMultipleValuesMuxM5 {
+                        raw: self.raw,
+                    }),
+                )
+            }
             index => {
                 Err(CanError::InvalidMultiplexor {
                     message_id: ExtMuxMultipleValues::MESSAGE_ID,
@@ -106,40 +127,62 @@ impl ExtMuxMultipleValues {
     /// Sets the value of `MUX`.
     #[inline(always)]
     fn set_mux(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxMultipleValues::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
     }
-    /// Sets the value of `MUX`.
+    /// Sets the raw value of `MUX` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtMuxMultipleValuesMuxM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
-        self.set_mux(0)?;
+        self.raw[1] = value.raw[1];
+        self.set_mux_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `MUX`.
+    /// Sets the raw value of `MUX` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtMuxMultipleValuesMuxM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
-        self.set_mux(1)?;
+        self.raw[1] = value.raw[1];
+        self.set_mux_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `MUX`.
+    /// Sets the raw value of `MUX` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtMuxMultipleValuesMuxM2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
-        self.set_mux(2)?;
+        self.raw[1] = value.raw[1];
+        self.set_mux_raw_val(2);
+        Ok(())
+    }
+    /// Sets the raw value of `MUX` to 3, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
+    #[inline(always)]
+    pub fn set_m3(&mut self, value: ExtMuxMultipleValuesMuxM3) -> Result<(), CanError> {
+        self.raw[1] = value.raw[1];
+        self.set_mux_raw_val(3);
+        Ok(())
+    }
+    /// Sets the raw value of `MUX` to 4, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
+    #[inline(always)]
+    pub fn set_m4(&mut self, value: ExtMuxMultipleValuesMuxM4) -> Result<(), CanError> {
+        self.raw[1] = value.raw[1];
+        self.set_mux_raw_val(4);
+        Ok(())
+    }
+    /// Sets the raw value of `MUX` to 5, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
+    #[inline(always)]
+    pub fn set_m5(&mut self, value: ExtMuxMultipleValuesMuxM5) -> Result<(), CanError> {
+        self.raw[1] = value.raw[1];
+        self.set_mux_raw_val(5);
         Ok(())
     }
 }
@@ -187,19 +230,26 @@ pub enum ExtMuxMultipleValuesMuxIndex {
     M0(ExtMuxMultipleValuesMuxM0),
     M1(ExtMuxMultipleValuesMuxM1),
     M2(ExtMuxMultipleValuesMuxM2),
+    M3(ExtMuxMultipleValuesMuxM3),
+    M4(ExtMuxMultipleValuesMuxM4),
+    M5(ExtMuxMultipleValuesMuxM5),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtMuxMultipleValuesMuxM0 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxMultipleValuesMuxM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxMultipleValuesMuxM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_0_3_4_5`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -227,28 +277,27 @@ impl ExtMuxMultipleValuesMuxM0 {
     /// Sets the value of `muxed_0_3_4_5`.
     #[inline(always)]
     pub fn set_muxed_0_3_4_5(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxMultipleValues::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtMuxMultipleValuesMuxM1 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxMultipleValuesMuxM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxMultipleValuesMuxM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -276,28 +325,27 @@ impl ExtMuxMultipleValuesMuxM1 {
     /// Sets the value of `muxed_1`.
     #[inline(always)]
     pub fn set_muxed_1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxMultipleValues::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtMuxMultipleValuesMuxM2 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxMultipleValuesMuxM2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxMultipleValuesMuxM2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -325,11 +373,150 @@ impl ExtMuxMultipleValuesMuxM2 {
     /// Sets the value of `muxed_2`.
     #[inline(always)]
     pub fn set_muxed_2(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxMultipleValues::MESSAGE_ID,
-            });
-        }
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[1] = value;
+        Ok(())
+    }
+}
+#[derive(Clone, Copy)]
+pub struct ExtMuxMultipleValuesMuxM3 {
+    raw: [u8; 8],
+}
+impl Default for ExtMuxMultipleValuesMuxM3 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+impl ExtMuxMultipleValuesMuxM3 {
+    pub fn new() -> Self {
+        Self { raw: [0x00; 8] }
+    }
+    /// Returns the value of `muxed_0_3_4_5`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn muxed_0_3_4_5(&self) -> i8 {
+        self.muxed_0_3_4_5_raw_val()
+    }
+    /// Returns the raw value of `muxed_0_3_4_5`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn muxed_0_3_4_5_raw_val(&self) -> i8 {
+        self.raw[1].cast_signed()
+    }
+    /// Sets the raw value of `muxed_0_3_4_5`.
+    #[inline(always)]
+    pub fn set_muxed_0_3_4_5_raw_val(&mut self, value: i8) {
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[1] = value;
+    }
+    /// Sets the value of `muxed_0_3_4_5`.
+    #[inline(always)]
+    pub fn set_muxed_0_3_4_5(&mut self, value: i8) -> Result<(), CanError> {
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[1] = value;
+        Ok(())
+    }
+}
+#[derive(Clone, Copy)]
+pub struct ExtMuxMultipleValuesMuxM4 {
+    raw: [u8; 8],
+}
+impl Default for ExtMuxMultipleValuesMuxM4 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+impl ExtMuxMultipleValuesMuxM4 {
+    pub fn new() -> Self {
+        Self { raw: [0x00; 8] }
+    }
+    /// Returns the value of `muxed_0_3_4_5`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn muxed_0_3_4_5(&self) -> i8 {
+        self.muxed_0_3_4_5_raw_val()
+    }
+    /// Returns the raw value of `muxed_0_3_4_5`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn muxed_0_3_4_5_raw_val(&self) -> i8 {
+        self.raw[1].cast_signed()
+    }
+    /// Sets the raw value of `muxed_0_3_4_5`.
+    #[inline(always)]
+    pub fn set_muxed_0_3_4_5_raw_val(&mut self, value: i8) {
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[1] = value;
+    }
+    /// Sets the value of `muxed_0_3_4_5`.
+    #[inline(always)]
+    pub fn set_muxed_0_3_4_5(&mut self, value: i8) -> Result<(), CanError> {
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[1] = value;
+        Ok(())
+    }
+}
+#[derive(Clone, Copy)]
+pub struct ExtMuxMultipleValuesMuxM5 {
+    raw: [u8; 8],
+}
+impl Default for ExtMuxMultipleValuesMuxM5 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+impl ExtMuxMultipleValuesMuxM5 {
+    pub fn new() -> Self {
+        Self { raw: [0x00; 8] }
+    }
+    /// Returns the value of `muxed_0_3_4_5`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn muxed_0_3_4_5(&self) -> i8 {
+        self.muxed_0_3_4_5_raw_val()
+    }
+    /// Returns the raw value of `muxed_0_3_4_5`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn muxed_0_3_4_5_raw_val(&self) -> i8 {
+        self.raw[1].cast_signed()
+    }
+    /// Sets the raw value of `muxed_0_3_4_5`.
+    #[inline(always)]
+    pub fn set_muxed_0_3_4_5_raw_val(&mut self, value: i8) {
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[1] = value;
+    }
+    /// Sets the value of `muxed_0_3_4_5`.
+    #[inline(always)]
+    pub fn set_muxed_0_3_4_5(&mut self, value: i8) -> Result<(), CanError> {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())

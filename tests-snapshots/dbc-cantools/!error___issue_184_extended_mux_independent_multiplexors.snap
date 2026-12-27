@@ -1,0 +1,10 @@
+---
+source: tests/snapshots.rs
+---
+Error {
+    context: "could not generate Rust code",
+    source: Error {
+        context: "write message `ext_MUX_indep_multiplexors`",
+        source: "extended multiplexing is not supported: signal `MUX_A` is an additional multiplexor",
+    },
+}

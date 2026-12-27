@@ -34,8 +34,8 @@ pub struct Message1 {
 impl Message1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SIGNAL1_MIN: i8 = 0_i8;
-    pub const SIGNAL1_MAX: i8 = 0_i8;
+    pub const SIGNAL1_MIN: i8 = -128_i8;
+    pub const SIGNAL1_MAX: i8 = 127_i8;
     /// Constructs a new `Message1` message from values.
     pub fn new(signal1: Message1Signal1) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -48,17 +48,15 @@ impl Message1 {
     }
     /// Returns the value of `Signal1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn signal1(&self) -> Message1Signal1 {
-        let signal = self.raw[0];
-        match signal {
+        match self.signal1_raw_val() {
             1 => Message1Signal1::One,
             0 => Message1Signal1::Zero,
-            _ => Message1Signal1::_Other(self.signal1_phys_val()),
+            _ => Message1Signal1::Other(self.signal1_phys_val()),
         }
     }
     /// Returns the physical value of `Signal1`, even if the raw value has a description.
@@ -88,16 +86,16 @@ impl Message1 {
     /// Sets the value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1(&mut self, value: Message1Signal1) -> Result<(), CanError> {
-        self.set_signal1_phys_val(i8::from(value))
+        match value {
+            Message1Signal1::One => self.set_signal1_raw_val(1),
+            Message1Signal1::Zero => self.set_signal1_raw_val(0),
+            Message1Signal1::Other(v) => self.set_signal1_phys_val(v)?,
+        }
+        Ok(())
     }
     /// Sets the physical value of `Signal1`.
     #[inline(always)]
     pub fn set_signal1_phys_val(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Message1::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -146,14 +144,15 @@ impl embedded_can::Frame for Message1 {
 pub enum Message1Signal1 {
     One,
     Zero,
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<Message1Signal1> for i8 {
     fn from(val: Message1Signal1) -> i8 {
         match val {
             Message1Signal1::One => 1,
             Message1Signal1::Zero => 0,
-            Message1Signal1::_Other(x) => x,
+            Message1Signal1::Other(x) => x,
         }
     }
 }

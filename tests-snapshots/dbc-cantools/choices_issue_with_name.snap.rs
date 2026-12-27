@@ -52,19 +52,15 @@ impl TestMessage {
     }
     /// Returns the value of `SignalWithChoices`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn signal_with_choices(&self) -> TestMessageSignalWithChoices {
-        let signal = self.raw[0] & 0x01;
-        match signal {
+        match self.signal_with_choices_raw_val() {
             1 => TestMessageSignalWithChoices::SignalWithChoicesCmdRespOk,
             0 => TestMessageSignalWithChoices::SignalWithChoicesCmdRespErr,
-            _ => {
-                TestMessageSignalWithChoices::_Other(self.signal_with_choices_phys_val())
-            }
+            _ => TestMessageSignalWithChoices::Other(self.signal_with_choices_phys_val()),
         }
     }
     /// Returns the physical value of `SignalWithChoices`, even if the raw value has a description.
@@ -96,7 +92,18 @@ impl TestMessage {
         &mut self,
         value: TestMessageSignalWithChoices,
     ) -> Result<(), CanError> {
-        self.set_signal_with_choices_phys_val(bool::from(value))
+        match value {
+            TestMessageSignalWithChoices::SignalWithChoicesCmdRespOk => {
+                self.set_signal_with_choices_raw_val(1)
+            }
+            TestMessageSignalWithChoices::SignalWithChoicesCmdRespErr => {
+                self.set_signal_with_choices_raw_val(0)
+            }
+            TestMessageSignalWithChoices::Other(v) => {
+                self.set_signal_with_choices_phys_val(v)?
+            }
+        }
+        Ok(())
     }
     /// Sets the physical value of `SignalWithChoices`.
     #[inline(always)]
@@ -152,14 +159,15 @@ impl embedded_can::Frame for TestMessage {
 pub enum TestMessageSignalWithChoices {
     SignalWithChoicesCmdRespOk,
     SignalWithChoicesCmdRespErr,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<TestMessageSignalWithChoices> for bool {
     fn from(val: TestMessageSignalWithChoices) -> bool {
         match val {
             TestMessageSignalWithChoices::SignalWithChoicesCmdRespOk => true,
             TestMessageSignalWithChoices::SignalWithChoicesCmdRespErr => false,
-            TestMessageSignalWithChoices::_Other(x) => x,
+            TestMessageSignalWithChoices::Other(x) => x,
         }
     }
 }

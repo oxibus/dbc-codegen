@@ -217,14 +217,13 @@ impl ControlCmd {
     /// - Receivers: Actuator
     #[inline(always)]
     pub fn target_mode(&self) -> ControlCmdTargetMode {
-        let signal = self.raw[1] & 0x07;
-        match signal {
+        match self.target_mode_raw_val() {
             0 => ControlCmdTargetMode::Off,
             1 => ControlCmdTargetMode::Assist,
             2 => ControlCmdTargetMode::PositionRelative,
             3 => ControlCmdTargetMode::Torque,
             4 => ControlCmdTargetMode::PositionAbsolute,
-            _ => ControlCmdTargetMode::_Other(self.target_mode_phys_val()),
+            _ => ControlCmdTargetMode::Other(self.target_mode_phys_val()),
         }
     }
     /// Returns the physical value of `TargetMode`, even if the raw value has a description.
@@ -256,7 +255,15 @@ impl ControlCmd {
         &mut self,
         value: ControlCmdTargetMode,
     ) -> Result<(), CanError> {
-        self.set_target_mode_phys_val(u8::from(value))
+        match value {
+            ControlCmdTargetMode::Off => self.set_target_mode_raw_val(0),
+            ControlCmdTargetMode::Assist => self.set_target_mode_raw_val(1),
+            ControlCmdTargetMode::PositionRelative => self.set_target_mode_raw_val(2),
+            ControlCmdTargetMode::Torque => self.set_target_mode_raw_val(3),
+            ControlCmdTargetMode::PositionAbsolute => self.set_target_mode_raw_val(4),
+            ControlCmdTargetMode::Other(v) => self.set_target_mode_phys_val(v)?,
+        }
+        Ok(())
     }
     /// Sets the physical value of `TargetMode`.
     #[inline(always)]
@@ -322,7 +329,7 @@ impl ControlCmd {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -381,7 +388,8 @@ impl ControlCmd {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
+        let value = value.clamp(-512, 511);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (self.raw[5] & 0xfc) | ((value >> 8).to_le_bytes()[0] & 0x03);
@@ -440,7 +448,8 @@ impl ControlCmd {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
+        let value = value.clamp(0, 63);
         self.raw[5] = (self.raw[5] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
@@ -491,7 +500,8 @@ pub enum ControlCmdTargetMode {
     PositionRelative,
     Torque,
     PositionAbsolute,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<ControlCmdTargetMode> for u8 {
     fn from(val: ControlCmdTargetMode) -> u8 {
@@ -501,7 +511,7 @@ impl From<ControlCmdTargetMode> for u8 {
             ControlCmdTargetMode::PositionRelative => 2,
             ControlCmdTargetMode::Torque => 3,
             ControlCmdTargetMode::PositionAbsolute => 4,
-            ControlCmdTargetMode::_Other(x) => x,
+            ControlCmdTargetMode::Other(x) => x,
         }
     }
 }
@@ -524,9 +534,9 @@ impl LimitsCmd {
     pub const COUNTER_CMD2_MIN: u8 = 0_u8;
     pub const COUNTER_CMD2_MAX: u8 = 15_u8;
     pub const VELOCITY_LIMIT_MIN: u16 = 0_u16;
-    pub const VELOCITY_LIMIT_MAX: u16 = 0_u16;
+    pub const VELOCITY_LIMIT_MAX: u16 = 65535_u16;
     pub const ACCEL_LIMIT_MIN: u16 = 0_u16;
-    pub const ACCEL_LIMIT_MAX: u16 = 0_u16;
+    pub const ACCEL_LIMIT_MAX: u16 = 65535_u16;
     /// Constructs a new `LimitsCmd` message from values.
     pub fn new(
         crc8_cmd2: u8,
@@ -623,8 +633,7 @@ impl LimitsCmd {
     }
     /// Returns the value of `VelocityLimit`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Actuator
     /// - Factor: 1
@@ -652,19 +661,13 @@ impl LimitsCmd {
     /// Sets the value of `VelocityLimit`.
     #[inline(always)]
     pub fn set_velocity_limit(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: LimitsCmd::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
     /// Returns the value of `AccelLimit`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Actuator
     /// - Factor: 1
@@ -692,11 +695,6 @@ impl LimitsCmd {
     /// Sets the value of `AccelLimit`.
     #[inline(always)]
     pub fn set_accel_limit(&mut self, value: u16) -> Result<(), CanError> {
-        if !(0_u16..=0_u16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: LimitsCmd::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -906,7 +904,8 @@ impl ControlStatus {
                 message_id: ControlStatus::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
+        let value = value.clamp(-512, 511);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (self.raw[3] & 0xfc) | ((value >> 8).to_le_bytes()[0] & 0x03);
@@ -958,7 +957,8 @@ impl ControlStatus {
                 message_id: ControlStatus::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
+        let value = value.clamp(0, 63);
         self.raw[3] = (self.raw[3] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
@@ -1365,7 +1365,8 @@ impl TorqueSensorData {
                 message_id: TorqueSensorData::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
+        let value = value.clamp(-2048, 2047);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[2] = (value >> 4).to_le_bytes()[0];

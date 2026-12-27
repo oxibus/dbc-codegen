@@ -37,12 +37,12 @@ pub struct SgMsg {
 impl SgMsg {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const DUPSIG_MIN: i8 = 0_i8;
-    pub const DUPSIG_MAX: i8 = 0_i8;
-    pub const SG2_MIN: i8 = 0_i8;
-    pub const SG2_MAX: i8 = 0_i8;
-    pub const SG1_MIN: i8 = 0_i8;
-    pub const SG1_MAX: i8 = 0_i8;
+    pub const DUPSIG_MIN: i8 = -128_i8;
+    pub const DUPSIG_MAX: i8 = 127_i8;
+    pub const SG2_MIN: i8 = -128_i8;
+    pub const SG2_MAX: i8 = 127_i8;
+    pub const SG1_MIN: i8 = -128_i8;
+    pub const SG1_MAX: i8 = 127_i8;
     /// Constructs a new `SGMsg` message from values.
     pub fn new(dupsig: i8, sg2: i8, sg1: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -57,8 +57,7 @@ impl SgMsg {
     }
     /// Returns the value of `dupsig`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -86,19 +85,13 @@ impl SgMsg {
     /// Sets the value of `dupsig`.
     #[inline(always)]
     pub fn set_dupsig(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SgMsg::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `SG2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -126,19 +119,13 @@ impl SgMsg {
     /// Sets the value of `SG2`.
     #[inline(always)]
     pub fn set_sg2(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SgMsg::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `SG1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -166,11 +153,6 @@ impl SgMsg {
     /// Sets the value of `SG1`.
     #[inline(always)]
     pub fn set_sg1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: SgMsg::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -225,10 +207,10 @@ pub struct NormalMsg {
 impl NormalMsg {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SIG_2_MIN: i8 = 0_i8;
-    pub const SIG_2_MAX: i8 = 0_i8;
-    pub const SIG_1_MIN: i8 = 0_i8;
-    pub const SIG_1_MAX: i8 = 0_i8;
+    pub const SIG_2_MIN: i8 = -128_i8;
+    pub const SIG_2_MAX: i8 = 127_i8;
+    pub const SIG_1_MIN: i8 = -128_i8;
+    pub const SIG_1_MAX: i8 = 127_i8;
     /// Constructs a new `NormalMsg` message from values.
     pub fn new(sig_2: i8, sig_1: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -242,8 +224,7 @@ impl NormalMsg {
     }
     /// Returns the value of `Sig_2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -271,19 +252,13 @@ impl NormalMsg {
     /// Sets the value of `Sig_2`.
     #[inline(always)]
     pub fn set_sig_2(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: NormalMsg::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Sig_1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -311,11 +286,6 @@ impl NormalMsg {
     /// Sets the value of `Sig_1`.
     #[inline(always)]
     pub fn set_sig_1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: NormalMsg::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())

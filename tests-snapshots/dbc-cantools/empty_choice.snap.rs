@@ -37,12 +37,12 @@ pub struct ExampleMessage {
 impl ExampleMessage {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0xa).unwrap());
     pub const MESSAGE_SIZE: usize = 3;
-    pub const NO_CHOICE_MIN: i8 = 0_i8;
-    pub const NO_CHOICE_MAX: i8 = 0_i8;
-    pub const EMPTY_CHOICE_MIN: i8 = 0_i8;
-    pub const EMPTY_CHOICE_MAX: i8 = 0_i8;
-    pub const NON_EMPTY_CHOICE_MIN: i8 = 0_i8;
-    pub const NON_EMPTY_CHOICE_MAX: i8 = 0_i8;
+    pub const NO_CHOICE_MIN: i8 = -128_i8;
+    pub const NO_CHOICE_MAX: i8 = 127_i8;
+    pub const EMPTY_CHOICE_MIN: i8 = -128_i8;
+    pub const EMPTY_CHOICE_MAX: i8 = 127_i8;
+    pub const NON_EMPTY_CHOICE_MIN: i8 = -128_i8;
+    pub const NON_EMPTY_CHOICE_MAX: i8 = 127_i8;
     /// Constructs a new `example_message` message from values.
     pub fn new(
         no_choice: i8,
@@ -61,8 +61,7 @@ impl ExampleMessage {
     }
     /// Returns the value of `no_choice`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -90,27 +89,18 @@ impl ExampleMessage {
     /// Sets the value of `no_choice`.
     #[inline(always)]
     pub fn set_no_choice(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExampleMessage::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `empty_choice`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn empty_choice(&self) -> ExampleMessageEmptyChoice {
-        let signal = self.raw[1];
-        match signal {
-            _ => ExampleMessageEmptyChoice::_Other(self.empty_choice_phys_val()),
-        }
+        ExampleMessageEmptyChoice::Other(self.empty_choice_phys_val())
     }
     /// Returns the physical value of `empty_choice`, even if the raw value has a description.
     ///
@@ -142,33 +132,29 @@ impl ExampleMessage {
         &mut self,
         value: ExampleMessageEmptyChoice,
     ) -> Result<(), CanError> {
-        self.set_empty_choice_phys_val(i8::from(value))
+        match value {
+            ExampleMessageEmptyChoice::Other(v) => self.set_empty_choice_phys_val(v)?,
+        }
+        Ok(())
     }
     /// Sets the physical value of `empty_choice`.
     #[inline(always)]
     pub fn set_empty_choice_phys_val(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExampleMessage::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `non_empty_choice`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn non_empty_choice(&self) -> ExampleMessageNonEmptyChoice {
-        let signal = self.raw[0];
-        match signal {
-            255 => ExampleMessageNonEmptyChoice::NotAvailable,
-            254 => ExampleMessageNonEmptyChoice::Error,
-            _ => ExampleMessageNonEmptyChoice::_Other(self.non_empty_choice_phys_val()),
+        match self.non_empty_choice_raw_val() {
+            -1 => ExampleMessageNonEmptyChoice::NotAvailable,
+            -2 => ExampleMessageNonEmptyChoice::Error,
+            _ => ExampleMessageNonEmptyChoice::Other(self.non_empty_choice_phys_val()),
         }
     }
     /// Returns the physical value of `non_empty_choice`, even if the raw value has a description.
@@ -201,16 +187,20 @@ impl ExampleMessage {
         &mut self,
         value: ExampleMessageNonEmptyChoice,
     ) -> Result<(), CanError> {
-        self.set_non_empty_choice_phys_val(i8::from(value))
+        match value {
+            ExampleMessageNonEmptyChoice::NotAvailable => {
+                self.set_non_empty_choice_raw_val(-1)
+            }
+            ExampleMessageNonEmptyChoice::Error => self.set_non_empty_choice_raw_val(-2),
+            ExampleMessageNonEmptyChoice::Other(v) => {
+                self.set_non_empty_choice_phys_val(v)?
+            }
+        }
+        Ok(())
     }
     /// Sets the physical value of `non_empty_choice`.
     #[inline(always)]
     pub fn set_non_empty_choice_phys_val(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExampleMessage::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -257,12 +247,13 @@ impl embedded_can::Frame for ExampleMessage {
 /// Defined values for empty_choice
 #[derive(Clone, Copy, PartialEq)]
 pub enum ExampleMessageEmptyChoice {
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<ExampleMessageEmptyChoice> for i8 {
     fn from(val: ExampleMessageEmptyChoice) -> i8 {
         match val {
-            ExampleMessageEmptyChoice::_Other(x) => x,
+            ExampleMessageEmptyChoice::Other(x) => x,
         }
     }
 }
@@ -271,14 +262,15 @@ impl From<ExampleMessageEmptyChoice> for i8 {
 pub enum ExampleMessageNonEmptyChoice {
     NotAvailable,
     Error,
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<ExampleMessageNonEmptyChoice> for i8 {
     fn from(val: ExampleMessageNonEmptyChoice) -> i8 {
         match val {
-            ExampleMessageNonEmptyChoice::NotAvailable => 255,
-            ExampleMessageNonEmptyChoice::Error => 254,
-            ExampleMessageNonEmptyChoice::_Other(x) => x,
+            ExampleMessageNonEmptyChoice::NotAvailable => -1,
+            ExampleMessageNonEmptyChoice::Error => -2,
+            ExampleMessageNonEmptyChoice::Other(x) => x,
         }
     }
 }

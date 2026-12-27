@@ -10,24 +10,25 @@
 mod bit_access;
 mod feature_config;
 mod keywords;
+mod names;
 mod pad;
 mod signal_type;
 mod utils;
 
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs::OpenOptions;
 use std::io::{BufWriter, Write};
 use std::path::Path;
 
-use anyhow::{Context, Error, Result, anyhow, ensure};
+use anyhow::{Context, Error, Result, anyhow, bail, ensure};
 use can_dbc::ByteOrder::{BigEndian, LittleEndian};
 use can_dbc::MultiplexIndicator::{
     MultiplexedSignal, Multiplexor, MultiplexorAndMultiplexedSignal, Plain,
 };
 use can_dbc::ValueType::{Signed, Unsigned};
 use can_dbc::{
-    AttributeValue, AttributeValueForRelationType, Dbc, Message, MessageId, Signal, ValDescription,
-    ValueDescription,
+    AttributeValue, AttributeValueForRelationType, Dbc, Message, MessageId, Signal,
+    SignalExtendedValueType, ValDescription, ValueDescription,
 };
 use heck::ToSnakeCase;
 use quote::ToTokens;
@@ -36,13 +37,14 @@ use typed_builder::TypedBuilder;
 pub use crate::feature_config::FeatureConfig;
 use crate::pad::PadAdapter;
 use crate::signal_type::{
-    IntSize, ValType, get_int_limits, get_int_scaling, get_scaling_type, get_settable_limits,
-    get_signal_limits, get_signal_raw_range, to_f32,
+    F64_EXACT_BITS, IntSize, ValType, get_described_raw_value, get_float_bits, get_int_limits,
+    get_int_scaling, get_scaling_type, get_settable_limits, get_signal_limits,
+    get_signal_raw_range, has_limits,
 };
 use crate::utils::{
-    MessageExt as _, SignalExt as _, enum_name, enum_variant_name, is_screaming_snake_case,
-    is_valid_ident, is_valid_type_path, multiplex_enum_name, multiplexed_enum_variant_name,
-    multiplexed_enum_variant_wrapper_name, node_field_name,
+    MessageExt as _, SignalExt as _, enum_name, is_screaming_snake_case, is_valid_ident,
+    is_valid_type_path, multiplex_enum_name, multiplexed_enum_variant_name,
+    multiplexed_enum_variant_wrapper_name, node_field_name, value_variant_name,
 };
 
 static ALLOW_DEADCODE: &str = "#[allow(dead_code)]";
@@ -207,7 +209,7 @@ impl Config<'_> {
                 "error_type_path: {path:?} is not a valid Rust type path"
             );
         }
-        let dbc = Dbc::try_from(self.dbc_content).map_err(|e| {
+        let mut dbc = Dbc::try_from(self.dbc_content).map_err(|e| {
             let msg = "Could not parse dbc file";
             if self.debug_prints {
                 anyhow!("{msg}: {e:#?}")
@@ -218,6 +220,8 @@ impl Config<'_> {
         if self.debug_prints {
             eprintln!("{dbc:#?}");
         }
+        remove_float_descriptions(&mut dbc);
+        names::make_names_unique(&mut dbc);
         let mut w = BufWriter::new(out);
 
         writeln!(
@@ -259,9 +263,7 @@ impl Config<'_> {
         if self.error_type_path.is_none() {
             self.render_error(&mut w)?;
         }
-        if has_f32_arbitrary(&dbc) {
-            self.render_arbitrary_helpers(&mut w)?;
-        }
+        self.render_arbitrary_helpers(&mut w, &dbc)?;
         writeln!(w)?;
 
         Ok(())
@@ -284,6 +286,15 @@ impl Config<'_> {
                     signal.name,
                     msg.name,
                 );
+                if let Some(typ) = ieee_float_type(dbc, msg, signal) {
+                    let bits = if typ == ValType::F32 { 32 } else { 64 };
+                    ensure!(
+                        signal.size == bits && signal.multiplexer_indicator != Multiplexor,
+                        "signal `{}` of message `{}` is a {bits}-bit float, so it must have {bits} bits and cannot be a multiplexor",
+                        signal.name,
+                        msg.name,
+                    );
+                }
             }
         }
         self.render_root_enum(w, dbc)?;
@@ -365,6 +376,8 @@ impl Config<'_> {
     }
 
     fn render_message(&self, w: &mut impl Write, msg: &Message, dbc: &Dbc) -> Result<()> {
+        check_multiplexing(dbc, msg)?;
+
         writeln!(w, "/// {}", msg.name)?;
         writeln!(w, "///")?;
         match msg.id {
@@ -417,12 +430,17 @@ impl Config<'_> {
             Self::render_cycle_time(&mut w, msg, dbc)?;
 
             for signal in &msg.signals {
-                let typ = ValType::from_signal(signal);
+                let typ = physical_type(dbc, msg, signal);
                 if typ != ValType::Bool {
                     let sig = signal.field_name().to_uppercase();
-                    let (min, max) = get_signal_limits(signal);
-                    writeln!(w, "pub const {sig}_MIN: {typ} = {min}_{typ};")?;
-                    writeln!(w, "pub const {sig}_MAX: {typ} = {max}_{typ};")?;
+                    let (min, max) = if has_limits(signal) || !is_ieee_float(dbc, msg, signal) {
+                        let (min, max) = get_signal_limits(signal, typ).context("signal limits")?;
+                        (format!("{min}_{typ}"), format!("{max}_{typ}"))
+                    } else {
+                        (format!("{typ}::MIN"), format!("{typ}::MAX"))
+                    };
+                    writeln!(w, "pub const {sig}_MIN: {typ} = {min};")?;
+                    writeln!(w, "pub const {sig}_MAX: {typ} = {max};")?;
                 }
             }
             writeln!(w)?;
@@ -452,23 +470,25 @@ impl Config<'_> {
             {
                 let mut w = PadAdapter::wrap(&mut w);
                 let mutable = if msg.signals.is_empty() { "" } else { "mut " };
-                let padding_value = if self.padding_bit_value {
-                    "0xFF"
-                } else {
-                    "0x00"
-                };
+                let padding_value = self.padding_byte();
                 let size = msg.size;
+                // Field names never end with an underscore
+                let res = if msg.signals.iter().any(|s| s.field_name() == "res") {
+                    "res_"
+                } else {
+                    "res"
+                };
                 writeln!(
                     w,
-                    "let {mutable}res = Self {{ raw: [{padding_value}; {size}] }};"
+                    "let {mutable}{res} = Self {{ raw: [{padding_value}; {size}] }};"
                 )?;
                 for signal in &msg.signals {
                     if matches!(signal.multiplexer_indicator, Plain | Multiplexor) {
                         let accessor = accessor_name(dbc, msg, signal);
-                        writeln!(w, "res.set_{accessor}({accessor})?;")?;
+                        writeln!(w, "{res}.set_{accessor}({accessor})?;")?;
                     }
                 }
-                writeln!(w, "Ok(res)")?;
+                writeln!(w, "Ok({res})")?;
             }
             writeln!(w, "}}")?;
             writeln!(w)?;
@@ -874,8 +894,12 @@ impl Config<'_> {
             }
         }
         writeln!(w, "///")?;
-        writeln!(w, "/// - Min: {}", signal.min)?;
-        writeln!(w, "/// - Max: {}", signal.max)?;
+        if has_limits(signal) {
+            writeln!(w, "/// - Min: {}", signal.min)?;
+            writeln!(w, "/// - Max: {}", signal.max)?;
+        } else {
+            writeln!(w, "/// - Min/Max: Not specified")?;
+        }
         if signal.unit.is_empty() {
             writeln!(w, "/// - Unit: Not specified")?;
         } else {
@@ -895,38 +919,36 @@ impl Config<'_> {
         writeln!(w, "#[inline(always)]")?;
         if let Some(variants) = variants {
             let type_name = enum_name(msg, signal);
-            let signal_ty = ValType::from_signal(signal);
-            let variant_infos = generate_variant_info(variants, signal_ty);
+            let variants = enum_variants(variants, signal);
 
             writeln!(w, "pub fn {fn_name}(&self) -> {type_name} {{")?;
             {
                 let mut w = PadAdapter::wrap(w);
 
-                // Value descriptions list raw values, so load the raw integer rather than the
-                // physical type. Use a signed type only if there are negative values to match.
-                let has_negative_values = variants.iter().any(|v| v.id < 0);
-                let signed = signal.value_type == Signed && has_negative_values;
-                let read = read_fn(signal, msg, signed)?;
-                writeln!(w, r"let signal = {read};")?;
-                writeln!(w)?;
-                writeln!(w, "match signal {{")?;
-                {
-                    let mut w = PadAdapter::wrap(&mut w);
-                    for info in &variant_infos {
-                        let literal = info.value;
-                        let variant = &info.base_name;
-                        match info.dup_type {
-                            DuplicateType::Unique => {
-                                writeln!(w, "{literal} => {type_name}::{variant},")?;
-                            }
-                            DuplicateType::FirstDuplicate | DuplicateType::Duplicate => {
-                                writeln!(w, "{literal} => {type_name}::{variant}({literal}),")?;
+                let other = format!("{type_name}::Other(self.{fn_name}_phys_val())");
+                if variants.is_empty() {
+                    writeln!(w, "{other}")?;
+                } else {
+                    // Value descriptions list raw values, so they must not be compared to the physical one
+                    writeln!(w, "match self.{fn_name}_raw_val() {{")?;
+                    {
+                        let mut w = PadAdapter::wrap(&mut w);
+                        for variant in &variants {
+                            let name = &variant.name;
+                            match &variant.values {
+                                DescribedValues::Single(value) => {
+                                    writeln!(w, "{value} => {type_name}::{name},")?;
+                                }
+                                DescribedValues::Several(values) => {
+                                    let pattern = any_of_pattern(values);
+                                    writeln!(w, "v @ {pattern} => {type_name}::{name}(v),")?;
+                                }
                             }
                         }
+                        writeln!(w, "_ => {other},")?;
                     }
-                    writeln!(w, "_ => {type_name}::_Other(self.{fn_name}_phys_val()),")?;
+                    writeln!(w, "}}")?;
                 }
-                writeln!(w, "}}")?;
             }
             writeln!(w, "}}")?;
             writeln!(w)?;
@@ -940,7 +962,8 @@ impl Config<'_> {
             writeln!(w, "/// - Factor: {}", signal.factor)?;
             writeln!(w, "/// - Offset: {}", signal.offset)?;
             writeln!(w, "#[inline(always)]")?;
-            writeln!(w, "pub fn {fn_name}_phys_val(&self) -> {signal_ty} {{")?;
+            let typ = ValType::from_signal(signal);
+            writeln!(w, "pub fn {fn_name}_phys_val(&self) -> {typ} {{")?;
             {
                 let mut w = PadAdapter::wrap(w);
                 signal_from_payload(&mut w, signal, msg).context("signal from payload")?;
@@ -948,11 +971,16 @@ impl Config<'_> {
             writeln!(w, "}}")?;
             writeln!(w)?;
         } else {
-            let typ = ValType::from_signal(signal);
+            let typ = physical_type(dbc, msg, signal);
             writeln!(w, "pub fn {accessor}(&self) -> {typ} {{")?;
             {
                 let mut w = PadAdapter::wrap(w);
-                signal_from_payload(&mut w, signal, msg).context("signal from payload")?;
+                if is_ieee_float(dbc, msg, signal) {
+                    ieee_float_from_payload(&mut w, signal, msg, typ)
+                } else {
+                    signal_from_payload(&mut w, signal, msg)
+                }
+                .context("signal from payload")?;
             }
             writeln!(w, "}}")?;
             writeln!(w)?;
@@ -981,40 +1009,43 @@ impl Config<'_> {
         };
 
         let field = signal.field_name();
-        let mut accessor = accessor_name(dbc, msg, signal);
-        let typ = ValType::from_signal(signal);
+        let accessor = accessor_name(dbc, msg, signal);
+        let typ = physical_type(dbc, msg, signal);
         let param_type = signal_pub_type(dbc, msg, signal);
-        let is_enum_backed = param_type != typ.to_string();
-
-        if is_enum_backed {
-            accessor = format!("{field}_phys_val");
-            writeln!(w, "/// Sets the value of `{}`.", signal.name)?;
-            writeln!(w, "#[inline(always)]")?;
-            writeln!(
-                w,
-                "pub fn set_{field}(&mut self, value: {param_type}) -> Result<(), CanError> {{",
-            )?;
-            {
-                let mut w = PadAdapter::wrap(&mut *w);
-                writeln!(w, "self.set_{accessor}({typ}::from(value))")?;
-            }
-            writeln!(w, "}}")?;
-            writeln!(w)?;
-        }
+        let variants = signal_variants(dbc, msg, signal);
 
         let kind = value_kind(&accessor, &field);
         writeln!(w, "/// Sets the {kind} of `{}`.", signal.name)?;
         writeln!(w, "#[inline(always)]")?;
         writeln!(
             w,
-            "{visibility}fn set_{accessor}(&mut self, value: {typ}) -> Result<(), CanError> {{",
+            "{visibility}fn set_{accessor}(&mut self, value: {param_type}) -> Result<(), CanError> {{",
         )?;
         {
             let mut w = PadAdapter::wrap(w);
-            self.render_set_signal_body(&mut w, signal, msg)?;
+            if let Some(variants) = variants {
+                render_set_variant(&mut w, signal, msg, variants)?;
+            } else {
+                self.render_set_signal_body(&mut w, signal, dbc, msg)?;
+            }
         }
         writeln!(w, "}}")?;
         writeln!(w)?;
+
+        if variants.is_some() {
+            writeln!(w, "/// Sets the physical value of `{}`.", signal.name)?;
+            writeln!(w, "#[inline(always)]")?;
+            writeln!(
+                w,
+                "pub fn set_{field}_phys_val(&mut self, value: {typ}) -> Result<(), CanError> {{",
+            )?;
+            {
+                let mut w = PadAdapter::wrap(w);
+                self.render_set_signal_body(&mut w, signal, dbc, msg)?;
+            }
+            writeln!(w, "}}")?;
+            writeln!(w)?;
+        }
 
         Ok(())
     }
@@ -1023,16 +1054,20 @@ impl Config<'_> {
         &self,
         w: &mut impl Write,
         signal: &Signal,
+        dbc: &Dbc,
         msg: &Message,
     ) -> Result<()> {
-        if signal.size != 1 {
+        let physical_typ = physical_type(dbc, msg, signal);
+        // Without limits, `signal_to_payload` still checks that the value fits into the signal
+        let has_check = signal.size != 1 && has_limits(signal);
+        if has_check {
             if let FeatureConfig::Gated(gate) = self.check_ranges {
                 writeln!(w, r"#[cfg(feature = {gate:?})]")?;
             }
 
             if let FeatureConfig::Gated(..) | FeatureConfig::Always = self.check_ranges {
-                let typ = ValType::from_signal(signal);
-                let (min, max) = get_signal_limits(signal);
+                let typ = physical_typ;
+                let (min, max) = get_signal_limits(signal, typ).context("signal limits")?;
                 writeln!(w, "if !({min}_{typ}..={max}_{typ}).contains(&value) {{")?;
 
                 {
@@ -1047,7 +1082,10 @@ impl Config<'_> {
                 writeln!(w, r"}}")?;
             }
         }
-        let range_checked = matches!(self.check_ranges, FeatureConfig::Always);
+        if is_ieee_float(dbc, msg, signal) {
+            return ieee_float_to_payload(w, signal, msg, physical_typ);
+        }
+        let range_checked = has_check && matches!(self.check_ranges, FeatureConfig::Always);
         signal_to_payload(&mut *w, signal, msg, range_checked).context("signal to payload")?;
 
         Ok(())
@@ -1060,8 +1098,6 @@ impl Config<'_> {
         dbc: &Dbc,
         msg: &Message,
     ) -> Result<()> {
-        let signal_typ = ValType::from_signal(signal);
-
         render_raw_accessors(w, signal, msg)?;
 
         let field = signal.field_name();
@@ -1076,18 +1112,7 @@ impl Config<'_> {
             "pub fn {field}_multiplexed(&mut self) -> Result<{typ}, CanError> {{"
         )?;
 
-        let multiplexer_indexes: BTreeSet<u64> = msg
-            .signals
-            .iter()
-            .filter_map(|s| {
-                if let MultiplexedSignal(index) = &s.multiplexer_indicator {
-                    Some(index)
-                } else {
-                    None
-                }
-            })
-            .copied()
-            .collect();
+        let multiplexed_signals = multiplexed_signals(dbc, msg, signal)?;
 
         {
             let mut w = PadAdapter::wrap(w);
@@ -1095,7 +1120,7 @@ impl Config<'_> {
 
             {
                 let mut w = PadAdapter::wrap(&mut w);
-                for idx in &multiplexer_indexes {
+                for idx in multiplexed_signals.keys() {
                     writeln!(
                         w,
                         "{idx} => Ok({enum_name}::{multiplexed_wrapper_name}({multiplexed_name}{{ raw: self.raw }})),",
@@ -1104,7 +1129,7 @@ impl Config<'_> {
                         multiplexed_name = multiplexed_enum_variant_name(msg, signal, *idx)?,
                     )?;
                 }
-                let to_u16 = match signal_typ {
+                let to_u16 = match ValType::from_signal_int(signal) {
                     ValType::UnsignedInt(IntSize::Size8) => "index.into()",
                     ValType::UnsignedInt(IntSize::Size16) => "index",
                     _ => "u16::try_from(index).unwrap_or(u16::MAX)",
@@ -1122,8 +1147,8 @@ impl Config<'_> {
 
         self.render_set_signal(w, signal, dbc, msg)?;
 
-        for switch_index in multiplexer_indexes {
-            render_set_signal_multiplexer(w, signal, msg, switch_index)?;
+        for (switch_index, signals) in &multiplexed_signals {
+            render_set_signal_multiplexer(w, signal, msg, *switch_index, signals)?;
         }
 
         Ok(())
@@ -1139,8 +1164,7 @@ impl Config<'_> {
         let type_name = enum_name(msg, signal);
         let signal_ty = ValType::from_signal(signal);
 
-        // Generate variant info to handle duplicates with tuple variants
-        let variant_infos = generate_variant_info(variants, signal_ty);
+        let variants = enum_variants(variants, signal);
 
         writeln!(w, "/// Defined values for {}", signal.name)?;
         self.write_allow_dead_code(w)?;
@@ -1152,54 +1176,74 @@ impl Config<'_> {
         writeln!(w, "pub enum {type_name} {{")?;
         {
             let mut w = PadAdapter::wrap(w);
-            for info in &variant_infos {
-                let variant = &info.base_name;
-                match info.dup_type {
-                    DuplicateType::Unique => writeln!(w, "{variant},")?,
-                    DuplicateType::FirstDuplicate => {
-                        writeln!(w, "{variant}({}),", info.value_type)?;
+            for EnumVariant { name, values } in &variants {
+                match values {
+                    DescribedValues::Single(_) => writeln!(w, "{name},")?,
+                    DescribedValues::Several(_) => {
+                        writeln!(
+                            w,
+                            "/// The raw value, because several values have this description."
+                        )?;
+                        writeln!(w, "{name}({}),", ValType::from_signal_int(signal))?;
                     }
-                    DuplicateType::Duplicate => {}
                 }
             }
-            writeln!(w, "_Other({signal_ty}),")?;
+            writeln!(
+                w,
+                "/// The physical value, if the raw value has no description."
+            )?;
+            writeln!(w, "Other({signal_ty}),")?;
         }
         writeln!(w, "}}")?;
         writeln!(w)?;
 
+        // Variants stand for raw values, while the result and `Other` are physical ones
+        let is_bool = signal_ty == ValType::Bool;
+        let is_inverted = is_inverted_bit(signal);
+        let is_scaled = !is_bool && !is_unscaled(signal) && !variants.is_empty();
         writeln!(w, "impl From<{type_name}> for {signal_ty} {{")?;
         {
-            let match_on_raw_type = match ValType::from_signal(signal) {
-                ValType::Bool if is_inverted_bit(signal) => |x: i64| format!("{}", x == 0),
-                // The raw value of a set signed bit is -1
-                ValType::Bool if signal.value_type == Signed => |x: i64| format!("{}", x != 0),
-                ValType::Bool => |x: i64| format!("{}", x == 1),
-                ValType::F32 => |x: i64| format!("{x}_f32"),
-                _ => |x: i64| format!("{x}"),
-            };
-
             let mut w = PadAdapter::wrap(w);
             writeln!(w, "fn from(val: {type_name}) -> {signal_ty} {{")?;
             {
                 let mut w = PadAdapter::wrap(&mut w);
-                writeln!(w, "match val {{")?;
+                let assign = if is_scaled {
+                    format!("let signal: {} = ", ValType::from_signal_int(signal))
+                } else {
+                    String::new()
+                };
+                writeln!(w, "{assign}match val {{")?;
                 {
                     let mut w = PadAdapter::wrap(&mut w);
-                    for info in &variant_infos {
-                        match info.dup_type {
-                            DuplicateType::Unique => {
-                                let literal = match_on_raw_type(info.value);
-                                writeln!(w, "{type_name}::{} => {literal},", info.base_name)?;
+                    for EnumVariant { name, values } in &variants {
+                        match values {
+                            DescribedValues::Single(value) => {
+                                let literal = if is_bool {
+                                    ((*value != 0) != is_inverted).to_string()
+                                } else {
+                                    value.to_string()
+                                };
+                                writeln!(w, "{type_name}::{name} => {literal},")?;
                             }
-                            DuplicateType::FirstDuplicate => {
-                                writeln!(w, "{type_name}::{}(v) => v,", info.base_name)?;
+                            DescribedValues::Several(_) => {
+                                let value = match (is_bool, is_inverted) {
+                                    (true, true) => "v == 0",
+                                    (true, false) => "v != 0",
+                                    (false, _) => "v",
+                                };
+                                writeln!(w, "{type_name}::{name}(v) => {value},")?;
                             }
-                            DuplicateType::Duplicate => {}
                         }
                     }
-                    writeln!(w, "{type_name}::_Other(x) => x,")?;
+                    let ret = if is_scaled { "return " } else { "" };
+                    writeln!(w, "{type_name}::Other(x) => {ret}x,")?;
                 }
-                writeln!(w, "}}")?;
+                if is_scaled {
+                    writeln!(w, "}};")?;
+                    scale_raw_value(&mut w, signal)?;
+                } else {
+                    writeln!(w, "}}")?;
+                }
             }
             writeln!(w, "}}")?;
         }
@@ -1209,13 +1253,143 @@ impl Config<'_> {
     }
 }
 
+/// Limits the generated code if `SG_MUL_VAL_` has a large range of values.
+const MAX_MULTIPLEXED_INDEXES: usize = 256;
+
+/// The signals selected by each raw value of the multiplexor.
+fn multiplexed_signals<'a>(
+    dbc: &Dbc,
+    msg: &'a Message,
+    multiplexor: &Signal,
+) -> Result<BTreeMap<u64, Vec<&'a Signal>>> {
+    let mut result: BTreeMap<u64, Vec<&Signal>> = BTreeMap::new();
+    for signal in &msg.signals {
+        for index in multiplexed_indexes(dbc, msg, multiplexor, signal)? {
+            result.entry(index).or_default().push(signal);
+        }
+    }
+    Ok(result)
+}
+
+/// The raw values of the multiplexor that select the signal. Empty if the signal is not multiplexed.
+fn multiplexed_indexes(
+    dbc: &Dbc,
+    msg: &Message,
+    multiplexor: &Signal,
+    signal: &Signal,
+) -> Result<BTreeSet<u64>> {
+    let MultiplexedSignal(index) = signal.multiplexer_indicator else {
+        return Ok(BTreeSet::new());
+    };
+    let (low, high) = get_signal_raw_range(multiplexor).context("raw range")?;
+    let is_possible = |index: &u64| (low..=high).contains(&i128::from(*index));
+
+    // If `SG_MUL_VAL_` lists the signal, the index is only a hint for older tools
+    let mut ranges = dbc
+        .extended_multiplex
+        .iter()
+        .filter(|v| v.message_id == msg.id && v.signal_name == signal.name)
+        .flat_map(|v| &v.mappings)
+        .peekable();
+    if ranges.peek().is_none() {
+        ensure!(
+            is_possible(&index),
+            "multiplexor `{}` of message `{}` cannot have the value {index}",
+            multiplexor.name,
+            msg.name,
+        );
+        return Ok(BTreeSet::from([index]));
+    }
+
+    let mut indexes = BTreeSet::new();
+    for range in ranges {
+        ensure!(
+            range.min_value <= range.max_value,
+            "`SG_MUL_VAL_` lists the reversed range {}-{} for signal `{}`",
+            range.min_value,
+            range.max_value,
+            signal.name,
+        );
+        indexes.extend(
+            (range.min_value..=range.max_value)
+                .take_while(is_possible)
+                // One more than the limit is enough to detect that there are too many
+                .take(MAX_MULTIPLEXED_INDEXES.saturating_add(1)),
+        );
+        ensure!(
+            indexes.len() <= MAX_MULTIPLEXED_INDEXES,
+            "signal `{}` is multiplexed by too many values, only {MAX_MULTIPLEXED_INDEXES} are supported",
+            signal.name,
+        );
+    }
+    ensure!(
+        !indexes.is_empty(),
+        "multiplexor `{}` of message `{}` cannot have any of the values that `SG_MUL_VAL_` lists for signal `{}`",
+        multiplexor.name,
+        msg.name,
+        signal.name,
+    );
+    Ok(indexes)
+}
+
+/// Set an enum-backed signal. Value descriptions list raw values, so they must not be scaled or
+/// checked against the DBC range, which often excludes special values like `Invalid`.
+fn render_set_variant(
+    w: &mut impl Write,
+    signal: &Signal,
+    msg: &Message,
+    variants: &[ValDescription],
+) -> Result<()> {
+    let field = signal.field_name();
+    let enum_type = enum_name(msg, signal);
+
+    writeln!(w, "match value {{")?;
+    {
+        let mut w = PadAdapter::wrap(&mut *w);
+        for variant in &enum_variants(variants, signal) {
+            let name = &variant.name;
+            match &variant.values {
+                DescribedValues::Single(value) => writeln!(
+                    w,
+                    "{enum_type}::{name} => self.set_{field}_raw_val({value}),"
+                )?,
+                DescribedValues::Several(values) => {
+                    let pattern = any_of_pattern(values);
+                    writeln!(
+                        w,
+                        "{enum_type}::{name}(v @ {pattern}) => self.set_{field}_raw_val(v),"
+                    )?;
+                    writeln!(
+                        w,
+                        "{enum_type}::{name}(_) => return Err(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }}),",
+                        msg.type_name(),
+                    )?;
+                }
+            }
+        }
+        writeln!(w, "{enum_type}::Other(v) => self.set_{field}_phys_val(v)?,")?;
+    }
+    writeln!(w, "}}")?;
+    writeln!(w, "Ok(())")?;
+    Ok(())
+}
+
 fn render_set_signal_multiplexer(
     w: &mut impl Write,
     multiplexor: &Signal,
     msg: &Message,
     switch_index: u64,
+    signals: &[&Signal],
 ) -> Result<()> {
-    writeln!(w, "/// Sets the value of `{}`.", multiplexor.name)?;
+    writeln!(
+        w,
+        "/// Sets the raw value of `{}` to {switch_index}, and replaces all multiplexed signals with the",
+        multiplexor.name,
+    )?;
+    writeln!(
+        w,
+        "/// contents of `value`, including the ones that were not set there. Other signals are only changed\n/// if they overlap with them."
+    )?;
     writeln!(w, "#[inline(always)]")?;
     writeln!(
         w,
@@ -1227,8 +1401,13 @@ fn render_set_signal_multiplexer(
     {
         let mut w = PadAdapter::wrap(w);
 
-        bit_access::bitor_stmts(&mut w)?;
-        writeln!(w, "self.set_{}({switch_index})?;", multiplexor.field_name())?;
+        bit_access::copy_stmts(&mut w, &multiplexed_bits(msg, signals)?)?;
+        // The index is a raw value, so it must not be scaled or checked against the DBC range
+        writeln!(
+            w,
+            "self.set_{}_raw_val({switch_index});",
+            multiplexor.field_name()
+        )?;
         writeln!(w, "Ok(())")?;
     }
 
@@ -1236,6 +1415,28 @@ fn render_set_signal_multiplexer(
     writeln!(w)?;
 
     Ok(())
+}
+
+/// The payload bits to replace when selecting the given multiplexed signals.
+/// They include the bits that only other multiplexed signals use, which resets them.
+fn multiplexed_bits(msg: &Message, selected: &[&Signal]) -> Result<BTreeMap<u64, u8>> {
+    let (always, multiplexed): (Vec<&Signal>, Vec<&Signal>) = msg
+        .signals
+        .iter()
+        .partition(|v| matches!(v.multiplexer_indicator, Plain | Multiplexor));
+    let mut mask = BTreeMap::new();
+    // Bits of other multiplexed signals can overlap with signals that are always present
+    for (signals, include) in [
+        (multiplexed.as_slice(), true),
+        (always.as_slice(), false),
+        (selected, true),
+    ] {
+        for signal in signals {
+            let (start, end) = start_end_bit(signal, msg)?;
+            bit_access::update_mask(&mut mask, signal.byte_order, start, end, include)?;
+        }
+    }
+    Ok(mask)
 }
 
 /// The signal's bit range within the message payload, validated to fit into the payload.
@@ -1300,13 +1501,16 @@ fn le_start_end_bit(signal: &Signal, msg: &Message) -> Result<(u64, u64)> {
 /// bit. Enums don't need it, because their named variants stand for raw values. They have separate
 /// `_phys_val` accessors for the number.
 fn accessor_name(dbc: &Dbc, msg: &Message, signal: &Signal) -> String {
+    let has_enum = dbc
+        .value_descriptions_for_signal(msg.id, &signal.name)
+        .is_some();
+    accessor_name_for(signal, has_enum)
+}
+
+/// Same as [`accessor_name`], for a signal with a name that is not in the DBC file.
+fn accessor_name_for(signal: &Signal, has_enum: bool) -> String {
     let field = signal.field_name();
-    if is_inverted_bit(signal)
-        && signal.multiplexer_indicator != Multiplexor
-        && dbc
-            .value_descriptions_for_signal(msg.id, &signal.name)
-            .is_none()
-    {
+    if is_inverted_bit(signal) && signal.multiplexer_indicator != Multiplexor && !has_enum {
         format!("{field}_phys_val")
     } else {
         field
@@ -1326,15 +1530,100 @@ fn value_kind(accessor: &str, field: &str) -> &'static str {
 /// enum when the signal has one (and isn't the multiplexor selector), otherwise
 /// it is the raw primitive type.
 fn signal_pub_type(dbc: &Dbc, msg: &Message, signal: &Signal) -> String {
-    if signal.multiplexer_indicator != Multiplexor
-        && dbc
-            .value_descriptions_for_signal(msg.id, &signal.name)
-            .is_some()
-    {
+    if signal_variants(dbc, msg, signal).is_some() {
         enum_name(msg, signal)
     } else {
-        ValType::from_signal(signal).to_string()
+        physical_type(dbc, msg, signal).to_string()
     }
+}
+
+/// The type of a signal that contains the bits of an IEEE 754 float, as listed in `SIG_VALTYPE_`.
+fn ieee_float_type(dbc: &Dbc, msg: &Message, signal: &Signal) -> Option<ValType> {
+    match dbc.extended_value_type_for_signal(msg.id, &signal.name)? {
+        SignalExtendedValueType::IEEEfloat32Bit => Some(ValType::F32),
+        SignalExtendedValueType::IEEEdouble64bit => Some(ValType::F64),
+        SignalExtendedValueType::SignedOrUnsignedInteger => None,
+    }
+}
+
+/// Value descriptions list integers, so they do not apply to signals that contain floats.
+fn remove_float_descriptions(dbc: &mut Dbc) {
+    let floats: Vec<_> = dbc
+        .signal_extended_value_type_list
+        .iter()
+        .filter(|v| {
+            v.signal_extended_value_type != SignalExtendedValueType::SignedOrUnsignedInteger
+        })
+        .map(|v| (v.message_id, v.signal_name.clone()))
+        .collect();
+    dbc.value_descriptions.retain(|v| {
+        !matches!(v, ValueDescription::Signal { message_id, name, .. }
+            if floats.iter().any(|(id, float)| id == message_id && float == name))
+    });
+}
+
+fn is_ieee_float(dbc: &Dbc, msg: &Message, signal: &Signal) -> bool {
+    ieee_float_type(dbc, msg, signal).is_some()
+}
+
+/// The type of the physical value, ignoring value descriptions.
+fn physical_type(dbc: &Dbc, msg: &Message, signal: &Signal) -> ValType {
+    ieee_float_type(dbc, msg, signal).unwrap_or_else(|| ValType::from_signal(signal))
+}
+
+fn ieee_float_from_payload(
+    w: &mut impl Write,
+    signal: &Signal,
+    msg: &Message,
+    typ: ValType,
+) -> Result<()> {
+    let value = format!("{typ}::from_bits({})", read_fn(signal, msg, false)?);
+    if is_unscaled(signal) {
+        writeln!(w, "{value}")?;
+    } else {
+        writeln!(w, "let factor = {};", typ.float_literal(signal.factor))?;
+        writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
+        writeln!(w, "{value} * factor + offset")?;
+    }
+    Ok(())
+}
+
+fn ieee_float_to_payload(
+    w: &mut impl Write,
+    signal: &Signal,
+    msg: &Message,
+    typ: ValType,
+) -> Result<()> {
+    if !is_unscaled(signal) {
+        writeln!(w, "let factor = {};", typ.float_literal(signal.factor))?;
+        writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
+        writeln!(w, "let raw = (value - offset) / factor;")?;
+        // Infinity and NaN are valid, but scaling must not turn a finite value into them
+        writeln!(w, "if value.is_finite() && !raw.is_finite() {{")?;
+        writeln!(
+            w,
+            "    return Err(CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID }});",
+            msg.type_name(),
+        )?;
+        writeln!(w, "}}")?;
+        writeln!(w, "let value = raw;")?;
+    }
+    writeln!(w, "let value = value.to_bits();")?;
+    pack_unsigned_bits(w, signal, msg)?;
+    writeln!(w, "Ok(())")?;
+    Ok(())
+}
+
+/// Value descriptions of a signal that uses an enum in its public API.
+fn signal_variants<'a>(
+    dbc: &'a Dbc,
+    msg: &Message,
+    signal: &Signal,
+) -> Option<&'a [ValDescription]> {
+    if signal.multiplexer_indicator == Multiplexor {
+        return None;
+    }
+    dbc.value_descriptions_for_signal(msg.id, &signal.name)
 }
 
 /// Whether the signal has no scaling applied, i.e. its raw and physical values are identical.
@@ -1380,14 +1669,18 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
         read_fn(signal, msg, signal.value_type == Signed)?
     )?;
     writeln!(w)?;
+    scale_raw_value(w, signal)
+}
 
+/// Convert the raw value in the `signal` variable to the physical one.
+fn scale_raw_value(w: &mut impl Write, signal: &Signal) -> Result<()> {
     let typ = ValType::from_signal(signal);
     match typ {
-        ValType::F32 => {
+        ValType::F32 | ValType::F64 => {
             // Scaling is always done on floats
-            writeln!(w, "let factor = {}_f32;", to_f32(signal.factor))?;
-            writeln!(w, "let offset = {}_f32;", to_f32(signal.offset))?;
-            writeln!(w, "(signal as f32) * factor + offset")?;
+            writeln!(w, "let factor = {};", typ.float_literal(signal.factor))?;
+            writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
+            writeln!(w, "(signal as {typ}) * factor + offset")?;
         }
         ValType::Bool | ValType::UnsignedInt(_) | ValType::SignedInt(_) => {
             let calc = get_scaling_type(signal).context("scaling type")?;
@@ -1426,11 +1719,7 @@ fn read_fn(signal: &Signal, msg: &Message, signed: bool) -> Result<String> {
     bit_access::read_expr(signal.byte_order, start, end, size, signed)
 }
 
-/// Raw values up to this size, including the offset, are scaled as `f32` with an error of less than
-/// one raw unit.
-const F32_EXACT_BITS: f64 = 22.0;
-
-/// Keeps the raw limits finite as `f32`, even if the factor is zero.
+/// Keeps the raw limits finite, even if the factor is zero.
 const MAX_EXTRA_BITS: f64 = 100.0;
 
 /// Convert the physical `value` to the raw one, returning an error if it does not fit into the signal.
@@ -1455,26 +1744,39 @@ fn signal_to_payload(
             let not = if is_inverted_bit(signal) { "!" } else { "" };
             writeln!(w, "let value = {not}value as u8;")?;
         }
-        ValType::F32 => {
-            // Fractions are dropped, so values less than 1 out of range still fit. If `f32` cannot
-            // represent all raw values together with the offset, rounding needs a bigger margin and a clamp.
-            let raw_span = high.checked_sub(low).context("raw range")? as f64;
-            let span = raw_span + (signal.offset / signal.factor).abs();
-            let extra_bits = (span.log2().ceil() - F32_EXACT_BITS).clamp(0.0, MAX_EXTRA_BITS);
-            let margin = extra_bits.exp2();
-            let above = (low as f64 - margin) as f32;
-            let below = (high as f64 + margin) as f32;
-            writeln!(w, "let factor = {}_f32;", to_f32(signal.factor))?;
-            writeln!(w, "let offset = {}_f32;", to_f32(signal.offset))?;
+        ValType::F32 | ValType::F64 => {
+            // Values less than 1 out of range still fit after rounding and clamping. If `f64` cannot
+            // represent all raw values together with the offset, this needs a bigger margin.
+            let float_bits = get_float_bits(signal).context("raw range")?;
+            let margin = (float_bits - F64_EXACT_BITS)
+                .clamp(0.0, MAX_EXTRA_BITS)
+                .exp2();
+            let above = typ.float_literal(low as f64 - margin);
+            let below = typ.float_literal(high as f64 + margin);
+            writeln!(w, "let factor = {};", typ.float_literal(signal.factor))?;
+            writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
             writeln!(w, "let value = (value - offset) / factor;")?;
             // Negated to also reject NaN
-            writeln!(w, "if !(value > {above}_f32 && value < {below}_f32) {{")?;
+            writeln!(w, "if !(value > {above} && value < {below}) {{")?;
             writeln!(w, "    return Err({err});")?;
             writeln!(w, "}}")?;
-            if extra_bits > 0.0 {
-                writeln!(w, "let value = (value as {raw_typ}).clamp({low}, {high});")?;
+            // Round to the nearest raw value, because `round()` is not available in `no_std`.
+            // The conversion drops the fraction, and clamps the value to the integer type.
+            // Adding exactly 0.5 can round the sum up to the next integer, for values just below a half
+            // and for large odd values. The largest float below 0.5 is still enough to round a half up.
+            let half = if typ == ValType::F32 {
+                "0.49999997_f32"
             } else {
-                writeln!(w, "let value = value as {raw_typ};")?;
+                "0.49999999999999994_f64"
+            };
+            let half = if signal.value_type == Signed {
+                format!("{half}.copysign(value)")
+            } else {
+                half.to_string()
+            };
+            writeln!(w, "let value = (value + {half}) as {raw_typ};")?;
+            if !matches!(signal.size, 8 | 16 | 32 | 64) {
+                writeln!(w, "let value = value.clamp({low}, {high});")?;
             }
             writeln!(w)?;
         }
@@ -1532,7 +1834,11 @@ fn pack_bits(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
         let typ = ValType::from_signal_uint(signal);
         writeln!(w, "let value = {typ}::from_ne_bytes(value.to_ne_bytes());")?;
     }
+    pack_unsigned_bits(w, signal, msg)
+}
 
+/// Pack `value`, which already has an unsigned type, into the message payload.
+fn pack_unsigned_bits(w: &mut impl Write, signal: &Signal, msg: &Message) -> Result<()> {
     let (start, end) = start_end_bit(signal, msg)?;
     let size = IntSize::from_size(signal.size);
     bit_access::write_stmts(w, signal.byte_order, start, end, size)
@@ -1568,7 +1874,7 @@ fn render_raw_accessors(w: &mut impl Write, signal: &Signal, msg: &Message) -> R
 
     writeln!(w, "/// Sets the raw value of `{}`.", signal.name)?;
     if visibility.is_empty() {
-        // Private multiplexor raw setters have no internal caller.
+        // Only used if the message has multiplexed signals.
         writeln!(w, "#[allow(dead_code)]")?;
     }
     writeln!(w, "#[inline(always)]")?;
@@ -1586,58 +1892,65 @@ fn render_raw_accessors(w: &mut impl Write, signal: &Signal, msg: &Message) -> R
     Ok(())
 }
 
-enum DuplicateType {
-    Unique,
-    FirstDuplicate,
-    Duplicate,
+/// Enum variant with the raw values that have its description.
+struct EnumVariant {
+    name: String,
+    values: DescribedValues,
 }
 
-/// Variant info for enum generation
-struct VariantInfo {
-    base_name: String,
-    value: i64,
-    dup_type: DuplicateType,
-    value_type: String,
+enum DescribedValues {
+    /// Generated as a unit variant, e.g. `Off`
+    Single(i128),
+    /// Generated as a variant that holds the raw value, e.g. `Reserved(u8)`
+    Several(BTreeSet<i128>),
 }
 
-/// Generate variant info for enum generation.
-/// For duplicates, uses tuple variants like `Reserved(u8)` instead of separate variants.
-fn generate_variant_info(variants: &[ValDescription], signal_ty: ValType) -> Vec<VariantInfo> {
-    // First pass: count occurrences of each base name
-    let mut name_counts: HashMap<String, usize> = HashMap::new();
-    for variant in variants {
-        let base_name = enum_variant_name(&variant.description);
-        name_counts
-            .entry(base_name)
-            .and_modify(|c| *c = c.saturating_add(1))
-            .or_insert(1);
+impl DescribedValues {
+    fn insert(&mut self, value: i128) {
+        match self {
+            Self::Single(first) => *self = Self::Several(BTreeSet::from([*first, value])),
+            Self::Several(values) => {
+                values.insert(value);
+            }
+        }
     }
+}
 
-    // Second pass: generate variant info
-    let mut variant_infos = Vec::new();
-    let mut seen_names: HashMap<String, usize> = HashMap::new();
-    for variant in variants {
-        let base_name = enum_variant_name(&variant.description);
-        let count = name_counts.get(&base_name).copied().unwrap_or(0);
-        let seen_count = seen_names.entry(base_name.clone()).or_insert(0);
-        *seen_count = (*seen_count).saturating_add(1);
+/// Pattern for any of the values, usable after `v @`.
+fn any_of_pattern(values: &BTreeSet<i128>) -> String {
+    if let (Some(&min), Some(&max)) = (values.first(), values.last())
+        && values.len() > 2
+        && values.iter().copied().eq(min..=max)
+    {
+        return format!("{min}..={max}");
+    }
+    let values: Vec<_> = values.iter().map(ToString::to_string).collect();
+    format!("({})", values.join(" | "))
+}
 
-        let dup_type = if count == 1 {
-            DuplicateType::Unique
-        } else if *seen_count == 1 {
-            DuplicateType::FirstDuplicate
-        } else {
-            DuplicateType::Duplicate
+/// Group the described values by the name of their variant.
+/// Skips values that the signal cannot have, and all but the first description of the same value.
+fn enum_variants(descriptions: &[ValDescription], signal: &Signal) -> Vec<EnumVariant> {
+    let mut seen_values = BTreeSet::new();
+    let mut variants: Vec<EnumVariant> = Vec::new();
+    for description in descriptions {
+        let Some(value) = get_described_raw_value(signal, description.id) else {
+            continue;
         };
-
-        variant_infos.push(VariantInfo {
-            base_name,
-            value: variant.id,
-            dup_type,
-            value_type: signal_ty.to_string(),
-        });
+        if !seen_values.insert(value) {
+            continue;
+        }
+        let name = value_variant_name(&description.description);
+        if let Some(variant) = variants.iter_mut().find(|v| v.name == name) {
+            variant.values.insert(value);
+        } else {
+            variants.push(EnumVariant {
+                name,
+                values: DescribedValues::Single(value),
+            });
+        }
     }
-    variant_infos
+    variants
 }
 
 impl Config<'_> {
@@ -1779,15 +2092,7 @@ impl Config<'_> {
             multiplexor_signal.name,
         );
 
-        let mut multiplexed_signals = BTreeMap::new();
-        for signal in &msg.signals {
-            if let MultiplexedSignal(switch_index) = signal.multiplexer_indicator {
-                multiplexed_signals
-                    .entry(switch_index)
-                    .and_modify(|v: &mut Vec<&Signal>| v.push(signal))
-                    .or_insert_with(|| vec![&signal]);
-            }
-        }
+        let multiplexed_signals = multiplexed_signals(dbc, msg, multiplexor_signal)?;
 
         writeln!(w, "/// Defined values for multiplexed signal {}", msg.name)?;
         self.write_allow_dead_code(w)?;
@@ -1825,8 +2130,18 @@ impl Config<'_> {
             self.impl_defmt.fmt_attr(w, "derive(defmt::Format)")?;
             self.impl_serde.fmt_attr(w, "derive(Serialize)")?;
             self.impl_serde.fmt_attr(w, "derive(Deserialize)")?;
-            writeln!(w, "#[derive(Clone, Copy, Default)]")?;
-            writeln!(w, "pub struct {struct_name} {{ raw: [u8; {}] }}", msg.size)?;
+            writeln!(w, "#[derive(Clone, Copy)]")?;
+            writeln!(w, "pub struct {struct_name} {{")?;
+            // Arrays of more than 32 bytes don't implement the `serde` traits
+            self.impl_serde
+                .fmt_attr(&mut *w, "serde(with = \"serde_bytes\")")?;
+            writeln!(w, "raw: [u8; {}],", msg.size)?;
+            writeln!(w, "}}")?;
+            writeln!(w)?;
+
+            writeln!(w, "impl Default for {struct_name} {{")?;
+            writeln!(w, "    fn default() -> Self {{ Self::new() }}")?;
+            writeln!(w, "}}")?;
             writeln!(w)?;
 
             self.write_allow_dead_code(w)?;
@@ -1834,7 +2149,8 @@ impl Config<'_> {
 
             writeln!(
                 w,
-                "pub fn new() -> Self {{ Self {{ raw: [0u8; {}] }} }}",
+                "pub fn new() -> Self {{ Self {{ raw: [{}; {}] }} }}",
+                self.padding_byte(),
                 msg.size
             )?;
 
@@ -1864,28 +2180,20 @@ impl Config<'_> {
             {
                 let mut w = PadAdapter::wrap(&mut w);
 
-                for signal in &filtered_signals {
-                    writeln!(
-                        w,
-                        "let {field_name} = {arbitrary_value};",
-                        field_name = signal.field_name(),
-                        arbitrary_value = signal_to_arbitrary(signal)?,
-                    )?;
-                }
-
-                let args: Vec<String> = filtered_signals
+                // Not assigned to variables, because a signal can have the same name as `u`
+                let args = filtered_signals
                     .iter()
                     .map(|signal| {
-                        let field = signal.field_name();
+                        let value = signal_to_arbitrary(dbc, msg, signal)?;
                         let is_enum_backed = signal_pub_type(dbc, msg, signal)
-                            != ValType::from_signal(signal).to_string();
-                        if is_enum_backed {
-                            format!("{}::_Other({field})", enum_name(msg, signal))
+                            != physical_type(dbc, msg, signal).to_string();
+                        Ok(if is_enum_backed {
+                            format!("{}::Other({value})", enum_name(msg, signal))
                         } else {
-                            field
-                        }
+                            value
+                        })
                     })
-                    .collect();
+                    .collect::<Result<Vec<_>>>()?;
 
                 writeln!(
                     w,
@@ -1938,39 +2246,51 @@ impl core::fmt::Display for CanError {
         })
     }
 
-    fn render_arbitrary_helpers(&self, w: &mut impl Write) -> Result<()> {
+    fn render_arbitrary_helpers(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
+        let is_used = |typ| {
+            get_relevant_messages(dbc)
+                .flat_map(|msg| arbitrary_signals(msg).map(move |signal| (msg, signal)))
+                .filter(|(msg, signal)| has_limits(signal) || !is_ieee_float(dbc, msg, signal))
+                .any(|(msg, signal)| physical_type(dbc, msg, signal) == typ)
+        };
+        let types = [
+            (ValType::F32, "random_int as f32", "steps as f32"),
+            (ValType::F64, "f64::from(random_int)", "f64::from(steps)"),
+        ];
+        let types: Vec<_> = types.into_iter().filter(|v| is_used(v.0)).collect();
+        if types.is_empty() {
+            return Ok(());
+        }
+
         self.impl_arbitrary.fmt_cfg(&mut *w, |w| {
             self.write_allow_dead_code(w)?;
-            writeln!(w, "trait UnstructuredFloatExt {{")?;
-            writeln!(w, "    fn float_in_range(&mut self, range: core::ops::RangeInclusive<f32>) -> arbitrary::Result<f32>;")?;
+            writeln!(w, "trait UnstructuredFloatExt<T> {{")?;
+            writeln!(w, "    fn float_in_range(&mut self, range: core::ops::RangeInclusive<T>) -> arbitrary::Result<T>;")?;
             writeln!(w, "}}")?;
             writeln!(w)?;
             Ok::<_, Error>(())
         })?;
 
-        self.impl_arbitrary.fmt_cfg(w, |w| {
-            writeln!(w, "impl UnstructuredFloatExt for arbitrary::Unstructured<'_> {{")?;
-            writeln!(w, "    fn float_in_range(&mut self, range: core::ops::RangeInclusive<f32>) -> arbitrary::Result<f32> {{")?;
-            writeln!(w, "        let min = range.start();")?;
-            writeln!(w, "        let max = range.end();")?;
-            writeln!(w, "        let steps = u32::MAX;")?;
-            writeln!(w, "        let factor = (max - min) / (steps as f32);")?;
-            writeln!(w, "        let random_int: u32 = self.int_in_range(0..=steps)?;")?;
-            writeln!(w, "        let random = min + factor * (random_int as f32);")?;
-            writeln!(w, "        Ok(random)")?;
-            writeln!(w, "    }}")?;
-            writeln!(w, "}}")?;
-            writeln!(w)?;
-            Ok::<_, Error>(())
-        })
+        for (typ, random_int, steps) in types {
+            self.impl_arbitrary.fmt_cfg(&mut *w, |w| {
+                writeln!(w, "impl UnstructuredFloatExt<{typ}> for arbitrary::Unstructured<'_> {{")?;
+                writeln!(w, "    fn float_in_range(&mut self, range: core::ops::RangeInclusive<{typ}>) -> arbitrary::Result<{typ}> {{")?;
+                writeln!(w, "        let min = range.start();")?;
+                writeln!(w, "        let max = range.end();")?;
+                writeln!(w, "        let steps = u32::MAX;")?;
+                writeln!(w, "        let random_int: u32 = self.int_in_range(0..=steps)?;")?;
+                writeln!(w, "        let ratio = ({random_int}) / ({steps});")?;
+                // `max - min` could overflow, and the result could be rounded to be out of range
+                writeln!(w, "        let random = min * (1.0 - ratio) + max * ratio;")?;
+                writeln!(w, "        Ok(random.clamp(*min, *max))")?;
+                writeln!(w, "    }}")?;
+                writeln!(w, "}}")?;
+                writeln!(w)?;
+                Ok::<_, Error>(())
+            })?;
+        }
+        Ok(())
     }
-}
-
-/// Whether `Arbitrary` implementations need to generate `f32` values.
-fn has_f32_arbitrary(dbc: &Dbc) -> bool {
-    get_relevant_messages(dbc)
-        .flat_map(arbitrary_signals)
-        .any(|signal| ValType::from_signal(signal) == ValType::F32)
 }
 
 /// The signals that `Arbitrary` implementations generate values for.
@@ -1980,14 +2300,21 @@ fn arbitrary_signals(msg: &Message) -> impl Iterator<Item = &Signal> {
         .filter(|v| matches!(v.multiplexer_indicator, Plain | Multiplexor))
 }
 
-fn signal_to_arbitrary(signal: &Signal) -> Result<String> {
-    let typ = ValType::from_signal(signal);
+fn signal_to_arbitrary(dbc: &Dbc, msg: &Message, signal: &Signal) -> Result<String> {
+    let typ = physical_type(dbc, msg, signal);
     if typ == ValType::Bool {
         return Ok("u.int_in_range(0..=1)? == 1".to_string());
     }
-    let (min, max) = get_settable_limits(signal).context("signal limits")?;
-    Ok(if typ == ValType::F32 {
-        format!("u.float_in_range({min}_f32..={max}_f32)?")
+    let (min, max) = if !is_ieee_float(dbc, msg, signal) {
+        get_settable_limits(signal)
+    } else if has_limits(signal) {
+        get_signal_limits(signal, typ)
+    } else {
+        return Ok(format!("u.arbitrary::<{typ}>()?"));
+    }
+    .context("signal limits")?;
+    Ok(if matches!(typ, ValType::F32 | ValType::F64) {
+        format!("u.float_in_range({min}_{typ}..={max}_{typ})?")
     } else {
         format!("u.int_in_range({min}..={max})?")
     })
@@ -2000,6 +2327,36 @@ fn get_relevant_messages(dbc: &Dbc) -> impl Iterator<Item = &Message> {
 fn message_ignored(message: &Message) -> bool {
     // DBC internal message containing signals unassigned to any real message
     message.name == "VECTOR__INDEPENDENT_SIG_MSG"
+}
+
+/// Fail if the message has several multiplexors, because the generated code would miss some signals.
+fn check_multiplexing(dbc: &Dbc, msg: &Message) -> Result<()> {
+    let is_main = |s: &&Signal| s.multiplexer_indicator == Multiplexor;
+    let multiplexor = msg.signals.iter().find(is_main).map(|s| &s.name);
+    let additional = msg.signals.iter().filter(is_main).nth(1).or_else(|| {
+        msg.signals
+            .iter()
+            .find(|s| matches!(s.multiplexer_indicator, MultiplexorAndMultiplexedSignal(_)))
+    });
+    if let Some(additional) = additional {
+        bail!(
+            "extended multiplexing is not supported: signal `{}` is an additional multiplexor",
+            additional.name,
+        );
+    }
+    for mux in dbc
+        .extended_multiplex
+        .iter()
+        .filter(|v| v.message_id == msg.id && msg.signals.iter().any(|s| s.name == v.signal_name))
+    {
+        ensure!(
+            Some(&mux.multiplexor_signal_name) == multiplexor,
+            "signal `{}` is multiplexed by `{}`, which is not the multiplexor of the message",
+            mux.signal_name,
+            mux.multiplexor_signal_name,
+        );
+    }
+    Ok(())
 }
 
 /// Resolve a [`FieldSource`] to a Rust literal.
@@ -2141,6 +2498,15 @@ impl Config<'_> {
             .open(path.as_ref())?;
 
         self.write(file)
+    }
+
+    /// Initial value of all payload bytes in new messages.
+    fn padding_byte(&self) -> &'static str {
+        if self.padding_bit_value {
+            "0xFF"
+        } else {
+            "0x00"
+        }
     }
 
     fn write_allow_dead_code(&self, w: &mut impl Write) -> Result<()> {

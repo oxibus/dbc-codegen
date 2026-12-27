@@ -38,12 +38,12 @@ impl MuxedFrame {
         StandardId::new(0x100).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const UNMULTIPLEXED_SIG_MIN: i8 = 0_i8;
-    pub const UNMULTIPLEXED_SIG_MAX: i8 = 0_i8;
-    pub const MULTIPLEXED_SIG_MIN: i8 = 0_i8;
-    pub const MULTIPLEXED_SIG_MAX: i8 = 0_i8;
+    pub const UNMULTIPLEXED_SIG_MIN: i8 = -128_i8;
+    pub const UNMULTIPLEXED_SIG_MAX: i8 = 127_i8;
+    pub const MULTIPLEXED_SIG_MIN: i8 = -128_i8;
+    pub const MULTIPLEXED_SIG_MAX: i8 = 127_i8;
     pub const MULTIPLEXOR_SIG_MIN: u8 = 0_u8;
-    pub const MULTIPLEXOR_SIG_MAX: u8 = 0_u8;
+    pub const MULTIPLEXOR_SIG_MAX: u8 = 255_u8;
     /// Constructs a new `MuxedFrame` message from values.
     pub fn new(unmultiplexed_sig: i8, multiplexor_sig: u8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -57,8 +57,7 @@ impl MuxedFrame {
     }
     /// Returns the value of `UnmultiplexedSig`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -86,11 +85,6 @@ impl MuxedFrame {
     /// Sets the value of `UnmultiplexedSig`.
     #[inline(always)]
     pub fn set_unmultiplexed_sig(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MuxedFrame::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
@@ -134,24 +128,19 @@ impl MuxedFrame {
     /// Sets the value of `MultiplexorSig`.
     #[inline(always)]
     fn set_multiplexor_sig(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MuxedFrame::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value;
         Ok(())
     }
-    /// Sets the value of `MultiplexorSig`.
+    /// Sets the raw value of `MultiplexorSig` to 42, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m42(
         &mut self,
         value: MuxedFrameMultiplexorSigM42,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
-        self.set_multiplexor_sig(42)?;
+        self.raw[1] = value.raw[1];
+        self.set_multiplexor_sig_raw_val(42);
         Ok(())
     }
 }
@@ -198,18 +187,22 @@ impl embedded_can::Frame for MuxedFrame {
 pub enum MuxedFrameMultiplexorSigIndex {
     M42(MuxedFrameMultiplexorSigM42),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct MuxedFrameMultiplexorSigM42 {
     raw: [u8; 8],
 }
+impl Default for MuxedFrameMultiplexorSigM42 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl MuxedFrameMultiplexorSigM42 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `MultiplexedSig`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -237,11 +230,6 @@ impl MuxedFrameMultiplexorSigM42 {
     /// Sets the value of `MultiplexedSig`.
     #[inline(always)]
     pub fn set_multiplexed_sig(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MuxedFrame::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())

@@ -1,0 +1,10 @@
+---
+source: tests/snapshots.rs
+---
+Error {
+    context: "could not generate Rust code",
+    source: Error {
+        context: "write message `ext_MUX_cascaded`",
+        source: "extended multiplexing is not supported: signal `muxed_A_2_MUX_B` is an additional multiplexor",
+    },
+}

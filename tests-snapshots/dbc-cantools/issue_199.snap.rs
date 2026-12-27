@@ -99,18 +99,16 @@ impl DriverDoorStatus {
     }
     /// Returns the value of `DriverDoorOpened`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
     pub fn driver_door_opened(&self) -> DriverDoorStatusDriverDoorOpened {
-        let signal = self.raw[0] & 0x01;
-        match signal {
+        match self.driver_door_opened_raw_val() {
             1 => DriverDoorStatusDriverDoorOpened::Opened,
             0 => DriverDoorStatusDriverDoorOpened::Closed,
             _ => {
-                DriverDoorStatusDriverDoorOpened::_Other(
+                DriverDoorStatusDriverDoorOpened::Other(
                     self.driver_door_opened_phys_val(),
                 )
             }
@@ -145,7 +143,18 @@ impl DriverDoorStatus {
         &mut self,
         value: DriverDoorStatusDriverDoorOpened,
     ) -> Result<(), CanError> {
-        self.set_driver_door_opened_phys_val(bool::from(value))
+        match value {
+            DriverDoorStatusDriverDoorOpened::Opened => {
+                self.set_driver_door_opened_raw_val(1)
+            }
+            DriverDoorStatusDriverDoorOpened::Closed => {
+                self.set_driver_door_opened_raw_val(0)
+            }
+            DriverDoorStatusDriverDoorOpened::Other(v) => {
+                self.set_driver_door_opened_phys_val(v)?
+            }
+        }
+        Ok(())
     }
     /// Sets the physical value of `DriverDoorOpened`.
     #[inline(always)]
@@ -201,14 +210,15 @@ impl embedded_can::Frame for DriverDoorStatus {
 pub enum DriverDoorStatusDriverDoorOpened {
     Opened,
     Closed,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<DriverDoorStatusDriverDoorOpened> for bool {
     fn from(val: DriverDoorStatusDriverDoorOpened) -> bool {
         match val {
             DriverDoorStatusDriverDoorOpened::Opened => true,
             DriverDoorStatusDriverDoorOpened::Closed => false,
-            DriverDoorStatusDriverDoorOpened::_Other(x) => x,
+            DriverDoorStatusDriverDoorOpened::Other(x) => x,
         }
     }
 }
@@ -225,15 +235,15 @@ impl Chime {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 5;
     pub const CHIME_TYPE_MIN: u8 = 0_u8;
-    pub const CHIME_TYPE_MAX: u8 = 0_u8;
+    pub const CHIME_TYPE_MAX: u8 = 255_u8;
     pub const CHIME_REPEAT_MIN: u8 = 0_u8;
-    pub const CHIME_REPEAT_MAX: u8 = 0_u8;
+    pub const CHIME_REPEAT_MAX: u8 = 255_u8;
     pub const CHIME_DURATION_MIN: u8 = 0_u8;
-    pub const CHIME_DURATION_MAX: u8 = 0_u8;
+    pub const CHIME_DURATION_MAX: u8 = 255_u8;
     pub const CHIME_BYTE5_MIN: u8 = 0_u8;
-    pub const CHIME_BYTE5_MAX: u8 = 0_u8;
+    pub const CHIME_BYTE5_MAX: u8 = 255_u8;
     pub const CHIME_BYTE4_MIN: u8 = 0_u8;
-    pub const CHIME_BYTE4_MAX: u8 = 0_u8;
+    pub const CHIME_BYTE4_MAX: u8 = 255_u8;
     /// Constructs a new `Chime` message from values.
     pub fn new(
         chime_type: u8,
@@ -256,8 +266,7 @@ impl Chime {
     }
     /// Returns the value of `ChimeType`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -284,18 +293,12 @@ impl Chime {
     /// Sets the value of `ChimeType`.
     #[inline(always)]
     pub fn set_chime_type(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Chime::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value;
         Ok(())
     }
     /// Returns the value of `ChimeRepeat`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -322,18 +325,12 @@ impl Chime {
     /// Sets the value of `ChimeRepeat`.
     #[inline(always)]
     pub fn set_chime_repeat(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Chime::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `ChimeDuration`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -360,18 +357,12 @@ impl Chime {
     /// Sets the value of `ChimeDuration`.
     #[inline(always)]
     pub fn set_chime_duration(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Chime::MESSAGE_ID,
-            });
-        }
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `ChimeByte5`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -398,18 +389,12 @@ impl Chime {
     /// Sets the value of `ChimeByte5`.
     #[inline(always)]
     pub fn set_chime_byte5(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Chime::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `ChimeByte4`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     /// - Factor: 1
@@ -436,11 +421,6 @@ impl Chime {
     /// Sets the value of `ChimeByte4`.
     #[inline(always)]
     pub fn set_chime_byte4(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Chime::MESSAGE_ID,
-            });
-        }
         self.raw[3] = value;
         Ok(())
     }
@@ -488,14 +468,15 @@ impl embedded_can::Frame for Chime {
 pub enum ChimeDriverDoorOpened {
     Opened,
     Closed,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<ChimeDriverDoorOpened> for bool {
     fn from(val: ChimeDriverDoorOpened) -> bool {
         match val {
             ChimeDriverDoorOpened::Opened => true,
             ChimeDriverDoorOpened::Closed => false,
-            ChimeDriverDoorOpened::_Other(x) => x,
+            ChimeDriverDoorOpened::Other(x) => x,
         }
     }
 }
@@ -531,17 +512,15 @@ impl BlinkerStatus {
     }
     /// Returns the value of `RightBlinker`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
     pub fn right_blinker(&self) -> BlinkerStatusRightBlinker {
-        let signal = (self.raw[0] >> 6) & 0x01;
-        match signal {
+        match self.right_blinker_raw_val() {
             1 => BlinkerStatusRightBlinker::Active,
             0 => BlinkerStatusRightBlinker::Inactive,
-            _ => BlinkerStatusRightBlinker::_Other(self.right_blinker_phys_val()),
+            _ => BlinkerStatusRightBlinker::Other(self.right_blinker_phys_val()),
         }
     }
     /// Returns the physical value of `RightBlinker`, even if the raw value has a description.
@@ -573,7 +552,12 @@ impl BlinkerStatus {
         &mut self,
         value: BlinkerStatusRightBlinker,
     ) -> Result<(), CanError> {
-        self.set_right_blinker_phys_val(bool::from(value))
+        match value {
+            BlinkerStatusRightBlinker::Active => self.set_right_blinker_raw_val(1),
+            BlinkerStatusRightBlinker::Inactive => self.set_right_blinker_raw_val(0),
+            BlinkerStatusRightBlinker::Other(v) => self.set_right_blinker_phys_val(v)?,
+        }
+        Ok(())
     }
     /// Sets the physical value of `RightBlinker`.
     #[inline(always)]
@@ -584,17 +568,15 @@ impl BlinkerStatus {
     }
     /// Returns the value of `LeftBlinker`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
     pub fn left_blinker(&self) -> BlinkerStatusLeftBlinker {
-        let signal = self.raw[0] >> 7;
-        match signal {
+        match self.left_blinker_raw_val() {
             1 => BlinkerStatusLeftBlinker::Active,
             0 => BlinkerStatusLeftBlinker::Inactive,
-            _ => BlinkerStatusLeftBlinker::_Other(self.left_blinker_phys_val()),
+            _ => BlinkerStatusLeftBlinker::Other(self.left_blinker_phys_val()),
         }
     }
     /// Returns the physical value of `LeftBlinker`, even if the raw value has a description.
@@ -626,7 +608,12 @@ impl BlinkerStatus {
         &mut self,
         value: BlinkerStatusLeftBlinker,
     ) -> Result<(), CanError> {
-        self.set_left_blinker_phys_val(bool::from(value))
+        match value {
+            BlinkerStatusLeftBlinker::Active => self.set_left_blinker_raw_val(1),
+            BlinkerStatusLeftBlinker::Inactive => self.set_left_blinker_raw_val(0),
+            BlinkerStatusLeftBlinker::Other(v) => self.set_left_blinker_phys_val(v)?,
+        }
+        Ok(())
     }
     /// Sets the physical value of `LeftBlinker`.
     #[inline(always)]
@@ -637,17 +624,15 @@ impl BlinkerStatus {
     }
     /// Returns the value of `BlinkerLight`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: NEO
     #[inline(always)]
     pub fn blinker_light(&self) -> BlinkerStatusBlinkerLight {
-        let signal = (self.raw[3] >> 1) & 0x01;
-        match signal {
+        match self.blinker_light_raw_val() {
             1 => BlinkerStatusBlinkerLight::Active,
             0 => BlinkerStatusBlinkerLight::Inactive,
-            _ => BlinkerStatusBlinkerLight::_Other(self.blinker_light_phys_val()),
+            _ => BlinkerStatusBlinkerLight::Other(self.blinker_light_phys_val()),
         }
     }
     /// Returns the physical value of `BlinkerLight`, even if the raw value has a description.
@@ -679,7 +664,12 @@ impl BlinkerStatus {
         &mut self,
         value: BlinkerStatusBlinkerLight,
     ) -> Result<(), CanError> {
-        self.set_blinker_light_phys_val(bool::from(value))
+        match value {
+            BlinkerStatusBlinkerLight::Active => self.set_blinker_light_raw_val(1),
+            BlinkerStatusBlinkerLight::Inactive => self.set_blinker_light_raw_val(0),
+            BlinkerStatusBlinkerLight::Other(v) => self.set_blinker_light_phys_val(v)?,
+        }
+        Ok(())
     }
     /// Sets the physical value of `BlinkerLight`.
     #[inline(always)]
@@ -732,14 +722,15 @@ impl embedded_can::Frame for BlinkerStatus {
 pub enum BlinkerStatusRightBlinker {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<BlinkerStatusRightBlinker> for bool {
     fn from(val: BlinkerStatusRightBlinker) -> bool {
         match val {
             BlinkerStatusRightBlinker::Active => true,
             BlinkerStatusRightBlinker::Inactive => false,
-            BlinkerStatusRightBlinker::_Other(x) => x,
+            BlinkerStatusRightBlinker::Other(x) => x,
         }
     }
 }
@@ -748,14 +739,15 @@ impl From<BlinkerStatusRightBlinker> for bool {
 pub enum BlinkerStatusLeftBlinker {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<BlinkerStatusLeftBlinker> for bool {
     fn from(val: BlinkerStatusLeftBlinker) -> bool {
         match val {
             BlinkerStatusLeftBlinker::Active => true,
             BlinkerStatusLeftBlinker::Inactive => false,
-            BlinkerStatusLeftBlinker::_Other(x) => x,
+            BlinkerStatusLeftBlinker::Other(x) => x,
         }
     }
 }
@@ -764,14 +756,15 @@ impl From<BlinkerStatusLeftBlinker> for bool {
 pub enum BlinkerStatusBlinkerLight {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<BlinkerStatusBlinkerLight> for bool {
     fn from(val: BlinkerStatusBlinkerLight) -> bool {
         match val {
             BlinkerStatusBlinkerLight::Active => true,
             BlinkerStatusBlinkerLight::Inactive => false,
-            BlinkerStatusBlinkerLight::_Other(x) => x,
+            BlinkerStatusBlinkerLight::Other(x) => x,
         }
     }
 }
@@ -848,7 +841,7 @@ impl SteeringWheelAngle {
                 message_id: SteeringWheelAngle::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = (value >> 8).to_le_bytes()[0];
         self.raw[5] = value.to_le_bytes()[0];
@@ -898,14 +891,15 @@ impl embedded_can::Frame for SteeringWheelAngle {
 pub enum SteeringWheelAngleDriverDoorOpened {
     Opened,
     Closed,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<SteeringWheelAngleDriverDoorOpened> for bool {
     fn from(val: SteeringWheelAngleDriverDoorOpened) -> bool {
         match val {
             SteeringWheelAngleDriverDoorOpened::Opened => true,
             SteeringWheelAngleDriverDoorOpened::Closed => false,
-            SteeringWheelAngleDriverDoorOpened::_Other(x) => x,
+            SteeringWheelAngleDriverDoorOpened::Other(x) => x,
         }
     }
 }
@@ -943,11 +937,10 @@ impl GearShifter {
     /// - Receivers: NEO
     #[inline(always)]
     pub fn gear_shifter(&self) -> GearShifterGearShifter {
-        let signal = self.raw[2] & 0x03;
-        match signal {
+        match self.gear_shifter_raw_val() {
             3 => GearShifterGearShifter::Park,
             0 => GearShifterGearShifter::DriveLow,
-            _ => GearShifterGearShifter::_Other(self.gear_shifter_phys_val()),
+            _ => GearShifterGearShifter::Other(self.gear_shifter_phys_val()),
         }
     }
     /// Returns the physical value of `GearShifter`, even if the raw value has a description.
@@ -979,7 +972,12 @@ impl GearShifter {
         &mut self,
         value: GearShifterGearShifter,
     ) -> Result<(), CanError> {
-        self.set_gear_shifter_phys_val(u8::from(value))
+        match value {
+            GearShifterGearShifter::Park => self.set_gear_shifter_raw_val(3),
+            GearShifterGearShifter::DriveLow => self.set_gear_shifter_raw_val(0),
+            GearShifterGearShifter::Other(v) => self.set_gear_shifter_phys_val(v)?,
+        }
+        Ok(())
     }
     /// Sets the physical value of `GearShifter`.
     #[inline(always)]
@@ -1036,14 +1034,15 @@ impl embedded_can::Frame for GearShifter {
 pub enum GearShifterRightBlinker {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<GearShifterRightBlinker> for bool {
     fn from(val: GearShifterRightBlinker) -> bool {
         match val {
             GearShifterRightBlinker::Active => true,
             GearShifterRightBlinker::Inactive => false,
-            GearShifterRightBlinker::_Other(x) => x,
+            GearShifterRightBlinker::Other(x) => x,
         }
     }
 }
@@ -1052,14 +1051,15 @@ impl From<GearShifterRightBlinker> for bool {
 pub enum GearShifterLeftBlinker {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<GearShifterLeftBlinker> for bool {
     fn from(val: GearShifterLeftBlinker) -> bool {
         match val {
             GearShifterLeftBlinker::Active => true,
             GearShifterLeftBlinker::Inactive => false,
-            GearShifterLeftBlinker::_Other(x) => x,
+            GearShifterLeftBlinker::Other(x) => x,
         }
     }
 }
@@ -1068,14 +1068,15 @@ impl From<GearShifterLeftBlinker> for bool {
 pub enum GearShifterBlinkerLight {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<GearShifterBlinkerLight> for bool {
     fn from(val: GearShifterBlinkerLight) -> bool {
         match val {
             GearShifterBlinkerLight::Active => true,
             GearShifterBlinkerLight::Inactive => false,
-            GearShifterBlinkerLight::_Other(x) => x,
+            GearShifterBlinkerLight::Other(x) => x,
         }
     }
 }
@@ -1117,18 +1118,16 @@ impl GasPedalRegenCruise {
     }
     /// Returns the value of `CruiseControlActive`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: GMLAN
     #[inline(always)]
     pub fn cruise_control_active(&self) -> GasPedalRegenCruiseCruiseControlActive {
-        let signal = self.raw[7] & 0x01;
-        match signal {
+        match self.cruise_control_active_raw_val() {
             1 => GasPedalRegenCruiseCruiseControlActive::Active,
             0 => GasPedalRegenCruiseCruiseControlActive::Inactive,
             _ => {
-                GasPedalRegenCruiseCruiseControlActive::_Other(
+                GasPedalRegenCruiseCruiseControlActive::Other(
                     self.cruise_control_active_phys_val(),
                 )
             }
@@ -1163,7 +1162,18 @@ impl GasPedalRegenCruise {
         &mut self,
         value: GasPedalRegenCruiseCruiseControlActive,
     ) -> Result<(), CanError> {
-        self.set_cruise_control_active_phys_val(bool::from(value))
+        match value {
+            GasPedalRegenCruiseCruiseControlActive::Active => {
+                self.set_cruise_control_active_raw_val(1)
+            }
+            GasPedalRegenCruiseCruiseControlActive::Inactive => {
+                self.set_cruise_control_active_raw_val(0)
+            }
+            GasPedalRegenCruiseCruiseControlActive::Other(v) => {
+                self.set_cruise_control_active_phys_val(v)?
+            }
+        }
+        Ok(())
     }
     /// Sets the physical value of `CruiseControlActive`.
     #[inline(always)]
@@ -1329,14 +1339,15 @@ impl embedded_can::Frame for GasPedalRegenCruise {
 pub enum GasPedalRegenCruiseCruiseControlActive {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<GasPedalRegenCruiseCruiseControlActive> for bool {
     fn from(val: GasPedalRegenCruiseCruiseControlActive) -> bool {
         match val {
             GasPedalRegenCruiseCruiseControlActive::Active => true,
             GasPedalRegenCruiseCruiseControlActive::Inactive => false,
-            GasPedalRegenCruiseCruiseControlActive::_Other(x) => x,
+            GasPedalRegenCruiseCruiseControlActive::Other(x) => x,
         }
     }
 }
@@ -1487,14 +1498,15 @@ impl embedded_can::Frame for BrakePedal {
 pub enum BrakePedalDriverDoorOpened {
     Opened,
     Closed,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<BrakePedalDriverDoorOpened> for bool {
     fn from(val: BrakePedalDriverDoorOpened) -> bool {
         match val {
             BrakePedalDriverDoorOpened::Opened => true,
             BrakePedalDriverDoorOpened::Closed => false,
-            BrakePedalDriverDoorOpened::_Other(x) => x,
+            BrakePedalDriverDoorOpened::Other(x) => x,
         }
     }
 }
@@ -1585,7 +1597,7 @@ impl WheelSpeed {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -1637,7 +1649,7 @@ impl WheelSpeed {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[4] = (value >> 8).to_le_bytes()[0];
         self.raw[5] = value.to_le_bytes()[0];
         Ok(())
@@ -1689,7 +1701,7 @@ impl WheelSpeed {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = (value >> 8).to_le_bytes()[0];
         self.raw[3] = value.to_le_bytes()[0];
         Ok(())
@@ -1741,7 +1753,7 @@ impl WheelSpeed {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[6] = (value >> 8).to_le_bytes()[0];
         self.raw[7] = value.to_le_bytes()[0];
         Ok(())
@@ -1859,7 +1871,7 @@ impl VehicleSpeed {
                 message_id: VehicleSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -1911,7 +1923,7 @@ impl VehicleSpeed {
                 message_id: VehicleSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[4] = (value >> 8).to_le_bytes()[0];
         self.raw[5] = value.to_le_bytes()[0];
         Ok(())
@@ -1960,14 +1972,15 @@ impl embedded_can::Frame for VehicleSpeed {
 pub enum VehicleSpeedDriverDoorOpened {
     Opened,
     Closed,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<VehicleSpeedDriverDoorOpened> for bool {
     fn from(val: VehicleSpeedDriverDoorOpened) -> bool {
         match val {
             VehicleSpeedDriverDoorOpened::Opened => true,
             VehicleSpeedDriverDoorOpened::Closed => false,
-            VehicleSpeedDriverDoorOpened::_Other(x) => x,
+            VehicleSpeedDriverDoorOpened::Other(x) => x,
         }
     }
 }
@@ -2005,14 +2018,13 @@ impl CruiseButtons {
     /// - Receivers: NEO
     #[inline(always)]
     pub fn cruise_buttons(&self) -> CruiseButtonsCruiseButtons {
-        let signal = (self.raw[0] >> 1) & 0x07;
-        match signal {
+        match self.cruise_buttons_raw_val() {
             6 => CruiseButtonsCruiseButtons::Cancel,
             5 => CruiseButtonsCruiseButtons::Main,
             3 => CruiseButtonsCruiseButtons::Set,
             2 => CruiseButtonsCruiseButtons::Resume,
             1 => CruiseButtonsCruiseButtons::None,
-            _ => CruiseButtonsCruiseButtons::_Other(self.cruise_buttons_phys_val()),
+            _ => CruiseButtonsCruiseButtons::Other(self.cruise_buttons_phys_val()),
         }
     }
     /// Returns the physical value of `CruiseButtons`, even if the raw value has a description.
@@ -2044,7 +2056,15 @@ impl CruiseButtons {
         &mut self,
         value: CruiseButtonsCruiseButtons,
     ) -> Result<(), CanError> {
-        self.set_cruise_buttons_phys_val(u8::from(value))
+        match value {
+            CruiseButtonsCruiseButtons::Cancel => self.set_cruise_buttons_raw_val(6),
+            CruiseButtonsCruiseButtons::Main => self.set_cruise_buttons_raw_val(5),
+            CruiseButtonsCruiseButtons::Set => self.set_cruise_buttons_raw_val(3),
+            CruiseButtonsCruiseButtons::Resume => self.set_cruise_buttons_raw_val(2),
+            CruiseButtonsCruiseButtons::None => self.set_cruise_buttons_raw_val(1),
+            CruiseButtonsCruiseButtons::Other(v) => self.set_cruise_buttons_phys_val(v)?,
+        }
+        Ok(())
     }
     /// Sets the physical value of `CruiseButtons`.
     #[inline(always)]
@@ -2135,12 +2155,10 @@ impl CruiseButtons2 {
     /// - Receivers: NEO
     #[inline(always)]
     pub fn lka_gap_button(&self) -> CruiseButtons2LkaGapButton {
-        let signal = self.raw[0] & 0x03;
-        match signal {
-            2 => CruiseButtons2LkaGapButton::X(2),
-            1 => CruiseButtons2LkaGapButton::X(1),
+        match self.lka_gap_button_raw_val() {
+            v @ (1 | 2) => CruiseButtons2LkaGapButton::X(v),
             0 => CruiseButtons2LkaGapButton::None,
-            _ => CruiseButtons2LkaGapButton::_Other(self.lka_gap_button_phys_val()),
+            _ => CruiseButtons2LkaGapButton::Other(self.lka_gap_button_phys_val()),
         }
     }
     /// Returns the physical value of `LKAGapButton`, even if the raw value has a description.
@@ -2172,7 +2190,19 @@ impl CruiseButtons2 {
         &mut self,
         value: CruiseButtons2LkaGapButton,
     ) -> Result<(), CanError> {
-        self.set_lka_gap_button_phys_val(u8::from(value))
+        match value {
+            CruiseButtons2LkaGapButton::X(v @ (1 | 2)) => {
+                self.set_lka_gap_button_raw_val(v)
+            }
+            CruiseButtons2LkaGapButton::X(_) => {
+                return Err(CanError::ParameterOutOfRange {
+                    message_id: CruiseButtons2::MESSAGE_ID,
+                });
+            }
+            CruiseButtons2LkaGapButton::None => self.set_lka_gap_button_raw_val(0),
+            CruiseButtons2LkaGapButton::Other(v) => self.set_lka_gap_button_phys_val(v)?,
+        }
+        Ok(())
     }
     /// Sets the physical value of `LKAGapButton`.
     #[inline(always)]
@@ -2227,16 +2257,18 @@ impl embedded_can::Frame for CruiseButtons2 {
 /// Defined values for LKAGapButton
 #[derive(Clone, Copy, PartialEq)]
 pub enum CruiseButtons2LkaGapButton {
+    /// The raw value, because several values have this description.
     X(u8),
     None,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<CruiseButtons2LkaGapButton> for u8 {
     fn from(val: CruiseButtons2LkaGapButton) -> u8 {
         match val {
             CruiseButtons2LkaGapButton::X(v) => v,
             CruiseButtons2LkaGapButton::None => 0,
-            CruiseButtons2LkaGapButton::_Other(x) => x,
+            CruiseButtons2LkaGapButton::Other(x) => x,
         }
     }
 }

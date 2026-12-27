@@ -38,8 +38,8 @@ impl Foo {
         StandardId::new(0x1d8).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 1;
-    pub const SIGNAL_WITHOUT_SENDER_MIN: i8 = 0_i8;
-    pub const SIGNAL_WITHOUT_SENDER_MAX: i8 = 0_i8;
+    pub const SIGNAL_WITHOUT_SENDER_MIN: i8 = -128_i8;
+    pub const SIGNAL_WITHOUT_SENDER_MAX: i8 = 127_i8;
     /// Constructs a new `Foo` message from values.
     pub fn new(signal_without_sender: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 1] };
@@ -52,8 +52,7 @@ impl Foo {
     }
     /// Returns the value of `signal_without_sender`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -81,11 +80,6 @@ impl Foo {
     /// Sets the value of `signal_without_sender`.
     #[inline(always)]
     pub fn set_signal_without_sender(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Foo::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
