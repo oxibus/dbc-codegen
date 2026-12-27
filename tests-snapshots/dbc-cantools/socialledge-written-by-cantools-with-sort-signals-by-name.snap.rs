@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// DRIVER_HEARTBEAT
     DriverHeartbeat(DriverHeartbeat),
@@ -80,13 +80,12 @@ impl DriverHeartbeat {
     /// - Receivers: SENSOR, MOTOR
     #[inline(always)]
     pub fn driver_heartbeat_cmd(&self) -> DriverHeartbeatDriverHeartbeatCmd {
-        let signal = self.raw[0];
-        match signal {
+        match self.driver_heartbeat_cmd_raw_val() {
             2 => DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdReboot,
             1 => DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdSync,
             0 => DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdNoop,
             _ => {
-                DriverHeartbeatDriverHeartbeatCmd::_Other(
+                DriverHeartbeatDriverHeartbeatCmd::Other(
                     self.driver_heartbeat_cmd_phys_val(),
                 )
             }
@@ -117,7 +116,24 @@ impl DriverHeartbeat {
         &mut self,
         value: DriverHeartbeatDriverHeartbeatCmd,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdReboot => {
+                self.set_driver_heartbeat_cmd_raw_val(2)
+            }
+            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdSync => {
+                self.set_driver_heartbeat_cmd_raw_val(1)
+            }
+            DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdNoop => {
+                self.set_driver_heartbeat_cmd_raw_val(0)
+            }
+            DriverHeartbeatDriverHeartbeatCmd::Other(v) => {
+                self.set_driver_heartbeat_cmd_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_driver_heartbeat_cmd_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         self.raw[0] = value;
         Ok(())
     }
@@ -166,7 +182,8 @@ pub enum DriverHeartbeatDriverHeartbeatCmd {
     DriverHeartbeatCmdReboot,
     DriverHeartbeatCmdSync,
     DriverHeartbeatCmdNoop,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<DriverHeartbeatDriverHeartbeatCmd> for u8 {
     fn from(val: DriverHeartbeatDriverHeartbeatCmd) -> u8 {
@@ -174,7 +191,7 @@ impl From<DriverHeartbeatDriverHeartbeatCmd> for u8 {
             DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdReboot => 2,
             DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdSync => 1,
             DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdNoop => 0,
-            DriverHeartbeatDriverHeartbeatCmd::_Other(x) => x,
+            DriverHeartbeatDriverHeartbeatCmd::Other(x) => x,
         }
     }
 }
@@ -227,11 +244,10 @@ impl IoDebug {
     /// - Receivers: DBG
     #[inline(always)]
     pub fn io_debug_test_enum(&self) -> IoDebugIoDebugTestEnum {
-        let signal = self.raw[1];
-        match signal {
+        match self.io_debug_test_enum_raw_val() {
             2 => IoDebugIoDebugTestEnum::IoDebugTest2EnumTwo,
             1 => IoDebugIoDebugTestEnum::IoDebugTest2EnumOne,
-            _ => IoDebugIoDebugTestEnum::_Other(self.io_debug_test_enum_phys_val()),
+            _ => IoDebugIoDebugTestEnum::Other(self.io_debug_test_enum_phys_val()),
         }
     }
     #[inline(always)]
@@ -259,7 +275,19 @@ impl IoDebug {
         &mut self,
         value: IoDebugIoDebugTestEnum,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            IoDebugIoDebugTestEnum::IoDebugTest2EnumTwo => {
+                self.set_io_debug_test_enum_raw_val(2)
+            }
+            IoDebugIoDebugTestEnum::IoDebugTest2EnumOne => {
+                self.set_io_debug_test_enum_raw_val(1)
+            }
+            IoDebugIoDebugTestEnum::Other(v) => self.set_io_debug_test_enum_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_io_debug_test_enum_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         self.raw[1] = value;
         Ok(())
     }
@@ -420,14 +448,15 @@ impl embedded_can::Frame for IoDebug {
 pub enum IoDebugIoDebugTestEnum {
     IoDebugTest2EnumTwo,
     IoDebugTest2EnumOne,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<IoDebugIoDebugTestEnum> for u8 {
     fn from(val: IoDebugIoDebugTestEnum) -> u8 {
         match val {
             IoDebugIoDebugTestEnum::IoDebugTest2EnumTwo => 2,
             IoDebugIoDebugTestEnum::IoDebugTest2EnumOne => 1,
-            IoDebugIoDebugTestEnum::_Other(x) => x,
+            IoDebugIoDebugTestEnum::Other(x) => x,
         }
     }
 }
@@ -891,7 +920,7 @@ impl SensorSonars {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_sensor_sonars_mux(0)?;
+        self.set_sensor_sonars_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `SENSOR_SONARS_mux`.
@@ -903,7 +932,7 @@ impl SensorSonars {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_sensor_sonars_mux(1)?;
+        self.set_sensor_sonars_mux_raw_val(1);
         Ok(())
     }
 }
@@ -946,11 +975,12 @@ impl embedded_can::Frame for SensorSonars {
     }
 }
 /// Defined values for multiplexed signal SENSOR_SONARS
+#[derive(Clone, Copy)]
 pub enum SensorSonarsSensorSonarsMuxIndex {
     M0(SensorSonarsSensorSonarsMuxM0),
     M1(SensorSonarsSensorSonarsMuxM1),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct SensorSonarsSensorSonarsMuxM0 {
     raw: [u8; 8],
 }
@@ -1147,7 +1177,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct SensorSonarsSensorSonarsMuxM1 {
     raw: [u8; 8],
 }

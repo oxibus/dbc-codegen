@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "2.0";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Foo
     Foo(Foo),
@@ -314,11 +314,10 @@ impl Fum {
     /// - Receivers: BAR
     #[inline(always)]
     pub fn fam(&self) -> FumFam {
-        let signal = u16::from(self.raw[1] >> 4) | (u16::from(self.raw[2]) << 4);
-        match signal {
+        match self.fam_raw_val() {
             1 => FumFam::Enabled,
             0 => FumFam::Disabled,
-            _ => FumFam::_Other(self.fam_phys_val()),
+            _ => FumFam::Other(self.fam_phys_val()),
         }
     }
     #[inline(always)]
@@ -346,7 +345,15 @@ impl Fum {
     /// Sets the value of `Fam`.
     #[inline(always)]
     pub fn set_fam(&mut self, value: FumFam) -> Result<(), CanError> {
-        let value = i16::from(value);
+        match value {
+            FumFam::Enabled => self.set_fam_raw_val(1),
+            FumFam::Disabled => self.set_fam_raw_val(0),
+            FumFam::Other(v) => self.set_fam_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_fam_phys_val(&mut self, value: i16) -> Result<(), CanError> {
         if !(0_i16..=8_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Fum::MESSAGE_ID,
@@ -401,14 +408,15 @@ impl embedded_can::Frame for Fum {
 pub enum FumFam {
     Enabled,
     Disabled,
-    _Other(i16),
+    /// The physical value, if the raw value has no description.
+    Other(i16),
 }
 impl From<FumFam> for i16 {
     fn from(val: FumFam) -> i16 {
         match val {
             FumFam::Enabled => 1,
             FumFam::Disabled => 0,
-            FumFam::_Other(x) => x,
+            FumFam::Other(x) => x,
         }
     }
 }

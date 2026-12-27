@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::{env, fs};
 
 use can_dbc::decode_cp1252;
-use dbc_codegen::Config;
+use dbc_codegen::{Config, FeatureConfig};
 use insta::{assert_binary_snapshot, assert_debug_snapshot, with_settings};
 use test_each_file::test_each_path;
 use walkdir::WalkDir;
@@ -179,33 +179,40 @@ fn create_content(test: &Test, path: &Path) -> anyhow::Result<String> {
         })
 }
 
+/// Fixtures use the default configuration, so this covers the optional parts of the generated code.
+/// `can-messages` compiles and runs the same code, except for `serde`.
+#[test]
+fn all_features() {
+    let dbc = fs::read_to_string("testing/dbc-examples/example.dbc").unwrap();
+    let code = Config::builder()
+        .dbc_name("example.dbc")
+        .dbc_content(&dbc)
+        .impl_debug(FeatureConfig::Always)
+        .impl_defmt(FeatureConfig::Gated("defmt"))
+        .impl_arbitrary(FeatureConfig::Gated("arb"))
+        .impl_serde(FeatureConfig::Gated("serde"))
+        .impl_error(FeatureConfig::Gated("std"))
+        .check_ranges(FeatureConfig::Gated("range_checks"))
+        .build()
+        .generate()
+        .unwrap();
+    assert_binary_snapshot!("all_features.rs", code.into_bytes());
+}
+
 static BAD_TESTS: &[&str] = &[
     //
-    "empty_choice.snap.rs",
     "issue_184_extended_mux_cascaded_dumped.snap.rs",
     "issue_184_extended_mux_independent_multiplexors.snap.rs",
     "issue_184_extended_mux_independent_multiplexors_dumped.snap.rs",
     "issue_199.snap.rs",
     "issue_199_extended.snap.rs",
-    "long_names_multiple_relations.snap.rs",
-    "long_names_multiple_relations_dumped.snap.rs",
     "multiplex_2.snap.rs",
     "multiplex_2_dumped.snap.rs",
     //
-    "ford_lincoln_base_pt.snap.rs",
-    "gm_global_a_high_voltage_management.snap.rs",
     "gm_global_a_lowspeed.snap.rs",
-    "hyundai_2015_ccan.snap.rs",
-    "hyundai_kia_generic.snap.rs",
-    "toyota_radar_dsu_tssp.snap.rs",
     "vw_meb.snap.rs",
-    "vw_mlb.snap.rs",
     "vw_mqbevo.snap.rs",
-    /* generator/chrysler */ "_stellantis_common.snap.rs",
     /* generator/honda */ "_bosch_2018.snap.rs",
-    /* generator/hyundai */ "hyundai_canfd.snap.rs",
-    /* generator/nissan */ "nissan_x_trail_2017.snap.rs",
-    /* generator/subaru */ "_subaru_preglobal_2015.snap.rs",
 ];
 
 // Trybuild spawns a nested `cargo` that inherits this process' environment, so

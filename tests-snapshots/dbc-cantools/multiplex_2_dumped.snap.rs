@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Shared
     Shared(Shared),
@@ -111,7 +111,7 @@ impl Shared {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s0(1)?;
+        self.set_s0_raw_val(1);
         Ok(())
     }
     /// Sets the value of `S0`.
@@ -120,7 +120,7 @@ impl Shared {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s0(2)?;
+        self.set_s0_raw_val(2);
         Ok(())
     }
 }
@@ -163,11 +163,12 @@ impl embedded_can::Frame for Shared {
     }
 }
 /// Defined values for multiplexed signal Shared
+#[derive(Clone, Copy)]
 pub enum SharedS0Index {
     M1(SharedS0M1),
     M2(SharedS0M2),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct SharedS0M1 {
     raw: [u8; 8],
 }
@@ -216,7 +217,7 @@ impl SharedS0M1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct SharedS0M2 {
     raw: [u8; 8],
 }
@@ -337,7 +338,7 @@ impl Normal {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s0(0)?;
+        self.set_s0_raw_val(0);
         Ok(())
     }
     /// Sets the value of `S0`.
@@ -346,7 +347,7 @@ impl Normal {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s0(1)?;
+        self.set_s0_raw_val(1);
         Ok(())
     }
 }
@@ -389,11 +390,12 @@ impl embedded_can::Frame for Normal {
     }
 }
 /// Defined values for multiplexed signal Normal
+#[derive(Clone, Copy)]
 pub enum NormalS0Index {
     M0(NormalS0M0),
     M1(NormalS0M1),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct NormalS0M0 {
     raw: [u8; 8],
 }
@@ -442,7 +444,7 @@ impl NormalS0M0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct NormalS0M1 {
     raw: [u8; 8],
 }
@@ -573,7 +575,7 @@ impl Extended {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s6(0)?;
+        self.set_s6_raw_val(0);
         Ok(())
     }
     /// Sets the value of `S6`.
@@ -582,7 +584,7 @@ impl Extended {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s6(1)?;
+        self.set_s6_raw_val(1);
         Ok(())
     }
     /// Sets the value of `S6`.
@@ -591,7 +593,7 @@ impl Extended {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s6(2)?;
+        self.set_s6_raw_val(2);
         Ok(())
     }
     /// Returns the raw value of `S1`.
@@ -643,7 +645,7 @@ impl Extended {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s1(0)?;
+        self.set_s1_raw_val(0);
         Ok(())
     }
     /// Sets the value of `S1`.
@@ -652,7 +654,7 @@ impl Extended {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s1(1)?;
+        self.set_s1_raw_val(1);
         Ok(())
     }
     /// Sets the value of `S1`.
@@ -661,7 +663,7 @@ impl Extended {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s1(2)?;
+        self.set_s1_raw_val(2);
         Ok(())
     }
     /// Returns the raw value of `S0`.
@@ -713,7 +715,7 @@ impl Extended {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s0(0)?;
+        self.set_s0_raw_val(0);
         Ok(())
     }
     /// Sets the value of `S0`.
@@ -722,7 +724,7 @@ impl Extended {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s0(1)?;
+        self.set_s0_raw_val(1);
         Ok(())
     }
     /// Sets the value of `S0`.
@@ -731,7 +733,7 @@ impl Extended {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s0(2)?;
+        self.set_s0_raw_val(2);
         Ok(())
     }
 }
@@ -774,12 +776,13 @@ impl embedded_can::Frame for Extended {
     }
 }
 /// Defined values for multiplexed signal Extended
+#[derive(Clone, Copy)]
 pub enum ExtendedS6Index {
     M0(ExtendedS6M0),
     M1(ExtendedS6M1),
     M2(ExtendedS6M2),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtendedS6M0 {
     raw: [u8; 8],
 }
@@ -860,7 +863,7 @@ impl ExtendedS6M0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtendedS6M1 {
     raw: [u8; 8],
 }
@@ -963,7 +966,7 @@ impl ExtendedS6M1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtendedS6M2 {
     raw: [u8; 8],
 }
@@ -1133,7 +1136,7 @@ impl ExtendedTypes {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s0(0)?;
+        self.set_s0_raw_val(0);
         Ok(())
     }
     /// Sets the value of `S0`.
@@ -1142,7 +1145,7 @@ impl ExtendedTypes {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s0(5)?;
+        self.set_s0_raw_val(5);
         Ok(())
     }
     /// Returns the raw value of `S11`.
@@ -1203,7 +1206,7 @@ impl ExtendedTypes {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s11(0)?;
+        self.set_s11_raw_val(0);
         Ok(())
     }
     /// Sets the value of `S11`.
@@ -1212,7 +1215,7 @@ impl ExtendedTypes {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_s11(5)?;
+        self.set_s11_raw_val(5);
         Ok(())
     }
 }
@@ -1255,11 +1258,12 @@ impl embedded_can::Frame for ExtendedTypes {
     }
 }
 /// Defined values for multiplexed signal ExtendedTypes
+#[derive(Clone, Copy)]
 pub enum ExtendedTypesS0Index {
     M0(ExtendedTypesS0M0),
     M5(ExtendedTypesS0M5),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtendedTypesS0M0 {
     raw: [u8; 8],
 }
@@ -1316,7 +1320,7 @@ impl ExtendedTypesS0M0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtendedTypesS0M5 {
     raw: [u8; 8],
 }

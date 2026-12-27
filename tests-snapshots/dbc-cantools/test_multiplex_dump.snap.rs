@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// MuxedFrame
     MuxedFrame(MuxedFrame),
@@ -141,7 +141,7 @@ impl MuxedFrame {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexor_sig(42)?;
+        self.set_multiplexor_sig_raw_val(42);
         Ok(())
     }
 }
@@ -184,10 +184,11 @@ impl embedded_can::Frame for MuxedFrame {
     }
 }
 /// Defined values for multiplexed signal MuxedFrame
+#[derive(Clone, Copy)]
 pub enum MuxedFrameMultiplexorSigIndex {
     M42(MuxedFrameMultiplexorSigM42),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct MuxedFrameMultiplexorSigM42 {
     raw: [u8; 8],
 }

@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "6.0";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Msg1
     Msg1(Msg1),
@@ -97,7 +97,7 @@ impl Msg1 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_sig1(1)?;
+        self.set_sig1_raw_val(1);
         Ok(())
     }
     /// Sets the value of `sig1`.
@@ -106,7 +106,7 @@ impl Msg1 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_sig1(2)?;
+        self.set_sig1_raw_val(2);
         Ok(())
     }
 }
@@ -149,11 +149,12 @@ impl embedded_can::Frame for Msg1 {
     }
 }
 /// Defined values for multiplexed signal Msg1
+#[derive(Clone, Copy)]
 pub enum Msg1Sig1Index {
     M1(Msg1Sig1M1),
     M2(Msg1Sig1M2),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Msg1Sig1M1 {
     raw: [u8; 2],
 }
@@ -202,7 +203,7 @@ impl Msg1Sig1M1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Msg1Sig1M2 {
     raw: [u8; 2],
 }
@@ -317,13 +318,12 @@ impl Msg2 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn test7(&self) -> Msg2Test7 {
-        let signal = self.raw[7];
-        match signal {
+        match self.test7_raw_val() {
             1 => Msg2Test7::A,
             2 => Msg2Test7::B,
             3 => Msg2Test7::C,
             4 => Msg2Test7::D,
-            _ => Msg2Test7::_Other(self.test7_phys_val()),
+            _ => Msg2Test7::Other(self.test7_phys_val()),
         }
     }
     #[inline(always)]
@@ -348,7 +348,17 @@ impl Msg2 {
     /// Sets the value of `Test7`.
     #[inline(always)]
     pub fn set_test7(&mut self, value: Msg2Test7) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Msg2Test7::A => self.set_test7_raw_val(1),
+            Msg2Test7::B => self.set_test7_raw_val(2),
+            Msg2Test7::C => self.set_test7_raw_val(3),
+            Msg2Test7::D => self.set_test7_raw_val(4),
+            Msg2Test7::Other(v) => self.set_test7_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_test7_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         self.raw[7] = value;
         Ok(())
     }
@@ -629,7 +639,8 @@ pub enum Msg2Test7 {
     B,
     C,
     D,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<Msg2Test7> for u8 {
     fn from(val: Msg2Test7) -> u8 {
@@ -638,7 +649,7 @@ impl From<Msg2Test7> for u8 {
             Msg2Test7::B => 2,
             Msg2Test7::C => 3,
             Msg2Test7::D => 4,
-            Msg2Test7::_Other(x) => x,
+            Msg2Test7::Other(x) => x,
         }
     }
 }

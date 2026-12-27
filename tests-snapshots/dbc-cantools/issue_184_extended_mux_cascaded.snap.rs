@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// ext_MUX_cascaded
     ExtMuxCascaded(ExtMuxCascaded),
@@ -111,7 +111,7 @@ impl ExtMuxCascaded {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux_a(0)?;
+        self.set_mux_a_raw_val(0);
         Ok(())
     }
     /// Sets the value of `MUX_A`.
@@ -120,7 +120,7 @@ impl ExtMuxCascaded {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux_a(1)?;
+        self.set_mux_a_raw_val(1);
         Ok(())
     }
 }
@@ -163,11 +163,12 @@ impl embedded_can::Frame for ExtMuxCascaded {
     }
 }
 /// Defined values for multiplexed signal ext_MUX_cascaded
+#[derive(Clone, Copy)]
 pub enum ExtMuxCascadedMuxAIndex {
     M0(ExtMuxCascadedMuxAM0),
     M1(ExtMuxCascadedMuxAM1),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxCascadedMuxAM0 {
     raw: [u8; 8],
 }
@@ -211,7 +212,7 @@ impl ExtMuxCascadedMuxAM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxCascadedMuxAM1 {
     raw: [u8; 8],
 }

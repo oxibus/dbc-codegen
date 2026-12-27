@@ -3,16 +3,30 @@
 #[cfg(feature = "arb")]
 use arbitrary::{Arbitrary as _, Unstructured};
 use can_messages::{
-    Amet, Bar, BarFour, BarThree, BarType, CanError, Foo, LargeOffsets, LargerIntsWithOffsets,
-    MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
-    NarrowPhysicalTypes, NegativeFactorTest, RangesWiderThanSignals, RoundedLimits, ScaledSignals,
-    ScaledSignalsState, TruncatedBeSignal, TruncatedLeSignal, UnspecifiedLimits,
+    Amet, Bar, BarFour, BarThree, BarType, BigEndianMultiplexor, BigEndianMultiplexorMuxM291,
+    BoolMultiplexor, BoolMultiplexorMuxIndex, BoolMultiplexorMuxM1, CanError, ClashingNames, Dolor,
+    DolorOneFloat, ExtendedMultiplexor, ExtendedMultiplexorMuxIndex, ExtendedMultiplexorMuxM0,
+    FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, IntScaledMultiplexor,
+    IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, Messages, MsgExtendedId,
+    MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, MultiplexedEnum,
+    MultiplexedEnumLevel, MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1, NameClash, NameClash2,
+    NameClashState, NameClashState2, NarrowPhysicalTypes, NegativeFactorTest, NumberClash,
+    NumberClash2, NumberClash3, NumberClashValue2, NumberClashValue3, Option2, PhysValClash,
+    PhysValClashState, RangesWiderThanSignals, RepeatedClash, RepeatedClashRaw2, RepeatedEnumFlag,
+    RepeatedEnumSelectorM0, RepeatedEnumSelectorM1, RepeatedInverted, RepeatedInvertedValue,
+    Result2, RoundedLimits, ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble, ScaledEnumsHalf,
+    ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth, ScaledSignals, ScaledSignalsState,
+    SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits, SingleBitsInvertedEnum,
+    SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal, UnspecifiedLimits, UnusualEnums,
+    UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated, UnusualEnumsUndescribed,
+    UnusualEnumsWide, WithoutMultiplexor, X4multiplexedNameClash, X4multiplexedNameClashSelectorM0,
+    X4multiplexedNameClashSelectorM1, no_signals,
 };
-use embedded_can::{ExtendedId, Id, StandardId};
+use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
 #[test]
 fn check_range_value_error() {
-    let result = Bar::new(1, 2.0, BarThree::Onest, BarFour::_Other(4), BarType::X1on);
+    let result = Bar::new(1, 2.0, BarThree::Onest, BarFour::Other(4), BarType::X1on);
     assert_eq!(
         result.unwrap_err(),
         CanError::ParameterOutOfRange {
@@ -108,6 +122,15 @@ fn pack_unpack_message_containing_multiplexed_signals() {
 }
 
 #[test]
+fn messages_and_multiplexed_types_are_copy() {
+    fn assert_copy<T: Copy>() {}
+    assert_copy::<Messages>();
+    assert_copy::<MultiplexTest>();
+    assert_copy::<MultiplexTestMultiplexorIndex>();
+    assert_copy::<MultiplexTestMultiplexorM0>();
+}
+
+#[test]
 fn setting_multiplexed_signals_twice_keeps_their_value() {
     let mut result = MultiplexTest::new(0, 2).unwrap();
     for _ in 0..2 {
@@ -116,6 +139,90 @@ fn setting_multiplexed_signals_twice_keeps_their_value() {
         result.set_m0(m0).unwrap();
     }
     assert_eq!(result.raw(), &[0x20, 0xc0, 0, 0, 0, 0, 0, 0]);
+}
+
+/// Multiplexor indexes are raw values, so neither the scaling nor the DBC range applies to them.
+#[test]
+fn multiplexor_indexes_are_raw_values() {
+    let mut m = BoolMultiplexor::new(false).unwrap();
+    let mut b = BoolMultiplexorMuxM1::new();
+    b.set_b(7).unwrap();
+    m.set_m1(b).unwrap();
+    assert_eq!(m.raw(), &[1, 7]);
+    let BoolMultiplexorMuxIndex::M1(b) = m.mux_multiplexed().unwrap() else {
+        panic!("Invalid multiplexor value");
+    };
+    assert_eq!(b.b(), 7);
+
+    let mut m = IntScaledMultiplexor::new(0).unwrap();
+    m.set_m1(IntScaledMultiplexorMuxM1::new()).unwrap();
+    assert_eq!((m.mux_raw_val(), m.raw()), (1, &[1, 0]));
+    let mut m = IntScaledMultiplexor::new(4).unwrap();
+    assert_eq!(
+        m.mux_multiplexed().err(),
+        Some(CanError::InvalidMultiplexor {
+            message_id: IntScaledMultiplexor::MESSAGE_ID,
+            multiplexor: 2,
+        })
+    );
+
+    let mut m = FloatScaledMultiplexor::try_from([0, 0].as_slice()).unwrap();
+    m.set_m9(FloatScaledMultiplexorMuxM9::new()).unwrap();
+    assert_eq!(m.raw(), &[9, 0]);
+}
+
+#[test]
+fn multiplexor_layouts() {
+    let mut m = BigEndianMultiplexor::try_from([0, 0x0f, 0].as_slice()).unwrap();
+    let mut a = BigEndianMultiplexorMuxM291::new();
+    a.set_a(7).unwrap();
+    m.set_m291(a).unwrap();
+    assert_eq!((m.mux_raw_val(), m.raw()), (0x123, &[0x12, 0x3f, 7]));
+    assert!(m.mux_multiplexed().is_ok());
+    let mut m = BigEndianMultiplexor::new(4095).unwrap();
+    assert_eq!(
+        m.mux_multiplexed().err(),
+        Some(CanError::InvalidMultiplexor {
+            message_id: BigEndianMultiplexor::MESSAGE_ID,
+            multiplexor: 4095,
+        })
+    );
+
+    let mut m = SignedMultiplexor::new(0).unwrap();
+    m.set_m7(SignedMultiplexorMuxM7::new()).unwrap();
+    assert_eq!((m.mux_raw_val(), m.raw()), (7, &[7, 0]));
+    assert!(m.mux_multiplexed().is_ok());
+    let mut m = SignedMultiplexor::new(-1).unwrap();
+    assert_eq!(
+        m.mux_multiplexed().err(),
+        Some(CanError::InvalidMultiplexor {
+            message_id: SignedMultiplexor::MESSAGE_ID,
+            multiplexor: u16::MAX,
+        }),
+        "negative values do not fit into the error"
+    );
+}
+
+/// The index 10 belongs to the nested multiplexor, so it does not have to fit into the main one.
+#[test]
+fn extended_multiplexor() {
+    let mut m = ExtendedMultiplexor::new(3).unwrap();
+    let mut a = ExtendedMultiplexorMuxM0::new();
+    a.set_a(7).unwrap();
+    m.set_m0(a).unwrap();
+    assert_eq!(m.raw(), &[0, 7, 0, 0]);
+    let ExtendedMultiplexorMuxIndex::M0(a) = m.mux_multiplexed().unwrap();
+    assert_eq!(a.a(), 7);
+}
+
+/// Signals with the names of variables and trait methods that the generated code uses.
+#[test]
+fn signal_names_do_not_clash() {
+    let m = ClashingNames::new(1, 2, 3).unwrap();
+    assert_eq!((m.res(), m.u(), m.id()), (1, 2, 3));
+    assert!(!m.is_extended());
+    #[cfg(feature = "arb")]
+    ClashingNames::arbitrary(&mut Unstructured::new(&[3, 4, 5])).unwrap();
 }
 
 #[test]
@@ -205,13 +312,13 @@ fn enum_setters_and_getters_are_symmetrical() {
     bar.set_three(BarThree::Oner).unwrap();
     assert_eq!(bar.three(), BarThree::Oner);
 
-    // Raw / undescribed values remain settable via the `_Other` variant.
-    bar.set_three(BarThree::_Other(3)).unwrap();
+    // Raw / undescribed values remain settable via the `Other` variant.
+    bar.set_three(BarThree::Other(3)).unwrap();
     assert_eq!(bar.three(), BarThree::Onest);
 
     // Out-of-range raw values still produce an error.
     assert_eq!(
-        bar.set_three(BarThree::_Other(8)),
+        bar.set_three(BarThree::Other(8)),
         Err(CanError::ParameterOutOfRange {
             message_id: Id::Standard(StandardId::new(512).unwrap())
         })
@@ -236,7 +343,207 @@ fn scaled_signed_enum_matches_raw_values() {
     };
     assert_eq!(state(0xff), ScaledSignalsState::Invalid);
     assert_eq!(state(1), ScaledSignalsState::On);
-    assert_eq!(state(0xfd), ScaledSignalsState::_Other(-1.5));
+    assert_eq!(state(0xfd), ScaledSignalsState::Other(-1.5));
+}
+
+/// Value descriptions list raw values, so neither the scaling nor the DBC range applies to them.
+#[test]
+fn described_values_are_symmetrical() {
+    use ScaledEnumsBits as Bits;
+    use ScaledEnumsDouble as Double;
+    use ScaledEnumsHalf as Half;
+    use ScaledEnumsShifted as Shifted;
+    use ScaledEnumsSigned as Signed;
+    use ScaledEnumsTenth as Tenth;
+    let mut m = ScaledEnums::try_from([0; 5].as_slice()).unwrap();
+
+    for (value, raw, physical) in [
+        (Half::Off, 0, 0.0),
+        (Half::On, 2, 1.0),
+        (Half::Max, 4, 2.0),
+        (Half::Invalid, 255, 127.5),
+        (Half::Other(1.5), 3, 1.5),
+    ] {
+        m.set_half(value).unwrap();
+        assert_eq!((m.half(), m.half_raw_val()), (value, raw));
+        assert_eq!(f32::from(value), physical);
+    }
+
+    // The physical value of 3 is rounded, and converting it back results in 2
+    for (value, raw, physical) in [
+        (Tenth::Reserved(3), 3, -4.7),
+        (Tenth::Reserved(7), 7, -4.3),
+        (Tenth::On, 8, -4.2),
+    ] {
+        m.set_tenth(value).unwrap();
+        assert_eq!((m.tenth(), m.tenth_raw_val()), (value, raw));
+        assert_eq!(f32::from(value), physical);
+    }
+
+    for (value, raw, physical) in [
+        (Double::Off, 0, 10),
+        (Double::On, 1, 12),
+        (Double::Reserved(254), 254, 518),
+        (Double::Reserved(255), 255, 520),
+        (Double::Other(14), 2, 14),
+    ] {
+        m.set_double(value).unwrap();
+        assert_eq!((m.double(), m.double_raw_val()), (value, raw));
+        assert_eq!(u16::from(value), physical);
+    }
+
+    for (value, raw, physical) in [
+        (Shifted::Off, 0, -3),
+        (Shifted::On, 1, -2),
+        (Shifted::Invalid, 63, 60),
+        (Shifted::Other(0), 3, 0),
+    ] {
+        m.set_shifted(value).unwrap();
+        assert_eq!((m.shifted(), m.shifted_raw_val()), (value, raw));
+        assert_eq!(i8::from(value), physical);
+    }
+
+    // The file lists the bits of negative values as if the signal was unsigned
+    for (value, raw) in [
+        (Signed::Low, -2),
+        (Signed::On, 1),
+        (Signed::Invalid, -1),
+        (Signed::Other(-100), -100),
+    ] {
+        m.set_signed(value).unwrap();
+        assert_eq!((m.signed(), m.signed_raw_val()), (value, raw));
+        assert_eq!(i8::from(value), raw);
+    }
+
+    // The opposite: a negative value of an unsigned signal
+    for (value, raw) in [(Bits::Invalid, 3), (Bits::On, 2), (Bits::Other(1), 1)] {
+        m.set_bits(value).unwrap();
+        assert_eq!((m.bits(), m.bits_raw_val()), (value, raw));
+        assert_eq!(u8::from(value), raw);
+    }
+}
+
+#[test]
+fn unusual_enums_are_symmetrical() {
+    use UnusualEnumsBit as Bit;
+    use UnusualEnumsInverted as Inverted;
+    use UnusualEnumsNegated as Negated;
+    use UnusualEnumsUndescribed as Undescribed;
+    use UnusualEnumsWide as Wide;
+    let mut m = UnusualEnums::try_from([0; 10].as_slice()).unwrap();
+
+    for raw in [0, 1] {
+        m.set_bit(Bit::Any(raw)).unwrap();
+        m.set_inverted(Inverted::Any(raw)).unwrap();
+        assert_eq!((m.bit(), m.inverted()), (Bit::Any(raw), Inverted::Any(raw)));
+        assert_eq!((m.bit_raw_val(), m.inverted_raw_val()), (raw, raw));
+        assert_eq!(bool::from(m.bit()), raw == 1);
+        assert_eq!(bool::from(m.inverted()), raw == 0);
+    }
+
+    // None of the descriptions fit, so there are no variants for them
+    m.set_undescribed(Undescribed::Other(3)).unwrap();
+    let Undescribed::Other(value) = m.undescribed();
+    assert_eq!(value, 3);
+
+    for (value, raw, physical) in [
+        (Negated::Off, 0, 0),
+        (Negated::Invalid, 255, -255),
+        (Negated::Other(-7), 7, -7),
+    ] {
+        m.set_negated(value).unwrap();
+        assert_eq!((m.negated(), m.negated_raw_val()), (value, raw));
+        assert_eq!(i16::from(value), physical);
+    }
+
+    for (value, raw) in [(Wide::Min, i64::MIN), (Wide::Invalid, -1)] {
+        m.set_wide(value).unwrap();
+        assert_eq!((m.wide(), m.wide_raw_val()), (value, raw));
+        assert_eq!(i64::from(value), raw);
+    }
+}
+
+#[test]
+fn multiplexed_enum() {
+    use MultiplexedEnumLevel as Level;
+    for (value, raw) in [
+        (Level::On, 2),
+        (Level::Invalid, 255),
+        (Level::Other(1.5), 3),
+    ] {
+        let mut m1 = MultiplexedEnumMuxM1::new();
+        m1.set_level(value).unwrap();
+        let mut m = MultiplexedEnum::new(0).unwrap();
+        m.set_m1(m1).unwrap();
+        assert_eq!(m.raw(), &[1, raw]);
+        let MultiplexedEnumMuxIndex::M1(m1) = m.mux_multiplexed().unwrap();
+        assert_eq!(m1.level(), value);
+    }
+}
+
+#[test]
+fn value_described_as_other() {
+    let mut m = Dolor::new(DolorOneFloat::XOther).unwrap();
+    assert_eq!(
+        (m.one_float(), m.one_float_raw_val()),
+        (DolorOneFloat::XOther, 5)
+    );
+    m.set_one_float(DolorOneFloat::Other(2.0)).unwrap();
+    assert_eq!(
+        (m.one_float(), m.one_float_raw_val()),
+        (DolorOneFloat::Other(2.0), 4)
+    );
+}
+
+/// Setting these would be read back as another variant.
+#[test]
+fn undescribed_values_of_duplicate_descriptions_are_an_error() {
+    let err = Err(CanError::ParameterOutOfRange {
+        message_id: ScaledEnums::MESSAGE_ID,
+    });
+    let mut m = ScaledEnums::try_from([9; 5].as_slice()).unwrap();
+    assert_eq!(m.set_tenth(ScaledEnumsTenth::Reserved(8)), err);
+    assert_eq!(m.set_double(ScaledEnumsDouble::Reserved(2)), err);
+    assert_eq!(m.raw(), &[9; 5]);
+}
+
+#[test]
+fn single_bits() {
+    let mut m = SingleBits::new(
+        true,
+        SingleBitsInvertedEnum::Active,
+        true,
+        SingleBitsSignedEnum::On,
+        true,
+        true,
+    )
+    .unwrap();
+    assert_eq!(m.raw(), &[0b10_1100]);
+    assert!(m.signed_inverted_phys_val());
+    // The physical value is 1 or 2, so this is not an inverted bit
+    assert!(m.signed_negated());
+    assert!(m.inverted_phys_val());
+    assert!(m.signed_bit());
+    assert_eq!(m.signed_bit_raw_val(), -1);
+    // Value descriptions list raw values
+    assert_eq!(m.inverted_enum(), SingleBitsInvertedEnum::Active);
+    assert!(bool::from(m.inverted_enum()));
+    assert_eq!(m.signed_enum(), SingleBitsSignedEnum::On);
+    assert!(bool::from(m.signed_enum()));
+
+    m.set_inverted_phys_val(false).unwrap();
+    m.set_inverted_enum(SingleBitsInvertedEnum::Idle).unwrap();
+    m.set_signed_bit(false).unwrap();
+    m.set_signed_enum(SingleBitsSignedEnum::Off).unwrap();
+    m.set_signed_inverted_phys_val(false).unwrap();
+    m.set_signed_negated(false).unwrap();
+    assert_eq!(m.raw(), &[0b01_0011]);
+    assert!(!m.signed_inverted_phys_val());
+    assert!(!m.signed_negated());
+    assert!(!m.inverted_phys_val());
+    assert!(!m.signed_bit());
+    assert_eq!(m.inverted_enum(), SingleBitsInvertedEnum::Idle);
+    assert_eq!(m.signed_enum(), SingleBitsSignedEnum::Off);
 }
 
 #[test]
@@ -335,6 +642,16 @@ fn arbitrary_values_fit_into_signals() {
     }
 }
 
+/// `Arbitrary` generates all values of a signal without limits, and not only 0.
+#[test]
+#[cfg(feature = "arb")]
+fn arbitrary_values_of_signals_without_limits() {
+    for byte in 1..=u8::MAX {
+        let m = UnspecifiedLimits::arbitrary(&mut Unstructured::new(&[byte; 64])).unwrap();
+        assert_ne!((m.twelve(), m.scaled(), m.half()), (0, 0, 0.0));
+    }
+}
+
 /// The limits in the DBC file are rounded to values that are out of range for the type.
 #[test]
 fn rounded_limits_are_clamped_to_the_type() {
@@ -395,4 +712,103 @@ fn test_message_size() {
 
     let m = Foo::new(0.0, 0.0).unwrap();
     assert_eq!(m.raw().len(), Foo::MESSAGE_SIZE);
+}
+
+#[test]
+fn clashing_names_are_unique() {
+    let m = NameClash::new(1, 2, 3, 4, 5, NameClashState2::On, 6).unwrap();
+    assert_eq!(m.raw(), &[1, 2, 3, 4, 5, 1, 6]);
+    assert_eq!((m.value(), m.value_raw_val()), (1, 1));
+    assert_eq!((m.value_2(), m.value_raw_val_2()), (2, 3));
+    assert_eq!((m.raw_2(), m.new_2(), m.try_from_2()), (4, 5, 6));
+    assert!(m.state_2() == NameClashState2::On);
+
+    assert_eq!(NameClash2::new(6).unwrap().value(), 6);
+    assert_eq!(NameClashState::new(7).unwrap().value(), 7);
+    assert_eq!(Result2::new(8).unwrap().value(), 8);
+    assert_eq!(Option2::new(9).unwrap().value(), 9);
+}
+
+#[test]
+fn clashing_multiplexed_names_are_unique() {
+    let mut m0 = X4multiplexedNameClashSelectorM0::new();
+    m0.set_flag(true).unwrap();
+    m0.set_value(1).unwrap();
+    // The types differ, but the constants of both signals belong to the message
+    let mut m1 = X4multiplexedNameClashSelectorM1::new();
+    m1.set_flag(true).unwrap();
+    m1.set_value_2(1).unwrap();
+
+    let mut m = X4multiplexedNameClash::new(9, 0).unwrap();
+    m.set_m0(m0).unwrap();
+    m.set_m1(m1).unwrap();
+    assert_eq!(m.m0_2(), 9);
+    assert_eq!(m.selector_raw_val(), 1);
+}
+
+#[test]
+fn clashing_names_of_physical_values_are_unique() {
+    let m = PhysValClash::new(true, true, PhysValClashState::On, true).unwrap();
+    assert_eq!(m.raw(), &[0b1110]);
+    assert!(m.set_state_phys_val_2());
+    assert!(m.value_phys_val());
+    assert!(m.value_phys_val_2());
+}
+
+/// Value descriptions belong to the first signal, even if both get a new name.
+#[test]
+fn repeated_names_are_unique() {
+    let m = RepeatedClash::new(RepeatedClashRaw2::OfFirst, 2).unwrap();
+    assert_eq!(m.raw(), &[1, 2]);
+    assert!(m.raw_2() == RepeatedClashRaw2::OfFirst);
+    assert_eq!(m.raw_3(), 2);
+
+    let m = RepeatedInverted::new(RepeatedInvertedValue::Active, false, true).unwrap();
+    assert_eq!(m.raw(), &[0b110]);
+    assert!(!m.value_2_phys_val());
+    assert!(m.set_value_2_phys_val_2());
+}
+
+/// These names do not clash, so both signals keep their name and use the same enum.
+#[test]
+fn repeated_multiplexed_names_share_an_enum() {
+    let mut m0 = RepeatedEnumSelectorM0::new();
+    m0.set_flag(RepeatedEnumFlag::On).unwrap();
+    let mut m1 = RepeatedEnumSelectorM1::new();
+    m1.set_flag(RepeatedEnumFlag::On).unwrap();
+    assert!(m0.flag() == m1.flag());
+}
+
+/// The numbers must not affect names that are already unique.
+#[test]
+fn numbers_of_clashing_names_do_not_clash() {
+    let m = NumberClash::new(1, NumberClashValue3::OfUpper, NumberClashValue2::OfNumbered).unwrap();
+    assert_eq!(m.raw(), &[1, 1, 2]);
+    assert!(m.value_3() == NumberClashValue3::OfUpper);
+    assert!(m.value_2() == NumberClashValue2::OfNumbered);
+
+    assert_eq!(
+        NumberClash3::MESSAGE_ID,
+        StandardId::new(1370).unwrap().into()
+    );
+    assert_eq!(
+        NumberClash2::MESSAGE_ID,
+        StandardId::new(1371).unwrap().into()
+    );
+
+    let mut m = WithoutMultiplexor::new(1).unwrap();
+    m.set_m0(2).unwrap();
+    assert_eq!(m.m0(), 2);
+    assert_eq!(WithoutMultiplexor::NEW_MAX, 255);
+}
+
+/// `no_signals` uses the error type of the main module.
+#[test]
+fn shared_error_type() {
+    fn parse(payload: &[u8]) -> Result<(), CanError> {
+        Foo::try_from([0; 4].as_slice())?;
+        no_signals::NoSignals::try_from(payload)?;
+        Ok(())
+    }
+    assert_eq!(parse(&[0; 99]), Err(CanError::InvalidPayloadSize));
 }

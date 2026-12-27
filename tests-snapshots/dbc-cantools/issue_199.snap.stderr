@@ -1,395 +1,527 @@
 error[E0425]: cannot find type `GearShifterGearShifter` in this scope
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:869:30
-    |
-869 |     pub fn new(gear_shifter: GearShifterGearShifter) -> Result<Self, CanError> {
-    |                              ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
-    |
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:909:30
+     |
+ 909 |     pub fn new(gear_shifter: GearShifterGearShifter) -> Result<Self, CanError> {
+     |                              ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+     |
 note: similarly named enum `GearShifterLeftBlinker` defined here
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:984:1
-    |
-984 | pub enum GearShifterLeftBlinker {
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1032:1
+     |
+1032 | pub enum GearShifterLeftBlinker {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
-    |
-869 -     pub fn new(gear_shifter: GearShifterGearShifter) -> Result<Self, CanError> {
-869 +     pub fn new(gear_shifter: GearShifterLeftBlinker) -> Result<Self, CanError> {
-    |
+     |
+ 909 -     pub fn new(gear_shifter: GearShifterGearShifter) -> Result<Self, CanError> {
+ 909 +     pub fn new(gear_shifter: GearShifterLeftBlinker) -> Result<Self, CanError> {
+     |
 
 error[E0425]: cannot find type `GearShifterGearShifter` in this scope
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:885:35
-    |
-885 |     pub fn gear_shifter(&self) -> GearShifterGearShifter {
-    |                                   ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
-    |
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:925:35
+     |
+ 925 |     pub fn gear_shifter(&self) -> GearShifterGearShifter {
+     |                                   ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+     |
 note: similarly named enum `GearShifterLeftBlinker` defined here
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:984:1
-    |
-984 | pub enum GearShifterLeftBlinker {
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1032:1
+     |
+1032 | pub enum GearShifterLeftBlinker {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
-    |
-885 -     pub fn gear_shifter(&self) -> GearShifterGearShifter {
-885 +     pub fn gear_shifter(&self) -> GearShifterLeftBlinker {
-    |
+     |
+ 925 -     pub fn gear_shifter(&self) -> GearShifterGearShifter {
+ 925 +     pub fn gear_shifter(&self) -> GearShifterLeftBlinker {
+     |
 
 error[E0425]: cannot find type `GearShifterGearShifter` in this scope
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:916:16
-    |
-916 |         value: GearShifterGearShifter,
-    |                ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
-    |
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:955:16
+     |
+ 955 |         value: GearShifterGearShifter,
+     |                ^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
+     |
 note: similarly named enum `GearShifterLeftBlinker` defined here
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:984:1
-    |
-984 | pub enum GearShifterLeftBlinker {
-    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1032:1
+     |
+1032 | pub enum GearShifterLeftBlinker {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
-    |
-916 -         value: GearShifterGearShifter,
-916 +         value: GearShifterLeftBlinker,
-    |
+     |
+ 955 -         value: GearShifterGearShifter,
+ 955 +         value: GearShifterLeftBlinker,
+     |
 
 error[E0425]: cannot find type `CruiseButtonsCruiseButtons` in this scope
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1912:32
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1981:32
      |
-1912 |     pub fn new(cruise_buttons: CruiseButtonsCruiseButtons) -> Result<Self, CanError> {
+1981 |     pub fn new(cruise_buttons: CruiseButtonsCruiseButtons) -> Result<Self, CanError> {
      |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named enum `CruiseButtons2LkaGapButton` defined here
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2134:1
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2226:1
      |
-2134 | pub enum CruiseButtons2LkaGapButton {
+2226 | pub enum CruiseButtons2LkaGapButton {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
-1912 -     pub fn new(cruise_buttons: CruiseButtonsCruiseButtons) -> Result<Self, CanError> {
-1912 +     pub fn new(cruise_buttons: CruiseButtons2LkaGapButton) -> Result<Self, CanError> {
+1981 -     pub fn new(cruise_buttons: CruiseButtonsCruiseButtons) -> Result<Self, CanError> {
+1981 +     pub fn new(cruise_buttons: CruiseButtons2LkaGapButton) -> Result<Self, CanError> {
      |
 
 error[E0425]: cannot find type `CruiseButtonsCruiseButtons` in this scope
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1928:37
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1997:37
      |
-1928 |     pub fn cruise_buttons(&self) -> CruiseButtonsCruiseButtons {
+1997 |     pub fn cruise_buttons(&self) -> CruiseButtonsCruiseButtons {
      |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named enum `CruiseButtons2LkaGapButton` defined here
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2134:1
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2226:1
      |
-2134 | pub enum CruiseButtons2LkaGapButton {
+2226 | pub enum CruiseButtons2LkaGapButton {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
-1928 -     pub fn cruise_buttons(&self) -> CruiseButtonsCruiseButtons {
-1928 +     pub fn cruise_buttons(&self) -> CruiseButtons2LkaGapButton {
+1997 -     pub fn cruise_buttons(&self) -> CruiseButtonsCruiseButtons {
+1997 +     pub fn cruise_buttons(&self) -> CruiseButtons2LkaGapButton {
      |
 
 error[E0425]: cannot find type `CruiseButtonsCruiseButtons` in this scope
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1962:16
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2030:16
      |
-1962 |         value: CruiseButtonsCruiseButtons,
+2030 |         value: CruiseButtonsCruiseButtons,
      |                ^^^^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
      |
 note: similarly named enum `CruiseButtons2LkaGapButton` defined here
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2134:1
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2226:1
      |
-2134 | pub enum CruiseButtons2LkaGapButton {
+2226 | pub enum CruiseButtons2LkaGapButton {
      | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
      |
-1962 -         value: CruiseButtonsCruiseButtons,
-1962 +         value: CruiseButtons2LkaGapButton,
+2030 -         value: CruiseButtonsCruiseButtons,
+2030 +         value: CruiseButtons2LkaGapButton,
      |
 
 error[E0433]: cannot find type `GearShifterGearShifter` in this scope
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:888:18
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:927:18
     |
-888 |             3 => GearShifterGearShifter::Park,
+927 |             3 => GearShifterGearShifter::Park,
     |                  ^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `GearShifterGearShifter`
     |
 help: an enum with a similar name exists
     |
-888 -             3 => GearShifterGearShifter::Park,
-888 +             3 => GearShifterLeftBlinker::Park,
+927 -             3 => GearShifterGearShifter::Park,
+927 +             3 => GearShifterLeftBlinker::Park,
     |
 
 error[E0433]: cannot find type `GearShifterGearShifter` in this scope
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:889:18
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:928:18
     |
-889 |             0 => GearShifterGearShifter::DriveLow,
+928 |             0 => GearShifterGearShifter::DriveLow,
     |                  ^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `GearShifterGearShifter`
     |
 help: an enum with a similar name exists
     |
-889 -             0 => GearShifterGearShifter::DriveLow,
-889 +             0 => GearShifterLeftBlinker::DriveLow,
+928 -             0 => GearShifterGearShifter::DriveLow,
+928 +             0 => GearShifterLeftBlinker::DriveLow,
     |
 
 error[E0433]: cannot find type `GearShifterGearShifter` in this scope
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:890:18
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:929:18
     |
-890 |             _ => GearShifterGearShifter::_Other(self.gear_shifter_phys_val()),
+929 |             _ => GearShifterGearShifter::Other(self.gear_shifter_phys_val()),
     |                  ^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `GearShifterGearShifter`
     |
 help: an enum with a similar name exists
     |
-890 -             _ => GearShifterGearShifter::_Other(self.gear_shifter_phys_val()),
-890 +             _ => GearShifterLeftBlinker::_Other(self.gear_shifter_phys_val()),
+929 -             _ => GearShifterGearShifter::Other(self.gear_shifter_phys_val()),
+929 +             _ => GearShifterLeftBlinker::Other(self.gear_shifter_phys_val()),
     |
 
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1931:18
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1999:18
      |
-1931 |             6 => CruiseButtonsCruiseButtons::Cancel,
+1999 |             6 => CruiseButtonsCruiseButtons::Cancel,
      |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
      |
 help: an enum with a similar name exists
      |
-1931 -             6 => CruiseButtonsCruiseButtons::Cancel,
-1931 +             6 => CruiseButtons2LkaGapButton::Cancel,
+1999 -             6 => CruiseButtonsCruiseButtons::Cancel,
+1999 +             6 => CruiseButtons2LkaGapButton::Cancel,
      |
 
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1932:18
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2000:18
      |
-1932 |             5 => CruiseButtonsCruiseButtons::Main,
+2000 |             5 => CruiseButtonsCruiseButtons::Main,
      |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
      |
 help: an enum with a similar name exists
      |
-1932 -             5 => CruiseButtonsCruiseButtons::Main,
-1932 +             5 => CruiseButtons2LkaGapButton::Main,
+2000 -             5 => CruiseButtonsCruiseButtons::Main,
+2000 +             5 => CruiseButtons2LkaGapButton::Main,
      |
 
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1933:18
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2001:18
      |
-1933 |             3 => CruiseButtonsCruiseButtons::Set,
+2001 |             3 => CruiseButtonsCruiseButtons::Set,
      |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
      |
 help: an enum with a similar name exists
      |
-1933 -             3 => CruiseButtonsCruiseButtons::Set,
-1933 +             3 => CruiseButtons2LkaGapButton::Set,
+2001 -             3 => CruiseButtonsCruiseButtons::Set,
+2001 +             3 => CruiseButtons2LkaGapButton::Set,
      |
 
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1934:18
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2002:18
      |
-1934 |             2 => CruiseButtonsCruiseButtons::Resume,
+2002 |             2 => CruiseButtonsCruiseButtons::Resume,
      |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
      |
 help: an enum with a similar name exists
      |
-1934 -             2 => CruiseButtonsCruiseButtons::Resume,
-1934 +             2 => CruiseButtons2LkaGapButton::Resume,
+2002 -             2 => CruiseButtonsCruiseButtons::Resume,
+2002 +             2 => CruiseButtons2LkaGapButton::Resume,
      |
 
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1935:18
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2003:18
      |
-1935 |             1 => CruiseButtonsCruiseButtons::None,
+2003 |             1 => CruiseButtonsCruiseButtons::None,
      |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
      |
 help: an enum with a similar name exists
      |
-1935 -             1 => CruiseButtonsCruiseButtons::None,
-1935 +             1 => CruiseButtons2LkaGapButton::None,
+2003 -             1 => CruiseButtonsCruiseButtons::None,
+2003 +             1 => CruiseButtons2LkaGapButton::None,
      |
 
 error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1936:18
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2004:18
      |
-1936 |             _ => CruiseButtonsCruiseButtons::_Other(self.cruise_buttons_phys_val()),
+2004 |             _ => CruiseButtonsCruiseButtons::Other(self.cruise_buttons_phys_val()),
      |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
      |
 help: an enum with a similar name exists
      |
-1936 -             _ => CruiseButtonsCruiseButtons::_Other(self.cruise_buttons_phys_val()),
-1936 +             _ => CruiseButtons2LkaGapButton::_Other(self.cruise_buttons_phys_val()),
+2004 -             _ => CruiseButtonsCruiseButtons::Other(self.cruise_buttons_phys_val()),
+2004 +             _ => CruiseButtons2LkaGapButton::Other(self.cruise_buttons_phys_val()),
      |
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:477:9
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:492:9
     |
-475 | impl BlinkerStatus {
-476 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-477 |         StandardId::new(0xc000).unwrap(),
+490 | impl BlinkerStatus {
+491 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+492 |         StandardId::new(0xc000).unwrap(),
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `BlinkerStatus::MESSAGE_ID` failed here
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:863:9
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:903:9
     |
-861 | impl GearShifter {
-862 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-863 |         StandardId::new(0xc000).unwrap(),
+901 | impl GearShifter {
+902 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+903 |         StandardId::new(0xc000).unwrap(),
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `GearShifter::MESSAGE_ID` failed here
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1025:9
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1075:9
      |
-1023 | impl GasPedalRegenCruise {
-1024 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-1025 |         StandardId::new(0xa000).unwrap(),
+1073 | impl GasPedalRegenCruise {
+1074 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+1075 |         StandardId::new(0xa000).unwrap(),
      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `GasPedalRegenCruise::MESSAGE_ID` failed here
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1433:9
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1501:9
      |
-1431 | impl WheelSpeed {
-1432 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-1433 |         StandardId::new(0x8000).unwrap(),
+1499 | impl WheelSpeed {
+1500 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+1501 |         StandardId::new(0x8000).unwrap(),
      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `WheelSpeed::MESSAGE_ID` failed here
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1906:9
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1975:9
      |
-1904 | impl CruiseButtons {
-1905 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-1906 |         StandardId::new(0x8000).unwrap(),
+1973 | impl CruiseButtons {
+1974 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+1975 |         StandardId::new(0x8000).unwrap(),
      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `CruiseButtons::MESSAGE_ID` failed here
 
 error[E0080]: evaluation panicked: called `Option::unwrap()` on a `None` value
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2028:9
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2107:9
      |
-2026 | impl CruiseButtons2 {
-2027 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-2028 |         StandardId::new(0x6000).unwrap(),
+2105 | impl CruiseButtons2 {
+2106 |     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+2107 |         StandardId::new(0x6000).unwrap(),
      |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `CruiseButtons2::MESSAGE_ID` failed here
 
 note: erroneous constant encountered
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:652:15
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:688:15
     |
-652 |         match Self::MESSAGE_ID {
+688 |         match Self::MESSAGE_ID {
     |               ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:661:9
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:697:9
     |
-661 |         Self::MESSAGE_ID
+697 |         Self::MESSAGE_ID
     |         ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:948:15
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:968:29
     |
-948 |         match Self::MESSAGE_ID {
+968 |                 message_id: GearShifter::MESSAGE_ID,
+    |                             ^^^^^^^^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:995:15
+    |
+995 |         match Self::MESSAGE_ID {
     |               ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:957:9
-    |
-957 |         Self::MESSAGE_ID
-    |         ^^^^^^^^^^^^^^^^
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1004:9
+     |
+1004 |         Self::MESSAGE_ID
+     |         ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1165:29
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1231:29
      |
-1165 |                 message_id: GasPedalRegenCruise::MESSAGE_ID,
+1231 |                 message_id: GasPedalRegenCruise::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1203:29
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1269:29
      |
-1203 |                 message_id: GasPedalRegenCruise::MESSAGE_ID,
+1269 |                 message_id: GasPedalRegenCruise::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1230:15
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1296:15
      |
-1230 |         match Self::MESSAGE_ID {
+1296 |         match Self::MESSAGE_ID {
      |               ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1239:9
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1305:9
      |
-1239 |         Self::MESSAGE_ID
+1305 |         Self::MESSAGE_ID
      |         ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1506:29
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1574:29
      |
-1506 |                 message_id: WheelSpeed::MESSAGE_ID,
+1574 |                 message_id: WheelSpeed::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1498:29
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1566:29
      |
-1498 |                 message_id: WheelSpeed::MESSAGE_ID,
+1566 |                 message_id: WheelSpeed::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1558:29
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1626:29
      |
-1558 |                 message_id: WheelSpeed::MESSAGE_ID,
+1626 |                 message_id: WheelSpeed::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1550:29
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1618:29
      |
-1550 |                 message_id: WheelSpeed::MESSAGE_ID,
+1618 |                 message_id: WheelSpeed::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1610:29
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1678:29
      |
-1610 |                 message_id: WheelSpeed::MESSAGE_ID,
+1678 |                 message_id: WheelSpeed::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1602:29
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1670:29
      |
-1602 |                 message_id: WheelSpeed::MESSAGE_ID,
+1670 |                 message_id: WheelSpeed::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1662:29
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1730:29
      |
-1662 |                 message_id: WheelSpeed::MESSAGE_ID,
+1730 |                 message_id: WheelSpeed::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1654:29
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1722:29
      |
-1654 |                 message_id: WheelSpeed::MESSAGE_ID,
+1722 |                 message_id: WheelSpeed::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1691:15
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1759:15
      |
-1691 |         match Self::MESSAGE_ID {
+1759 |         match Self::MESSAGE_ID {
      |               ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1700:9
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1768:9
      |
-1700 |         Self::MESSAGE_ID
+1768 |         Self::MESSAGE_ID
      |         ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:1999:15
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2051:29
      |
-1999 |         match Self::MESSAGE_ID {
+2051 |                 message_id: CruiseButtons::MESSAGE_ID,
+     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2046:29
+     |
+2046 |                 message_id: CruiseButtons::MESSAGE_ID,
+     |                             ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2078:15
+     |
+2078 |         match Self::MESSAGE_ID {
      |               ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2008:9
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2087:9
      |
-2008 |         Self::MESSAGE_ID
+2087 |         Self::MESSAGE_ID
      |         ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2087:29
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2167:33
      |
-2087 |                 message_id: CruiseButtons2::MESSAGE_ID,
+2167 |                     message_id: CruiseButtons2::MESSAGE_ID,
+     |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2179:29
+     |
+2179 |                 message_id: CruiseButtons2::MESSAGE_ID,
      |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2114:15
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2206:15
      |
-2114 |         match Self::MESSAGE_ID {
+2206 |         match Self::MESSAGE_ID {
      |               ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2123:9
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2215:9
      |
-2123 |         Self::MESSAGE_ID
+2215 |         Self::MESSAGE_ID
      |         ^^^^^^^^^^^^^^^^
+
+error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2038:13
+     |
+2038 |             CruiseButtonsCruiseButtons::Other(v) => self.set_cruise_buttons_phys_val(v)?,
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
+     |
+help: an enum with a similar name exists
+     |
+2038 -             CruiseButtonsCruiseButtons::Other(v) => self.set_cruise_buttons_phys_val(v)?,
+2038 +             CruiseButtons2LkaGapButton::Other(v) => self.set_cruise_buttons_phys_val(v)?,
+     |
+
+error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2037:13
+     |
+2037 |             CruiseButtonsCruiseButtons::None => self.set_cruise_buttons_raw_val(1),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
+     |
+help: an enum with a similar name exists
+     |
+2037 -             CruiseButtonsCruiseButtons::None => self.set_cruise_buttons_raw_val(1),
+2037 +             CruiseButtons2LkaGapButton::None => self.set_cruise_buttons_raw_val(1),
+     |
+
+error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2036:13
+     |
+2036 |             CruiseButtonsCruiseButtons::Resume => self.set_cruise_buttons_raw_val(2),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
+     |
+help: an enum with a similar name exists
+     |
+2036 -             CruiseButtonsCruiseButtons::Resume => self.set_cruise_buttons_raw_val(2),
+2036 +             CruiseButtons2LkaGapButton::Resume => self.set_cruise_buttons_raw_val(2),
+     |
+
+error[E0433]: cannot find type `GearShifterGearShifter` in this scope
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:958:13
+    |
+958 |             GearShifterGearShifter::Park => self.set_gear_shifter_raw_val(3),
+    |             ^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `GearShifterGearShifter`
+    |
+help: an enum with a similar name exists
+    |
+958 -             GearShifterGearShifter::Park => self.set_gear_shifter_raw_val(3),
+958 +             GearShifterLeftBlinker::Park => self.set_gear_shifter_raw_val(3),
+    |
+
+error[E0433]: cannot find type `GearShifterGearShifter` in this scope
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:959:13
+    |
+959 |             GearShifterGearShifter::DriveLow => self.set_gear_shifter_raw_val(0),
+    |             ^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `GearShifterGearShifter`
+    |
+help: an enum with a similar name exists
+    |
+959 -             GearShifterGearShifter::DriveLow => self.set_gear_shifter_raw_val(0),
+959 +             GearShifterLeftBlinker::DriveLow => self.set_gear_shifter_raw_val(0),
+    |
+
+error[E0433]: cannot find type `GearShifterGearShifter` in this scope
+   --> tests-snapshots/dbc-cantools/issue_199.snap.rs:960:13
+    |
+960 |             GearShifterGearShifter::Other(v) => self.set_gear_shifter_phys_val(v)?,
+    |             ^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `GearShifterGearShifter`
+    |
+help: an enum with a similar name exists
+    |
+960 -             GearShifterGearShifter::Other(v) => self.set_gear_shifter_phys_val(v)?,
+960 +             GearShifterLeftBlinker::Other(v) => self.set_gear_shifter_phys_val(v)?,
+    |
+
+error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2035:13
+     |
+2035 |             CruiseButtonsCruiseButtons::Set => self.set_cruise_buttons_raw_val(3),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
+     |
+help: an enum with a similar name exists
+     |
+2035 -             CruiseButtonsCruiseButtons::Set => self.set_cruise_buttons_raw_val(3),
+2035 +             CruiseButtons2LkaGapButton::Set => self.set_cruise_buttons_raw_val(3),
+     |
+
+error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2034:13
+     |
+2034 |             CruiseButtonsCruiseButtons::Main => self.set_cruise_buttons_raw_val(5),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
+     |
+help: an enum with a similar name exists
+     |
+2034 -             CruiseButtonsCruiseButtons::Main => self.set_cruise_buttons_raw_val(5),
+2034 +             CruiseButtons2LkaGapButton::Main => self.set_cruise_buttons_raw_val(5),
+     |
+
+error[E0433]: cannot find type `CruiseButtonsCruiseButtons` in this scope
+    --> tests-snapshots/dbc-cantools/issue_199.snap.rs:2033:13
+     |
+2033 |             CruiseButtonsCruiseButtons::Cancel => self.set_cruise_buttons_raw_val(6),
+     |             ^^^^^^^^^^^^^^^^^^^^^^^^^^ use of undeclared type `CruiseButtonsCruiseButtons`
+     |
+help: an enum with a similar name exists
+     |
+2033 -             CruiseButtonsCruiseButtons::Cancel => self.set_cruise_buttons_raw_val(6),
+2033 +             CruiseButtons2LkaGapButton::Cancel => self.set_cruise_buttons_raw_val(6),
+     |
