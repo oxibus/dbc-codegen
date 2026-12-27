@@ -22,7 +22,7 @@ cargo install dbc-codegen-cli
 Install latest version from the git repository:
 
 ```bash
-cargo install dbc-codegen-cli --git https://github.com/technocreatives/dbc-codegen --branch main
+cargo install dbc-codegen-cli --git https://github.com/oxibus/dbc-codegen --branch main
 ```
 
 ## Using dbc-codegen
@@ -33,8 +33,9 @@ Generate `messages.rs` from `example.dbc` using the CLI:
 dbc-codegen testing/dbc-examples/example.dbc dir/where/messages_rs/file/is/written
 ```
 
-Or put something like this into your `build.rs` file. Create a `Config` and pass it to `codegen` along with the contents of a DBC-file. See `Config` docs for a complete list of options.
-
+The CLI uses the default options. To change them, generate the code in your `build.rs` file instead.
+See the [`Config`](https://docs.rs/dbc-codegen/latest/dbc_codegen/struct.Config.html) docs for a complete list of options.
+If the DBC file is not UTF-8, which the CLI detects, read it with `can_dbc::decode_cp1252`.
 
 ```rust,no_run
 use std::env::var;
@@ -66,7 +67,7 @@ fn main() {
 dbc-codegen generates a Rust file that is usually placed into the `OUT_DIR` directory.
 Here is an example [`testing/can-messages/Cargo.toml`](testing/can-messages/Cargo.toml) which defines dependencies and features that are used in generated message file.
 
-The generated code is `no_std` and alloc-free. It depends only on the [`embedded-can`](https://crates.io/crates/embedded-can) crate,
+The generated code is `no_std` and alloc-free, and needs Rust 1.87 or later. It depends only on the [`embedded-can`](https://crates.io/crates/embedded-can) crate,
 plus any optional crates enabled in the configuration (e.g. `arbitrary`, `defmt`, or `serde` together with `serde_bytes`).
 Signals are read and written with plain shift and mask operations on the payload bytes, so the accessors contain no panic paths.
 
@@ -116,7 +117,7 @@ A signal `Foo` has these getters, and a `set_*` method for each of them:
 |---|---|
 | `foo()` | The enum if the signal has value descriptions (`VAL_`), otherwise the physical value |
 | `foo_phys_val()` | The physical value, i.e. `raw * factor + offset`. Only generated if `foo()` does not return it |
-| `foo_raw_val()` | The integer in the payload. Its setter does not check the range |
+| `foo_raw_val()` | The integer in the payload. Its setter does not check the range, and ignores bits that do not fit |
 
 Inverted bits, i.e. single bits with a physical value of `0` if set and `1` if not, only have `foo()` if they have value
 descriptions. Otherwise, it would be easy to miss that `foo()` was the raw bit before version 0.5.
@@ -128,11 +129,14 @@ They are set together with these signals using `set_m0()`, `set_m1()`, etc.
 
 The generator config has the following flags that control what code gets generated:
 
-- `impl_debug`: enables `#[derive(Debug)]` for messages.
+- `impl_debug`: implements `Debug` for messages. `{:?}` prints the payload bytes, and `{:#?}` the signals.
 - `impl_defmt`: implements [`defmt::Format`](https://docs.rs/defmt/1/defmt/trait.Format.html) for all generated types, including `CanError`.
   Also requires you to add `defmt` crate (version 1.x) as a dependency of the crate.
 - `impl_arbitrary`: enables implementation of [`Arbitrary`](https://docs.rs/arbitrary/1.0.0/arbitrary/trait.Arbitrary.html) trait.
   Also requires you to add `arbitrary` crate (version 1.x) as a dependency of the crate.
+- `impl_serde`: implements `Serialize` and `Deserialize` for messages, using their payload bytes.
+  Also requires you to add `serde` (with its `derive` feature) and `serde_bytes` crates as dependencies of the crate.
+- `impl_embedded_can_frame`: implements `embedded_can::Frame` for messages. (Enabled by default)
 - `impl_error`: Implements `core::error::Error` for `CanError`. This makes it easy to use crates like `anyhow` for error handling.
 - `check_ranges`: checks values against the DBC minimum and maximum in signal setters. (Enabled by default)
   A range of `[0|0]` means that the DBC file does not specify the limits.
@@ -154,6 +158,8 @@ Config::builder()
     // this will disable range checks
     .check_ranges(FeatureConfig::Never);
 ```
+
+New messages have all unused bits set to 0. Use `padding_bit_value(true)` to set them to 1.
 
 ### Several DBC files
 
@@ -289,10 +295,6 @@ impl SomeMessage {
 }
 ```
 
-### `no_std`
-
-The generated code is `no_std` compatible.
-
 ### Field/variant rename rules
 
 If some field name starts with a non-alphabetic character or is a Rust keyword then it is prefixed with `x`.
@@ -300,6 +302,7 @@ If some field name starts with a non-alphabetic character or is a Rust keyword t
 For example:
 
 ```dbc
+SG_ Five : 28|2@0+ (1,0) [0|3] "" Dolor
 VAL_ 512 Five 0 "0Off" 1 "1On" 2 "2Oner" 3 "3Onest";
 ```
 
@@ -311,7 +314,7 @@ pub enum BarFive {
     X1on,
     X2oner,
     X3onest,
-    Other(bool),
+    Other(u8),
 }
 ```
 
@@ -327,6 +330,9 @@ SG_ Type : 30|1@0+ (1,0) [0|1] "boolean" Dolor
 pub fn xtype(&self) -> BarType
 ```
 
+If several names are the same in Rust, all but the first get a number. For example, the signals `Foo_Bar` and `FOO_BAR` have the getters `foo_bar()` and `foo_bar_2()`.
+The documentation of the generated code has the original name.
+
 ### Value descriptions
 
 Signals with value descriptions (`VAL_`) use a generated enum in `new()`, getters and setters:
@@ -338,6 +344,80 @@ Signals with value descriptions (`VAL_`) use a generated enum in `new()`, getter
 * The sign of a number is a part of the name: `+5V` is `Plus5v`, and `-5V` is `Minus5v`.
 * If several values have the same description, its variant holds the raw value, e.g. `Reserved(u8)`. Setting it to a value without this description is an error.
 * Converting the enum with `From` returns the physical value.
+
+## Upgrading from 0.4
+
+Changes marked with ⚠️ are **not** reported by the compiler. If you upgrade from 0.3, also see [below](#upgrading-from-03).
+
+**Setup:** the generated code no longer needs the `bitvec` crate, and has no `#[allow(...)]` lists. If needed, [allow stricter lints](#project-setup) for your module.
+
+**Inverted bits**, i.e. single bits with a physical value of `0` if set and `1` if not, now use the physical value instead of the raw bit:
+
+- Without value descriptions, `foo()` and `set_foo()` are now `foo_phys_val()` and `set_foo_phys_val()`. Remove your own inversion, or use `foo_raw_val()` to keep the raw bit.
+- ⚠️ `new()` stores the opposite bit for the same argument. Check all parameters named `*_phys_val`.
+- ⚠️ `bool::from(<enum>)`, the value in `<enum>::Other(bool)`, and the `Debug` output are also the opposite.
+
+**Other single bits:**
+
+- ⚠️ Signed ones return `true` if the bit is set, instead of always `false`.
+- If the physical values are not 0 and 1, e.g. with a factor of 100, the type is a number instead of `bool`.
+
+**Enums** of signals with value descriptions:
+
+- `_Other` is now `Other`. If a value is described as `Other`, first rename that variant to `XOther`.
+- ⚠️ If the signal has a factor or offset, `set_foo(<enum>)` and `new()` now store the described raw value. Remove any workaround for this.
+- ⚠️ Converting the enum with `From` returns the physical value for all variants. Replace code like `set_foo_raw_val(u8::from(Foo::On))` with `set_foo(Foo::On)`.
+- ⚠️ Described values are accepted even if they are outside of the DBC range.
+- ⚠️ Variants for several values, e.g. `Reserved(u8)`, hold the raw value. Setting one to a value without this description is an error.
+- Different descriptions with the same Rust name, e.g. `+5V` and `-5V`, have their own variants: `X5v` and `X5v2`. They still share one if they only differ in case, spaces or underscores, e.g. `Not used` and `NOT_USED`.
+- Descriptions of values that do not fit into the signal have no variant.
+
+**Numbers:**
+
+- ⚠️ Setters round to the nearest raw value instead of dropping the rest.
+- ⚠️ Setters return an error if the value does not fit into the signal, instead of storing a wrong one.
+- ⚠️ Limits of `[0|0]` mean that there are none. Their `*_MIN` and `*_MAX` constants are no longer 0.
+- Signals with a fractional factor or offset use `f64` if `f32` is not precise enough, e.g. if they have more than 21 bits.
+- ⚠️ Signals listed in `SIG_VALTYPE_` are read and written as IEEE 754 floats instead of integers, and have no enum. The compiler does not report this if they already used the same type.
+
+**Multiplexed signals:**
+
+- ⚠️ `set_m0()`, `set_m1()`, etc. replace the multiplexed signals instead of combining them with the current ones. Set all signals in one value, or change the one returned by `foo_multiplexed()`.
+- ⚠️ With `padding_bit_value(true)`, new multiplexed values start with all bits set, same as messages.
+- ⚠️ If the multiplexor has a factor or offset, these setters now store the index as the raw value.
+- ⚠️ With `impl_serde`, multiplexed types use `serde_bytes`, which can change binary formats. JSON stays the same.
+- The enum has more variants if `SG_MUL_VAL_` lists a signal for several values.
+- `foo_multiplexed()` takes `&self` instead of `&mut self`, so the compiler can report an unused `mut`.
+
+**Errors:**
+
+- `CanError::ParameterOutOfRange` has a `signal` field with the name of the signal.
+- The `multiplexor` of `CanError::InvalidMultiplexor` is an `i64`.
+- With `impl_defmt`, `CanError` implements `defmt::Format`. Remove your own implementation.
+
+**Messages:**
+
+- Names that did not compile before, e.g. because they are the same in Rust, now have a number or an `x`. This also applies to a signal named `Gen`, which is now `xgen()`.
+- ⚠️ `MESSAGE_CYCLE_TIME_MS` is also generated for messages that use the default cycle time of the DBC file, unless it is 0.
+- ⚠️ `embedded_can::Frame::new_remote()` returns `None` instead of a panic.
+- ⚠️ IDs over 11 bits without the extended flag are now `Id::Extended`.
+
+**These DBC files are now an error** when generating the code:
+
+- Several messages with the same ID, or IDs over 29 bits without the extended flag
+- Several or nested multiplexors, or multiplexed signals without one
+- Multiplexed signals with an index that the multiplexor cannot have
+- Signals with reversed ranges, over 256 values, or no possible value in `SG_MUL_VAL_`
+- Signals of 0 or more than 64 bits, or with a factor or offset that is infinite or too large
+- Float signals with a wrong size, or used as a multiplexor
+
+### Upgrading from 0.3
+
+- ⚠️ Do not simply rename `foo_raw()` to `foo_raw_val()`. The old value was scaled, and the new one is not. Use `foo()`, or `foo_phys_val()` if the signal has value descriptions. For inverted bits, `foo_raw()` was the raw bit, so use `foo_raw_val() != 0`.
+- Multiplexors only have `foo_raw_val()`. Apply the factor and offset yourself if there are any.
+- `foo()` of a multiplexor is now `foo_multiplexed()`.
+- `new()` and `set_foo()` use the enum if the signal has value descriptions. Use `set_foo_phys_val()` to set a number.
+- ⚠️ Setters always check the DBC range, not only with the `range_checked` feature. Use `check_ranges(FeatureConfig::Gated("range_checked"))` to keep the feature.
 
 ## Development
 * This project is easier to develop with [just](https://just.systems/man/en/), a modern alternative to `make`.
