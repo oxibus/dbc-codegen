@@ -61,7 +61,7 @@ impl Foo {
             1 => FooFoo::XÄ,
             0 => FooFoo::WithSpace,
             -5 => FooFoo::ANegativeValue,
-            _ => FooFoo::_Other(self.foo_phys_val()),
+            _ => FooFoo::Other(self.foo_phys_val()),
         }
     }
     #[inline(always)]
@@ -104,7 +104,7 @@ impl Foo {
             FooFoo::XÄ => self.set_foo_raw_val(1),
             FooFoo::WithSpace => self.set_foo_raw_val(0),
             FooFoo::ANegativeValue => self.set_foo_raw_val(-5),
-            FooFoo::_Other(v) => self.set_foo_phys_val(v)?,
+            FooFoo::Other(v) => self.set_foo_phys_val(v)?,
         }
         Ok(())
     }
@@ -170,7 +170,7 @@ pub enum FooFoo {
     WithSpace,
     ANegativeValue,
     /// The physical value, if the raw value has no description.
-    _Other(i8),
+    Other(i8),
 }
 impl From<FooFoo> for i8 {
     fn from(val: FooFoo) -> i8 {
@@ -181,7 +181,7 @@ impl From<FooFoo> for i8 {
             FooFoo::XÄ => 1,
             FooFoo::WithSpace => 0,
             FooFoo::ANegativeValue => -5,
-            FooFoo::_Other(x) => x,
+            FooFoo::Other(x) => x,
         }
     }
 }

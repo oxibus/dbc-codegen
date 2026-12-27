@@ -68,7 +68,7 @@ impl Message0 {
             1 => Message0FooSignal::FooB,
             2 => Message0FooSignal::FooC,
             3 => Message0FooSignal::FooD,
-            _ => Message0FooSignal::_Other(self.foo_signal_phys_val()),
+            _ => Message0FooSignal::Other(self.foo_signal_phys_val()),
         }
     }
     #[inline(always)]
@@ -98,7 +98,7 @@ impl Message0 {
             Message0FooSignal::FooB => self.set_foo_signal_raw_val(1),
             Message0FooSignal::FooC => self.set_foo_signal_raw_val(2),
             Message0FooSignal::FooD => self.set_foo_signal_raw_val(3),
-            Message0FooSignal::_Other(v) => self.set_foo_signal_phys_val(v)?,
+            Message0FooSignal::Other(v) => self.set_foo_signal_phys_val(v)?,
         }
         Ok(())
     }
@@ -129,7 +129,7 @@ impl Message0 {
             5 => Message0BarSignal::BarF,
             6 => Message0BarSignal::BarG,
             7 => Message0BarSignal::BarH,
-            _ => Message0BarSignal::_Other(self.bar_signal_phys_val()),
+            _ => Message0BarSignal::Other(self.bar_signal_phys_val()),
         }
     }
     #[inline(always)]
@@ -163,7 +163,7 @@ impl Message0 {
             Message0BarSignal::BarF => self.set_bar_signal_raw_val(5),
             Message0BarSignal::BarG => self.set_bar_signal_raw_val(6),
             Message0BarSignal::BarH => self.set_bar_signal_raw_val(7),
-            Message0BarSignal::_Other(v) => self.set_bar_signal_phys_val(v)?,
+            Message0BarSignal::Other(v) => self.set_bar_signal_phys_val(v)?,
         }
         Ok(())
     }
@@ -224,7 +224,7 @@ pub enum Message0FooSignal {
     FooC,
     FooD,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<Message0FooSignal> for u8 {
     fn from(val: Message0FooSignal) -> u8 {
@@ -233,7 +233,7 @@ impl From<Message0FooSignal> for u8 {
             Message0FooSignal::FooB => 1,
             Message0FooSignal::FooC => 2,
             Message0FooSignal::FooD => 3,
-            Message0FooSignal::_Other(x) => x,
+            Message0FooSignal::Other(x) => x,
         }
     }
 }
@@ -249,7 +249,7 @@ pub enum Message0BarSignal {
     BarG,
     BarH,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<Message0BarSignal> for u8 {
     fn from(val: Message0BarSignal) -> u8 {
@@ -262,7 +262,7 @@ impl From<Message0BarSignal> for u8 {
             Message0BarSignal::BarF => 5,
             Message0BarSignal::BarG => 6,
             Message0BarSignal::BarH => 7,
-            Message0BarSignal::_Other(x) => x,
+            Message0BarSignal::Other(x) => x,
         }
     }
 }

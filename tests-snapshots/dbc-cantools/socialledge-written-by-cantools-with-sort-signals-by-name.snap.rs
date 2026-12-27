@@ -85,7 +85,7 @@ impl DriverHeartbeat {
             1 => DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdSync,
             0 => DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdNoop,
             _ => {
-                DriverHeartbeatDriverHeartbeatCmd::_Other(
+                DriverHeartbeatDriverHeartbeatCmd::Other(
                     self.driver_heartbeat_cmd_phys_val(),
                 )
             }
@@ -126,7 +126,7 @@ impl DriverHeartbeat {
             DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdNoop => {
                 self.set_driver_heartbeat_cmd_raw_val(0)
             }
-            DriverHeartbeatDriverHeartbeatCmd::_Other(v) => {
+            DriverHeartbeatDriverHeartbeatCmd::Other(v) => {
                 self.set_driver_heartbeat_cmd_phys_val(v)?
             }
         }
@@ -188,7 +188,7 @@ pub enum DriverHeartbeatDriverHeartbeatCmd {
     DriverHeartbeatCmdSync,
     DriverHeartbeatCmdNoop,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<DriverHeartbeatDriverHeartbeatCmd> for u8 {
     fn from(val: DriverHeartbeatDriverHeartbeatCmd) -> u8 {
@@ -196,7 +196,7 @@ impl From<DriverHeartbeatDriverHeartbeatCmd> for u8 {
             DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdReboot => 2,
             DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdSync => 1,
             DriverHeartbeatDriverHeartbeatCmd::DriverHeartbeatCmdNoop => 0,
-            DriverHeartbeatDriverHeartbeatCmd::_Other(x) => x,
+            DriverHeartbeatDriverHeartbeatCmd::Other(x) => x,
         }
     }
 }
@@ -252,7 +252,7 @@ impl IoDebug {
         match self.io_debug_test_enum_raw_val() {
             2 => IoDebugIoDebugTestEnum::IoDebugTest2EnumTwo,
             1 => IoDebugIoDebugTestEnum::IoDebugTest2EnumOne,
-            _ => IoDebugIoDebugTestEnum::_Other(self.io_debug_test_enum_phys_val()),
+            _ => IoDebugIoDebugTestEnum::Other(self.io_debug_test_enum_phys_val()),
         }
     }
     #[inline(always)]
@@ -287,7 +287,7 @@ impl IoDebug {
             IoDebugIoDebugTestEnum::IoDebugTest2EnumOne => {
                 self.set_io_debug_test_enum_raw_val(1)
             }
-            IoDebugIoDebugTestEnum::_Other(v) => self.set_io_debug_test_enum_phys_val(v)?,
+            IoDebugIoDebugTestEnum::Other(v) => self.set_io_debug_test_enum_phys_val(v)?,
         }
         Ok(())
     }
@@ -474,14 +474,14 @@ pub enum IoDebugIoDebugTestEnum {
     IoDebugTest2EnumTwo,
     IoDebugTest2EnumOne,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<IoDebugIoDebugTestEnum> for u8 {
     fn from(val: IoDebugIoDebugTestEnum) -> u8 {
         match val {
             IoDebugIoDebugTestEnum::IoDebugTest2EnumTwo => 2,
             IoDebugIoDebugTestEnum::IoDebugTest2EnumOne => 1,
-            IoDebugIoDebugTestEnum::_Other(x) => x,
+            IoDebugIoDebugTestEnum::Other(x) => x,
         }
     }
 }

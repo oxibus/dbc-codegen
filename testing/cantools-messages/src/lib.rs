@@ -20,7 +20,7 @@ fn pack_message() {
     let dbc_codegen_bar = can_messages::Bar::new(
         3,
         2.0,
-        can_messages::BarThree::_Other(4),
+        can_messages::BarThree::Other(4),
         can_messages::BarFour::Oner,
         can_messages::BarType::X0off,
     )
@@ -70,7 +70,7 @@ fn pack_message_signed_positive() {
 #[test]
 fn pack_big_endian_signal_with_start_bit_zero() {
     let dbc_codegen_bar =
-        can_messages::Dolor::new(can_messages::DolorOneFloat::_Other(0.5)).unwrap();
+        can_messages::Dolor::new(can_messages::DolorOneFloat::Other(0.5)).unwrap();
     let one_float = unsafe { example_dolor_one_float_encode(0.5) };
 
     let dolor = example_dolor_t { one_float };

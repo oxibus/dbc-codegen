@@ -107,7 +107,7 @@ impl ExampleMessage {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn empty_choice(&self) -> ExampleMessageEmptyChoice {
-        ExampleMessageEmptyChoice::_Other(self.empty_choice_phys_val())
+        ExampleMessageEmptyChoice::Other(self.empty_choice_phys_val())
     }
     #[inline(always)]
     fn empty_choice_phys_val(&self) -> i8 {
@@ -136,7 +136,7 @@ impl ExampleMessage {
         value: ExampleMessageEmptyChoice,
     ) -> Result<(), CanError> {
         match value {
-            ExampleMessageEmptyChoice::_Other(v) => self.set_empty_choice_phys_val(v)?,
+            ExampleMessageEmptyChoice::Other(v) => self.set_empty_choice_phys_val(v)?,
         }
         Ok(())
     }
@@ -162,7 +162,7 @@ impl ExampleMessage {
         match self.non_empty_choice_raw_val() {
             -1 => ExampleMessageNonEmptyChoice::NotAvailable,
             -2 => ExampleMessageNonEmptyChoice::Error,
-            _ => ExampleMessageNonEmptyChoice::_Other(self.non_empty_choice_phys_val()),
+            _ => ExampleMessageNonEmptyChoice::Other(self.non_empty_choice_phys_val()),
         }
     }
     #[inline(always)]
@@ -196,7 +196,7 @@ impl ExampleMessage {
                 self.set_non_empty_choice_raw_val(-1)
             }
             ExampleMessageNonEmptyChoice::Error => self.set_non_empty_choice_raw_val(-2),
-            ExampleMessageNonEmptyChoice::_Other(v) => {
+            ExampleMessageNonEmptyChoice::Other(v) => {
                 self.set_non_empty_choice_phys_val(v)?
             }
         }
@@ -256,12 +256,12 @@ impl embedded_can::Frame for ExampleMessage {
 #[derive(Clone, Copy, PartialEq)]
 pub enum ExampleMessageEmptyChoice {
     /// The physical value, if the raw value has no description.
-    _Other(i8),
+    Other(i8),
 }
 impl From<ExampleMessageEmptyChoice> for i8 {
     fn from(val: ExampleMessageEmptyChoice) -> i8 {
         match val {
-            ExampleMessageEmptyChoice::_Other(x) => x,
+            ExampleMessageEmptyChoice::Other(x) => x,
         }
     }
 }
@@ -271,14 +271,14 @@ pub enum ExampleMessageNonEmptyChoice {
     NotAvailable,
     Error,
     /// The physical value, if the raw value has no description.
-    _Other(i8),
+    Other(i8),
 }
 impl From<ExampleMessageNonEmptyChoice> for i8 {
     fn from(val: ExampleMessageNonEmptyChoice) -> i8 {
         match val {
             ExampleMessageNonEmptyChoice::NotAvailable => -1,
             ExampleMessageNonEmptyChoice::Error => -2,
-            ExampleMessageNonEmptyChoice::_Other(x) => x,
+            ExampleMessageNonEmptyChoice::Other(x) => x,
         }
     }
 }

@@ -57,7 +57,7 @@ impl Message1 {
     pub fn signal_1(&self) -> Message1Signal1 {
         match self.signal_1_raw_val() {
             255 => Message1Signal1::Invalid,
-            _ => Message1Signal1::_Other(self.signal_1_phys_val()),
+            _ => Message1Signal1::Other(self.signal_1_phys_val()),
         }
     }
     #[inline(always)]
@@ -84,7 +84,7 @@ impl Message1 {
     pub fn set_signal_1(&mut self, value: Message1Signal1) -> Result<(), CanError> {
         match value {
             Message1Signal1::Invalid => self.set_signal_1_raw_val(255),
-            Message1Signal1::_Other(v) => self.set_signal_1_phys_val(v)?,
+            Message1Signal1::Other(v) => self.set_signal_1_phys_val(v)?,
         }
         Ok(())
     }
@@ -142,13 +142,13 @@ impl embedded_can::Frame for Message1 {
 pub enum Message1Signal1 {
     Invalid,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<Message1Signal1> for u8 {
     fn from(val: Message1Signal1) -> u8 {
         match val {
             Message1Signal1::Invalid => 255,
-            Message1Signal1::_Other(x) => x,
+            Message1Signal1::Other(x) => x,
         }
     }
 }

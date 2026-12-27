@@ -30080,7 +30080,7 @@ impl RtSbInsStatus {
             2 => RtSbInsStatusInsStatus::Converged,
             1 => RtSbInsStatusInsStatus::Initialised,
             0 => RtSbInsStatusInsStatus::Uninitialised,
-            _ => RtSbInsStatusInsStatus::_Other(self.ins_status_phys_val()),
+            _ => RtSbInsStatusInsStatus::Other(self.ins_status_phys_val()),
         }
     }
     #[inline(always)]
@@ -30112,7 +30112,7 @@ impl RtSbInsStatus {
             RtSbInsStatusInsStatus::Converged => self.set_ins_status_raw_val(2),
             RtSbInsStatusInsStatus::Initialised => self.set_ins_status_raw_val(1),
             RtSbInsStatusInsStatus::Uninitialised => self.set_ins_status_raw_val(0),
-            RtSbInsStatusInsStatus::_Other(v) => self.set_ins_status_phys_val(v)?,
+            RtSbInsStatusInsStatus::Other(v) => self.set_ins_status_phys_val(v)?,
         }
         Ok(())
     }
@@ -30172,7 +30172,7 @@ pub enum RtSbInsStatusInsStatus {
     Initialised,
     Uninitialised,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<RtSbInsStatusInsStatus> for u8 {
     fn from(val: RtSbInsStatusInsStatus) -> u8 {
@@ -30180,7 +30180,7 @@ impl From<RtSbInsStatusInsStatus> for u8 {
             RtSbInsStatusInsStatus::Converged => 2,
             RtSbInsStatusInsStatus::Initialised => 1,
             RtSbInsStatusInsStatus::Uninitialised => 0,
-            RtSbInsStatusInsStatus::_Other(x) => x,
+            RtSbInsStatusInsStatus::Other(x) => x,
         }
     }
 }
@@ -30443,7 +30443,7 @@ impl RtSbInsAttitude {
         match self.validity_roll_raw_val() {
             1 => RtSbInsAttitudeValidityRoll::Valid,
             0 => RtSbInsAttitudeValidityRoll::Invalid,
-            _ => RtSbInsAttitudeValidityRoll::_Other(self.validity_roll_phys_val()),
+            _ => RtSbInsAttitudeValidityRoll::Other(self.validity_roll_phys_val()),
         }
     }
     #[inline(always)]
@@ -30474,7 +30474,7 @@ impl RtSbInsAttitude {
         match value {
             RtSbInsAttitudeValidityRoll::Valid => self.set_validity_roll_raw_val(1),
             RtSbInsAttitudeValidityRoll::Invalid => self.set_validity_roll_raw_val(0),
-            RtSbInsAttitudeValidityRoll::_Other(v) => self.set_validity_roll_phys_val(v)?,
+            RtSbInsAttitudeValidityRoll::Other(v) => self.set_validity_roll_phys_val(v)?,
         }
         Ok(())
     }
@@ -30495,7 +30495,7 @@ impl RtSbInsAttitude {
         match self.validity_pitch_raw_val() {
             1 => RtSbInsAttitudeValidityPitch::Valid,
             0 => RtSbInsAttitudeValidityPitch::Invalid,
-            _ => RtSbInsAttitudeValidityPitch::_Other(self.validity_pitch_phys_val()),
+            _ => RtSbInsAttitudeValidityPitch::Other(self.validity_pitch_phys_val()),
         }
     }
     #[inline(always)]
@@ -30526,7 +30526,7 @@ impl RtSbInsAttitude {
         match value {
             RtSbInsAttitudeValidityPitch::Valid => self.set_validity_pitch_raw_val(1),
             RtSbInsAttitudeValidityPitch::Invalid => self.set_validity_pitch_raw_val(0),
-            RtSbInsAttitudeValidityPitch::_Other(v) => {
+            RtSbInsAttitudeValidityPitch::Other(v) => {
                 self.set_validity_pitch_phys_val(v)?
             }
         }
@@ -30549,7 +30549,7 @@ impl RtSbInsAttitude {
         match self.validity_yaw_raw_val() {
             1 => RtSbInsAttitudeValidityYaw::Valid,
             0 => RtSbInsAttitudeValidityYaw::Invalid,
-            _ => RtSbInsAttitudeValidityYaw::_Other(self.validity_yaw_phys_val()),
+            _ => RtSbInsAttitudeValidityYaw::Other(self.validity_yaw_phys_val()),
         }
     }
     #[inline(always)]
@@ -30580,7 +30580,7 @@ impl RtSbInsAttitude {
         match value {
             RtSbInsAttitudeValidityYaw::Valid => self.set_validity_yaw_raw_val(1),
             RtSbInsAttitudeValidityYaw::Invalid => self.set_validity_yaw_raw_val(0),
-            RtSbInsAttitudeValidityYaw::_Other(v) => self.set_validity_yaw_phys_val(v)?,
+            RtSbInsAttitudeValidityYaw::Other(v) => self.set_validity_yaw_phys_val(v)?,
         }
         Ok(())
     }
@@ -30635,14 +30635,14 @@ pub enum RtSbInsAttitudeValidityRoll {
     Valid,
     Invalid,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbInsAttitudeValidityRoll> for bool {
     fn from(val: RtSbInsAttitudeValidityRoll) -> bool {
         match val {
             RtSbInsAttitudeValidityRoll::Valid => true,
             RtSbInsAttitudeValidityRoll::Invalid => false,
-            RtSbInsAttitudeValidityRoll::_Other(x) => x,
+            RtSbInsAttitudeValidityRoll::Other(x) => x,
         }
     }
 }
@@ -30652,14 +30652,14 @@ pub enum RtSbInsAttitudeValidityPitch {
     Valid,
     Invalid,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbInsAttitudeValidityPitch> for bool {
     fn from(val: RtSbInsAttitudeValidityPitch) -> bool {
         match val {
             RtSbInsAttitudeValidityPitch::Valid => true,
             RtSbInsAttitudeValidityPitch::Invalid => false,
-            RtSbInsAttitudeValidityPitch::_Other(x) => x,
+            RtSbInsAttitudeValidityPitch::Other(x) => x,
         }
     }
 }
@@ -30669,14 +30669,14 @@ pub enum RtSbInsAttitudeValidityYaw {
     Valid,
     Invalid,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbInsAttitudeValidityYaw> for bool {
     fn from(val: RtSbInsAttitudeValidityYaw) -> bool {
         match val {
             RtSbInsAttitudeValidityYaw::Valid => true,
             RtSbInsAttitudeValidityYaw::Invalid => false,
-            RtSbInsAttitudeValidityYaw::_Other(x) => x,
+            RtSbInsAttitudeValidityYaw::Other(x) => x,
         }
     }
 }
@@ -30798,7 +30798,7 @@ impl RtSbOutputStatus {
         match self.status_trigger_raw_val() {
             1 => RtSbOutputStatusStatusTrigger::Active,
             0 => RtSbOutputStatusStatusTrigger::Inactive,
-            _ => RtSbOutputStatusStatusTrigger::_Other(self.status_trigger_phys_val()),
+            _ => RtSbOutputStatusStatusTrigger::Other(self.status_trigger_phys_val()),
         }
     }
     #[inline(always)]
@@ -30829,7 +30829,7 @@ impl RtSbOutputStatus {
         match value {
             RtSbOutputStatusStatusTrigger::Active => self.set_status_trigger_raw_val(1),
             RtSbOutputStatusStatusTrigger::Inactive => self.set_status_trigger_raw_val(0),
-            RtSbOutputStatusStatusTrigger::_Other(v) => {
+            RtSbOutputStatusStatusTrigger::Other(v) => {
                 self.set_status_trigger_phys_val(v)?
             }
         }
@@ -30855,7 +30855,7 @@ impl RtSbOutputStatus {
             1 => RtSbOutputStatusStatusSerialOutput2::Active,
             0 => RtSbOutputStatusStatusSerialOutput2::Inactive,
             _ => {
-                RtSbOutputStatusStatusSerialOutput2::_Other(
+                RtSbOutputStatusStatusSerialOutput2::Other(
                     self.status_serial_output_2_phys_val(),
                 )
             }
@@ -30893,7 +30893,7 @@ impl RtSbOutputStatus {
             RtSbOutputStatusStatusSerialOutput2::Inactive => {
                 self.set_status_serial_output_2_raw_val(0)
             }
-            RtSbOutputStatusStatusSerialOutput2::_Other(v) => {
+            RtSbOutputStatusStatusSerialOutput2::Other(v) => {
                 self.set_status_serial_output_2_phys_val(v)?
             }
         }
@@ -30922,7 +30922,7 @@ impl RtSbOutputStatus {
             1 => RtSbOutputStatusStatusSerialOutput1::Active,
             0 => RtSbOutputStatusStatusSerialOutput1::Inactive,
             _ => {
-                RtSbOutputStatusStatusSerialOutput1::_Other(
+                RtSbOutputStatusStatusSerialOutput1::Other(
                     self.status_serial_output_1_phys_val(),
                 )
             }
@@ -30960,7 +30960,7 @@ impl RtSbOutputStatus {
             RtSbOutputStatusStatusSerialOutput1::Inactive => {
                 self.set_status_serial_output_1_raw_val(0)
             }
-            RtSbOutputStatusStatusSerialOutput1::_Other(v) => {
+            RtSbOutputStatusStatusSerialOutput1::Other(v) => {
                 self.set_status_serial_output_1_phys_val(v)?
             }
         }
@@ -30989,7 +30989,7 @@ impl RtSbOutputStatus {
             1 => RtSbOutputStatusStatusPulseOutput::Active,
             0 => RtSbOutputStatusStatusPulseOutput::Inactive,
             _ => {
-                RtSbOutputStatusStatusPulseOutput::_Other(
+                RtSbOutputStatusStatusPulseOutput::Other(
                     self.status_pulse_output_phys_val(),
                 )
             }
@@ -31027,7 +31027,7 @@ impl RtSbOutputStatus {
             RtSbOutputStatusStatusPulseOutput::Inactive => {
                 self.set_status_pulse_output_raw_val(0)
             }
-            RtSbOutputStatusStatusPulseOutput::_Other(v) => {
+            RtSbOutputStatusStatusPulseOutput::Other(v) => {
                 self.set_status_pulse_output_phys_val(v)?
             }
         }
@@ -31053,9 +31053,7 @@ impl RtSbOutputStatus {
             1 => RtSbOutputStatusStatusAnalogue4::Active,
             0 => RtSbOutputStatusStatusAnalogue4::Inactive,
             _ => {
-                RtSbOutputStatusStatusAnalogue4::_Other(
-                    self.status_analogue_4_phys_val(),
-                )
+                RtSbOutputStatusStatusAnalogue4::Other(self.status_analogue_4_phys_val())
             }
         }
     }
@@ -31091,7 +31089,7 @@ impl RtSbOutputStatus {
             RtSbOutputStatusStatusAnalogue4::Inactive => {
                 self.set_status_analogue_4_raw_val(0)
             }
-            RtSbOutputStatusStatusAnalogue4::_Other(v) => {
+            RtSbOutputStatusStatusAnalogue4::Other(v) => {
                 self.set_status_analogue_4_phys_val(v)?
             }
         }
@@ -31117,9 +31115,7 @@ impl RtSbOutputStatus {
             1 => RtSbOutputStatusStatusAnalogue3::Active,
             0 => RtSbOutputStatusStatusAnalogue3::Inactive,
             _ => {
-                RtSbOutputStatusStatusAnalogue3::_Other(
-                    self.status_analogue_3_phys_val(),
-                )
+                RtSbOutputStatusStatusAnalogue3::Other(self.status_analogue_3_phys_val())
             }
         }
     }
@@ -31155,7 +31151,7 @@ impl RtSbOutputStatus {
             RtSbOutputStatusStatusAnalogue3::Inactive => {
                 self.set_status_analogue_3_raw_val(0)
             }
-            RtSbOutputStatusStatusAnalogue3::_Other(v) => {
+            RtSbOutputStatusStatusAnalogue3::Other(v) => {
                 self.set_status_analogue_3_phys_val(v)?
             }
         }
@@ -31181,9 +31177,7 @@ impl RtSbOutputStatus {
             1 => RtSbOutputStatusStatusAnalogue2::Active,
             0 => RtSbOutputStatusStatusAnalogue2::Inactive,
             _ => {
-                RtSbOutputStatusStatusAnalogue2::_Other(
-                    self.status_analogue_2_phys_val(),
-                )
+                RtSbOutputStatusStatusAnalogue2::Other(self.status_analogue_2_phys_val())
             }
         }
     }
@@ -31219,7 +31213,7 @@ impl RtSbOutputStatus {
             RtSbOutputStatusStatusAnalogue2::Inactive => {
                 self.set_status_analogue_2_raw_val(0)
             }
-            RtSbOutputStatusStatusAnalogue2::_Other(v) => {
+            RtSbOutputStatusStatusAnalogue2::Other(v) => {
                 self.set_status_analogue_2_phys_val(v)?
             }
         }
@@ -31245,9 +31239,7 @@ impl RtSbOutputStatus {
             1 => RtSbOutputStatusStatusAnalogue1::Active,
             0 => RtSbOutputStatusStatusAnalogue1::Inactive,
             _ => {
-                RtSbOutputStatusStatusAnalogue1::_Other(
-                    self.status_analogue_1_phys_val(),
-                )
+                RtSbOutputStatusStatusAnalogue1::Other(self.status_analogue_1_phys_val())
             }
         }
     }
@@ -31283,7 +31275,7 @@ impl RtSbOutputStatus {
             RtSbOutputStatusStatusAnalogue1::Inactive => {
                 self.set_status_analogue_1_raw_val(0)
             }
-            RtSbOutputStatusStatusAnalogue1::_Other(v) => {
+            RtSbOutputStatusStatusAnalogue1::Other(v) => {
                 self.set_status_analogue_1_phys_val(v)?
             }
         }
@@ -31379,14 +31371,14 @@ pub enum RtSbOutputStatusStatusTrigger {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusTrigger> for bool {
     fn from(val: RtSbOutputStatusStatusTrigger) -> bool {
         match val {
             RtSbOutputStatusStatusTrigger::Active => true,
             RtSbOutputStatusStatusTrigger::Inactive => false,
-            RtSbOutputStatusStatusTrigger::_Other(x) => x,
+            RtSbOutputStatusStatusTrigger::Other(x) => x,
         }
     }
 }
@@ -31396,14 +31388,14 @@ pub enum RtSbOutputStatusStatusSerialOutput2 {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusSerialOutput2> for bool {
     fn from(val: RtSbOutputStatusStatusSerialOutput2) -> bool {
         match val {
             RtSbOutputStatusStatusSerialOutput2::Active => true,
             RtSbOutputStatusStatusSerialOutput2::Inactive => false,
-            RtSbOutputStatusStatusSerialOutput2::_Other(x) => x,
+            RtSbOutputStatusStatusSerialOutput2::Other(x) => x,
         }
     }
 }
@@ -31413,14 +31405,14 @@ pub enum RtSbOutputStatusStatusSerialOutput1 {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusSerialOutput1> for bool {
     fn from(val: RtSbOutputStatusStatusSerialOutput1) -> bool {
         match val {
             RtSbOutputStatusStatusSerialOutput1::Active => true,
             RtSbOutputStatusStatusSerialOutput1::Inactive => false,
-            RtSbOutputStatusStatusSerialOutput1::_Other(x) => x,
+            RtSbOutputStatusStatusSerialOutput1::Other(x) => x,
         }
     }
 }
@@ -31430,14 +31422,14 @@ pub enum RtSbOutputStatusStatusPulseOutput {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusPulseOutput> for bool {
     fn from(val: RtSbOutputStatusStatusPulseOutput) -> bool {
         match val {
             RtSbOutputStatusStatusPulseOutput::Active => true,
             RtSbOutputStatusStatusPulseOutput::Inactive => false,
-            RtSbOutputStatusStatusPulseOutput::_Other(x) => x,
+            RtSbOutputStatusStatusPulseOutput::Other(x) => x,
         }
     }
 }
@@ -31447,14 +31439,14 @@ pub enum RtSbOutputStatusStatusAnalogue4 {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue4> for bool {
     fn from(val: RtSbOutputStatusStatusAnalogue4) -> bool {
         match val {
             RtSbOutputStatusStatusAnalogue4::Active => true,
             RtSbOutputStatusStatusAnalogue4::Inactive => false,
-            RtSbOutputStatusStatusAnalogue4::_Other(x) => x,
+            RtSbOutputStatusStatusAnalogue4::Other(x) => x,
         }
     }
 }
@@ -31464,14 +31456,14 @@ pub enum RtSbOutputStatusStatusAnalogue3 {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue3> for bool {
     fn from(val: RtSbOutputStatusStatusAnalogue3) -> bool {
         match val {
             RtSbOutputStatusStatusAnalogue3::Active => true,
             RtSbOutputStatusStatusAnalogue3::Inactive => false,
-            RtSbOutputStatusStatusAnalogue3::_Other(x) => x,
+            RtSbOutputStatusStatusAnalogue3::Other(x) => x,
         }
     }
 }
@@ -31481,14 +31473,14 @@ pub enum RtSbOutputStatusStatusAnalogue2 {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue2> for bool {
     fn from(val: RtSbOutputStatusStatusAnalogue2) -> bool {
         match val {
             RtSbOutputStatusStatusAnalogue2::Active => true,
             RtSbOutputStatusStatusAnalogue2::Inactive => false,
-            RtSbOutputStatusStatusAnalogue2::_Other(x) => x,
+            RtSbOutputStatusStatusAnalogue2::Other(x) => x,
         }
     }
 }
@@ -31498,14 +31490,14 @@ pub enum RtSbOutputStatusStatusAnalogue1 {
     Active,
     Inactive,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue1> for bool {
     fn from(val: RtSbOutputStatusStatusAnalogue1) -> bool {
         match val {
             RtSbOutputStatusStatusAnalogue1::Active => true,
             RtSbOutputStatusStatusAnalogue1::Inactive => false,
-            RtSbOutputStatusStatusAnalogue1::_Other(x) => x,
+            RtSbOutputStatusStatusAnalogue1::Other(x) => x,
         }
     }
 }
@@ -32499,7 +32491,7 @@ impl RtSbTriggerTimestamp {
             1 => RtSbTriggerTimestampTriggerTimestampType::RisingEdge,
             0 => RtSbTriggerTimestampTriggerTimestampType::FallingEdge,
             _ => {
-                RtSbTriggerTimestampTriggerTimestampType::_Other(
+                RtSbTriggerTimestampTriggerTimestampType::Other(
                     self.trigger_timestamp_type_phys_val(),
                 )
             }
@@ -32537,7 +32529,7 @@ impl RtSbTriggerTimestamp {
             RtSbTriggerTimestampTriggerTimestampType::FallingEdge => {
                 self.set_trigger_timestamp_type_raw_val(0)
             }
-            RtSbTriggerTimestampTriggerTimestampType::_Other(v) => {
+            RtSbTriggerTimestampTriggerTimestampType::Other(v) => {
                 self.set_trigger_timestamp_type_phys_val(v)?
             }
         }
@@ -32726,14 +32718,14 @@ pub enum RtSbTriggerTimestampTriggerTimestampType {
     RisingEdge,
     FallingEdge,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<RtSbTriggerTimestampTriggerTimestampType> for bool {
     fn from(val: RtSbTriggerTimestampTriggerTimestampType) -> bool {
         match val {
             RtSbTriggerTimestampTriggerTimestampType::RisingEdge => true,
             RtSbTriggerTimestampTriggerTimestampType::FallingEdge => false,
-            RtSbTriggerTimestampTriggerTimestampType::_Other(x) => x,
+            RtSbTriggerTimestampTriggerTimestampType::Other(x) => x,
         }
     }
 }
@@ -34921,7 +34913,7 @@ impl RtSbGpsStatus {
             2 => RtSbGpsStatusRtkStatus::RtkSolutionFailed,
             1 => RtSbGpsStatusRtkStatus::NotEnoughCommonSatellites,
             0 => RtSbGpsStatusRtkStatus::NotAttemptingRtkSolution,
-            _ => RtSbGpsStatusRtkStatus::_Other(self.rtk_status_phys_val()),
+            _ => RtSbGpsStatusRtkStatus::Other(self.rtk_status_phys_val()),
         }
     }
     #[inline(always)]
@@ -34961,7 +34953,7 @@ impl RtSbGpsStatus {
             RtSbGpsStatusRtkStatus::NotAttemptingRtkSolution => {
                 self.set_rtk_status_raw_val(0)
             }
-            RtSbGpsStatusRtkStatus::_Other(v) => self.set_rtk_status_phys_val(v)?,
+            RtSbGpsStatusRtkStatus::Other(v) => self.set_rtk_status_phys_val(v)?,
         }
         Ok(())
     }
@@ -35231,7 +35223,7 @@ impl RtSbGpsStatus {
             2 => RtSbGpsStatusGpsStatus::InsufficientSatellites,
             1 => RtSbGpsStatusGpsStatus::SearchingForSatellites,
             0 => RtSbGpsStatusGpsStatus::GpsModuleNotDetected,
-            _ => RtSbGpsStatusGpsStatus::_Other(self.gps_status_phys_val()),
+            _ => RtSbGpsStatusGpsStatus::Other(self.gps_status_phys_val()),
         }
     }
     #[inline(always)]
@@ -35289,7 +35281,7 @@ impl RtSbGpsStatus {
             RtSbGpsStatusGpsStatus::GpsModuleNotDetected => {
                 self.set_gps_status_raw_val(0)
             }
-            RtSbGpsStatusGpsStatus::_Other(v) => self.set_gps_status_phys_val(v)?,
+            RtSbGpsStatusGpsStatus::Other(v) => self.set_gps_status_phys_val(v)?,
         }
         Ok(())
     }
@@ -35351,7 +35343,7 @@ pub enum RtSbGpsStatusRtkStatus {
     NotEnoughCommonSatellites,
     NotAttemptingRtkSolution,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<RtSbGpsStatusRtkStatus> for u8 {
     fn from(val: RtSbGpsStatusRtkStatus) -> u8 {
@@ -35361,7 +35353,7 @@ impl From<RtSbGpsStatusRtkStatus> for u8 {
             RtSbGpsStatusRtkStatus::RtkSolutionFailed => 2,
             RtSbGpsStatusRtkStatus::NotEnoughCommonSatellites => 1,
             RtSbGpsStatusRtkStatus::NotAttemptingRtkSolution => 0,
-            RtSbGpsStatusRtkStatus::_Other(x) => x,
+            RtSbGpsStatusRtkStatus::Other(x) => x,
         }
     }
 }
@@ -35380,7 +35372,7 @@ pub enum RtSbGpsStatusGpsStatus {
     SearchingForSatellites,
     GpsModuleNotDetected,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<RtSbGpsStatusGpsStatus> for u8 {
     fn from(val: RtSbGpsStatusGpsStatus) -> u8 {
@@ -35395,7 +35387,7 @@ impl From<RtSbGpsStatusGpsStatus> for u8 {
             RtSbGpsStatusGpsStatus::InsufficientSatellites => 2,
             RtSbGpsStatusGpsStatus::SearchingForSatellites => 1,
             RtSbGpsStatusGpsStatus::GpsModuleNotDetected => 0,
-            RtSbGpsStatusGpsStatus::_Other(x) => x,
+            RtSbGpsStatusGpsStatus::Other(x) => x,
         }
     }
 }

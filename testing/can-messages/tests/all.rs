@@ -4,8 +4,8 @@
 use arbitrary::{Arbitrary as _, Unstructured};
 use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, BigEndianMultiplexor, BigEndianMultiplexorMuxM291,
-    BoolMultiplexor, BoolMultiplexorMuxIndex, BoolMultiplexorMuxM1, CanError, ClashingNames,
-    ExtendedMultiplexor, ExtendedMultiplexorMuxIndex, ExtendedMultiplexorMuxM0,
+    BoolMultiplexor, BoolMultiplexorMuxIndex, BoolMultiplexorMuxM1, CanError, ClashingNames, Dolor,
+    DolorOneFloat, ExtendedMultiplexor, ExtendedMultiplexorMuxIndex, ExtendedMultiplexorMuxM0,
     FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, IntScaledMultiplexor,
     IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, Messages, MsgExtendedId,
     MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, MultiplexedEnum,
@@ -21,7 +21,7 @@ use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
 #[test]
 fn check_range_value_error() {
-    let result = Bar::new(1, 2.0, BarThree::Onest, BarFour::_Other(4), BarType::X1on);
+    let result = Bar::new(1, 2.0, BarThree::Onest, BarFour::Other(4), BarType::X1on);
     assert_eq!(
         result.unwrap_err(),
         CanError::ParameterOutOfRange {
@@ -307,13 +307,13 @@ fn enum_setters_and_getters_are_symmetrical() {
     bar.set_three(BarThree::Oner).unwrap();
     assert_eq!(bar.three(), BarThree::Oner);
 
-    // Raw / undescribed values remain settable via the `_Other` variant.
-    bar.set_three(BarThree::_Other(3)).unwrap();
+    // Raw / undescribed values remain settable via the `Other` variant.
+    bar.set_three(BarThree::Other(3)).unwrap();
     assert_eq!(bar.three(), BarThree::Onest);
 
     // Out-of-range raw values still produce an error.
     assert_eq!(
-        bar.set_three(BarThree::_Other(8)),
+        bar.set_three(BarThree::Other(8)),
         Err(CanError::ParameterOutOfRange {
             message_id: Id::Standard(StandardId::new(512).unwrap())
         })
@@ -338,7 +338,7 @@ fn scaled_signed_enum_matches_raw_values() {
     };
     assert_eq!(state(0xff), ScaledSignalsState::Invalid);
     assert_eq!(state(1), ScaledSignalsState::On);
-    assert_eq!(state(0xfd), ScaledSignalsState::_Other(-1.5));
+    assert_eq!(state(0xfd), ScaledSignalsState::Other(-1.5));
 }
 
 /// Value descriptions list raw values, so neither the scaling nor the DBC range applies to them.
@@ -357,7 +357,7 @@ fn described_values_are_symmetrical() {
         (Half::On, 2, 1.0),
         (Half::Max, 4, 2.0),
         (Half::Invalid, 255, 127.5),
-        (Half::_Other(1.5), 3, 1.5),
+        (Half::Other(1.5), 3, 1.5),
     ] {
         m.set_half(value).unwrap();
         assert_eq!((m.half(), m.half_raw_val()), (value, raw));
@@ -380,7 +380,7 @@ fn described_values_are_symmetrical() {
         (Double::On, 1, 12),
         (Double::Reserved(254), 254, 518),
         (Double::Reserved(255), 255, 520),
-        (Double::_Other(14), 2, 14),
+        (Double::Other(14), 2, 14),
     ] {
         m.set_double(value).unwrap();
         assert_eq!((m.double(), m.double_raw_val()), (value, raw));
@@ -391,7 +391,7 @@ fn described_values_are_symmetrical() {
         (Shifted::Off, 0, -3),
         (Shifted::On, 1, -2),
         (Shifted::Invalid, 63, 60),
-        (Shifted::_Other(0), 3, 0),
+        (Shifted::Other(0), 3, 0),
     ] {
         m.set_shifted(value).unwrap();
         assert_eq!((m.shifted(), m.shifted_raw_val()), (value, raw));
@@ -403,7 +403,7 @@ fn described_values_are_symmetrical() {
         (Signed::Low, -2),
         (Signed::On, 1),
         (Signed::Invalid, -1),
-        (Signed::_Other(-100), -100),
+        (Signed::Other(-100), -100),
     ] {
         m.set_signed(value).unwrap();
         assert_eq!((m.signed(), m.signed_raw_val()), (value, raw));
@@ -411,7 +411,7 @@ fn described_values_are_symmetrical() {
     }
 
     // The opposite: a negative value of an unsigned signal
-    for (value, raw) in [(Bits::Invalid, 3), (Bits::On, 2), (Bits::_Other(1), 1)] {
+    for (value, raw) in [(Bits::Invalid, 3), (Bits::On, 2), (Bits::Other(1), 1)] {
         m.set_bits(value).unwrap();
         assert_eq!((m.bits(), m.bits_raw_val()), (value, raw));
         assert_eq!(u8::from(value), raw);
@@ -437,14 +437,14 @@ fn unusual_enums_are_symmetrical() {
     }
 
     // None of the descriptions fit, so there are no variants for them
-    m.set_undescribed(Undescribed::_Other(3)).unwrap();
-    let Undescribed::_Other(value) = m.undescribed();
+    m.set_undescribed(Undescribed::Other(3)).unwrap();
+    let Undescribed::Other(value) = m.undescribed();
     assert_eq!(value, 3);
 
     for (value, raw, physical) in [
         (Negated::Off, 0, 0),
         (Negated::Invalid, 255, -255),
-        (Negated::_Other(-7), 7, -7),
+        (Negated::Other(-7), 7, -7),
     ] {
         m.set_negated(value).unwrap();
         assert_eq!((m.negated(), m.negated_raw_val()), (value, raw));
@@ -464,7 +464,7 @@ fn multiplexed_enum() {
     for (value, raw) in [
         (Level::On, 2),
         (Level::Invalid, 255),
-        (Level::_Other(1.5), 3),
+        (Level::Other(1.5), 3),
     ] {
         let mut m1 = MultiplexedEnumMuxM1::new();
         m1.set_level(value).unwrap();
@@ -474,6 +474,20 @@ fn multiplexed_enum() {
         let MultiplexedEnumMuxIndex::M1(m1) = m.mux_multiplexed().unwrap();
         assert_eq!(m1.level(), value);
     }
+}
+
+#[test]
+fn value_described_as_other() {
+    let mut m = Dolor::new(DolorOneFloat::XOther).unwrap();
+    assert_eq!(
+        (m.one_float(), m.one_float_raw_val()),
+        (DolorOneFloat::XOther, 5)
+    );
+    m.set_one_float(DolorOneFloat::Other(2.0)).unwrap();
+    assert_eq!(
+        (m.one_float(), m.one_float_raw_val()),
+        (DolorOneFloat::Other(2.0), 4)
+    );
 }
 
 /// Setting these would be read back as another variant.

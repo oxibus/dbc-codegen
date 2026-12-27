@@ -4933,7 +4933,7 @@ impl Bremse53 {
             2 => Bremse53DiagFl::SignalError,
             1 => Bremse53DiagFl::LineError,
             0 => Bremse53DiagFl::SignalOk,
-            _ => Bremse53DiagFl::_Other(self.diag_fl_phys_val()),
+            _ => Bremse53DiagFl::Other(self.diag_fl_phys_val()),
         }
     }
     #[inline(always)]
@@ -4962,7 +4962,7 @@ impl Bremse53 {
             Bremse53DiagFl::SignalError => self.set_diag_fl_raw_val(2),
             Bremse53DiagFl::LineError => self.set_diag_fl_raw_val(1),
             Bremse53DiagFl::SignalOk => self.set_diag_fl_raw_val(0),
-            Bremse53DiagFl::_Other(v) => self.set_diag_fl_phys_val(v)?,
+            Bremse53DiagFl::Other(v) => self.set_diag_fl_phys_val(v)?,
         }
         Ok(())
     }
@@ -4991,7 +4991,7 @@ impl Bremse53 {
             2 => Bremse53DiagFr::SignalError,
             1 => Bremse53DiagFr::LineError,
             0 => Bremse53DiagFr::SignalOk,
-            _ => Bremse53DiagFr::_Other(self.diag_fr_phys_val()),
+            _ => Bremse53DiagFr::Other(self.diag_fr_phys_val()),
         }
     }
     #[inline(always)]
@@ -5020,7 +5020,7 @@ impl Bremse53 {
             Bremse53DiagFr::SignalError => self.set_diag_fr_raw_val(2),
             Bremse53DiagFr::LineError => self.set_diag_fr_raw_val(1),
             Bremse53DiagFr::SignalOk => self.set_diag_fr_raw_val(0),
-            Bremse53DiagFr::_Other(v) => self.set_diag_fr_phys_val(v)?,
+            Bremse53DiagFr::Other(v) => self.set_diag_fr_phys_val(v)?,
         }
         Ok(())
     }
@@ -5049,7 +5049,7 @@ impl Bremse53 {
             2 => Bremse53DiagRl::SignalError,
             1 => Bremse53DiagRl::LineError,
             0 => Bremse53DiagRl::SignalOk,
-            _ => Bremse53DiagRl::_Other(self.diag_rl_phys_val()),
+            _ => Bremse53DiagRl::Other(self.diag_rl_phys_val()),
         }
     }
     #[inline(always)]
@@ -5078,7 +5078,7 @@ impl Bremse53 {
             Bremse53DiagRl::SignalError => self.set_diag_rl_raw_val(2),
             Bremse53DiagRl::LineError => self.set_diag_rl_raw_val(1),
             Bremse53DiagRl::SignalOk => self.set_diag_rl_raw_val(0),
-            Bremse53DiagRl::_Other(v) => self.set_diag_rl_phys_val(v)?,
+            Bremse53DiagRl::Other(v) => self.set_diag_rl_phys_val(v)?,
         }
         Ok(())
     }
@@ -5107,7 +5107,7 @@ impl Bremse53 {
             2 => Bremse53DiagRr::SignalError,
             1 => Bremse53DiagRr::LineError,
             0 => Bremse53DiagRr::SignalOk,
-            _ => Bremse53DiagRr::_Other(self.diag_rr_phys_val()),
+            _ => Bremse53DiagRr::Other(self.diag_rr_phys_val()),
         }
     }
     #[inline(always)]
@@ -5136,7 +5136,7 @@ impl Bremse53 {
             Bremse53DiagRr::SignalError => self.set_diag_rr_raw_val(2),
             Bremse53DiagRr::LineError => self.set_diag_rr_raw_val(1),
             Bremse53DiagRr::SignalOk => self.set_diag_rr_raw_val(0),
-            Bremse53DiagRr::_Other(v) => self.set_diag_rr_phys_val(v)?,
+            Bremse53DiagRr::Other(v) => self.set_diag_rr_phys_val(v)?,
         }
         Ok(())
     }
@@ -5380,7 +5380,7 @@ impl Bremse53 {
             2 => Bremse53AbsFaultInfo::ActiveFaultsStored,
             1 => Bremse53AbsFaultInfo::InactiveFaultsStored,
             0 => Bremse53AbsFaultInfo::NoFaultsStored,
-            _ => Bremse53AbsFaultInfo::_Other(self.abs_fault_info_phys_val()),
+            _ => Bremse53AbsFaultInfo::Other(self.abs_fault_info_phys_val()),
         }
     }
     #[inline(always)]
@@ -5416,7 +5416,7 @@ impl Bremse53 {
                 self.set_abs_fault_info_raw_val(1)
             }
             Bremse53AbsFaultInfo::NoFaultsStored => self.set_abs_fault_info_raw_val(0),
-            Bremse53AbsFaultInfo::_Other(v) => self.set_abs_fault_info_phys_val(v)?,
+            Bremse53AbsFaultInfo::Other(v) => self.set_abs_fault_info_phys_val(v)?,
         }
         Ok(())
     }
@@ -5533,7 +5533,7 @@ pub enum Bremse53DiagFl {
     LineError,
     SignalOk,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<Bremse53DiagFl> for u8 {
     fn from(val: Bremse53DiagFl) -> u8 {
@@ -5541,7 +5541,7 @@ impl From<Bremse53DiagFl> for u8 {
             Bremse53DiagFl::SignalError => 2,
             Bremse53DiagFl::LineError => 1,
             Bremse53DiagFl::SignalOk => 0,
-            Bremse53DiagFl::_Other(x) => x,
+            Bremse53DiagFl::Other(x) => x,
         }
     }
 }
@@ -5552,7 +5552,7 @@ pub enum Bremse53DiagFr {
     LineError,
     SignalOk,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<Bremse53DiagFr> for u8 {
     fn from(val: Bremse53DiagFr) -> u8 {
@@ -5560,7 +5560,7 @@ impl From<Bremse53DiagFr> for u8 {
             Bremse53DiagFr::SignalError => 2,
             Bremse53DiagFr::LineError => 1,
             Bremse53DiagFr::SignalOk => 0,
-            Bremse53DiagFr::_Other(x) => x,
+            Bremse53DiagFr::Other(x) => x,
         }
     }
 }
@@ -5571,7 +5571,7 @@ pub enum Bremse53DiagRl {
     LineError,
     SignalOk,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<Bremse53DiagRl> for u8 {
     fn from(val: Bremse53DiagRl) -> u8 {
@@ -5579,7 +5579,7 @@ impl From<Bremse53DiagRl> for u8 {
             Bremse53DiagRl::SignalError => 2,
             Bremse53DiagRl::LineError => 1,
             Bremse53DiagRl::SignalOk => 0,
-            Bremse53DiagRl::_Other(x) => x,
+            Bremse53DiagRl::Other(x) => x,
         }
     }
 }
@@ -5590,7 +5590,7 @@ pub enum Bremse53DiagRr {
     LineError,
     SignalOk,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<Bremse53DiagRr> for u8 {
     fn from(val: Bremse53DiagRr) -> u8 {
@@ -5598,7 +5598,7 @@ impl From<Bremse53DiagRr> for u8 {
             Bremse53DiagRr::SignalError => 2,
             Bremse53DiagRr::LineError => 1,
             Bremse53DiagRr::SignalOk => 0,
-            Bremse53DiagRr::_Other(x) => x,
+            Bremse53DiagRr::Other(x) => x,
         }
     }
 }
@@ -5609,7 +5609,7 @@ pub enum Bremse53AbsFaultInfo {
     InactiveFaultsStored,
     NoFaultsStored,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<Bremse53AbsFaultInfo> for u8 {
     fn from(val: Bremse53AbsFaultInfo) -> u8 {
@@ -5617,7 +5617,7 @@ impl From<Bremse53AbsFaultInfo> for u8 {
             Bremse53AbsFaultInfo::ActiveFaultsStored => 2,
             Bremse53AbsFaultInfo::InactiveFaultsStored => 1,
             Bremse53AbsFaultInfo::NoFaultsStored => 0,
-            Bremse53AbsFaultInfo::_Other(x) => x,
+            Bremse53AbsFaultInfo::Other(x) => x,
         }
     }
 }

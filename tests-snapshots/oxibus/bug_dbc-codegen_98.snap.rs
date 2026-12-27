@@ -210,7 +210,7 @@ pub enum TestInputTestInputMux {
     Multiplexer3,
     Multiplexer4,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<TestInputTestInputMux> for u8 {
     fn from(val: TestInputTestInputMux) -> u8 {
@@ -219,7 +219,7 @@ impl From<TestInputTestInputMux> for u8 {
             TestInputTestInputMux::Multiplexer2 => 1,
             TestInputTestInputMux::Multiplexer3 => 2,
             TestInputTestInputMux::Multiplexer4 => 3,
-            TestInputTestInputMux::_Other(x) => x,
+            TestInputTestInputMux::Other(x) => x,
         }
     }
 }
@@ -609,7 +609,7 @@ pub enum TestOutputTestOutputMux {
     Multiplexer3Out,
     Multiplexer4Out,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<TestOutputTestOutputMux> for u8 {
     fn from(val: TestOutputTestOutputMux) -> u8 {
@@ -618,7 +618,7 @@ impl From<TestOutputTestOutputMux> for u8 {
             TestOutputTestOutputMux::Multiplexer2Out => 1,
             TestOutputTestOutputMux::Multiplexer3Out => 2,
             TestOutputTestOutputMux::Multiplexer4Out => 3,
-            TestOutputTestOutputMux::_Other(x) => x,
+            TestOutputTestOutputMux::Other(x) => x,
         }
     }
 }

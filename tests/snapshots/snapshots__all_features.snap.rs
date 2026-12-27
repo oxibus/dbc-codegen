@@ -532,7 +532,7 @@ impl Bar {
             1 => BarThree::On,
             2 => BarThree::Oner,
             3 => BarThree::Onest,
-            _ => BarThree::_Other(self.three_phys_val()),
+            _ => BarThree::Other(self.three_phys_val()),
         }
     }
     #[inline(always)]
@@ -562,7 +562,7 @@ impl Bar {
             BarThree::On => self.set_three_raw_val(1),
             BarThree::Oner => self.set_three_raw_val(2),
             BarThree::Onest => self.set_three_raw_val(3),
-            BarThree::_Other(v) => self.set_three_phys_val(v)?,
+            BarThree::Other(v) => self.set_three_phys_val(v)?,
         }
         Ok(())
     }
@@ -595,7 +595,7 @@ impl Bar {
             1 => BarFour::On,
             2 => BarFour::Oner,
             3 => BarFour::Onest,
-            _ => BarFour::_Other(self.four_phys_val()),
+            _ => BarFour::Other(self.four_phys_val()),
         }
     }
     #[inline(always)]
@@ -625,7 +625,7 @@ impl Bar {
             BarFour::On => self.set_four_raw_val(1),
             BarFour::Oner => self.set_four_raw_val(2),
             BarFour::Onest => self.set_four_raw_val(3),
-            BarFour::_Other(v) => self.set_four_phys_val(v)?,
+            BarFour::Other(v) => self.set_four_phys_val(v)?,
         }
         Ok(())
     }
@@ -656,7 +656,7 @@ impl Bar {
         match self.xtype_raw_val() {
             0 => BarType::X0off,
             1 => BarType::X1on,
-            _ => BarType::_Other(self.xtype_phys_val()),
+            _ => BarType::Other(self.xtype_phys_val()),
         }
     }
     #[inline(always)]
@@ -684,7 +684,7 @@ impl Bar {
         match value {
             BarType::X0off => self.set_xtype_raw_val(0),
             BarType::X1on => self.set_xtype_raw_val(1),
-            BarType::_Other(v) => self.set_xtype_phys_val(v)?,
+            BarType::Other(v) => self.set_xtype_phys_val(v)?,
         }
         Ok(())
     }
@@ -763,9 +763,9 @@ impl<'a> Arbitrary<'a> for Bar {
         Bar::new(
                 u.int_in_range(0..=3)?,
                 u.float_in_range(0_f32..=99.45_f32)?,
-                BarThree::_Other(u.int_in_range(0..=7)?),
-                BarFour::_Other(u.int_in_range(0..=3)?),
-                BarType::_Other(u.int_in_range(0..=1)? == 1),
+                BarThree::Other(u.int_in_range(0..=7)?),
+                BarFour::Other(u.int_in_range(0..=3)?),
+                BarType::Other(u.int_in_range(0..=1)? == 1),
             )
             .map_err(|_| arbitrary::Error::IncorrectFormat)
     }
@@ -782,7 +782,7 @@ pub enum BarThree {
     Oner,
     Onest,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<BarThree> for u8 {
     fn from(val: BarThree) -> u8 {
@@ -791,7 +791,7 @@ impl From<BarThree> for u8 {
             BarThree::On => 1,
             BarThree::Oner => 2,
             BarThree::Onest => 3,
-            BarThree::_Other(x) => x,
+            BarThree::Other(x) => x,
         }
     }
 }
@@ -807,7 +807,7 @@ pub enum BarFour {
     Oner,
     Onest,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<BarFour> for u8 {
     fn from(val: BarFour) -> u8 {
@@ -816,7 +816,7 @@ impl From<BarFour> for u8 {
             BarFour::On => 1,
             BarFour::Oner => 2,
             BarFour::Onest => 3,
-            BarFour::_Other(x) => x,
+            BarFour::Other(x) => x,
         }
     }
 }
@@ -830,14 +830,14 @@ pub enum BarType {
     X0off,
     X1on,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<BarType> for bool {
     fn from(val: BarType) -> bool {
         match val {
             BarType::X0off => false,
             BarType::X1on => true,
-            BarType::_Other(x) => x,
+            BarType::Other(x) => x,
         }
     }
 }
@@ -883,7 +883,7 @@ impl X4wd {
             1 => X4wd4drive::X2wd,
             2 => X4wd4drive::X4wd,
             3 => X4wd4drive::All,
-            _ => X4wd4drive::_Other(self.x4drive_phys_val()),
+            _ => X4wd4drive::Other(self.x4drive_phys_val()),
         }
     }
     #[inline(always)]
@@ -913,7 +913,7 @@ impl X4wd {
             X4wd4drive::X2wd => self.set_x4drive_raw_val(1),
             X4wd4drive::X4wd => self.set_x4drive_raw_val(2),
             X4wd4drive::All => self.set_x4drive_raw_val(3),
-            X4wd4drive::_Other(v) => self.set_x4drive_phys_val(v)?,
+            X4wd4drive::Other(v) => self.set_x4drive_phys_val(v)?,
         }
         Ok(())
     }
@@ -990,7 +990,7 @@ impl defmt::Format for X4wd {
 #[cfg(feature = "arb")]
 impl<'a> Arbitrary<'a> for X4wd {
     fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
-        X4wd::new(X4wd4drive::_Other(u.int_in_range(0..=7)?))
+        X4wd::new(X4wd4drive::Other(u.int_in_range(0..=7)?))
             .map_err(|_| arbitrary::Error::IncorrectFormat)
     }
 }
@@ -1006,7 +1006,7 @@ pub enum X4wd4drive {
     X4wd,
     All,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<X4wd4drive> for u8 {
     fn from(val: X4wd4drive) -> u8 {
@@ -1015,7 +1015,7 @@ impl From<X4wd4drive> for u8 {
             X4wd4drive::X2wd => 1,
             X4wd4drive::X4wd => 2,
             X4wd4drive::All => 3,
-            X4wd4drive::_Other(x) => x,
+            X4wd4drive::Other(x) => x,
         }
     }
 }
@@ -1396,8 +1396,8 @@ impl Dolor {
     pub fn one_float(&self) -> DolorOneFloat {
         match self.one_float_raw_val() {
             3 => DolorOneFloat::Dolor,
-            5 => DolorOneFloat::Other,
-            _ => DolorOneFloat::_Other(self.one_float_phys_val()),
+            5 => DolorOneFloat::XOther,
+            _ => DolorOneFloat::Other(self.one_float_phys_val()),
         }
     }
     #[inline(always)]
@@ -1431,8 +1431,8 @@ impl Dolor {
     pub fn set_one_float(&mut self, value: DolorOneFloat) -> Result<(), CanError> {
         match value {
             DolorOneFloat::Dolor => self.set_one_float_raw_val(3),
-            DolorOneFloat::Other => self.set_one_float_raw_val(5),
-            DolorOneFloat::_Other(v) => self.set_one_float_phys_val(v)?,
+            DolorOneFloat::XOther => self.set_one_float_raw_val(5),
+            DolorOneFloat::Other(v) => self.set_one_float_phys_val(v)?,
         }
         Ok(())
     }
@@ -1515,7 +1515,7 @@ impl defmt::Format for Dolor {
 #[cfg(feature = "arb")]
 impl<'a> Arbitrary<'a> for Dolor {
     fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
-        Dolor::new(DolorOneFloat::_Other(u.float_in_range(0_f32..=130_f32)?))
+        Dolor::new(DolorOneFloat::Other(u.float_in_range(0_f32..=130_f32)?))
             .map_err(|_| arbitrary::Error::IncorrectFormat)
     }
 }
@@ -1527,16 +1527,16 @@ impl<'a> Arbitrary<'a> for Dolor {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 pub enum DolorOneFloat {
     Dolor,
-    Other,
+    XOther,
     /// The physical value, if the raw value has no description.
-    _Other(f32),
+    Other(f32),
 }
 impl From<DolorOneFloat> for f32 {
     fn from(val: DolorOneFloat) -> f32 {
         let signal: u16 = match val {
             DolorOneFloat::Dolor => 3,
-            DolorOneFloat::Other => 5,
-            DolorOneFloat::_Other(x) => return x,
+            DolorOneFloat::XOther => 5,
+            DolorOneFloat::Other(x) => return x,
         };
         let factor = 0.5_f32;
         let offset = 0_f32;
@@ -2645,7 +2645,7 @@ impl ScaledSignals {
             -1 => ScaledSignalsState::Invalid,
             0 => ScaledSignalsState::Off,
             1 => ScaledSignalsState::On,
-            _ => ScaledSignalsState::_Other(self.state_phys_val()),
+            _ => ScaledSignalsState::Other(self.state_phys_val()),
         }
     }
     #[inline(always)]
@@ -2678,7 +2678,7 @@ impl ScaledSignals {
             ScaledSignalsState::Invalid => self.set_state_raw_val(-1),
             ScaledSignalsState::Off => self.set_state_raw_val(0),
             ScaledSignalsState::On => self.set_state_raw_val(1),
-            ScaledSignalsState::_Other(v) => self.set_state_phys_val(v)?,
+            ScaledSignalsState::Other(v) => self.set_state_phys_val(v)?,
         }
         Ok(())
     }
@@ -2817,7 +2817,7 @@ impl defmt::Format for ScaledSignals {
 impl<'a> Arbitrary<'a> for ScaledSignals {
     fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
         ScaledSignals::new(
-                ScaledSignalsState::_Other(u.float_in_range(-64_f32..=63.5_f32)?),
+                ScaledSignalsState::Other(u.float_in_range(-64_f32..=63.5_f32)?),
                 u.int_in_range(-255..=0)?,
             )
             .map_err(|_| arbitrary::Error::IncorrectFormat)
@@ -2834,7 +2834,7 @@ pub enum ScaledSignalsState {
     Off,
     On,
     /// The physical value, if the raw value has no description.
-    _Other(f32),
+    Other(f32),
 }
 impl From<ScaledSignalsState> for f32 {
     fn from(val: ScaledSignalsState) -> f32 {
@@ -2842,7 +2842,7 @@ impl From<ScaledSignalsState> for f32 {
             ScaledSignalsState::Invalid => -1,
             ScaledSignalsState::Off => 0,
             ScaledSignalsState::On => 1,
-            ScaledSignalsState::_Other(x) => return x,
+            ScaledSignalsState::Other(x) => return x,
         };
         let factor = 0.5_f32;
         let offset = 0_f32;
@@ -5804,7 +5804,7 @@ impl SingleBits {
         match self.inverted_enum_raw_val() {
             0 => SingleBitsInvertedEnum::Active,
             1 => SingleBitsInvertedEnum::Idle,
-            _ => SingleBitsInvertedEnum::_Other(self.inverted_enum_phys_val()),
+            _ => SingleBitsInvertedEnum::Other(self.inverted_enum_phys_val()),
         }
     }
     #[inline(always)]
@@ -5835,7 +5835,7 @@ impl SingleBits {
         match value {
             SingleBitsInvertedEnum::Active => self.set_inverted_enum_raw_val(0),
             SingleBitsInvertedEnum::Idle => self.set_inverted_enum_raw_val(1),
-            SingleBitsInvertedEnum::_Other(v) => self.set_inverted_enum_phys_val(v)?,
+            SingleBitsInvertedEnum::Other(v) => self.set_inverted_enum_phys_val(v)?,
         }
         Ok(())
     }
@@ -5892,7 +5892,7 @@ impl SingleBits {
         match self.signed_enum_raw_val() {
             -1 => SingleBitsSignedEnum::On,
             0 => SingleBitsSignedEnum::Off,
-            _ => SingleBitsSignedEnum::_Other(self.signed_enum_phys_val()),
+            _ => SingleBitsSignedEnum::Other(self.signed_enum_phys_val()),
         }
     }
     #[inline(always)]
@@ -5924,7 +5924,7 @@ impl SingleBits {
         match value {
             SingleBitsSignedEnum::On => self.set_signed_enum_raw_val(-1),
             SingleBitsSignedEnum::Off => self.set_signed_enum_raw_val(0),
-            SingleBitsSignedEnum::_Other(v) => self.set_signed_enum_phys_val(v)?,
+            SingleBitsSignedEnum::Other(v) => self.set_signed_enum_phys_val(v)?,
         }
         Ok(())
     }
@@ -6078,9 +6078,9 @@ impl<'a> Arbitrary<'a> for SingleBits {
     fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
         SingleBits::new(
                 u.int_in_range(0..=1)? == 1,
-                SingleBitsInvertedEnum::_Other(u.int_in_range(0..=1)? == 1),
+                SingleBitsInvertedEnum::Other(u.int_in_range(0..=1)? == 1),
                 u.int_in_range(0..=1)? == 1,
-                SingleBitsSignedEnum::_Other(u.int_in_range(0..=1)? == 1),
+                SingleBitsSignedEnum::Other(u.int_in_range(0..=1)? == 1),
                 u.int_in_range(0..=1)? == 1,
                 u.int_in_range(0..=1)? == 1,
             )
@@ -6097,14 +6097,14 @@ pub enum SingleBitsInvertedEnum {
     Active,
     Idle,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<SingleBitsInvertedEnum> for bool {
     fn from(val: SingleBitsInvertedEnum) -> bool {
         match val {
             SingleBitsInvertedEnum::Active => true,
             SingleBitsInvertedEnum::Idle => false,
-            SingleBitsInvertedEnum::_Other(x) => x,
+            SingleBitsInvertedEnum::Other(x) => x,
         }
     }
 }
@@ -6118,14 +6118,14 @@ pub enum SingleBitsSignedEnum {
     On,
     Off,
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<SingleBitsSignedEnum> for bool {
     fn from(val: SingleBitsSignedEnum) -> bool {
         match val {
             SingleBitsSignedEnum::On => true,
             SingleBitsSignedEnum::Off => false,
-            SingleBitsSignedEnum::_Other(x) => x,
+            SingleBitsSignedEnum::Other(x) => x,
         }
     }
 }
@@ -6193,7 +6193,7 @@ impl ScaledEnums {
             2 => ScaledEnumsHalf::On,
             4 => ScaledEnumsHalf::Max,
             255 => ScaledEnumsHalf::Invalid,
-            _ => ScaledEnumsHalf::_Other(self.half_phys_val()),
+            _ => ScaledEnumsHalf::Other(self.half_phys_val()),
         }
     }
     #[inline(always)]
@@ -6226,7 +6226,7 @@ impl ScaledEnums {
             ScaledEnumsHalf::On => self.set_half_raw_val(2),
             ScaledEnumsHalf::Max => self.set_half_raw_val(4),
             ScaledEnumsHalf::Invalid => self.set_half_raw_val(255),
-            ScaledEnumsHalf::_Other(v) => self.set_half_phys_val(v)?,
+            ScaledEnumsHalf::Other(v) => self.set_half_phys_val(v)?,
         }
         Ok(())
     }
@@ -6261,7 +6261,7 @@ impl ScaledEnums {
         match self.tenth_raw_val() {
             v @ (3 | 7) => ScaledEnumsTenth::Reserved(v),
             8 => ScaledEnumsTenth::On,
-            _ => ScaledEnumsTenth::_Other(self.tenth_phys_val()),
+            _ => ScaledEnumsTenth::Other(self.tenth_phys_val()),
         }
     }
     #[inline(always)]
@@ -6297,7 +6297,7 @@ impl ScaledEnums {
                 });
             }
             ScaledEnumsTenth::On => self.set_tenth_raw_val(8),
-            ScaledEnumsTenth::_Other(v) => self.set_tenth_phys_val(v)?,
+            ScaledEnumsTenth::Other(v) => self.set_tenth_phys_val(v)?,
         }
         Ok(())
     }
@@ -6333,7 +6333,7 @@ impl ScaledEnums {
             0 => ScaledEnumsDouble::Off,
             1 => ScaledEnumsDouble::On,
             v @ (254 | 255) => ScaledEnumsDouble::Reserved(v),
-            _ => ScaledEnumsDouble::_Other(self.double_phys_val()),
+            _ => ScaledEnumsDouble::Other(self.double_phys_val()),
         }
     }
     #[inline(always)]
@@ -6369,7 +6369,7 @@ impl ScaledEnums {
                     message_id: ScaledEnums::MESSAGE_ID,
                 });
             }
-            ScaledEnumsDouble::_Other(v) => self.set_double_phys_val(v)?,
+            ScaledEnumsDouble::Other(v) => self.set_double_phys_val(v)?,
         }
         Ok(())
     }
@@ -6405,7 +6405,7 @@ impl ScaledEnums {
             -2 => ScaledEnumsSigned::Low,
             1 => ScaledEnumsSigned::On,
             -1 => ScaledEnumsSigned::Invalid,
-            _ => ScaledEnumsSigned::_Other(self.signed_phys_val()),
+            _ => ScaledEnumsSigned::Other(self.signed_phys_val()),
         }
     }
     #[inline(always)]
@@ -6435,7 +6435,7 @@ impl ScaledEnums {
             ScaledEnumsSigned::Low => self.set_signed_raw_val(-2),
             ScaledEnumsSigned::On => self.set_signed_raw_val(1),
             ScaledEnumsSigned::Invalid => self.set_signed_raw_val(-1),
-            ScaledEnumsSigned::_Other(v) => self.set_signed_phys_val(v)?,
+            ScaledEnumsSigned::Other(v) => self.set_signed_phys_val(v)?,
         }
         Ok(())
     }
@@ -6462,7 +6462,7 @@ impl ScaledEnums {
         match self.bits_raw_val() {
             3 => ScaledEnumsBits::Invalid,
             2 => ScaledEnumsBits::On,
-            _ => ScaledEnumsBits::_Other(self.bits_phys_val()),
+            _ => ScaledEnumsBits::Other(self.bits_phys_val()),
         }
     }
     #[inline(always)]
@@ -6490,7 +6490,7 @@ impl ScaledEnums {
         match value {
             ScaledEnumsBits::Invalid => self.set_bits_raw_val(3),
             ScaledEnumsBits::On => self.set_bits_raw_val(2),
-            ScaledEnumsBits::_Other(v) => self.set_bits_phys_val(v)?,
+            ScaledEnumsBits::Other(v) => self.set_bits_phys_val(v)?,
         }
         Ok(())
     }
@@ -6522,7 +6522,7 @@ impl ScaledEnums {
             0 => ScaledEnumsShifted::Off,
             1 => ScaledEnumsShifted::On,
             63 => ScaledEnumsShifted::Invalid,
-            _ => ScaledEnumsShifted::_Other(self.shifted_phys_val()),
+            _ => ScaledEnumsShifted::Other(self.shifted_phys_val()),
         }
     }
     #[inline(always)]
@@ -6553,7 +6553,7 @@ impl ScaledEnums {
             ScaledEnumsShifted::Off => self.set_shifted_raw_val(0),
             ScaledEnumsShifted::On => self.set_shifted_raw_val(1),
             ScaledEnumsShifted::Invalid => self.set_shifted_raw_val(63),
-            ScaledEnumsShifted::_Other(v) => self.set_shifted_phys_val(v)?,
+            ScaledEnumsShifted::Other(v) => self.set_shifted_phys_val(v)?,
         }
         Ok(())
     }
@@ -6647,12 +6647,12 @@ impl defmt::Format for ScaledEnums {
 impl<'a> Arbitrary<'a> for ScaledEnums {
     fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
         ScaledEnums::new(
-                ScaledEnumsHalf::_Other(u.float_in_range(0_f32..=100_f32)?),
-                ScaledEnumsTenth::_Other(u.float_in_range(0_f32..=0_f32)?),
-                ScaledEnumsDouble::_Other(u.int_in_range(10..=500)?),
-                ScaledEnumsSigned::_Other(u.int_in_range(-100..=100)?),
-                ScaledEnumsBits::_Other(u.int_in_range(0..=1)?),
-                ScaledEnumsShifted::_Other(u.int_in_range(0..=10)?),
+                ScaledEnumsHalf::Other(u.float_in_range(0_f32..=100_f32)?),
+                ScaledEnumsTenth::Other(u.float_in_range(0_f32..=0_f32)?),
+                ScaledEnumsDouble::Other(u.int_in_range(10..=500)?),
+                ScaledEnumsSigned::Other(u.int_in_range(-100..=100)?),
+                ScaledEnumsBits::Other(u.int_in_range(0..=1)?),
+                ScaledEnumsShifted::Other(u.int_in_range(0..=10)?),
             )
             .map_err(|_| arbitrary::Error::IncorrectFormat)
     }
@@ -6669,7 +6669,7 @@ pub enum ScaledEnumsHalf {
     Max,
     Invalid,
     /// The physical value, if the raw value has no description.
-    _Other(f32),
+    Other(f32),
 }
 impl From<ScaledEnumsHalf> for f32 {
     fn from(val: ScaledEnumsHalf) -> f32 {
@@ -6678,7 +6678,7 @@ impl From<ScaledEnumsHalf> for f32 {
             ScaledEnumsHalf::On => 2,
             ScaledEnumsHalf::Max => 4,
             ScaledEnumsHalf::Invalid => 255,
-            ScaledEnumsHalf::_Other(x) => return x,
+            ScaledEnumsHalf::Other(x) => return x,
         };
         let factor = 0.5_f32;
         let offset = 0_f32;
@@ -6696,14 +6696,14 @@ pub enum ScaledEnumsTenth {
     Reserved(u8),
     On,
     /// The physical value, if the raw value has no description.
-    _Other(f32),
+    Other(f32),
 }
 impl From<ScaledEnumsTenth> for f32 {
     fn from(val: ScaledEnumsTenth) -> f32 {
         let signal: u8 = match val {
             ScaledEnumsTenth::Reserved(v) => v,
             ScaledEnumsTenth::On => 8,
-            ScaledEnumsTenth::_Other(x) => return x,
+            ScaledEnumsTenth::Other(x) => return x,
         };
         let factor = 0.1_f32;
         let offset = -5_f32;
@@ -6722,7 +6722,7 @@ pub enum ScaledEnumsDouble {
     /// The raw value, because several values have this description.
     Reserved(u8),
     /// The physical value, if the raw value has no description.
-    _Other(u16),
+    Other(u16),
 }
 impl From<ScaledEnumsDouble> for u16 {
     fn from(val: ScaledEnumsDouble) -> u16 {
@@ -6730,7 +6730,7 @@ impl From<ScaledEnumsDouble> for u16 {
             ScaledEnumsDouble::Off => 0,
             ScaledEnumsDouble::On => 1,
             ScaledEnumsDouble::Reserved(v) => v,
-            ScaledEnumsDouble::_Other(x) => return x,
+            ScaledEnumsDouble::Other(x) => return x,
         };
         let factor = 2;
         u16::from(signal).saturating_mul(factor).saturating_add(10)
@@ -6747,7 +6747,7 @@ pub enum ScaledEnumsSigned {
     On,
     Invalid,
     /// The physical value, if the raw value has no description.
-    _Other(i8),
+    Other(i8),
 }
 impl From<ScaledEnumsSigned> for i8 {
     fn from(val: ScaledEnumsSigned) -> i8 {
@@ -6755,7 +6755,7 @@ impl From<ScaledEnumsSigned> for i8 {
             ScaledEnumsSigned::Low => -2,
             ScaledEnumsSigned::On => 1,
             ScaledEnumsSigned::Invalid => -1,
-            ScaledEnumsSigned::_Other(x) => x,
+            ScaledEnumsSigned::Other(x) => x,
         }
     }
 }
@@ -6770,7 +6770,7 @@ pub enum ScaledEnumsShifted {
     On,
     Invalid,
     /// The physical value, if the raw value has no description.
-    _Other(i8),
+    Other(i8),
 }
 impl From<ScaledEnumsShifted> for i8 {
     fn from(val: ScaledEnumsShifted) -> i8 {
@@ -6778,7 +6778,7 @@ impl From<ScaledEnumsShifted> for i8 {
             ScaledEnumsShifted::Off => 0,
             ScaledEnumsShifted::On => 1,
             ScaledEnumsShifted::Invalid => 63,
-            ScaledEnumsShifted::_Other(x) => return x,
+            ScaledEnumsShifted::Other(x) => return x,
         };
         let factor = 1;
         signal.cast_signed().saturating_mul(factor).saturating_sub(3)
@@ -6794,14 +6794,14 @@ pub enum ScaledEnumsBits {
     Invalid,
     On,
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<ScaledEnumsBits> for u8 {
     fn from(val: ScaledEnumsBits) -> u8 {
         match val {
             ScaledEnumsBits::Invalid => 3,
             ScaledEnumsBits::On => 2,
-            ScaledEnumsBits::_Other(x) => x,
+            ScaledEnumsBits::Other(x) => x,
         }
     }
 }
@@ -6858,7 +6858,7 @@ impl UnusualEnums {
     pub fn bit(&self) -> UnusualEnumsBit {
         match self.bit_raw_val() {
             v @ (0 | 1) => UnusualEnumsBit::Any(v),
-            _ => UnusualEnumsBit::_Other(self.bit_phys_val()),
+            _ => UnusualEnumsBit::Other(self.bit_phys_val()),
         }
     }
     #[inline(always)]
@@ -6890,7 +6890,7 @@ impl UnusualEnums {
                     message_id: UnusualEnums::MESSAGE_ID,
                 });
             }
-            UnusualEnumsBit::_Other(v) => self.set_bit_phys_val(v)?,
+            UnusualEnumsBit::Other(v) => self.set_bit_phys_val(v)?,
         }
         Ok(())
     }
@@ -6910,7 +6910,7 @@ impl UnusualEnums {
     pub fn inverted(&self) -> UnusualEnumsInverted {
         match self.inverted_raw_val() {
             v @ (0 | 1) => UnusualEnumsInverted::Any(v),
-            _ => UnusualEnumsInverted::_Other(self.inverted_phys_val()),
+            _ => UnusualEnumsInverted::Other(self.inverted_phys_val()),
         }
     }
     #[inline(always)]
@@ -6942,7 +6942,7 @@ impl UnusualEnums {
                     message_id: UnusualEnums::MESSAGE_ID,
                 });
             }
-            UnusualEnumsInverted::_Other(v) => self.set_inverted_phys_val(v)?,
+            UnusualEnumsInverted::Other(v) => self.set_inverted_phys_val(v)?,
         }
         Ok(())
     }
@@ -6960,7 +6960,7 @@ impl UnusualEnums {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn undescribed(&self) -> UnusualEnumsUndescribed {
-        UnusualEnumsUndescribed::_Other(self.undescribed_phys_val())
+        UnusualEnumsUndescribed::Other(self.undescribed_phys_val())
     }
     #[inline(always)]
     fn undescribed_phys_val(&self) -> u8 {
@@ -6988,7 +6988,7 @@ impl UnusualEnums {
         value: UnusualEnumsUndescribed,
     ) -> Result<(), CanError> {
         match value {
-            UnusualEnumsUndescribed::_Other(v) => self.set_undescribed_phys_val(v)?,
+            UnusualEnumsUndescribed::Other(v) => self.set_undescribed_phys_val(v)?,
         }
         Ok(())
     }
@@ -7019,7 +7019,7 @@ impl UnusualEnums {
         match self.negated_raw_val() {
             0 => UnusualEnumsNegated::Off,
             255 => UnusualEnumsNegated::Invalid,
-            _ => UnusualEnumsNegated::_Other(self.negated_phys_val()),
+            _ => UnusualEnumsNegated::Other(self.negated_phys_val()),
         }
     }
     #[inline(always)]
@@ -7049,7 +7049,7 @@ impl UnusualEnums {
         match value {
             UnusualEnumsNegated::Off => self.set_negated_raw_val(0),
             UnusualEnumsNegated::Invalid => self.set_negated_raw_val(255),
-            UnusualEnumsNegated::_Other(v) => self.set_negated_phys_val(v)?,
+            UnusualEnumsNegated::Other(v) => self.set_negated_phys_val(v)?,
         }
         Ok(())
     }
@@ -7084,7 +7084,7 @@ impl UnusualEnums {
         match self.wide_raw_val() {
             -9223372036854775808 => UnusualEnumsWide::Min,
             -1 => UnusualEnumsWide::Invalid,
-            _ => UnusualEnumsWide::_Other(self.wide_phys_val()),
+            _ => UnusualEnumsWide::Other(self.wide_phys_val()),
         }
     }
     #[inline(always)]
@@ -7124,7 +7124,7 @@ impl UnusualEnums {
         match value {
             UnusualEnumsWide::Min => self.set_wide_raw_val(-9223372036854775808),
             UnusualEnumsWide::Invalid => self.set_wide_raw_val(-1),
-            UnusualEnumsWide::_Other(v) => self.set_wide_phys_val(v)?,
+            UnusualEnumsWide::Other(v) => self.set_wide_phys_val(v)?,
         }
         Ok(())
     }
@@ -7215,11 +7215,11 @@ impl defmt::Format for UnusualEnums {
 impl<'a> Arbitrary<'a> for UnusualEnums {
     fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
         UnusualEnums::new(
-                UnusualEnumsBit::_Other(u.int_in_range(0..=1)? == 1),
-                UnusualEnumsInverted::_Other(u.int_in_range(0..=1)? == 1),
-                UnusualEnumsUndescribed::_Other(u.int_in_range(0..=3)?),
-                UnusualEnumsNegated::_Other(u.int_in_range(-250..=0)?),
-                UnusualEnumsWide::_Other(u.int_in_range(0..=0)?),
+                UnusualEnumsBit::Other(u.int_in_range(0..=1)? == 1),
+                UnusualEnumsInverted::Other(u.int_in_range(0..=1)? == 1),
+                UnusualEnumsUndescribed::Other(u.int_in_range(0..=3)?),
+                UnusualEnumsNegated::Other(u.int_in_range(-250..=0)?),
+                UnusualEnumsWide::Other(u.int_in_range(0..=0)?),
             )
             .map_err(|_| arbitrary::Error::IncorrectFormat)
     }
@@ -7234,13 +7234,13 @@ pub enum UnusualEnumsBit {
     /// The raw value, because several values have this description.
     Any(u8),
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<UnusualEnumsBit> for bool {
     fn from(val: UnusualEnumsBit) -> bool {
         match val {
             UnusualEnumsBit::Any(v) => v != 0,
-            UnusualEnumsBit::_Other(x) => x,
+            UnusualEnumsBit::Other(x) => x,
         }
     }
 }
@@ -7254,13 +7254,13 @@ pub enum UnusualEnumsInverted {
     /// The raw value, because several values have this description.
     Any(u8),
     /// The physical value, if the raw value has no description.
-    _Other(bool),
+    Other(bool),
 }
 impl From<UnusualEnumsInverted> for bool {
     fn from(val: UnusualEnumsInverted) -> bool {
         match val {
             UnusualEnumsInverted::Any(v) => v == 0,
-            UnusualEnumsInverted::_Other(x) => x,
+            UnusualEnumsInverted::Other(x) => x,
         }
     }
 }
@@ -7272,12 +7272,12 @@ impl From<UnusualEnumsInverted> for bool {
 #[cfg_attr(feature = "serde", derive(Deserialize))]
 pub enum UnusualEnumsUndescribed {
     /// The physical value, if the raw value has no description.
-    _Other(u8),
+    Other(u8),
 }
 impl From<UnusualEnumsUndescribed> for u8 {
     fn from(val: UnusualEnumsUndescribed) -> u8 {
         match val {
-            UnusualEnumsUndescribed::_Other(x) => x,
+            UnusualEnumsUndescribed::Other(x) => x,
         }
     }
 }
@@ -7291,14 +7291,14 @@ pub enum UnusualEnumsNegated {
     Off,
     Invalid,
     /// The physical value, if the raw value has no description.
-    _Other(i16),
+    Other(i16),
 }
 impl From<UnusualEnumsNegated> for i16 {
     fn from(val: UnusualEnumsNegated) -> i16 {
         let signal: u8 = match val {
             UnusualEnumsNegated::Off => 0,
             UnusualEnumsNegated::Invalid => 255,
-            UnusualEnumsNegated::_Other(x) => return x,
+            UnusualEnumsNegated::Other(x) => return x,
         };
         let factor = -1;
         i16::from(signal).saturating_mul(factor).saturating_add(0)
@@ -7314,14 +7314,14 @@ pub enum UnusualEnumsWide {
     Min,
     Invalid,
     /// The physical value, if the raw value has no description.
-    _Other(i64),
+    Other(i64),
 }
 impl From<UnusualEnumsWide> for i64 {
     fn from(val: UnusualEnumsWide) -> i64 {
         match val {
             UnusualEnumsWide::Min => -9223372036854775808,
             UnusualEnumsWide::Invalid => -1,
-            UnusualEnumsWide::_Other(x) => x,
+            UnusualEnumsWide::Other(x) => x,
         }
     }
 }
@@ -7482,14 +7482,14 @@ pub enum MultiplexedEnumLevel {
     On,
     Invalid,
     /// The physical value, if the raw value has no description.
-    _Other(f32),
+    Other(f32),
 }
 impl From<MultiplexedEnumLevel> for f32 {
     fn from(val: MultiplexedEnumLevel) -> f32 {
         let signal: u8 = match val {
             MultiplexedEnumLevel::On => 2,
             MultiplexedEnumLevel::Invalid => 255,
-            MultiplexedEnumLevel::_Other(x) => return x,
+            MultiplexedEnumLevel::Other(x) => return x,
         };
         let factor = 0.5_f32;
         let offset = 0_f32;
@@ -7528,7 +7528,7 @@ impl MultiplexedEnumMuxM1 {
         match self.level_raw_val() {
             2 => MultiplexedEnumLevel::On,
             255 => MultiplexedEnumLevel::Invalid,
-            _ => MultiplexedEnumLevel::_Other(self.level_phys_val()),
+            _ => MultiplexedEnumLevel::Other(self.level_phys_val()),
         }
     }
     #[inline(always)]
@@ -7559,7 +7559,7 @@ impl MultiplexedEnumMuxM1 {
         match value {
             MultiplexedEnumLevel::On => self.set_level_raw_val(2),
             MultiplexedEnumLevel::Invalid => self.set_level_raw_val(255),
-            MultiplexedEnumLevel::_Other(v) => self.set_level_phys_val(v)?,
+            MultiplexedEnumLevel::Other(v) => self.set_level_phys_val(v)?,
         }
         Ok(())
     }

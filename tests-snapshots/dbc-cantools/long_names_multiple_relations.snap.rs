@@ -698,7 +698,7 @@ impl MsgWithValueTableSigs {
                 MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0
             }
             _ => {
-                MsgWithValueTableSigsSigWithShortValTable::_Other(
+                MsgWithValueTableSigsSigWithShortValTable::Other(
                     self.sig_with_short_val_table_phys_val(),
                 )
             }
@@ -737,7 +737,7 @@ impl MsgWithValueTableSigs {
             MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0 => {
                 self.set_sig_with_short_val_table_raw_val(0)
             }
-            MsgWithValueTableSigsSigWithShortValTable::_Other(v) => {
+            MsgWithValueTableSigsSigWithShortValTable::Other(v) => {
                 self.set_sig_with_short_val_table_phys_val(v)?
             }
         }
@@ -783,7 +783,7 @@ impl MsgWithValueTableSigs {
             1 => MsgWithValueTableSigsSigWithLongValTable2::Value0x1,
             0 => MsgWithValueTableSigsSigWithLongValTable2::Value0x0,
             _ => {
-                MsgWithValueTableSigsSigWithLongValTable2::_Other(
+                MsgWithValueTableSigsSigWithLongValTable2::Other(
                     self.sig_with_long_val_table_2_phys_val(),
                 )
             }
@@ -858,7 +858,7 @@ impl MsgWithValueTableSigs {
             MsgWithValueTableSigsSigWithLongValTable2::Value0x0 => {
                 self.set_sig_with_long_val_table_2_raw_val(0)
             }
-            MsgWithValueTableSigsSigWithLongValTable2::_Other(v) => {
+            MsgWithValueTableSigsSigWithLongValTable2::Other(v) => {
                 self.set_sig_with_long_val_table_2_phys_val(v)?
             }
         }
@@ -894,7 +894,7 @@ impl MsgWithValueTableSigs {
             1 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1,
             0 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0,
             _ => {
-                MsgWithValueTableSigsSigWithLongValTable1::_Other(
+                MsgWithValueTableSigsSigWithLongValTable1::Other(
                     self.sig_with_long_val_table_1_phys_val(),
                 )
             }
@@ -939,7 +939,7 @@ impl MsgWithValueTableSigs {
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0 => {
                 self.set_sig_with_long_val_table_1_raw_val(0)
             }
-            MsgWithValueTableSigsSigWithLongValTable1::_Other(v) => {
+            MsgWithValueTableSigsSigWithLongValTable1::Other(v) => {
                 self.set_sig_with_long_val_table_1_phys_val(v)?
             }
         }
@@ -1004,7 +1004,7 @@ pub enum MsgWithValueTableSigsSigWithShortValTable {
     VeryLongLongLongDescriptionForTheValue0x1,
     VeryLongLongLongDescriptionForTheValue0x0,
     /// The physical value, if the raw value has no description.
-    _Other(i8),
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithShortValTable> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithShortValTable) -> i8 {
@@ -1015,7 +1015,7 @@ impl From<MsgWithValueTableSigsSigWithShortValTable> for i8 {
             MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0 => {
                 0
             }
-            MsgWithValueTableSigsSigWithShortValTable::_Other(x) => x,
+            MsgWithValueTableSigsSigWithShortValTable::Other(x) => x,
         }
     }
 }
@@ -1037,7 +1037,7 @@ pub enum MsgWithValueTableSigsSigWithLongValTable2 {
     Value0x1,
     Value0x0,
     /// The physical value, if the raw value has no description.
-    _Other(i8),
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithLongValTable2> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithLongValTable2) -> i8 {
@@ -1056,7 +1056,7 @@ impl From<MsgWithValueTableSigsSigWithLongValTable2> for i8 {
             MsgWithValueTableSigsSigWithLongValTable2::Value0x2 => 2,
             MsgWithValueTableSigsSigWithLongValTable2::Value0x1 => 1,
             MsgWithValueTableSigsSigWithLongValTable2::Value0x0 => 0,
-            MsgWithValueTableSigsSigWithLongValTable2::_Other(x) => x,
+            MsgWithValueTableSigsSigWithLongValTable2::Other(x) => x,
         }
     }
 }
@@ -1068,7 +1068,7 @@ pub enum MsgWithValueTableSigsSigWithLongValTable1 {
     DescriptionForTheValue0x1,
     DescriptionForTheValue0x0,
     /// The physical value, if the raw value has no description.
-    _Other(i8),
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithLongValTable1> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithLongValTable1) -> i8 {
@@ -1077,7 +1077,7 @@ impl From<MsgWithValueTableSigsSigWithLongValTable1> for i8 {
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2 => 2,
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1 => 1,
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0 => 0,
-            MsgWithValueTableSigsSigWithLongValTable1::_Other(x) => x,
+            MsgWithValueTableSigsSigWithLongValTable1::Other(x) => x,
         }
     }
 }
