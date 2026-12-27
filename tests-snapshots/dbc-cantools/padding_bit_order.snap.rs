@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "VER";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// MSG0
     Msg0(Msg0),

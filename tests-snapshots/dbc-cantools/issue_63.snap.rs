@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// AFT1PSI2
     Aft1psi2(Aft1psi2),
@@ -117,7 +117,7 @@ impl Aft1psi2 {
                 message_id: Aft1psi2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -220,7 +220,7 @@ impl Aft1psi2 {
                 message_id: Aft1psi2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())

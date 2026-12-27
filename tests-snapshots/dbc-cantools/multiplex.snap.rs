@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Message1
     Message1(Message1),
@@ -108,7 +108,7 @@ impl Message1 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexor(8)?;
+        self.set_multiplexor_raw_val(8);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
@@ -117,7 +117,7 @@ impl Message1 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexor(24)?;
+        self.set_multiplexor_raw_val(24);
         Ok(())
     }
 }
@@ -160,11 +160,12 @@ impl embedded_can::Frame for Message1 {
     }
 }
 /// Defined values for multiplexed signal Message1
+#[derive(Clone, Copy)]
 pub enum Message1MultiplexorIndex {
     M8(Message1MultiplexorM8),
     M24(Message1MultiplexorM24),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Message1MultiplexorM8 {
     raw: [u8; 8],
 }
@@ -174,8 +175,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_L`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -208,8 +208,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_G`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -242,8 +241,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_C`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -276,8 +274,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_J`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -309,7 +306,7 @@ impl Message1MultiplexorM8 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Message1MultiplexorM24 {
     raw: [u8; 8],
 }
@@ -319,8 +316,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_K`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -353,8 +349,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_D`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -387,8 +382,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_B`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -421,8 +415,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_F`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -455,8 +448,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_H`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -489,8 +481,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_E`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -523,8 +514,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_A`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

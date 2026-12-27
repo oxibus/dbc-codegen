@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "2.0";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Foo
     Foo(Foo),
@@ -119,7 +119,7 @@ impl Foo {
                 message_id: Foo::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = value.clamp(-2048, 2047);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
@@ -180,7 +180,13 @@ impl Foo {
         }
         let factor = 0.1_f32;
         let offset = 0_f32;
-        let value = (value - offset) / factor;
+        let raw = (value - offset) / factor;
+        if value.is_finite() && !raw.is_finite() {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Foo::MESSAGE_ID,
+            });
+        }
+        let value = raw;
         let value = value.to_bits();
         self.raw[3] = (self.raw[3] & 0xfe) | ((value >> 31).to_le_bytes()[0] & 0x01);
         self.raw[4] = (value >> 23).to_le_bytes()[0];
@@ -309,11 +315,10 @@ impl Fum {
     /// - Receivers: BAR
     #[inline(always)]
     pub fn fam(&self) -> FumFam {
-        let signal = u16::from(self.raw[1] >> 4) | (u16::from(self.raw[2]) << 4);
-        match signal {
+        match self.fam_raw_val() {
             1 => FumFam::Enabled,
             0 => FumFam::Disabled,
-            _ => FumFam::_Other(self.fam_phys_val()),
+            _ => FumFam::Other(self.fam_phys_val()),
         }
     }
     #[inline(always)]
@@ -341,7 +346,15 @@ impl Fum {
     /// Sets the value of `Fam`.
     #[inline(always)]
     pub fn set_fam(&mut self, value: FumFam) -> Result<(), CanError> {
-        let value = i16::from(value);
+        match value {
+            FumFam::Enabled => self.set_fam_raw_val(1),
+            FumFam::Disabled => self.set_fam_raw_val(0),
+            FumFam::Other(v) => self.set_fam_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_fam_phys_val(&mut self, value: i16) -> Result<(), CanError> {
         if !(0_i16..=8_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Fum::MESSAGE_ID,
@@ -396,14 +409,15 @@ impl embedded_can::Frame for Fum {
 pub enum FumFam {
     Enabled,
     Disabled,
-    _Other(i16),
+    /// The physical value, if the raw value has no description.
+    Other(i16),
 }
 impl From<FumFam> for i16 {
     fn from(val: FumFam) -> i16 {
         match val {
             FumFam::Enabled => 1,
             FumFam::Disabled => 0,
-            FumFam::_Other(x) => x,
+            FumFam::Other(x) => x,
         }
     }
 }
@@ -435,8 +449,7 @@ impl Bar {
     }
     /// Returns the value of `Binary32`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: FUM
     /// - Factor: 1
@@ -549,8 +562,7 @@ impl CanFd {
     }
     /// Returns the value of `Fie`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: FUM
     /// - Factor: 1
@@ -599,8 +611,7 @@ impl CanFd {
     }
     /// Returns the value of `Fas`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

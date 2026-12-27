@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// ext_MUX_multiple_values
     ExtMuxMultipleValues(ExtMuxMultipleValues),
@@ -116,7 +116,7 @@ impl ExtMuxMultipleValues {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux(0)?;
+        self.set_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `MUX`.
@@ -125,7 +125,7 @@ impl ExtMuxMultipleValues {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux(1)?;
+        self.set_mux_raw_val(1);
         Ok(())
     }
     /// Sets the value of `MUX`.
@@ -134,7 +134,7 @@ impl ExtMuxMultipleValues {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux(2)?;
+        self.set_mux_raw_val(2);
         Ok(())
     }
 }
@@ -177,12 +177,13 @@ impl embedded_can::Frame for ExtMuxMultipleValues {
     }
 }
 /// Defined values for multiplexed signal ext_MUX_multiple_values
+#[derive(Clone, Copy)]
 pub enum ExtMuxMultipleValuesMuxIndex {
     M0(ExtMuxMultipleValuesMuxM0),
     M1(ExtMuxMultipleValuesMuxM1),
     M2(ExtMuxMultipleValuesMuxM2),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxMultipleValuesMuxM0 {
     raw: [u8; 8],
 }
@@ -192,8 +193,7 @@ impl ExtMuxMultipleValuesMuxM0 {
     }
     /// Returns the value of `muxed_0_3_4_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -226,7 +226,7 @@ impl ExtMuxMultipleValuesMuxM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxMultipleValuesMuxM1 {
     raw: [u8; 8],
 }
@@ -236,8 +236,7 @@ impl ExtMuxMultipleValuesMuxM1 {
     }
     /// Returns the value of `muxed_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -270,7 +269,7 @@ impl ExtMuxMultipleValuesMuxM1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxMultipleValuesMuxM2 {
     raw: [u8; 8],
 }
@@ -280,8 +279,7 @@ impl ExtMuxMultipleValuesMuxM2 {
     }
     /// Returns the value of `muxed_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

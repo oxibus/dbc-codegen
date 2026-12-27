@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "1.0";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// ExampleMessage
     ExampleMessage(ExampleMessage),
@@ -61,11 +61,10 @@ impl ExampleMessage {
     /// - Receivers: PCM1, FOO
     #[inline(always)]
     pub fn temperature(&self) -> ExampleMessageTemperature {
-        let signal = (u16::from(self.raw[0] & 0x0f) << 8) | u16::from(self.raw[1]);
-        match signal {
+        match self.temperature_raw_val() {
             4095 => ExampleMessageTemperature::Error,
             4094 => ExampleMessageTemperature::Init,
-            _ => ExampleMessageTemperature::_Other(self.temperature_phys_val()),
+            _ => ExampleMessageTemperature::Other(self.temperature_phys_val()),
         }
     }
     #[inline(always)]
@@ -97,7 +96,15 @@ impl ExampleMessage {
         &mut self,
         value: ExampleMessageTemperature,
     ) -> Result<(), CanError> {
-        let value = f32::from(value);
+        match value {
+            ExampleMessageTemperature::Error => self.set_temperature_raw_val(4095),
+            ExampleMessageTemperature::Init => self.set_temperature_raw_val(4094),
+            ExampleMessageTemperature::Other(v) => self.set_temperature_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_temperature_phys_val(&mut self, value: f32) -> Result<(), CanError> {
         if !(4070_f32..=4100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
@@ -111,7 +118,7 @@ impl ExampleMessage {
                 message_id: ExampleMessage::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         let value = value.clamp(0, 4095);
         self.raw[0] = (self.raw[0] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         self.raw[1] = value.to_le_bytes()[0];
@@ -161,15 +168,19 @@ impl embedded_can::Frame for ExampleMessage {
 pub enum ExampleMessageTemperature {
     Error,
     Init,
-    _Other(f32),
+    /// The physical value, if the raw value has no description.
+    Other(f32),
 }
 impl From<ExampleMessageTemperature> for f32 {
     fn from(val: ExampleMessageTemperature) -> f32 {
-        match val {
-            ExampleMessageTemperature::Error => 4095_f32,
-            ExampleMessageTemperature::Init => 4094_f32,
-            ExampleMessageTemperature::_Other(x) => x,
-        }
+        let signal: u16 = match val {
+            ExampleMessageTemperature::Error => 4095,
+            ExampleMessageTemperature::Init => 4094,
+            ExampleMessageTemperature::Other(x) => return x,
+        };
+        let factor = -0.01_f32;
+        let offset = 4100_f32;
+        (signal as f32) * factor + offset
     }
 }
 #[allow(dead_code)]
