@@ -1294,6 +1294,13 @@ fn multiplexed_indexes(
 
     let mut indexes = BTreeSet::new();
     for range in ranges {
+        ensure!(
+            range.min_value <= range.max_value,
+            "`SG_MUL_VAL_` lists the reversed range {}-{} for signal `{}`",
+            range.min_value,
+            range.max_value,
+            signal.name,
+        );
         indexes.extend(
             (range.min_value..=range.max_value)
                 .take_while(is_possible)
@@ -2321,7 +2328,7 @@ fn check_multiplexing(dbc: &Dbc, msg: &Message) -> Result<()> {
     for mux in dbc
         .extended_multiplex
         .iter()
-        .filter(|v| v.message_id == msg.id)
+        .filter(|v| v.message_id == msg.id && msg.signals.iter().any(|s| s.name == v.signal_name))
     {
         ensure!(
             Some(&mux.multiplexor_signal_name) == multiplexor,

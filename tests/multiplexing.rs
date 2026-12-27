@@ -73,6 +73,22 @@ fn impossible_values() {
     assert!(code.contains("pub fn set_m65535(") && !code.contains("pub fn set_m65536("));
 }
 
+#[test]
+fn reversed_range() {
+    let err = generate(
+        r#" SG_ Sig m1 : 16|8@1+ (1,0) [0|0] "" ECU"#,
+        "SG_MUL_VAL_ 1 Sig Mux 5-3, 1-1;",
+    );
+    insta::assert_snapshot!(err, @"`SG_MUL_VAL_` lists the reversed range 5-3 for signal `Sig`");
+}
+
+/// Files can have outdated entries for signals that no longer exist.
+#[test]
+fn values_of_missing_signals_are_ignored() {
+    let sig = r#" SG_ Sig m1 : 16|8@1+ (1,0) [0|0] "" ECU"#;
+    try_generate(sig, "SG_MUL_VAL_ 1 Gone Other 1-2;").unwrap();
+}
+
 /// The limit only applies to `SG_MUL_VAL_`, which can list many values in a few characters.
 #[test]
 fn many_values() {
