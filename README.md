@@ -99,6 +99,8 @@ Signals listed in `SIG_VALTYPE_` contain IEEE 754 floats, and also use `f32` or 
 
 You will most likely want to interact with the generated `Messages` enum, and call `Messages::from_can_message(id, &payload)`.
 
+Messages with several or nested multiplexors are not supported, and are an error when generating the code.
+
 Note: The generated code contains a lot of documentation.
 Give it a try:
 

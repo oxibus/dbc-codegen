@@ -40,6 +40,16 @@ BO_ 200 MultiplexTest: 8 SENSOR
  SG_ MultiplexedSignalOneA m1 : 12|8@1+ (0.1,0) [0|6] "" Vector__XXX
  SG_ MultiplexedSignalOneB m1 : 20|8@1+ (0.1,0) [0|6] "" Vector__XXX
 
+BO_ 205 MultiplexedRanges: 3 SENSOR
+ SG_ Selector M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Shared m1 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Single m4 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 206 RangesClash: 2 SENSOR
+ SG_ Selector M : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Flag m1 : 8|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ FLAG m3 : 9|1@1+ (1,0) [0|1] "" Vector__XXX
+
 BO_ 201 MultiplexedBigEndian: 3 SENSOR
  SG_ Selector M : 7|4@0+ (1,0) [0|15] "" Vector__XXX
  SG_ Always : 3|4@0+ (1,0) [0|15] "" Vector__XXX
@@ -143,12 +153,6 @@ BO_ 1355 BigEndianMultiplexor: 3 Sit
 BO_ 1356 SignedMultiplexor: 2 Sit
  SG_ Mux M : 0|4@1- (1,0) [-8|7] "" Vector__XXX
  SG_ A m7 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
-
-BO_ 1357 ExtendedMultiplexor: 4 Sit
- SG_ Mux M : 0|2@1+ (1,0) [0|3] "" Vector__XXX
- SG_ A m0 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
- SG_ Nested m1M : 8|8@1+ (1,0) [0|255] "" Vector__XXX
- SG_ B m10 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
 
 BO_ 1353 ClashingNames: 3 Sit
  SG_ Res : 0|8@1+ (1,0) [0|255] "" Vector__XXX
@@ -301,5 +305,5 @@ SIG_VALTYPE_ 1373 Single : 1;
 SIG_VALTYPE_ 1373 Double : 2;
 SIG_VALTYPE_ 1359 Half : 1;
 
-SG_MUL_VAL_ 1357 Nested Mux 1-1;
-SG_MUL_VAL_ 1357 B Nested 10-10;
+SG_MUL_VAL_ 205 Shared Selector 1-1, 3-4;
+SG_MUL_VAL_ 206 Flag Selector 1-1, 3-3;

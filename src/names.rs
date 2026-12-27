@@ -16,7 +16,7 @@ use crate::utils::{
     MessageExt, SignalExt, enum_name, multiplex_enum_name, multiplexed_enum_variant_name,
     multiplexed_enum_variant_wrapper_name,
 };
-use crate::{accessor_name_for, message_ignored, multiplexed_signals};
+use crate::{accessor_name_for, message_ignored, multiplexed_indexes, multiplexed_signals};
 
 /// Types that the generated code defines, imports, or uses from the prelude.
 const RESERVED_TYPES: &[&str] = &[
@@ -93,11 +93,12 @@ fn rename_signals(dbc: &mut Dbc, msg_index: usize, used: &mut Names) {
     let msg = dbc.messages[msg_index].clone();
     // Nothing is generated for multiplexed signals without a multiplexor. Errors are reported when
     // generating the code.
-    let indexes: BTreeSet<u64> = msg
+    let multiplexor = msg
         .signals
         .iter()
-        .find(|v| v.multiplexer_indicator == Multiplexor)
-        .and_then(|v| multiplexed_signals(&msg, v).ok())
+        .find(|v| v.multiplexer_indicator == Multiplexor);
+    let indexes: BTreeSet<u64> = multiplexor
+        .and_then(|v| multiplexed_signals(dbc, &msg, v).ok())
         .map(|v| v.into_keys().collect())
         .unwrap_or_default();
     // New names must not take the names of other signals
@@ -129,7 +130,21 @@ fn rename_signals(dbc: &mut Dbc, msg_index: usize, used: &mut Names) {
                 continue;
             }
             let has_enum = has_descriptions && (is_first || signal.name == original.name);
-            let mut names = signal_names(msg_index, &msg, &signal, has_enum, &indexes);
+            let signal_indexes = multiplexor
+                // `SG_MUL_VAL_` still has the original name
+                .map(|v| {
+                    multiplexed_indexes(dbc, &msg, v, if is_first { original } else { &signal })
+                })
+                .and_then(Result::ok)
+                .unwrap_or_default();
+            let mut names = signal_names(
+                msg_index,
+                &msg,
+                &signal,
+                has_enum,
+                &indexes,
+                &signal_indexes,
+            );
             if has_enum && is_first {
                 names.push((Scope::Types, enum_name(&msg, &signal)));
             }
@@ -164,6 +179,7 @@ fn signal_names(
     signal: &Signal,
     has_enum: bool,
     indexes: &BTreeSet<u64>,
+    signal_indexes: &BTreeSet<u64>,
 ) -> Vec<(Scope, String)> {
     let field = signal.field_name();
     let mut names = Vec::new();
@@ -198,21 +214,23 @@ fn signal_names(
             methods.push(format!("set_{field}_phys_val"));
         }
     }
-    let multiplexed_index = match signal.multiplexer_indicator {
+    let multiplexed_indexes = match signal.multiplexer_indicator {
         Multiplexor => {
             methods.push(format!("{field}_multiplexed"));
-            None
+            vec![None]
         }
-        Plain => None,
-        MultiplexedSignal(index) if indexes.contains(&index) => Some(index),
-        // No methods are generated for these signals
-        MultiplexedSignal(_) | MultiplexorAndMultiplexedSignal(_) => return names,
+        Plain => vec![None],
+        MultiplexedSignal(_) => signal_indexes.iter().copied().map(Some).collect(),
+        // Not supported, which is an error when generating the code
+        MultiplexorAndMultiplexedSignal(_) => vec![],
     };
-    names.extend(
-        methods
-            .into_iter()
-            .map(|v| (Scope::Methods(msg_index, multiplexed_index), v)),
-    );
+    for index in multiplexed_indexes {
+        names.extend(
+            methods
+                .iter()
+                .map(|v| (Scope::Methods(msg_index, index), v.clone())),
+        );
+    }
     names
 }
 

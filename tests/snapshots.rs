@@ -201,13 +201,8 @@ fn all_features() {
 
 static BAD_TESTS: &[&str] = &[
     //
-    "issue_184_extended_mux_cascaded_dumped.snap.rs",
-    "issue_184_extended_mux_independent_multiplexors.snap.rs",
-    "issue_184_extended_mux_independent_multiplexors_dumped.snap.rs",
     "issue_199.snap.rs",
     "issue_199_extended.snap.rs",
-    "multiplex_2.snap.rs",
-    "multiplex_2_dumped.snap.rs",
     //
     "gm_global_a_lowspeed.snap.rs",
     "vw_meb.snap.rs",

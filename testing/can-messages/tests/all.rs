@@ -8,26 +8,26 @@ use can_messages::padding::{Padded, PaddedSelectorM0, PaddedSelectorM1};
 use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, BigEndianMultiplexor, BigEndianMultiplexorMuxM291,
     BoolMultiplexor, BoolMultiplexorMuxIndex, BoolMultiplexorMuxM1, CanError, ClashingNames, Dolor,
-    DolorOneFloat, ExtendedMultiplexor, ExtendedMultiplexorMuxIndex, ExtendedMultiplexorMuxM0,
-    FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, Halves, IeeeFloats, InexactFactors,
-    IntScaledMultiplexor, IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, Messages,
-    MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
-    MultiplexedBigEndian, MultiplexedBigEndianSelectorM0, MultiplexedBigEndianSelectorM1,
-    MultiplexedCanFd, MultiplexedCanFdSelectorM1, MultiplexedEnum, MultiplexedEnumLevel,
-    MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1, MultiplexedLayouts,
+    DolorOneFloat, FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, Halves, IeeeFloats,
+    InexactFactors, IntScaledMultiplexor, IntScaledMultiplexorMuxM1, LargeOffsets,
+    LargerIntsWithOffsets, Messages, MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex,
+    MultiplexTestMultiplexorM0, MultiplexedBigEndian, MultiplexedBigEndianSelectorM0,
+    MultiplexedBigEndianSelectorM1, MultiplexedCanFd, MultiplexedCanFdSelectorM1, MultiplexedEnum,
+    MultiplexedEnumLevel, MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1, MultiplexedLayouts,
     MultiplexedLayoutsSelectorM0, MultiplexedLayoutsSelectorM1, MultiplexedLayoutsSelectorM2,
-    NameClash, NameClash2, NameClashState, NameClashState2, NarrowPhysicalTypes,
-    NegativeFactorTest, NumberClash, NumberClash2, NumberClash3, NumberClashValue2,
-    NumberClashValue3, Option2, PhysValClash, PhysValClashState, RangesWiderThanSignals,
-    RepeatedClash, RepeatedClashRaw2, RepeatedEnumFlag, RepeatedEnumSelectorM0,
-    RepeatedEnumSelectorM1, RepeatedInverted, RepeatedInvertedValue, Result2, RoundedLimits,
-    ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble, ScaledEnumsHalf, ScaledEnumsShifted,
-    ScaledEnumsSigned, ScaledEnumsTenth, ScaledFloats, ScaledSignals, ScaledSignalsState,
-    SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits, SingleBitsInvertedEnum,
-    SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal, UnspecifiedLimits, UnusualEnums,
-    UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated, UnusualEnumsUndescribed,
-    UnusualEnumsWide, WithoutMultiplexor, X4multiplexedNameClash, X4multiplexedNameClashSelectorM0,
-    X4multiplexedNameClashSelectorM1, no_signals,
+    MultiplexedRanges, MultiplexedRangesSelectorIndex, MultiplexedRangesSelectorM3, NameClash,
+    NameClash2, NameClashState, NameClashState2, NarrowPhysicalTypes, NegativeFactorTest,
+    NumberClash, NumberClash2, NumberClash3, NumberClashValue2, NumberClashValue3, Option2,
+    PhysValClash, PhysValClashState, RangesClashSelectorM1, RangesClashSelectorM3,
+    RangesWiderThanSignals, RepeatedClash, RepeatedClashRaw2, RepeatedEnumFlag,
+    RepeatedEnumSelectorM0, RepeatedEnumSelectorM1, RepeatedInverted, RepeatedInvertedValue,
+    Result2, RoundedLimits, ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble, ScaledEnumsHalf,
+    ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth, ScaledFloats, ScaledSignals,
+    ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits,
+    SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal,
+    UnspecifiedLimits, UnusualEnums, UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated,
+    UnusualEnumsUndescribed, UnusualEnumsWide, WithoutMultiplexor, X4multiplexedNameClash,
+    X4multiplexedNameClashSelectorM0, X4multiplexedNameClashSelectorM1, no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
 
@@ -210,18 +210,6 @@ fn multiplexor_layouts() {
     );
 }
 
-/// The index 10 belongs to the nested multiplexor, so it does not have to fit into the main one.
-#[test]
-fn extended_multiplexor() {
-    let mut m = ExtendedMultiplexor::new(3).unwrap();
-    let mut a = ExtendedMultiplexorMuxM0::new();
-    a.set_a(7).unwrap();
-    m.set_m0(a).unwrap();
-    assert_eq!(m.raw(), &[0, 7, 0, 0]);
-    let ExtendedMultiplexorMuxIndex::M0(a) = m.mux_multiplexed().unwrap();
-    assert_eq!(a.a(), 7);
-}
-
 /// Signals with the names of variables and trait methods that the generated code uses.
 #[test]
 fn signal_names_do_not_clash() {
@@ -230,6 +218,46 @@ fn signal_names_do_not_clash() {
     assert!(!m.is_extended());
     #[cfg(feature = "arb")]
     ClashingNames::arbitrary(&mut Unstructured::new(&[3, 4, 5])).unwrap();
+}
+
+/// `Flag` is also listed for the value of `FLAG`.
+#[test]
+fn clashing_names_of_several_multiplexor_values_are_unique() {
+    let mut m1 = RangesClashSelectorM1::new();
+    m1.set_flag(true).unwrap();
+    assert!(m1.flag());
+    let mut m3 = RangesClashSelectorM3::new();
+    m3.set_flag_2(true).unwrap();
+    assert_eq!((m3.flag(), m3.flag_2()), (false, true));
+}
+
+/// `Shared` is listed for the values 1, 3 and 4.
+#[test]
+fn signal_multiplexed_by_several_values() {
+    let mut m3 = MultiplexedRangesSelectorM3::new();
+    m3.set_shared(7).unwrap();
+    let mut m = MultiplexedRanges::new(0).unwrap();
+    m.set_m3(m3).unwrap();
+    assert_eq!(m.raw(), &[3, 7, 0]);
+
+    let shared = |raw: [u8; 3]| {
+        let mut m = MultiplexedRanges::try_from(raw.as_slice()).unwrap();
+        match m.selector_multiplexed()? {
+            MultiplexedRangesSelectorIndex::M1(v) => Ok((v.shared(), None)),
+            MultiplexedRangesSelectorIndex::M3(v) => Ok((v.shared(), None)),
+            MultiplexedRangesSelectorIndex::M4(v) => Ok((v.shared(), Some(v.single()))),
+        }
+    };
+    assert_eq!(shared([1, 8, 9]), Ok((8, None)));
+    assert_eq!(shared([3, 8, 9]), Ok((8, None)));
+    assert_eq!(shared([4, 8, 9]), Ok((8, Some(9))));
+    assert_eq!(
+        shared([2, 8, 9]),
+        Err(CanError::InvalidMultiplexor {
+            message_id: MultiplexedRanges::MESSAGE_ID,
+            multiplexor: 2
+        })
+    );
 }
 
 #[test]

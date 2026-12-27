@@ -20,7 +20,7 @@ use std::fs::OpenOptions;
 use std::io::{BufWriter, Write};
 use std::path::Path;
 
-use anyhow::{Context, Error, Result, anyhow, ensure};
+use anyhow::{Context, Error, Result, anyhow, bail, ensure};
 use can_dbc::ByteOrder::{BigEndian, LittleEndian};
 use can_dbc::MultiplexIndicator::{
     MultiplexedSignal, Multiplexor, MultiplexorAndMultiplexedSignal, Plain,
@@ -376,6 +376,8 @@ impl Config<'_> {
     }
 
     fn render_message(&self, w: &mut impl Write, msg: &Message, dbc: &Dbc) -> Result<()> {
+        check_multiplexing(dbc, msg)?;
+
         writeln!(w, "/// {}", msg.name)?;
         writeln!(w, "///")?;
         match msg.id {
@@ -1101,7 +1103,7 @@ impl Config<'_> {
             "pub fn {field}_multiplexed(&mut self) -> Result<{typ}, CanError> {{"
         )?;
 
-        let multiplexed_signals = multiplexed_signals(msg, signal)?;
+        let multiplexed_signals = multiplexed_signals(dbc, msg, signal)?;
 
         {
             let mut w = PadAdapter::wrap(w);
@@ -1242,35 +1244,83 @@ impl Config<'_> {
     }
 }
 
+/// Limits the generated code if `SG_MUL_VAL_` has a large range of values.
+const MAX_MULTIPLEXED_INDEXES: usize = 256;
+
 /// The signals selected by each raw value of the multiplexor.
 fn multiplexed_signals<'a>(
+    dbc: &Dbc,
     msg: &'a Message,
     multiplexor: &Signal,
 ) -> Result<BTreeMap<u64, Vec<&'a Signal>>> {
-    let (low, high) = get_signal_raw_range(multiplexor).context("raw range")?;
-    // Extended multiplexing (`SG_MUL_VAL_`) is not supported yet, so all indexes are taken as values
-    // of the main multiplexor. If one does not fit, it must belong to another one, e.g. `m1M`.
-    let is_extended = msg
-        .signals
-        .iter()
-        .any(|s| matches!(s.multiplexer_indicator, MultiplexorAndMultiplexedSignal(_)));
-
     let mut result: BTreeMap<u64, Vec<&Signal>> = BTreeMap::new();
     for signal in &msg.signals {
-        if let MultiplexedSignal(index) = signal.multiplexer_indicator {
-            if (low..=high).contains(&i128::from(index)) {
-                result.entry(index).or_default().push(signal);
-            } else {
-                ensure!(
-                    is_extended,
-                    "multiplexor `{}` of message `{}` cannot have the value {index}",
-                    multiplexor.name,
-                    msg.name,
-                );
-            }
+        for index in multiplexed_indexes(dbc, msg, multiplexor, signal)? {
+            result.entry(index).or_default().push(signal);
         }
     }
     Ok(result)
+}
+
+/// The raw values of the multiplexor that select the signal. Empty if the signal is not multiplexed.
+fn multiplexed_indexes(
+    dbc: &Dbc,
+    msg: &Message,
+    multiplexor: &Signal,
+    signal: &Signal,
+) -> Result<BTreeSet<u64>> {
+    let MultiplexedSignal(index) = signal.multiplexer_indicator else {
+        return Ok(BTreeSet::new());
+    };
+    let (low, high) = get_signal_raw_range(multiplexor).context("raw range")?;
+    let is_possible = |index: &u64| (low..=high).contains(&i128::from(*index));
+
+    // If `SG_MUL_VAL_` lists the signal, the index is only a hint for older tools
+    let mut ranges = dbc
+        .extended_multiplex
+        .iter()
+        .filter(|v| v.message_id == msg.id && v.signal_name == signal.name)
+        .flat_map(|v| &v.mappings)
+        .peekable();
+    if ranges.peek().is_none() {
+        ensure!(
+            is_possible(&index),
+            "multiplexor `{}` of message `{}` cannot have the value {index}",
+            multiplexor.name,
+            msg.name,
+        );
+        return Ok(BTreeSet::from([index]));
+    }
+
+    let mut indexes = BTreeSet::new();
+    for range in ranges {
+        ensure!(
+            range.min_value <= range.max_value,
+            "`SG_MUL_VAL_` lists the reversed range {}-{} for signal `{}`",
+            range.min_value,
+            range.max_value,
+            signal.name,
+        );
+        indexes.extend(
+            (range.min_value..=range.max_value)
+                .take_while(is_possible)
+                // One more than the limit is enough to detect that there are too many
+                .take(MAX_MULTIPLEXED_INDEXES.saturating_add(1)),
+        );
+        ensure!(
+            indexes.len() <= MAX_MULTIPLEXED_INDEXES,
+            "signal `{}` is multiplexed by too many values, only {MAX_MULTIPLEXED_INDEXES} are supported",
+            signal.name,
+        );
+    }
+    ensure!(
+        !indexes.is_empty(),
+        "multiplexor `{}` of message `{}` cannot have any of the values that `SG_MUL_VAL_` lists for signal `{}`",
+        multiplexor.name,
+        msg.name,
+        signal.name,
+    );
+    Ok(indexes)
 }
 
 /// Set an enum-backed signal. Value descriptions list raw values, so they must not be scaled or
@@ -2023,7 +2073,7 @@ impl Config<'_> {
             multiplexor_signal.name,
         );
 
-        let multiplexed_signals = multiplexed_signals(msg, multiplexor_signal)?;
+        let multiplexed_signals = multiplexed_signals(dbc, msg, multiplexor_signal)?;
 
         writeln!(w, "/// Defined values for multiplexed signal {}", msg.name)?;
         self.write_allow_dead_code(w)?;
@@ -2258,6 +2308,36 @@ fn get_relevant_messages(dbc: &Dbc) -> impl Iterator<Item = &Message> {
 fn message_ignored(message: &Message) -> bool {
     // DBC internal message containing signals unassigned to any real message
     message.name == "VECTOR__INDEPENDENT_SIG_MSG"
+}
+
+/// Fail if the message has several multiplexors, because the generated code would miss some signals.
+fn check_multiplexing(dbc: &Dbc, msg: &Message) -> Result<()> {
+    let is_main = |s: &&Signal| s.multiplexer_indicator == Multiplexor;
+    let multiplexor = msg.signals.iter().find(is_main).map(|s| &s.name);
+    let additional = msg.signals.iter().filter(is_main).nth(1).or_else(|| {
+        msg.signals
+            .iter()
+            .find(|s| matches!(s.multiplexer_indicator, MultiplexorAndMultiplexedSignal(_)))
+    });
+    if let Some(additional) = additional {
+        bail!(
+            "extended multiplexing is not supported: signal `{}` is an additional multiplexor",
+            additional.name,
+        );
+    }
+    for mux in dbc
+        .extended_multiplex
+        .iter()
+        .filter(|v| v.message_id == msg.id && msg.signals.iter().any(|s| s.name == v.signal_name))
+    {
+        ensure!(
+            Some(&mux.multiplexor_signal_name) == multiplexor,
+            "signal `{}` is multiplexed by `{}`, which is not the multiplexor of the message",
+            mux.signal_name,
+            mux.multiplexor_signal_name,
+        );
+    }
+    Ok(())
 }
 
 /// Resolve a [`FieldSource`] to a Rust literal.
