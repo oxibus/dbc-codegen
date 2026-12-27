@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "1.0";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// ExampleMessage
     ExampleMessage(ExampleMessage),
@@ -116,7 +116,8 @@ impl ExampleMessage {
                 message_id: ExampleMessage::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
+        let value = value.clamp(-2048, 2047);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
         self.raw[1] = (value >> 3).to_le_bytes()[0];
@@ -171,7 +172,8 @@ impl ExampleMessage {
                 message_id: ExampleMessage::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
+        let value = value.clamp(0, 63);
         self.raw[0] = (self.raw[0] & 0x81) | ((value << 1) & 0x7e);
         Ok(())
     }
@@ -179,17 +181,15 @@ impl ExampleMessage {
     ///
     /// Enable signal comment
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: "-"
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn enable(&self) -> ExampleMessageEnable {
-        let signal = self.raw[0] >> 7;
-        match signal {
+        match self.enable_raw_val() {
             0 => ExampleMessageEnable::Disabled,
             1 => ExampleMessageEnable::Enabled,
-            _ => ExampleMessageEnable::_Other(self.enable_phys_val()),
+            _ => ExampleMessageEnable::Other(self.enable_phys_val()),
         }
     }
     #[inline(always)]
@@ -214,7 +214,15 @@ impl ExampleMessage {
     /// Sets the value of `Enable`.
     #[inline(always)]
     pub fn set_enable(&mut self, value: ExampleMessageEnable) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            ExampleMessageEnable::Disabled => self.set_enable_raw_val(0),
+            ExampleMessageEnable::Enabled => self.set_enable_raw_val(1),
+            ExampleMessageEnable::Other(v) => self.set_enable_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_enable_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
@@ -263,14 +271,15 @@ impl embedded_can::Frame for ExampleMessage {
 pub enum ExampleMessageEnable {
     Disabled,
     Enabled,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<ExampleMessageEnable> for bool {
     fn from(val: ExampleMessageEnable) -> bool {
         match val {
             ExampleMessageEnable::Disabled => false,
             ExampleMessageEnable::Enabled => true,
-            ExampleMessageEnable::_Other(x) => x,
+            ExampleMessageEnable::Other(x) => x,
         }
     }
 }

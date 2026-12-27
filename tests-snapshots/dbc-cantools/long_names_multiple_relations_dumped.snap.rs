@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Msg_Long_Name_56789_123456789_12
     MsgLongName5678912345678912(MsgLongName5678912345678912),
@@ -17,8 +17,8 @@ pub enum Messages {
     RxTx1(RxTx1),
     /// MSG_CASE_TEST
     MsgCaseTest(MsgCaseTest),
-    /// msg_case_test
-    MsgCaseTest(MsgCaseTest),
+    /// msg_case_test_2
+    MsgCaseTest2(MsgCaseTest2),
     /// Msg_with_value_table_sigs
     MsgWithValueTableSigs(MsgWithValueTableSigs),
     /// Msg_Long_Name_56789_1234567_0000
@@ -41,8 +41,8 @@ impl Messages {
             MsgCaseTest::MESSAGE_ID => {
                 Messages::MsgCaseTest(MsgCaseTest::try_from(payload)?)
             }
-            MsgCaseTest::MESSAGE_ID => {
-                Messages::MsgCaseTest(MsgCaseTest::try_from(payload)?)
+            MsgCaseTest2::MESSAGE_ID => {
+                Messages::MsgCaseTest2(MsgCaseTest2::try_from(payload)?)
             }
             MsgWithValueTableSigs::MESSAGE_ID => {
                 Messages::MsgWithValueTableSigs(
@@ -77,12 +77,12 @@ impl MsgLongName5678912345678912 {
         StandardId::new(0x55).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const RX_TWICE_SHORT_MIN: i32 = 0_i32;
-    pub const RX_TWICE_SHORT_MAX: i32 = 0_i32;
-    pub const RX_TWICE_11111111111111111111111_MIN: i8 = 0_i8;
-    pub const RX_TWICE_11111111111111111111111_MAX: i8 = 0_i8;
-    pub const SIG_USED_TWICE_EFGH_ABCDEFGHI_AB_MIN: i8 = 0_i8;
-    pub const SIG_USED_TWICE_EFGH_ABCDEFGHI_AB_MAX: i8 = 0_i8;
+    pub const RX_TWICE_SHORT_MIN: i32 = -131072_i32;
+    pub const RX_TWICE_SHORT_MAX: i32 = 131071_i32;
+    pub const RX_TWICE_11111111111111111111111_MIN: i8 = -128_i8;
+    pub const RX_TWICE_11111111111111111111111_MAX: i8 = 127_i8;
+    pub const SIG_USED_TWICE_EFGH_ABCDEFGHI_AB_MIN: i8 = -32_i8;
+    pub const SIG_USED_TWICE_EFGH_ABCDEFGHI_AB_MAX: i8 = 31_i8;
     /// Constructs a new `Msg_Long_Name_56789_123456789_12` message from values.
     pub fn new(
         rx_twice_short: i32,
@@ -101,8 +101,7 @@ impl MsgLongName5678912345678912 {
     }
     /// Returns the value of `rx_twice_short`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -134,7 +133,7 @@ impl MsgLongName5678912345678912 {
     /// Sets the value of `rx_twice_short`.
     #[inline(always)]
     pub fn set_rx_twice_short(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
+        if !(-131072..=131071).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345678912::MESSAGE_ID,
             });
@@ -147,8 +146,7 @@ impl MsgLongName5678912345678912 {
     }
     /// Returns the value of `rx_twice_11111111111111111111111`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -179,19 +177,13 @@ impl MsgLongName5678912345678912 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MsgLongName5678912345678912::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefghi_ab`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -222,7 +214,7 @@ impl MsgLongName5678912345678912 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-32..=31).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345678912::MESSAGE_ID,
             });
@@ -282,10 +274,10 @@ pub struct TxTwice {
 impl TxTwice {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x6).unwrap());
     pub const MESSAGE_SIZE: usize = 2;
-    pub const RX_TWICE_LONG_YYYYYYYYYYYYYYYYYY_MIN: i8 = 0_i8;
-    pub const RX_TWICE_LONG_YYYYYYYYYYYYYYYYYY_MAX: i8 = 0_i8;
-    pub const RX_TWICE_SHORT_MIN: i8 = 0_i8;
-    pub const RX_TWICE_SHORT_MAX: i8 = 0_i8;
+    pub const RX_TWICE_LONG_YYYYYYYYYYYYYYYYYY_MIN: i8 = -128_i8;
+    pub const RX_TWICE_LONG_YYYYYYYYYYYYYYYYYY_MAX: i8 = 127_i8;
+    pub const RX_TWICE_SHORT_MIN: i8 = -128_i8;
+    pub const RX_TWICE_SHORT_MAX: i8 = 127_i8;
     /// Constructs a new `TX_twice` message from values.
     pub fn new(
         rx_twice_long_yyyyyyyyyyyyyyyyyy: i8,
@@ -302,8 +294,7 @@ impl TxTwice {
     }
     /// Returns the value of `rx_twice_long_yyyyyyyyyyyyyyyyyy`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Receiver_1, Receiver_2_zzzzzzzzzzzzzzzzzzzzz
     /// - Factor: 1
@@ -334,19 +325,13 @@ impl TxTwice {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: TxTwice::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `rx_twice_short`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Receiver_2_zzzzzzzzzzzzzzzzzzzzz, Receiver_1
     /// - Factor: 1
@@ -374,11 +359,6 @@ impl TxTwice {
     /// Sets the value of `rx_twice_short`.
     #[inline(always)]
     pub fn set_rx_twice_short(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: TxTwice::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -434,8 +414,8 @@ pub struct RxTx1 {
 impl RxTx1 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x5).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0000_MIN: i16 = 0_i16;
-    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0000_MAX: i16 = 0_i16;
+    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0000_MIN: i16 = -256_i16;
+    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0000_MAX: i16 = 255_i16;
     /// Constructs a new `RX_TX_1` message from values.
     pub fn new(sig_used_twice_efgh_abcdefg_0000: i16) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -448,8 +428,7 @@ impl RxTx1 {
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefg_0000`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -482,7 +461,7 @@ impl RxTx1 {
         &mut self,
         value: i16,
     ) -> Result<(), CanError> {
-        if !(0_i16..=0_i16).contains(&value) {
+        if !(-256..=255).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RxTx1::MESSAGE_ID,
             });
@@ -590,28 +569,30 @@ impl embedded_can::Frame for MsgCaseTest {
         &self.raw
     }
 }
-/// msg_case_test
+/// msg_case_test_2
 ///
 /// - Standard ID: 3 (0x3)
 /// - Size: 8 bytes
+///
+/// Renamed from `msg_case_test` to avoid a name clash.
 #[derive(Clone, Copy)]
-pub struct MsgCaseTest {
+pub struct MsgCaseTest2 {
     raw: [u8; 8],
 }
-impl MsgCaseTest {
+impl MsgCaseTest2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x3).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    /// Constructs a new `msg_case_test` message from values.
+    /// Constructs a new `msg_case_test_2` message from values.
     pub fn new() -> Result<Self, CanError> {
         let res = Self { raw: [0x00; 8] };
         Ok(res)
     }
-    /// Returns the raw `msg_case_test` message payload.
+    /// Returns the raw `msg_case_test_2` message payload.
     pub fn raw(&self) -> &[u8; 8] {
         &self.raw
     }
 }
-impl core::convert::TryFrom<&[u8]> for MsgCaseTest {
+impl core::convert::TryFrom<&[u8]> for MsgCaseTest2 {
     type Error = CanError;
     #[inline(always)]
     fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
@@ -623,7 +604,7 @@ impl core::convert::TryFrom<&[u8]> for MsgCaseTest {
         Ok(Self { raw })
     }
 }
-impl embedded_can::Frame for MsgCaseTest {
+impl embedded_can::Frame for MsgCaseTest2 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
@@ -660,12 +641,12 @@ pub struct MsgWithValueTableSigs {
 impl MsgWithValueTableSigs {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x2).unwrap());
     pub const MESSAGE_SIZE: usize = 3;
-    pub const SIG_WITH_SHORT_VAL_TABLE_MIN: i8 = 0_i8;
-    pub const SIG_WITH_SHORT_VAL_TABLE_MAX: i8 = 0_i8;
-    pub const SIG_WITH_LONG_VAL_TABLE_2_MIN: i8 = 0_i8;
-    pub const SIG_WITH_LONG_VAL_TABLE_2_MAX: i8 = 0_i8;
-    pub const SIG_WITH_LONG_VAL_TABLE_1_MIN: i8 = 0_i8;
-    pub const SIG_WITH_LONG_VAL_TABLE_1_MAX: i8 = 0_i8;
+    pub const SIG_WITH_SHORT_VAL_TABLE_MIN: i8 = -128_i8;
+    pub const SIG_WITH_SHORT_VAL_TABLE_MAX: i8 = 127_i8;
+    pub const SIG_WITH_LONG_VAL_TABLE_2_MIN: i8 = -128_i8;
+    pub const SIG_WITH_LONG_VAL_TABLE_2_MAX: i8 = 127_i8;
+    pub const SIG_WITH_LONG_VAL_TABLE_1_MIN: i8 = -128_i8;
+    pub const SIG_WITH_LONG_VAL_TABLE_1_MAX: i8 = 127_i8;
     /// Constructs a new `Msg_with_value_table_sigs` message from values.
     pub fn new(
         sig_with_short_val_table: MsgWithValueTableSigsSigWithShortValTable,
@@ -684,14 +665,12 @@ impl MsgWithValueTableSigs {
     }
     /// Returns the value of `Sig_with_short_val_table`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn sig_with_short_val_table(&self) -> MsgWithValueTableSigsSigWithShortValTable {
-        let signal = self.raw[2];
-        match signal {
+        match self.sig_with_short_val_table_raw_val() {
             1 => {
                 MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x1
             }
@@ -699,7 +678,7 @@ impl MsgWithValueTableSigs {
                 MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0
             }
             _ => {
-                MsgWithValueTableSigsSigWithShortValTable::_Other(
+                MsgWithValueTableSigsSigWithShortValTable::Other(
                     self.sig_with_short_val_table_phys_val(),
                 )
             }
@@ -731,28 +710,38 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithShortValTable,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MsgWithValueTableSigs::MESSAGE_ID,
-            });
+        match value {
+            MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x1 => {
+                self.set_sig_with_short_val_table_raw_val(1)
+            }
+            MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0 => {
+                self.set_sig_with_short_val_table_raw_val(0)
+            }
+            MsgWithValueTableSigsSigWithShortValTable::Other(v) => {
+                self.set_sig_with_short_val_table_phys_val(v)?
+            }
         }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_sig_with_short_val_table_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Sig_with_long_val_table_2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn sig_with_long_val_table_2(
         &self,
     ) -> MsgWithValueTableSigsSigWithLongValTable2 {
-        let signal = self.raw[1];
-        match signal {
+        match self.sig_with_long_val_table_2_raw_val() {
             13 => MsgWithValueTableSigsSigWithLongValTable2::Value0xD,
             12 => MsgWithValueTableSigsSigWithLongValTable2::Dvalue0xC,
             11 => MsgWithValueTableSigsSigWithLongValTable2::Value0xB,
@@ -768,7 +757,7 @@ impl MsgWithValueTableSigs {
             1 => MsgWithValueTableSigsSigWithLongValTable2::Value0x1,
             0 => MsgWithValueTableSigsSigWithLongValTable2::Value0x0,
             _ => {
-                MsgWithValueTableSigsSigWithLongValTable2::_Other(
+                MsgWithValueTableSigsSigWithLongValTable2::Other(
                     self.sig_with_long_val_table_2_phys_val(),
                 )
             }
@@ -800,34 +789,80 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithLongValTable2,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MsgWithValueTableSigs::MESSAGE_ID,
-            });
+        match value {
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xD => {
+                self.set_sig_with_long_val_table_2_raw_val(13)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Dvalue0xC => {
+                self.set_sig_with_long_val_table_2_raw_val(12)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xB => {
+                self.set_sig_with_long_val_table_2_raw_val(11)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xA => {
+                self.set_sig_with_long_val_table_2_raw_val(10)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x9 => {
+                self.set_sig_with_long_val_table_2_raw_val(9)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x8 => {
+                self.set_sig_with_long_val_table_2_raw_val(8)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x7 => {
+                self.set_sig_with_long_val_table_2_raw_val(7)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x6 => {
+                self.set_sig_with_long_val_table_2_raw_val(6)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x5 => {
+                self.set_sig_with_long_val_table_2_raw_val(5)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x4 => {
+                self.set_sig_with_long_val_table_2_raw_val(4)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x3 => {
+                self.set_sig_with_long_val_table_2_raw_val(3)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x2 => {
+                self.set_sig_with_long_val_table_2_raw_val(2)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x1 => {
+                self.set_sig_with_long_val_table_2_raw_val(1)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x0 => {
+                self.set_sig_with_long_val_table_2_raw_val(0)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Other(v) => {
+                self.set_sig_with_long_val_table_2_phys_val(v)?
+            }
         }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_sig_with_long_val_table_2_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Sig_with_long_val_table_1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn sig_with_long_val_table_1(
         &self,
     ) -> MsgWithValueTableSigsSigWithLongValTable1 {
-        let signal = self.raw[0];
-        match signal {
+        match self.sig_with_long_val_table_1_raw_val() {
             3 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x3,
             2 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2,
             1 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1,
             0 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0,
             _ => {
-                MsgWithValueTableSigsSigWithLongValTable1::_Other(
+                MsgWithValueTableSigsSigWithLongValTable1::Other(
                     self.sig_with_long_val_table_1_phys_val(),
                 )
             }
@@ -859,12 +894,30 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithLongValTable1,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MsgWithValueTableSigs::MESSAGE_ID,
-            });
+        match value {
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x3 => {
+                self.set_sig_with_long_val_table_1_raw_val(3)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2 => {
+                self.set_sig_with_long_val_table_1_raw_val(2)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1 => {
+                self.set_sig_with_long_val_table_1_raw_val(1)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0 => {
+                self.set_sig_with_long_val_table_1_raw_val(0)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::Other(v) => {
+                self.set_sig_with_long_val_table_1_phys_val(v)?
+            }
         }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_sig_with_long_val_table_1_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -913,7 +966,8 @@ impl embedded_can::Frame for MsgWithValueTableSigs {
 pub enum MsgWithValueTableSigsSigWithShortValTable {
     VeryLongLongLongDescriptionForTheValue0x1,
     VeryLongLongLongDescriptionForTheValue0x0,
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithShortValTable> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithShortValTable) -> i8 {
@@ -924,7 +978,7 @@ impl From<MsgWithValueTableSigsSigWithShortValTable> for i8 {
             MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0 => {
                 0
             }
-            MsgWithValueTableSigsSigWithShortValTable::_Other(x) => x,
+            MsgWithValueTableSigsSigWithShortValTable::Other(x) => x,
         }
     }
 }
@@ -945,7 +999,8 @@ pub enum MsgWithValueTableSigsSigWithLongValTable2 {
     Value0x2,
     Value0x1,
     Value0x0,
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithLongValTable2> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithLongValTable2) -> i8 {
@@ -964,7 +1019,7 @@ impl From<MsgWithValueTableSigsSigWithLongValTable2> for i8 {
             MsgWithValueTableSigsSigWithLongValTable2::Value0x2 => 2,
             MsgWithValueTableSigsSigWithLongValTable2::Value0x1 => 1,
             MsgWithValueTableSigsSigWithLongValTable2::Value0x0 => 0,
-            MsgWithValueTableSigsSigWithLongValTable2::_Other(x) => x,
+            MsgWithValueTableSigsSigWithLongValTable2::Other(x) => x,
         }
     }
 }
@@ -975,7 +1030,8 @@ pub enum MsgWithValueTableSigsSigWithLongValTable1 {
     DescriptionForTheValue0x2,
     DescriptionForTheValue0x1,
     DescriptionForTheValue0x0,
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithLongValTable1> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithLongValTable1) -> i8 {
@@ -984,7 +1040,7 @@ impl From<MsgWithValueTableSigsSigWithLongValTable1> for i8 {
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2 => 2,
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1 => 1,
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0 => 0,
-            MsgWithValueTableSigsSigWithLongValTable1::_Other(x) => x,
+            MsgWithValueTableSigsSigWithLongValTable1::Other(x) => x,
         }
     }
 }
@@ -999,10 +1055,10 @@ pub struct MsgLongName5678912345670000 {
 impl MsgLongName5678912345670000 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const RX_TWICE_11111111111111111111111_MIN: i8 = 0_i8;
-    pub const RX_TWICE_11111111111111111111111_MAX: i8 = 0_i8;
-    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0001_MIN: i8 = 0_i8;
-    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0001_MAX: i8 = 0_i8;
+    pub const RX_TWICE_11111111111111111111111_MIN: i8 = -2_i8;
+    pub const RX_TWICE_11111111111111111111111_MAX: i8 = 1_i8;
+    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0001_MIN: i8 = -128_i8;
+    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0001_MAX: i8 = 127_i8;
     /// Constructs a new `Msg_Long_Name_56789_1234567_0000` message from values.
     pub fn new(
         rx_twice_11111111111111111111111: i8,
@@ -1019,8 +1075,7 @@ impl MsgLongName5678912345670000 {
     }
     /// Returns the value of `rx_twice_11111111111111111111111`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1051,7 +1106,7 @@ impl MsgLongName5678912345670000 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-2..=1).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345670000::MESSAGE_ID,
             });
@@ -1062,8 +1117,7 @@ impl MsgLongName5678912345670000 {
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefg_0001`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1094,11 +1148,6 @@ impl MsgLongName5678912345670000 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MsgLongName5678912345670000::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -1153,10 +1202,10 @@ pub struct MsgLongName5678912345670001 {
 impl MsgLongName5678912345670001 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const RX_TWICE_SHORT_MIN: i8 = 0_i8;
-    pub const RX_TWICE_SHORT_MAX: i8 = 0_i8;
-    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0002_MIN: i8 = 0_i8;
-    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0002_MAX: i8 = 0_i8;
+    pub const RX_TWICE_SHORT_MIN: i8 = -128_i8;
+    pub const RX_TWICE_SHORT_MAX: i8 = 127_i8;
+    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0002_MIN: i8 = -32_i8;
+    pub const SIG_USED_TWICE_EFGH_ABCDEFG_0002_MAX: i8 = 31_i8;
     /// Constructs a new `Msg_Long_Name_56789_1234567_0001` message from values.
     pub fn new(
         rx_twice_short: i8,
@@ -1173,8 +1222,7 @@ impl MsgLongName5678912345670001 {
     }
     /// Returns the value of `rx_twice_short`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1202,19 +1250,13 @@ impl MsgLongName5678912345670001 {
     /// Sets the value of `rx_twice_short`.
     #[inline(always)]
     pub fn set_rx_twice_short(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MsgLongName5678912345670001::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefg_0002`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1245,7 +1287,7 @@ impl MsgLongName5678912345670001 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-32..=31).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgLongName5678912345670001::MESSAGE_ID,
             });

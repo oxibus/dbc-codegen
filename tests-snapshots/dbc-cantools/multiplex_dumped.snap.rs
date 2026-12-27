@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Message1
     Message1(Message1),
@@ -37,7 +37,7 @@ impl Message1 {
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const MULTIPLEXOR_MIN: u8 = 0_u8;
-    pub const MULTIPLEXOR_MAX: u8 = 0_u8;
+    pub const MULTIPLEXOR_MAX: u8 = 63_u8;
     /// Constructs a new `Message1` message from values.
     pub fn new(multiplexor: u8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -94,7 +94,7 @@ impl Message1 {
     /// Sets the value of `Multiplexor`.
     #[inline(always)]
     fn set_multiplexor(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
+        if !(0..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message1::MESSAGE_ID,
             });
@@ -102,7 +102,8 @@ impl Message1 {
         self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
-    /// Sets the value of `Multiplexor`.
+    /// Sets the raw value of `Multiplexor` to 8, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m8(&mut self, value: Message1MultiplexorM8) -> Result<(), CanError> {
         self.raw[2] = (self.raw[2] & 0x73) | (value.raw[2] & 0x8c);
@@ -111,7 +112,8 @@ impl Message1 {
         self.set_multiplexor_raw_val(8);
         Ok(())
     }
-    /// Sets the value of `Multiplexor`.
+    /// Sets the raw value of `Multiplexor` to 24, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m24(&mut self, value: Message1MultiplexorM24) -> Result<(), CanError> {
         self.raw[2] = (self.raw[2] & 0x73) | (value.raw[2] & 0x8c);
@@ -160,10 +162,12 @@ impl embedded_can::Frame for Message1 {
     }
 }
 /// Defined values for multiplexed signal Message1
+#[derive(Clone, Copy)]
 pub enum Message1MultiplexorIndex {
     M8(Message1MultiplexorM8),
     M24(Message1MultiplexorM24),
 }
+#[derive(Clone, Copy)]
 pub struct Message1MultiplexorM8 {
     raw: [u8; 8],
 }
@@ -178,8 +182,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_L`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -212,8 +215,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_G`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -246,8 +248,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_C`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -280,8 +281,7 @@ impl Message1MultiplexorM8 {
     }
     /// Returns the value of `BIT_J`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -313,6 +313,7 @@ impl Message1MultiplexorM8 {
         Ok(())
     }
 }
+#[derive(Clone, Copy)]
 pub struct Message1MultiplexorM24 {
     raw: [u8; 8],
 }
@@ -327,8 +328,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_F`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -361,8 +361,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_H`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -395,8 +394,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_B`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -429,8 +427,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_D`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -463,8 +460,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_E`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -497,8 +493,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_K`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -531,8 +526,7 @@ impl Message1MultiplexorM24 {
     }
     /// Returns the value of `BIT_A`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

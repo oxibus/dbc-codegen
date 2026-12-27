@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// ext_MUX_cascaded
     ExtMuxCascaded(ExtMuxCascaded),
@@ -36,16 +36,16 @@ pub struct ExtMuxCascaded {
 impl ExtMuxCascaded {
     pub const MESSAGE_ID: embedded_can::Id = Id::Extended(ExtendedId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const MUXED_B_1_MIN: i8 = 0_i8;
-    pub const MUXED_B_1_MAX: i8 = 0_i8;
-    pub const MUXED_B_0_MIN: i8 = 0_i8;
-    pub const MUXED_B_0_MAX: i8 = 0_i8;
-    pub const MUXED_A_1_MIN: i8 = 0_i8;
-    pub const MUXED_A_1_MAX: i8 = 0_i8;
-    pub const MUXED_A_2_MUX_B_MIN: i8 = 0_i8;
-    pub const MUXED_A_2_MUX_B_MAX: i8 = 0_i8;
-    pub const MUX_A_MIN: i8 = 0_i8;
-    pub const MUX_A_MAX: i8 = 0_i8;
+    pub const MUXED_B_1_MIN: i8 = -128_i8;
+    pub const MUXED_B_1_MAX: i8 = 127_i8;
+    pub const MUXED_B_0_MIN: i8 = -128_i8;
+    pub const MUXED_B_0_MAX: i8 = 127_i8;
+    pub const MUXED_A_1_MIN: i8 = -128_i8;
+    pub const MUXED_A_1_MAX: i8 = 127_i8;
+    pub const MUXED_A_2_MUX_B_MIN: i8 = -128_i8;
+    pub const MUXED_A_2_MUX_B_MAX: i8 = 127_i8;
+    pub const MUX_A_MIN: i8 = -128_i8;
+    pub const MUX_A_MAX: i8 = 127_i8;
     /// Constructs a new `ext_MUX_cascaded` message from values.
     pub fn new(muxed_a_2_mux_b: i8, mux_a: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -104,16 +104,12 @@ impl ExtMuxCascaded {
     /// Sets the value of `muxed_A_2_MUX_B`.
     #[inline(always)]
     fn set_muxed_a_2_mux_b(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxCascaded::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
-    /// Sets the value of `muxed_A_2_MUX_B`.
+    /// Sets the raw value of `muxed_A_2_MUX_B` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m0(
         &mut self,
@@ -124,7 +120,8 @@ impl ExtMuxCascaded {
         self.set_muxed_a_2_mux_b_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `muxed_A_2_MUX_B`.
+    /// Sets the raw value of `muxed_A_2_MUX_B` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m1(
         &mut self,
@@ -181,16 +178,12 @@ impl ExtMuxCascaded {
     /// Sets the value of `MUX_A`.
     #[inline(always)]
     fn set_mux_a(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxCascaded::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
     }
-    /// Sets the value of `MUX_A`.
+    /// Sets the raw value of `MUX_A` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtMuxCascadedMuxAM0) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -198,7 +191,8 @@ impl ExtMuxCascaded {
         self.set_mux_a_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `MUX_A`.
+    /// Sets the raw value of `MUX_A` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtMuxCascadedMuxAM1) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -247,10 +241,12 @@ impl embedded_can::Frame for ExtMuxCascaded {
     }
 }
 /// Defined values for multiplexed signal ext_MUX_cascaded
+#[derive(Clone, Copy)]
 pub enum ExtMuxCascadedMuxedA2MuxBIndex {
     M0(ExtMuxCascadedMuxedA2MuxBM0),
     M1(ExtMuxCascadedMuxedA2MuxBM1),
 }
+#[derive(Clone, Copy)]
 pub struct ExtMuxCascadedMuxedA2MuxBM0 {
     raw: [u8; 8],
 }
@@ -265,8 +261,7 @@ impl ExtMuxCascadedMuxedA2MuxBM0 {
     }
     /// Returns the value of `muxed_B_0`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -294,16 +289,12 @@ impl ExtMuxCascadedMuxedA2MuxBM0 {
     /// Sets the value of `muxed_B_0`.
     #[inline(always)]
     pub fn set_muxed_b_0(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxCascaded::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
     }
 }
+#[derive(Clone, Copy)]
 pub struct ExtMuxCascadedMuxedA2MuxBM1 {
     raw: [u8; 8],
 }
@@ -318,8 +309,7 @@ impl ExtMuxCascadedMuxedA2MuxBM1 {
     }
     /// Returns the value of `muxed_B_1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -347,19 +337,13 @@ impl ExtMuxCascadedMuxedA2MuxBM1 {
     /// Sets the value of `muxed_B_1`.
     #[inline(always)]
     pub fn set_muxed_b_1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxCascaded::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `muxed_A_1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -387,11 +371,6 @@ impl ExtMuxCascadedMuxedA2MuxBM1 {
     /// Sets the value of `muxed_A_1`.
     #[inline(always)]
     pub fn set_muxed_a_1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExtMuxCascaded::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())

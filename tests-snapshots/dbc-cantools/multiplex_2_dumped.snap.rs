@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Shared
     Shared(Shared),
@@ -47,12 +47,12 @@ impl Shared {
         ExtendedId::new(0xc02fefe).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S2_MIN: i8 = 0_i8;
-    pub const S2_MAX: i8 = 0_i8;
-    pub const S1_MIN: i8 = 0_i8;
-    pub const S1_MAX: i8 = 0_i8;
-    pub const S0_MIN: i8 = 0_i8;
-    pub const S0_MAX: i8 = 0_i8;
+    pub const S2_MIN: i8 = -128_i8;
+    pub const S2_MAX: i8 = 127_i8;
+    pub const S1_MIN: i8 = -8_i8;
+    pub const S1_MAX: i8 = 7_i8;
+    pub const S0_MIN: i8 = -8_i8;
+    pub const S0_MAX: i8 = 7_i8;
     /// Constructs a new `Shared` message from values.
     pub fn new(s0: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -96,7 +96,7 @@ impl Shared {
     /// Sets the value of `S0`.
     #[inline(always)]
     fn set_s0(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Shared::MESSAGE_ID,
             });
@@ -105,7 +105,8 @@ impl Shared {
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m1(&mut self, value: SharedS0M1) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -113,7 +114,8 @@ impl Shared {
         self.set_s0_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m2(&mut self, value: SharedS0M2) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -161,10 +163,12 @@ impl embedded_can::Frame for Shared {
     }
 }
 /// Defined values for multiplexed signal Shared
+#[derive(Clone, Copy)]
 pub enum SharedS0Index {
     M1(SharedS0M1),
     M2(SharedS0M2),
 }
+#[derive(Clone, Copy)]
 pub struct SharedS0M1 {
     raw: [u8; 8],
 }
@@ -179,8 +183,7 @@ impl SharedS0M1 {
     }
     /// Returns the value of `S1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -208,7 +211,7 @@ impl SharedS0M1 {
     /// Sets the value of `S1`.
     #[inline(always)]
     pub fn set_s1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Shared::MESSAGE_ID,
             });
@@ -218,6 +221,7 @@ impl SharedS0M1 {
         Ok(())
     }
 }
+#[derive(Clone, Copy)]
 pub struct SharedS0M2 {
     raw: [u8; 8],
 }
@@ -232,8 +236,7 @@ impl SharedS0M2 {
     }
     /// Returns the value of `S2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -261,11 +264,6 @@ impl SharedS0M2 {
     /// Sets the value of `S2`.
     #[inline(always)]
     pub fn set_s2(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Shared::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
@@ -284,12 +282,12 @@ impl Normal {
         ExtendedId::new(0xc01fefe).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S2_MIN: i8 = 0_i8;
-    pub const S2_MAX: i8 = 0_i8;
-    pub const S1_MIN: i8 = 0_i8;
-    pub const S1_MAX: i8 = 0_i8;
-    pub const S0_MIN: i8 = 0_i8;
-    pub const S0_MAX: i8 = 0_i8;
+    pub const S2_MIN: i8 = -128_i8;
+    pub const S2_MAX: i8 = 127_i8;
+    pub const S1_MIN: i8 = -8_i8;
+    pub const S1_MAX: i8 = 7_i8;
+    pub const S0_MIN: i8 = -8_i8;
+    pub const S0_MAX: i8 = 7_i8;
     /// Constructs a new `Normal` message from values.
     pub fn new(s0: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -333,7 +331,7 @@ impl Normal {
     /// Sets the value of `S0`.
     #[inline(always)]
     fn set_s0(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Normal::MESSAGE_ID,
             });
@@ -342,7 +340,8 @@ impl Normal {
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m0(&mut self, value: NormalS0M0) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -350,7 +349,8 @@ impl Normal {
         self.set_s0_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m1(&mut self, value: NormalS0M1) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -398,10 +398,12 @@ impl embedded_can::Frame for Normal {
     }
 }
 /// Defined values for multiplexed signal Normal
+#[derive(Clone, Copy)]
 pub enum NormalS0Index {
     M0(NormalS0M0),
     M1(NormalS0M1),
 }
+#[derive(Clone, Copy)]
 pub struct NormalS0M0 {
     raw: [u8; 8],
 }
@@ -416,8 +418,7 @@ impl NormalS0M0 {
     }
     /// Returns the value of `S1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -445,7 +446,7 @@ impl NormalS0M0 {
     /// Sets the value of `S1`.
     #[inline(always)]
     pub fn set_s1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Normal::MESSAGE_ID,
             });
@@ -455,6 +456,7 @@ impl NormalS0M0 {
         Ok(())
     }
 }
+#[derive(Clone, Copy)]
 pub struct NormalS0M1 {
     raw: [u8; 8],
 }
@@ -469,8 +471,7 @@ impl NormalS0M1 {
     }
     /// Returns the value of `S2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -498,11 +499,6 @@ impl NormalS0M1 {
     /// Sets the value of `S2`.
     #[inline(always)]
     pub fn set_s2(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Normal::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
@@ -521,24 +517,24 @@ impl Extended {
         ExtendedId::new(0xc00fefe).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S7_MIN: i32 = 0_i32;
-    pub const S7_MAX: i32 = 0_i32;
-    pub const S8_MIN: i8 = 0_i8;
-    pub const S8_MAX: i8 = 0_i8;
-    pub const S6_MIN: i8 = 0_i8;
-    pub const S6_MAX: i8 = 0_i8;
-    pub const S3_MIN: i16 = 0_i16;
-    pub const S3_MAX: i16 = 0_i16;
-    pub const S2_MIN: i8 = 0_i8;
-    pub const S2_MAX: i8 = 0_i8;
-    pub const S4_MIN: i32 = 0_i32;
-    pub const S4_MAX: i32 = 0_i32;
-    pub const S1_MIN: i8 = 0_i8;
-    pub const S1_MAX: i8 = 0_i8;
-    pub const S5_MIN: i32 = 0_i32;
-    pub const S5_MAX: i32 = 0_i32;
-    pub const S0_MIN: i8 = 0_i8;
-    pub const S0_MAX: i8 = 0_i8;
+    pub const S7_MIN: i32 = -8388608_i32;
+    pub const S7_MAX: i32 = 8388607_i32;
+    pub const S8_MIN: i8 = -128_i8;
+    pub const S8_MAX: i8 = 127_i8;
+    pub const S6_MIN: i8 = -128_i8;
+    pub const S6_MAX: i8 = 127_i8;
+    pub const S3_MIN: i16 = -32768_i16;
+    pub const S3_MAX: i16 = 32767_i16;
+    pub const S2_MIN: i8 = -128_i8;
+    pub const S2_MAX: i8 = 127_i8;
+    pub const S4_MIN: i32 = -8388608_i32;
+    pub const S4_MAX: i32 = 8388607_i32;
+    pub const S1_MIN: i8 = -8_i8;
+    pub const S1_MAX: i8 = 7_i8;
+    pub const S5_MIN: i32 = -134217728_i32;
+    pub const S5_MAX: i32 = 134217727_i32;
+    pub const S0_MIN: i8 = -8_i8;
+    pub const S0_MAX: i8 = 7_i8;
     /// Constructs a new `Extended` message from values.
     pub fn new(s6: i8, s1: i8, s0: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -585,16 +581,12 @@ impl Extended {
     /// Sets the value of `S6`.
     #[inline(always)]
     fn set_s6(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Extended::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value;
         Ok(())
     }
-    /// Sets the value of `S6`.
+    /// Sets the raw value of `S6` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -606,7 +598,8 @@ impl Extended {
         self.set_s6_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `S6`.
+    /// Sets the raw value of `S6` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -619,7 +612,8 @@ impl Extended {
         self.set_s6_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `S6`.
+    /// Sets the raw value of `S6` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -665,7 +659,7 @@ impl Extended {
     /// Sets the value of `S1`.
     #[inline(always)]
     fn set_s1(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -674,7 +668,8 @@ impl Extended {
         self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
         Ok(())
     }
-    /// Sets the value of `S1`.
+    /// Sets the raw value of `S1` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedS1M0) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -686,7 +681,8 @@ impl Extended {
         self.set_s1_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `S1`.
+    /// Sets the raw value of `S1` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtendedS1M1) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -699,7 +695,8 @@ impl Extended {
         self.set_s1_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `S1`.
+    /// Sets the raw value of `S1` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtendedS1M2) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -745,7 +742,7 @@ impl Extended {
     /// Sets the value of `S0`.
     #[inline(always)]
     fn set_s0(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -754,7 +751,8 @@ impl Extended {
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedS0M0) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -766,7 +764,8 @@ impl Extended {
         self.set_s0_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtendedS0M1) -> Result<(), CanError> {
         self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
@@ -779,7 +778,8 @@ impl Extended {
         self.set_s0_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtendedS0M2) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -831,11 +831,13 @@ impl embedded_can::Frame for Extended {
     }
 }
 /// Defined values for multiplexed signal Extended
+#[derive(Clone, Copy)]
 pub enum ExtendedS6Index {
     M0(ExtendedS6M0),
     M1(ExtendedS6M1),
     M2(ExtendedS6M2),
 }
+#[derive(Clone, Copy)]
 pub struct ExtendedS6M0 {
     raw: [u8; 8],
 }
@@ -850,8 +852,7 @@ impl ExtendedS6M0 {
     }
     /// Returns the value of `S3`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -880,11 +881,6 @@ impl ExtendedS6M0 {
     /// Sets the value of `S3`.
     #[inline(always)]
     pub fn set_s3(&mut self, value: i16) -> Result<(), CanError> {
-        if !(0_i16..=0_i16).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Extended::MESSAGE_ID,
-            });
-        }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -892,8 +888,7 @@ impl ExtendedS6M0 {
     }
     /// Returns the value of `S2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -921,16 +916,12 @@ impl ExtendedS6M0 {
     /// Sets the value of `S2`.
     #[inline(always)]
     pub fn set_s2(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Extended::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
 }
+#[derive(Clone, Copy)]
 pub struct ExtendedS6M1 {
     raw: [u8; 8],
 }
@@ -945,8 +936,7 @@ impl ExtendedS6M1 {
     }
     /// Returns the value of `S7`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -978,7 +968,7 @@ impl ExtendedS6M1 {
     /// Sets the value of `S7`.
     #[inline(always)]
     pub fn set_s7(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
+        if !(-8388608..=8388607).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -991,8 +981,7 @@ impl ExtendedS6M1 {
     }
     /// Returns the value of `S5`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1025,7 +1014,7 @@ impl ExtendedS6M1 {
     /// Sets the value of `S5`.
     #[inline(always)]
     pub fn set_s5(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
+        if !(-134217728..=134217727).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -1038,6 +1027,7 @@ impl ExtendedS6M1 {
         Ok(())
     }
 }
+#[derive(Clone, Copy)]
 pub struct ExtendedS6M2 {
     raw: [u8; 8],
 }
@@ -1052,8 +1042,7 @@ impl ExtendedS6M2 {
     }
     /// Returns the value of `S8`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1081,19 +1070,13 @@ impl ExtendedS6M2 {
     /// Sets the value of `S8`.
     #[inline(always)]
     pub fn set_s8(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Extended::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `S4`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1125,7 +1108,7 @@ impl ExtendedS6M2 {
     /// Sets the value of `S4`.
     #[inline(always)]
     pub fn set_s4(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
+        if !(-8388608..=8388607).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Extended::MESSAGE_ID,
             });
@@ -1150,12 +1133,12 @@ impl ExtendedTypes {
         ExtendedId::new(0xc03fefe).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
-    pub const S9_MIN: i32 = -1_i32;
-    pub const S9_MAX: i32 = 1235_i32;
-    pub const S10_MIN: i32 = -2147483648_i32;
-    pub const S10_MAX: i32 = 2147483647_i32;
-    pub const S0_MIN: i8 = 0_i8;
-    pub const S0_MAX: i8 = 0_i8;
+    pub const S9_MIN: f32 = -1.34_f32;
+    pub const S9_MAX: f32 = 1235_f32;
+    pub const S10_MIN: f32 = -340000000000000000000000000000000000000_f32;
+    pub const S10_MAX: f32 = 340000000000000000000000000000000000000_f32;
+    pub const S0_MIN: i8 = -8_i8;
+    pub const S0_MAX: i8 = 7_i8;
     pub const S11_MIN: u8 = 2_u8;
     pub const S11_MAX: u8 = 6_u8;
     /// Constructs a new `ExtendedTypes` message from values.
@@ -1202,7 +1185,7 @@ impl ExtendedTypes {
     /// Sets the value of `S0`.
     #[inline(always)]
     fn set_s0(&mut self, value: i8) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
+        if !(-8..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtendedTypes::MESSAGE_ID,
             });
@@ -1211,7 +1194,8 @@ impl ExtendedTypes {
         self.raw[1] = (self.raw[1] & 0xf0) | (value & 0x0f);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedTypesS0M0) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -1222,7 +1206,8 @@ impl ExtendedTypes {
         self.set_s0_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 5, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m5(&mut self, value: ExtendedTypesS0M5) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -1285,7 +1270,8 @@ impl ExtendedTypes {
         self.raw[0] = (self.raw[0] & 0xe0) | (value & 0x1f);
         Ok(())
     }
-    /// Sets the value of `S11`.
+    /// Sets the raw value of `S11` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedTypesS11M0) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -1296,7 +1282,8 @@ impl ExtendedTypes {
         self.set_s11_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `S11`.
+    /// Sets the raw value of `S11` to 5, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m5(&mut self, value: ExtendedTypesS11M5) -> Result<(), CanError> {
         self.raw[2] = value.raw[2];
@@ -1347,10 +1334,12 @@ impl embedded_can::Frame for ExtendedTypes {
     }
 }
 /// Defined values for multiplexed signal ExtendedTypes
+#[derive(Clone, Copy)]
 pub enum ExtendedTypesS0Index {
     M0(ExtendedTypesS0M0),
     M5(ExtendedTypesS0M5),
 }
+#[derive(Clone, Copy)]
 pub struct ExtendedTypesS0M0 {
     raw: [u8; 8],
 }
@@ -1372,8 +1361,11 @@ impl ExtendedTypesS0M0 {
     /// - Factor: 1
     /// - Offset: 0
     #[inline(always)]
-    pub fn s10(&self) -> i32 {
-        self.s10_raw_val()
+    pub fn s10(&self) -> f32 {
+        f32::from_bits(
+            u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+                | (u32::from(self.raw[4]) << 16) | (u32::from(self.raw[5]) << 24),
+        )
     }
     /// Returns the raw value of `S10`.
     ///
@@ -1398,13 +1390,15 @@ impl ExtendedTypesS0M0 {
     }
     /// Sets the value of `S10`.
     #[inline(always)]
-    pub fn set_s10(&mut self, value: i32) -> Result<(), CanError> {
-        if !(-2147483648_i32..=2147483647_i32).contains(&value) {
+    pub fn set_s10(&mut self, value: f32) -> Result<(), CanError> {
+        if !(-340000000000000000000000000000000000000_f32..=340000000000000000000000000000000000000_f32)
+            .contains(&value)
+        {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtendedTypes::MESSAGE_ID,
             });
         }
-        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        let value = value.to_bits();
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         self.raw[4] = (value >> 16).to_le_bytes()[0];
@@ -1412,6 +1406,7 @@ impl ExtendedTypesS0M0 {
         Ok(())
     }
 }
+#[derive(Clone, Copy)]
 pub struct ExtendedTypesS0M5 {
     raw: [u8; 8],
 }
@@ -1433,8 +1428,11 @@ impl ExtendedTypesS0M5 {
     /// - Factor: 1
     /// - Offset: 0
     #[inline(always)]
-    pub fn s9(&self) -> i32 {
-        self.s9_raw_val()
+    pub fn s9(&self) -> f32 {
+        f32::from_bits(
+            u32::from(self.raw[3]) | (u32::from(self.raw[4]) << 8)
+                | (u32::from(self.raw[5]) << 16) | (u32::from(self.raw[6]) << 24),
+        )
     }
     /// Returns the raw value of `S9`.
     ///
@@ -1459,13 +1457,13 @@ impl ExtendedTypesS0M5 {
     }
     /// Sets the value of `S9`.
     #[inline(always)]
-    pub fn set_s9(&mut self, value: i32) -> Result<(), CanError> {
-        if !(-1_i32..=1235_i32).contains(&value) {
+    pub fn set_s9(&mut self, value: f32) -> Result<(), CanError> {
+        if !(-1.34_f32..=1235_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExtendedTypes::MESSAGE_ID,
             });
         }
-        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        let value = value.to_bits();
         self.raw[3] = value.to_le_bytes()[0];
         self.raw[4] = (value >> 8).to_le_bytes()[0];
         self.raw[5] = (value >> 16).to_le_bytes()[0];

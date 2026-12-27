@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Bar
     Bar(Bar),
@@ -35,8 +35,8 @@ pub struct Bar {
 impl Bar {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 4;
-    pub const BINARY32_MIN: i32 = 0_i32;
-    pub const BINARY32_MAX: i32 = 0_i32;
+    pub const BINARY32_MIN: i32 = -2147483648_i32;
+    pub const BINARY32_MAX: i32 = 2147483647_i32;
     /// Constructs a new `Bar` message from values.
     pub fn new(binary32: i32) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 4] };
@@ -49,8 +49,7 @@ impl Bar {
     }
     /// Returns the value of `Binary32`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: FUM
     /// - Factor: 1
@@ -83,11 +82,6 @@ impl Bar {
     /// Sets the value of `Binary32`.
     #[inline(always)]
     pub fn set_binary32(&mut self, value: i32) -> Result<(), CanError> {
-        if !(0_i32..=0_i32).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Bar::MESSAGE_ID,
-            });
-        }
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];

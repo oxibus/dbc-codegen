@@ -1,8 +1,13 @@
 use dbc_codegen::Config;
 
 fn generate(signal: &str) -> String {
-    let dbc =
-        format!("VERSION \"\"\n\nNS_ :\n\nBS_:\n\nBU_: ECU\n\nBO_ 1 Msg: 32 ECU\n {signal} ECU\n");
+    generate_with(signal, "")
+}
+
+fn generate_with(signal: &str, attributes: &str) -> String {
+    let dbc = format!(
+        "VERSION \"\"\n\nNS_ :\n\nBS_:\n\nBU_: ECU\n\nBO_ 1 Msg: 32 ECU\n {signal} ECU\n{attributes}\n"
+    );
     let err = Config::builder()
         .dbc_name("size.dbc")
         .dbc_content(&dbc)
@@ -42,6 +47,23 @@ fn scaling_overflow() {
         let err = generate(signal);
         assert!(
             err.contains("scaling signal `Big` of message `Msg` overflows a 128-bit integer"),
+            "{err}"
+        );
+    }
+}
+
+#[test]
+fn ieee_float_sizes() {
+    for (signal, typ, bits) in [
+        (r#"SG_ Float : 0|16@1- (1,0) [0|0] """#, 1, 32),
+        (r#"SG_ Float : 0|32@1- (1,0) [0|0] """#, 2, 64),
+        (r#"SG_ Float M : 0|32@1- (1,0) [0|0] """#, 1, 32),
+    ] {
+        let err = generate_with(signal, &format!("SIG_VALTYPE_ 1 Float : {typ};"));
+        assert!(
+            err.contains(&format!(
+                "signal `Float` of message `Msg` is a {bits}-bit float"
+            )),
             "{err}"
         );
     }

@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "6.0";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Msg1
     Msg1(Msg1),
@@ -45,7 +45,7 @@ impl Msg1 {
     pub const SIG12_MIN: u8 = 0_u8;
     pub const SIG12_MAX: u8 = 1_u8;
     pub const SIG1_MIN: u8 = 0_u8;
-    pub const SIG1_MAX: u8 = 0_u8;
+    pub const SIG1_MAX: u8 = 255_u8;
     /// Constructs a new `Msg1` message from values.
     pub fn new(sig1: u8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 2] };
@@ -88,22 +88,19 @@ impl Msg1 {
     /// Sets the value of `sig1`.
     #[inline(always)]
     fn set_sig1(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Msg1::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value;
         Ok(())
     }
-    /// Sets the value of `sig1`.
+    /// Sets the raw value of `sig1` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m1(&mut self, value: Msg1Sig1M1) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
         self.set_sig1_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `sig1`.
+    /// Sets the raw value of `sig1` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there.
     #[inline(always)]
     pub fn set_m2(&mut self, value: Msg1Sig1M2) -> Result<(), CanError> {
         self.raw[1] = value.raw[1];
@@ -150,10 +147,12 @@ impl embedded_can::Frame for Msg1 {
     }
 }
 /// Defined values for multiplexed signal Msg1
+#[derive(Clone, Copy)]
 pub enum Msg1Sig1Index {
     M1(Msg1Sig1M1),
     M2(Msg1Sig1M2),
 }
+#[derive(Clone, Copy)]
 pub struct Msg1Sig1M1 {
     raw: [u8; 2],
 }
@@ -207,6 +206,7 @@ impl Msg1Sig1M1 {
         Ok(())
     }
 }
+#[derive(Clone, Copy)]
 pub struct Msg1Sig1M2 {
     raw: [u8; 2],
 }
@@ -277,21 +277,21 @@ impl Msg2 {
     );
     pub const MESSAGE_SIZE: usize = 8;
     pub const TEST7_MIN: u8 = 0_u8;
-    pub const TEST7_MAX: u8 = 0_u8;
+    pub const TEST7_MAX: u8 = 255_u8;
     pub const TEST6_MIN: u8 = 0_u8;
-    pub const TEST6_MAX: u8 = 0_u8;
+    pub const TEST6_MAX: u8 = 255_u8;
     pub const TEST5_MIN: u8 = 0_u8;
-    pub const TEST5_MAX: u8 = 0_u8;
+    pub const TEST5_MAX: u8 = 255_u8;
     pub const TEST4_MIN: u8 = 0_u8;
-    pub const TEST4_MAX: u8 = 0_u8;
+    pub const TEST4_MAX: u8 = 255_u8;
     pub const TEST3_MIN: u8 = 0_u8;
-    pub const TEST3_MAX: u8 = 0_u8;
+    pub const TEST3_MAX: u8 = 255_u8;
     pub const TEST2_MIN: u8 = 0_u8;
-    pub const TEST2_MAX: u8 = 0_u8;
+    pub const TEST2_MAX: u8 = 255_u8;
     pub const TEST1_MIN: u8 = 0_u8;
-    pub const TEST1_MAX: u8 = 0_u8;
+    pub const TEST1_MAX: u8 = 255_u8;
     pub const TEST0_MIN: u8 = 0_u8;
-    pub const TEST0_MAX: u8 = 0_u8;
+    pub const TEST0_MAX: u8 = 255_u8;
     /// Constructs a new `Msg2` message from values.
     pub fn new(
         test7: Msg2Test7,
@@ -320,19 +320,17 @@ impl Msg2 {
     }
     /// Returns the value of `Test7`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn test7(&self) -> Msg2Test7 {
-        let signal = self.raw[7];
-        match signal {
+        match self.test7_raw_val() {
             1 => Msg2Test7::A,
             2 => Msg2Test7::B,
             3 => Msg2Test7::C,
             4 => Msg2Test7::D,
-            _ => Msg2Test7::_Other(self.test7_phys_val()),
+            _ => Msg2Test7::Other(self.test7_phys_val()),
         }
     }
     #[inline(always)]
@@ -357,19 +355,23 @@ impl Msg2 {
     /// Sets the value of `Test7`.
     #[inline(always)]
     pub fn set_test7(&mut self, value: Msg2Test7) -> Result<(), CanError> {
-        let value = u8::from(value);
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Msg2::MESSAGE_ID,
-            });
+        match value {
+            Msg2Test7::A => self.set_test7_raw_val(1),
+            Msg2Test7::B => self.set_test7_raw_val(2),
+            Msg2Test7::C => self.set_test7_raw_val(3),
+            Msg2Test7::D => self.set_test7_raw_val(4),
+            Msg2Test7::Other(v) => self.set_test7_phys_val(v)?,
         }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_test7_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         self.raw[7] = value;
         Ok(())
     }
     /// Returns the value of `Test6`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -396,18 +398,12 @@ impl Msg2 {
     /// Sets the value of `Test6`.
     #[inline(always)]
     pub fn set_test6(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Msg2::MESSAGE_ID,
-            });
-        }
         self.raw[6] = value;
         Ok(())
     }
     /// Returns the value of `Test5`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -434,18 +430,12 @@ impl Msg2 {
     /// Sets the value of `Test5`.
     #[inline(always)]
     pub fn set_test5(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Msg2::MESSAGE_ID,
-            });
-        }
         self.raw[5] = value;
         Ok(())
     }
     /// Returns the value of `Test4`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -472,18 +462,12 @@ impl Msg2 {
     /// Sets the value of `Test4`.
     #[inline(always)]
     pub fn set_test4(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Msg2::MESSAGE_ID,
-            });
-        }
         self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `Test3`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -510,18 +494,12 @@ impl Msg2 {
     /// Sets the value of `Test3`.
     #[inline(always)]
     pub fn set_test3(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Msg2::MESSAGE_ID,
-            });
-        }
         self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `Test2`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -548,18 +526,12 @@ impl Msg2 {
     /// Sets the value of `Test2`.
     #[inline(always)]
     pub fn set_test2(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Msg2::MESSAGE_ID,
-            });
-        }
         self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Test1`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -586,18 +558,12 @@ impl Msg2 {
     /// Sets the value of `Test1`.
     #[inline(always)]
     pub fn set_test1(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Msg2::MESSAGE_ID,
-            });
-        }
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Test0`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -624,11 +590,6 @@ impl Msg2 {
     /// Sets the value of `Test0`.
     #[inline(always)]
     pub fn set_test0(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Msg2::MESSAGE_ID,
-            });
-        }
         self.raw[0] = value;
         Ok(())
     }
@@ -678,7 +639,8 @@ pub enum Msg2Test7 {
     B,
     C,
     D,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<Msg2Test7> for u8 {
     fn from(val: Msg2Test7) -> u8 {
@@ -687,7 +649,7 @@ impl From<Msg2Test7> for u8 {
             Msg2Test7::B => 2,
             Msg2Test7::C => 3,
             Msg2Test7::D => 4,
-            Msg2Test7::_Other(x) => x,
+            Msg2Test7::Other(x) => x,
         }
     }
 }

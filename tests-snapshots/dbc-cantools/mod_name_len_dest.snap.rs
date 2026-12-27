@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// msg_now_short
     MsgNowShort(MsgNowShort),
@@ -38,7 +38,7 @@ impl MsgNowShort {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
     pub const SIG_NOW_SHORT_MIN: u8 = 0_u8;
-    pub const SIG_NOW_SHORT_MAX: u8 = 0_u8;
+    pub const SIG_NOW_SHORT_MAX: u8 = 255_u8;
     /// Constructs a new `msg_now_short` message from values.
     pub fn new(sig_now_short: u8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -51,8 +51,7 @@ impl MsgNowShort {
     }
     /// Returns the value of `sig_now_short`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -80,11 +79,6 @@ impl MsgNowShort {
     /// Sets the value of `sig_now_short`.
     #[inline(always)]
     pub fn set_sig_now_short(&mut self, value: u8) -> Result<(), CanError> {
-        if !(0_u8..=0_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: MsgNowShort::MESSAGE_ID,
-            });
-        }
         self.raw[0] = (self.raw[0] & 0x01) | ((value << 1) & 0xfe);
         self.raw[1] = (self.raw[1] & 0xfe) | ((value >> 7) & 0x01);
         Ok(())

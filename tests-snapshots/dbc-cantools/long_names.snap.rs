@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// SS123456789012345678901234587890
     Ss123456789012345678901234587890(Ss123456789012345678901234587890),
@@ -396,8 +396,8 @@ pub struct S1234567890123456789012345678901 {
 impl S1234567890123456789012345678901 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x4).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SS123456789012345678901234567890_MIN: i8 = 0_i8;
-    pub const SS123456789012345678901234567890_MAX: i8 = 0_i8;
+    pub const SS123456789012345678901234567890_MIN: i8 = -128_i8;
+    pub const SS123456789012345678901234567890_MAX: i8 = 127_i8;
     /// Constructs a new `S1234567890123456789012345678901` message from values.
     pub fn new(ss123456789012345678901234567890: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -410,8 +410,7 @@ impl S1234567890123456789012345678901 {
     }
     /// Returns the value of `SS123456789012345678901234567890`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -442,11 +441,6 @@ impl S1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: S1234567890123456789012345678901::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -501,8 +495,8 @@ pub struct M123456789012345678901234560000 {
 impl M123456789012345678901234560000 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x0).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SSS12345678901234567890123456789_MIN: i8 = 0_i8;
-    pub const SSS12345678901234567890123456789_MAX: i8 = 0_i8;
+    pub const SSS12345678901234567890123456789_MIN: i8 = -128_i8;
+    pub const SSS12345678901234567890123456789_MAX: i8 = 127_i8;
     /// Constructs a new `M12345678901234567890123456_0000` message from values.
     pub fn new(sss12345678901234567890123456789: i8) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 8] };
@@ -515,8 +509,7 @@ impl M123456789012345678901234560000 {
     }
     /// Returns the value of `SSS12345678901234567890123456789`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -547,11 +540,6 @@ impl M123456789012345678901234560000 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: M123456789012345678901234560000::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -607,16 +595,16 @@ pub struct M1234567890123456789012345678901 {
 impl M1234567890123456789012345678901 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x1).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SS1234567890123456789012345_0000_MIN: i8 = 0_i8;
-    pub const SS1234567890123456789012345_0000_MAX: i8 = 0_i8;
-    pub const SS1234567890123456789012345_0001_MIN: i8 = 0_i8;
-    pub const SS1234567890123456789012345_0001_MAX: i8 = 0_i8;
-    pub const SS1234567890123456789012345_0002_MIN: i8 = 0_i8;
-    pub const SS1234567890123456789012345_0002_MAX: i8 = 0_i8;
-    pub const S12345678901234567890123456_0000_MIN: i8 = 0_i8;
-    pub const S12345678901234567890123456_0000_MAX: i8 = 0_i8;
-    pub const S1234567890123456789012345678901_MIN: i8 = 0_i8;
-    pub const S1234567890123456789012345678901_MAX: i8 = 0_i8;
+    pub const SS1234567890123456789012345_0000_MIN: i8 = -128_i8;
+    pub const SS1234567890123456789012345_0000_MAX: i8 = 127_i8;
+    pub const SS1234567890123456789012345_0001_MIN: i8 = -128_i8;
+    pub const SS1234567890123456789012345_0001_MAX: i8 = 127_i8;
+    pub const SS1234567890123456789012345_0002_MIN: i8 = -128_i8;
+    pub const SS1234567890123456789012345_0002_MAX: i8 = 127_i8;
+    pub const S12345678901234567890123456_0000_MIN: i8 = -128_i8;
+    pub const S12345678901234567890123456_0000_MAX: i8 = 127_i8;
+    pub const S1234567890123456789012345678901_MIN: i8 = -128_i8;
+    pub const S1234567890123456789012345678901_MAX: i8 = 127_i8;
     /// Constructs a new `M1234567890123456789012345678901` message from values.
     pub fn new(
         ss1234567890123456789012345_0000: i8,
@@ -639,8 +627,7 @@ impl M1234567890123456789012345678901 {
     }
     /// Returns the value of `SS1234567890123456789012345_0000`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -671,19 +658,13 @@ impl M1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: M1234567890123456789012345678901::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value;
         Ok(())
     }
     /// Returns the value of `SS1234567890123456789012345_0001`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -714,19 +695,13 @@ impl M1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: M1234567890123456789012345678901::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `SS1234567890123456789012345_0002`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: N12345678901234567890123456_0000
     /// - Factor: 1
@@ -757,19 +732,13 @@ impl M1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: M1234567890123456789012345678901::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `S12345678901234567890123456_0000`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -800,19 +769,13 @@ impl M1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: M1234567890123456789012345678901::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `S1234567890123456789012345678901`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -843,11 +806,6 @@ impl M1234567890123456789012345678901 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: M1234567890123456789012345678901::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -903,14 +861,14 @@ pub struct M123456789012345678901234560001 {
 impl M123456789012345678901234560001 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x2).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SS1234567890123456789012345_0003_MIN: i8 = 0_i8;
-    pub const SS1234567890123456789012345_0003_MAX: i8 = 0_i8;
-    pub const SS1234567890123456789012345_0004_MIN: i8 = 0_i8;
-    pub const SS1234567890123456789012345_0004_MAX: i8 = 0_i8;
-    pub const S12345678901234567890123456_0001_MIN: i8 = 0_i8;
-    pub const S12345678901234567890123456_0001_MAX: i8 = 0_i8;
-    pub const S12345678901234567890123456_0002_MIN: i8 = 0_i8;
-    pub const S12345678901234567890123456_0002_MAX: i8 = 0_i8;
+    pub const SS1234567890123456789012345_0003_MIN: i8 = -128_i8;
+    pub const SS1234567890123456789012345_0003_MAX: i8 = 127_i8;
+    pub const SS1234567890123456789012345_0004_MIN: i8 = -128_i8;
+    pub const SS1234567890123456789012345_0004_MAX: i8 = 127_i8;
+    pub const S12345678901234567890123456_0001_MIN: i8 = -128_i8;
+    pub const S12345678901234567890123456_0001_MAX: i8 = 127_i8;
+    pub const S12345678901234567890123456_0002_MIN: i8 = -128_i8;
+    pub const S12345678901234567890123456_0002_MAX: i8 = 127_i8;
     /// Constructs a new `M12345678901234567890123456_0001` message from values.
     pub fn new(
         ss1234567890123456789012345_0003: i8,
@@ -931,8 +889,7 @@ impl M123456789012345678901234560001 {
     }
     /// Returns the value of `SS1234567890123456789012345_0003`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -963,19 +920,13 @@ impl M123456789012345678901234560001 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: M123456789012345678901234560001::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[3] = value;
         Ok(())
     }
     /// Returns the value of `SS1234567890123456789012345_0004`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1006,19 +957,13 @@ impl M123456789012345678901234560001 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: M123456789012345678901234560001::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `S12345678901234567890123456_0001`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1049,19 +994,13 @@ impl M123456789012345678901234560001 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: M123456789012345678901234560001::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `S12345678901234567890123456_0002`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1092,11 +1031,6 @@ impl M123456789012345678901234560001 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: M123456789012345678901234560001::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -1151,10 +1085,10 @@ pub struct Mm123456789012345678901234567890 {
 impl Mm123456789012345678901234567890 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x3).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    pub const SSS123456789012345678901234_0000_MIN: i8 = 0_i8;
-    pub const SSS123456789012345678901234_0000_MAX: i8 = 0_i8;
-    pub const SS1234567890123456789012345_0005_MIN: i8 = 0_i8;
-    pub const SS1234567890123456789012345_0005_MAX: i8 = 0_i8;
+    pub const SSS123456789012345678901234_0000_MIN: i8 = -128_i8;
+    pub const SSS123456789012345678901234_0000_MAX: i8 = 127_i8;
+    pub const SS1234567890123456789012345_0005_MIN: i8 = -128_i8;
+    pub const SS1234567890123456789012345_0005_MAX: i8 = 127_i8;
     /// Constructs a new `MM123456789012345678901234567890` message from values.
     pub fn new(
         sss123456789012345678901234_0000: i8,
@@ -1171,8 +1105,7 @@ impl Mm123456789012345678901234567890 {
     }
     /// Returns the value of `SSS123456789012345678901234_0000`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1203,19 +1136,13 @@ impl Mm123456789012345678901234567890 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Mm123456789012345678901234567890::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `SS1234567890123456789012345_0005`.
     ///
-    /// - Min: 0
-    /// - Max: 0
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1246,11 +1173,6 @@ impl Mm123456789012345678901234567890 {
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
-        if !(0_i8..=0_i8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Mm123456789012345678901234567890::MESSAGE_ID,
-            });
-        }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
