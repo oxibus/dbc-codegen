@@ -1721,9 +1721,10 @@ pub enum DolorOneFloat {
     /// The physical value, if the raw value has no description.
     Other(f32),
 }
-impl From<DolorOneFloat> for f32 {
-    fn from(val: DolorOneFloat) -> f32 {
-        let signal: u16 = match val {
+impl DolorOneFloat {
+    /// Returns the physical value of `OneFloat`.
+    pub fn phys_val(self) -> f32 {
+        let signal: u16 = match self {
             DolorOneFloat::Dolor => 3,
             DolorOneFloat::XOther => 5,
             DolorOneFloat::Other(x) => return x,
@@ -4861,9 +4862,10 @@ pub enum ScaledSignalsState {
     /// The physical value, if the raw value has no description.
     Other(f32),
 }
-impl From<ScaledSignalsState> for f32 {
-    fn from(val: ScaledSignalsState) -> f32 {
-        let signal: i8 = match val {
+impl ScaledSignalsState {
+    /// Returns the physical value of `State`.
+    pub fn phys_val(self) -> f32 {
+        let signal: i8 = match self {
             ScaledSignalsState::Invalid => -1,
             ScaledSignalsState::Off => 0,
             ScaledSignalsState::On => 1,
@@ -10350,9 +10352,10 @@ pub enum SingleBitsInvertedEnum {
     /// The physical value, if the raw value has no description.
     Other(bool),
 }
-impl From<SingleBitsInvertedEnum> for bool {
-    fn from(val: SingleBitsInvertedEnum) -> bool {
-        match val {
+impl SingleBitsInvertedEnum {
+    /// Returns the physical value of `InvertedEnum`.
+    pub fn phys_val(self) -> bool {
+        match self {
             SingleBitsInvertedEnum::Active => true,
             SingleBitsInvertedEnum::Idle => false,
             SingleBitsInvertedEnum::Other(x) => x,
@@ -11228,9 +11231,10 @@ pub enum ScaledEnumsHalf {
     /// The physical value, if the raw value has no description.
     Other(f32),
 }
-impl From<ScaledEnumsHalf> for f32 {
-    fn from(val: ScaledEnumsHalf) -> f32 {
-        let signal: u8 = match val {
+impl ScaledEnumsHalf {
+    /// Returns the physical value of `Half`.
+    pub fn phys_val(self) -> f32 {
+        let signal: u8 = match self {
             ScaledEnumsHalf::Off => 0,
             ScaledEnumsHalf::On => 2,
             ScaledEnumsHalf::Max => 4,
@@ -11255,9 +11259,10 @@ pub enum ScaledEnumsTenth {
     /// The physical value, if the raw value has no description.
     Other(f32),
 }
-impl From<ScaledEnumsTenth> for f32 {
-    fn from(val: ScaledEnumsTenth) -> f32 {
-        let signal: u8 = match val {
+impl ScaledEnumsTenth {
+    /// Returns the physical value of `Tenth`.
+    pub fn phys_val(self) -> f32 {
+        let signal: u8 = match self {
             ScaledEnumsTenth::Reserved(v) => v,
             ScaledEnumsTenth::On => 8,
             ScaledEnumsTenth::Other(x) => return x,
@@ -11281,9 +11286,10 @@ pub enum ScaledEnumsDouble {
     /// The physical value, if the raw value has no description.
     Other(u16),
 }
-impl From<ScaledEnumsDouble> for u16 {
-    fn from(val: ScaledEnumsDouble) -> u16 {
-        let signal: u8 = match val {
+impl ScaledEnumsDouble {
+    /// Returns the physical value of `Double`.
+    pub fn phys_val(self) -> u16 {
+        let signal: u8 = match self {
             ScaledEnumsDouble::Off => 0,
             ScaledEnumsDouble::On => 1,
             ScaledEnumsDouble::Reserved(v) => v,
@@ -11329,9 +11335,10 @@ pub enum ScaledEnumsShifted {
     /// The physical value, if the raw value has no description.
     Other(i8),
 }
-impl From<ScaledEnumsShifted> for i8 {
-    fn from(val: ScaledEnumsShifted) -> i8 {
-        let signal: u8 = match val {
+impl ScaledEnumsShifted {
+    /// Returns the physical value of `Shifted`.
+    pub fn phys_val(self) -> i8 {
+        let signal: u8 = match self {
             ScaledEnumsShifted::Off => 0,
             ScaledEnumsShifted::On => 1,
             ScaledEnumsShifted::Invalid => 63,
@@ -11841,9 +11848,10 @@ pub enum UnusualEnumsInverted {
     /// The physical value, if the raw value has no description.
     Other(bool),
 }
-impl From<UnusualEnumsInverted> for bool {
-    fn from(val: UnusualEnumsInverted) -> bool {
-        match val {
+impl UnusualEnumsInverted {
+    /// Returns the physical value of `Inverted`.
+    pub fn phys_val(self) -> bool {
+        match self {
             UnusualEnumsInverted::Any(v) => v == 0,
             UnusualEnumsInverted::Other(x) => x,
         }
@@ -11878,9 +11886,10 @@ pub enum UnusualEnumsNegated {
     /// The physical value, if the raw value has no description.
     Other(i16),
 }
-impl From<UnusualEnumsNegated> for i16 {
-    fn from(val: UnusualEnumsNegated) -> i16 {
-        let signal: u8 = match val {
+impl UnusualEnumsNegated {
+    /// Returns the physical value of `Negated`.
+    pub fn phys_val(self) -> i16 {
+        let signal: u8 = match self {
             UnusualEnumsNegated::Off => 0,
             UnusualEnumsNegated::Invalid => 255,
             UnusualEnumsNegated::Other(x) => return x,
@@ -12551,9 +12560,10 @@ pub enum MultiplexedEnumLevel {
     /// The physical value, if the raw value has no description.
     Other(f32),
 }
-impl From<MultiplexedEnumLevel> for f32 {
-    fn from(val: MultiplexedEnumLevel) -> f32 {
-        let signal: u8 = match val {
+impl MultiplexedEnumLevel {
+    /// Returns the physical value of `Level`.
+    pub fn phys_val(self) -> f32 {
+        let signal: u8 = match self {
             MultiplexedEnumLevel::On => 2,
             MultiplexedEnumLevel::Invalid => 255,
             MultiplexedEnumLevel::Other(x) => return x,
@@ -15555,9 +15565,10 @@ pub enum RepeatedInvertedValue {
     /// The physical value, if the raw value has no description.
     Other(bool),
 }
-impl From<RepeatedInvertedValue> for bool {
-    fn from(val: RepeatedInvertedValue) -> bool {
-        match val {
+impl RepeatedInvertedValue {
+    /// Returns the physical value of `Value`.
+    pub fn phys_val(self) -> bool {
+        match self {
             RepeatedInvertedValue::Active => true,
             RepeatedInvertedValue::Idle => false,
             RepeatedInvertedValue::Other(x) => x,
