@@ -6,20 +6,21 @@ use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, BigEndianMultiplexor, BigEndianMultiplexorMuxM291,
     BoolMultiplexor, BoolMultiplexorMuxIndex, BoolMultiplexorMuxM1, CanError, ClashingNames, Dolor,
     DolorOneFloat, ExtendedMultiplexor, ExtendedMultiplexorMuxIndex, ExtendedMultiplexorMuxM0,
-    FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, IntScaledMultiplexor,
-    IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, Messages, MsgExtendedId,
-    MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0, MultiplexedEnum,
-    MultiplexedEnumLevel, MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1, NameClash, NameClash2,
-    NameClashState, NameClashState2, NarrowPhysicalTypes, NegativeFactorTest, NumberClash,
-    NumberClash2, NumberClash3, NumberClashValue2, NumberClashValue3, Option2, PhysValClash,
-    PhysValClashState, RangesWiderThanSignals, RepeatedClash, RepeatedClashRaw2, RepeatedEnumFlag,
-    RepeatedEnumSelectorM0, RepeatedEnumSelectorM1, RepeatedInverted, RepeatedInvertedValue,
-    Result2, RoundedLimits, ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble, ScaledEnumsHalf,
-    ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth, ScaledSignals, ScaledSignalsState,
-    SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits, SingleBitsInvertedEnum,
-    SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal, UnspecifiedLimits, UnusualEnums,
-    UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated, UnusualEnumsUndescribed,
-    UnusualEnumsWide, WithoutMultiplexor, X4multiplexedNameClash, X4multiplexedNameClashSelectorM0,
+    FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, Halves, InexactFactors,
+    IntScaledMultiplexor, IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, Messages,
+    MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
+    MultiplexedEnum, MultiplexedEnumLevel, MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1,
+    NameClash, NameClash2, NameClashState, NameClashState2, NarrowPhysicalTypes,
+    NegativeFactorTest, NumberClash, NumberClash2, NumberClash3, NumberClashValue2,
+    NumberClashValue3, Option2, PhysValClash, PhysValClashState, RangesWiderThanSignals,
+    RepeatedClash, RepeatedClashRaw2, RepeatedEnumFlag, RepeatedEnumSelectorM0,
+    RepeatedEnumSelectorM1, RepeatedInverted, RepeatedInvertedValue, Result2, RoundedLimits,
+    ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble, ScaledEnumsHalf, ScaledEnumsShifted,
+    ScaledEnumsSigned, ScaledEnumsTenth, ScaledSignals, ScaledSignalsState, SignedMultiplexor,
+    SignedMultiplexorMuxM7, SingleBits, SingleBitsInvertedEnum, SingleBitsSignedEnum,
+    TruncatedBeSignal, TruncatedLeSignal, UnspecifiedLimits, UnusualEnums, UnusualEnumsBit,
+    UnusualEnumsInverted, UnusualEnumsNegated, UnusualEnumsUndescribed, UnusualEnumsWide,
+    WithoutMultiplexor, X4multiplexedNameClash, X4multiplexedNameClashSelectorM0,
     X4multiplexedNameClashSelectorM1, no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
@@ -369,7 +370,7 @@ fn described_values_are_symmetrical() {
         assert_eq!(f32::from(value), physical);
     }
 
-    // The physical value of 3 is rounded, and converting it back results in 2
+    // The physical value of 3 is inexact
     for (value, raw, physical) in [
         (Tenth::Reserved(3), 3, -4.7),
         (Tenth::Reserved(7), 7, -4.3),
@@ -578,14 +579,14 @@ fn setters_reject_values_not_fitting_the_signal() {
 
     m.set_half(-1024.0).unwrap();
     assert_eq!(m.half(), -1024.0);
-    // Rounded towards zero
+    // Rounding up would not fit
     m.set_half(1023.9).unwrap();
     assert_eq!(m.set_half(1024.0), err);
     assert_eq!(m.set_half(-1024.5), err);
     assert_eq!(m.set_half(f32::NAN), err);
     assert_eq!(m.half(), 1023.5);
 
-    // The maximum is not exactly representable as `f32`, and must not wrap around
+    // The maximum must not wrap around
     m.set_tenth(RangesWiderThanSignals::TENTH_MAX).unwrap();
     assert_eq!(m.tenth_raw_val(), (1 << 28) - 1);
 
@@ -615,10 +616,10 @@ fn scaling_does_not_overflow_the_physical_type() {
 fn large_offsets() {
     let mut m = LargeOffsets::try_from([0; 6].as_slice()).unwrap();
     for raw in 0..=u8::MAX {
-        // `f32` cannot represent all values, but the setter must accept what the getter returns
-        m.set_half_raw_val(raw);
-        m.set_half(m.half()).unwrap();
-        assert!(m.half_raw_val().abs_diff(raw) <= 2);
+        // `f32` cannot represent all of these values
+        let half = 16_777_216.0 + f64::from(raw) * 0.5;
+        m.set_half(half).unwrap();
+        assert_eq!((m.half(), m.half_raw_val()), (half, raw));
 
         let wide = (1 << 64) + u128::from(raw);
         m.set_wide(wide).unwrap();
@@ -629,6 +630,67 @@ fn large_offsets() {
         let wide = u128::try_from(wide).unwrap();
         m.set_wide_negated(wide).unwrap();
         assert_eq!((m.wide_negated(), m.wide_negated_raw_val()), (wide, raw));
+    }
+}
+
+/// Factors like 0.001 have no exact float representation, so values must be rounded to the raw one.
+#[test]
+fn scaled_values_are_rounded_to_the_nearest_raw_value() {
+    let mut m = InexactFactors::try_from([0; 8].as_slice()).unwrap();
+    for raw in 0..=u16::MAX {
+        let decimal = format!("{}.{:03}", raw / 1000, raw % 1000);
+        m.set_milli(decimal.parse().unwrap()).unwrap();
+        assert_eq!(m.milli_raw_val(), raw);
+        m.set_milli(m.milli()).unwrap();
+        assert_eq!(m.milli_raw_val(), raw);
+    }
+    for raw in -(1 << 19)..(1 << 19) {
+        m.set_tenth_raw_val(raw);
+        m.set_tenth(m.tenth()).unwrap();
+        assert_eq!(m.tenth_raw_val(), raw);
+    }
+    for raw in (-(1 << 27)..(1 << 27)).step_by(1009) {
+        let degrees: f64 = format!("{raw}e-7").parse().unwrap();
+        m.set_degrees(degrees).unwrap();
+        assert_eq!(m.degrees_raw_val(), raw);
+        m.set_degrees(m.degrees()).unwrap();
+        assert_eq!(m.degrees_raw_val(), raw);
+    }
+
+    m.set_milli(0.0014).unwrap();
+    assert_eq!(m.milli_raw_val(), 1);
+    m.set_milli(0.0016).unwrap();
+    assert_eq!(m.milli_raw_val(), 2);
+    m.set_tenth(-3.86).unwrap();
+    assert_eq!(m.tenth_raw_val(), -2);
+}
+
+/// Adding 0.5 before dropping the fraction would result in the next raw value for all of these.
+#[test]
+fn values_just_below_a_half_and_large_values_are_not_rounded_up() {
+    let mut m = Halves::new(0.0, 0.0).unwrap();
+    m.set_narrow(0.249_999_99).unwrap();
+    assert_eq!(m.narrow_raw_val(), 0);
+    m.set_narrow(0.25).unwrap();
+    assert_eq!(m.narrow_raw_val(), 1);
+
+    m.set_wide(0.249_999_999_999_999_97).unwrap();
+    assert_eq!(m.wide_raw_val(), 0);
+    for raw in [(1 << 52) + 1, (1 << 53) - 3, (1 << 53) - 1] {
+        m.set_wide_raw_val(raw);
+        m.set_wide(m.wide()).unwrap();
+        assert_eq!(m.wide_raw_val(), raw);
+    }
+}
+
+/// Enums of scaled signals have the same rounding, both for described and for other values.
+#[test]
+fn scaled_enums_keep_all_raw_values() {
+    let mut m = ScaledEnums::try_from([0; 5].as_slice()).unwrap();
+    for raw in 0..=u8::MAX {
+        m.set_tenth_raw_val(raw);
+        m.set_tenth(m.tenth()).unwrap();
+        assert_eq!(m.tenth_raw_val(), raw);
     }
 }
 

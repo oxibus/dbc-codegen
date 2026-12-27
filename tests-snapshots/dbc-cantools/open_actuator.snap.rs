@@ -324,7 +324,7 @@ impl ControlCmd {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -383,7 +383,8 @@ impl ControlCmd {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
+        let value = value.clamp(-512, 511);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (self.raw[5] & 0xfc) | ((value >> 8).to_le_bytes()[0] & 0x03);
@@ -442,7 +443,8 @@ impl ControlCmd {
                 message_id: ControlCmd::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
+        let value = value.clamp(0, 63);
         self.raw[5] = (self.raw[5] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
@@ -897,7 +899,8 @@ impl ControlStatus {
                 message_id: ControlStatus::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
+        let value = value.clamp(-512, 511);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (self.raw[3] & 0xfc) | ((value >> 8).to_le_bytes()[0] & 0x03);
@@ -949,7 +952,8 @@ impl ControlStatus {
                 message_id: ControlStatus::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
+        let value = value.clamp(0, 63);
         self.raw[3] = (self.raw[3] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
@@ -1356,7 +1360,8 @@ impl TorqueSensorData {
                 message_id: TorqueSensorData::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
+        let value = value.clamp(-2048, 2047);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[2] = (value >> 4).to_le_bytes()[0];

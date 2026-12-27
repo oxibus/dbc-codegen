@@ -45,6 +45,10 @@ pub enum Messages {
     LargeOffsets(LargeOffsets),
     /// UnspecifiedLimits
     UnspecifiedLimits(UnspecifiedLimits),
+    /// InexactFactors
+    InexactFactors(InexactFactors),
+    /// Halves
+    Halves(Halves),
     /// BoolMultiplexor
     BoolMultiplexor(BoolMultiplexor),
     /// IntScaledMultiplexor
@@ -145,6 +149,10 @@ impl Messages {
             UnspecifiedLimits::MESSAGE_ID => {
                 Messages::UnspecifiedLimits(UnspecifiedLimits::try_from(payload)?)
             }
+            InexactFactors::MESSAGE_ID => {
+                Messages::InexactFactors(InexactFactors::try_from(payload)?)
+            }
+            Halves::MESSAGE_ID => Messages::Halves(Halves::try_from(payload)?),
             BoolMultiplexor::MESSAGE_ID => {
                 Messages::BoolMultiplexor(BoolMultiplexor::try_from(payload)?)
             }
@@ -320,7 +328,7 @@ impl Foo {
                 message_id: Foo::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -375,7 +383,7 @@ impl Foo {
                 message_id: Foo::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -586,7 +594,7 @@ impl Bar {
                 message_id: Bar::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
         self.raw[0] = value;
         Ok(())
     }
@@ -1226,7 +1234,7 @@ impl Amet {
                 message_id: Amet::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
         self.raw[0] = value;
         Ok(())
     }
@@ -1523,7 +1531,8 @@ impl Dolor {
                 message_id: Dolor::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
+        let value = value.clamp(0, 4095);
         self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
         self.raw[1] = (value >> 3).to_le_bytes()[0];
         self.raw[2] = (self.raw[2] & 0x1f) | ((value.to_le_bytes()[0] << 5) & 0xe0);
@@ -1909,7 +1918,7 @@ impl MultiplexTestMultiplexorM0 {
                 message_id: MultiplexTest::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
         self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
         self.raw[2] = (self.raw[2] & 0xf0) | ((value >> 4) & 0x0f);
         Ok(())
@@ -1962,7 +1971,7 @@ impl MultiplexTestMultiplexorM0 {
                 message_id: MultiplexTest::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
         self.raw[2] = (self.raw[2] & 0x0f) | ((value << 4) & 0xf0);
         self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 4) & 0x0f);
         Ok(())
@@ -2028,7 +2037,7 @@ impl MultiplexTestMultiplexorM1 {
                 message_id: MultiplexTest::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
         self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
         self.raw[2] = (self.raw[2] & 0xf0) | ((value >> 4) & 0x0f);
         Ok(())
@@ -2081,7 +2090,7 @@ impl MultiplexTestMultiplexorM1 {
                 message_id: MultiplexTest::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
         self.raw[2] = (self.raw[2] & 0x0f) | ((value << 4) & 0xf0);
         self.raw[3] = (self.raw[3] & 0xf0) | ((value >> 4) & 0x0f);
         Ok(())
@@ -2769,7 +2778,7 @@ impl ScaledSignals {
                 message_id: ScaledSignals::MESSAGE_ID,
             });
         }
-        let value = value as i8;
+        let value = (value + 0.49999997_f32.copysign(value)) as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -2943,8 +2952,8 @@ impl RangesWiderThanSignals {
     pub const NEGATED_MAX: i16 = 0_i16;
     pub const HALF_MIN: f32 = -10000_f32;
     pub const HALF_MAX: f32 = 10000_f32;
-    pub const TENTH_MIN: f32 = 0_f32;
-    pub const TENTH_MAX: f32 = 26843546_f32;
+    pub const TENTH_MIN: f64 = 0_f64;
+    pub const TENTH_MAX: f64 = 26843545.5_f64;
     pub const MIRRORED_MIN: i8 = -128_i8;
     pub const MIRRORED_MAX: i8 = 127_i8;
     /// Constructs a new `RangesWiderThanSignals` message from values.
@@ -2952,7 +2961,7 @@ impl RangesWiderThanSignals {
         plain: u16,
         negated: i16,
         half: f32,
-        tenth: f32,
+        tenth: f64,
         mirrored: i8,
     ) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 16] };
@@ -3116,7 +3125,8 @@ impl RangesWiderThanSignals {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
+        let value = value.clamp(-2048, 2047);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = (self.raw[2] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[3] = (value >> 4).to_le_bytes()[0];
@@ -3131,12 +3141,12 @@ impl RangesWiderThanSignals {
     /// - Factor: 0.1
     /// - Offset: 0
     #[inline(always)]
-    pub fn tenth(&self) -> f32 {
+    pub fn tenth(&self) -> f64 {
         let signal = u32::from(self.raw[4]) | (u32::from(self.raw[5]) << 8)
             | (u32::from(self.raw[6]) << 16) | (u32::from(self.raw[7] & 0x0f) << 24);
-        let factor = 0.1_f32;
-        let offset = 0_f32;
-        (signal as f32) * factor + offset
+        let factor = 0.1_f64;
+        let offset = 0_f64;
+        (signal as f64) * factor + offset
     }
     /// Returns the raw value of `Tenth`.
     ///
@@ -3159,22 +3169,23 @@ impl RangesWiderThanSignals {
     }
     /// Sets the value of `Tenth`.
     #[inline(always)]
-    pub fn set_tenth(&mut self, value: f32) -> Result<(), CanError> {
+    pub fn set_tenth(&mut self, value: f64) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
-        if !(0_f32..=26843546_f32).contains(&value) {
+        if !(0_f64..=26843545.5_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
             });
         }
-        let factor = 0.1_f32;
-        let offset = 0_f32;
+        let factor = 0.1_f64;
+        let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -64_f32 && value < 268435520_f32) {
+        if !(value > -1_f64 && value < 268435456_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RangesWiderThanSignals::MESSAGE_ID,
             });
         }
-        let value = (value as u32).clamp(0, 268435455);
+        let value = (value + 0.49999999999999994_f64) as u32;
+        let value = value.clamp(0, 268435455);
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         self.raw[6] = (value >> 16).to_le_bytes()[0];
@@ -3303,7 +3314,7 @@ impl<'a> Arbitrary<'a> for RangesWiderThanSignals {
                 u.int_in_range(0..=4095)?,
                 u.int_in_range(-255..=0)?,
                 u.float_in_range(-1024_f32..=1023.5_f32)?,
-                u.float_in_range(0_f32..=26843546_f32)?,
+                u.float_in_range(0_f64..=26843545.5_f64)?,
                 u.int_in_range(-128..=127)?,
             )
             .map_err(|_| arbitrary::Error::IncorrectFormat)
@@ -3803,14 +3814,14 @@ impl LargeOffsets {
         StandardId::new(0x545).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 6;
-    pub const HALF_MIN: f32 = 16777216_f32;
-    pub const HALF_MAX: f32 = 16777344_f32;
+    pub const HALF_MIN: f64 = 16777216_f64;
+    pub const HALF_MAX: f64 = 16777344_f64;
     pub const WIDE_MIN: u128 = 0_u128;
     pub const WIDE_MAX: u128 = 36893488147419103232_u128;
     pub const WIDE_NEGATED_MIN: u128 = 0_u128;
     pub const WIDE_NEGATED_MAX: u128 = 36893488147419103232_u128;
     /// Constructs a new `LargeOffsets` message from values.
-    pub fn new(half: f32, wide: u128, wide_negated: u128) -> Result<Self, CanError> {
+    pub fn new(half: f64, wide: u128, wide_negated: u128) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 6] };
         res.set_half(half)?;
         res.set_wide(wide)?;
@@ -3830,11 +3841,11 @@ impl LargeOffsets {
     /// - Factor: 0.5
     /// - Offset: 16777216
     #[inline(always)]
-    pub fn half(&self) -> f32 {
+    pub fn half(&self) -> f64 {
         let signal = self.raw[0];
-        let factor = 0.5_f32;
-        let offset = 16777216_f32;
-        (signal as f32) * factor + offset
+        let factor = 0.5_f64;
+        let offset = 16777216_f64;
+        (signal as f64) * factor + offset
     }
     /// Returns the raw value of `Half`.
     ///
@@ -3853,22 +3864,22 @@ impl LargeOffsets {
     }
     /// Sets the value of `Half`.
     #[inline(always)]
-    pub fn set_half(&mut self, value: f32) -> Result<(), CanError> {
+    pub fn set_half(&mut self, value: f64) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
-        if !(16777216_f32..=16777344_f32).contains(&value) {
+        if !(16777216_f64..=16777344_f64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
             });
         }
-        let factor = 0.5_f32;
-        let offset = 16777216_f32;
+        let factor = 0.5_f64;
+        let offset = 16777216_f64;
         let value = (value - offset) / factor;
-        if !(value > -16_f32 && value < 271_f32) {
+        if !(value > -1_f64 && value < 256_f64) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LargeOffsets::MESSAGE_ID,
             });
         }
-        let value = (value as u8).clamp(0, 255);
+        let value = (value + 0.49999999999999994_f64) as u8;
         self.raw[0] = value;
         Ok(())
     }
@@ -4054,7 +4065,7 @@ impl defmt::Format for LargeOffsets {
 impl<'a> Arbitrary<'a> for LargeOffsets {
     fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
         LargeOffsets::new(
-                u.float_in_range(16777216_f32..=16777344_f32)?,
+                u.float_in_range(16777216_f64..=16777343.5_f64)?,
                 u.int_in_range(18446744073709551616..=18446744073709551871)?,
                 u.int_in_range(2147483649..=18446744075857035264)?,
             )
@@ -4291,7 +4302,7 @@ impl UnspecifiedLimits {
                 message_id: UnspecifiedLimits::MESSAGE_ID,
             });
         }
-        let value = value as i8;
+        let value = (value + 0.49999997_f32.copysign(value)) as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[3] = value;
         Ok(())
@@ -4421,6 +4432,486 @@ impl UnspecifiedLimitsSelectorM1 {
     pub fn set_payload(&mut self, value: u8) -> Result<(), CanError> {
         self.raw[4] = value;
         Ok(())
+    }
+}
+/// InexactFactors
+///
+/// - Standard ID: 1361 (0x551)
+/// - Size: 8 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct InexactFactors {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 8],
+}
+impl InexactFactors {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x551).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 8;
+    pub const MILLI_MIN: f32 = 0_f32;
+    pub const MILLI_MAX: f32 = 65.535_f32;
+    pub const TENTH_MIN: f32 = -52432.5_f32;
+    pub const TENTH_MAX: f32 = 52425_f32;
+    pub const DEGREES_MIN: f64 = -13.4217728_f64;
+    pub const DEGREES_MAX: f64 = 13.4217727_f64;
+    /// Constructs a new `InexactFactors` message from values.
+    pub fn new(milli: f32, tenth: f32, degrees: f64) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 8] };
+        res.set_milli(milli)?;
+        res.set_tenth(tenth)?;
+        res.set_degrees(degrees)?;
+        Ok(res)
+    }
+    /// Returns the raw `InexactFactors` message payload.
+    pub fn raw(&self) -> &[u8; 8] {
+        &self.raw
+    }
+    /// Returns the value of `Milli`.
+    ///
+    /// - Min: 0
+    /// - Max: 65.535
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 0.001
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn milli(&self) -> f32 {
+        let signal = u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8);
+        let factor = 0.001_f32;
+        let offset = 0_f32;
+        (signal as f32) * factor + offset
+    }
+    /// Returns the raw value of `Milli`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 16 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn milli_raw_val(&self) -> u16 {
+        u16::from(self.raw[0]) | (u16::from(self.raw[1]) << 8)
+    }
+    /// Sets the raw value of `Milli`.
+    #[inline(always)]
+    pub fn set_milli_raw_val(&mut self, value: u16) {
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+    }
+    /// Sets the value of `Milli`.
+    #[inline(always)]
+    pub fn set_milli(&mut self, value: f32) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_f32..=65.535_f32).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: InexactFactors::MESSAGE_ID,
+            });
+        }
+        let factor = 0.001_f32;
+        let offset = 0_f32;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 65536_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: InexactFactors::MESSAGE_ID,
+            });
+        }
+        let value = (value + 0.49999997_f32) as u16;
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        Ok(())
+    }
+    /// Returns the value of `Tenth`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 0.1
+    /// - Offset: -3.7
+    #[inline(always)]
+    pub fn tenth(&self) -> f32 {
+        let signal = ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4] & 0x0f) << 16))
+            .cast_signed() << 12) >> 12;
+        let factor = 0.1_f32;
+        let offset = -3.7_f32;
+        (signal as f32) * factor + offset
+    }
+    /// Returns the raw value of `Tenth`.
+    ///
+    /// - Start bit: 16
+    /// - Signal size: 20 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn tenth_raw_val(&self) -> i32 {
+        ((u32::from(self.raw[2]) | (u32::from(self.raw[3]) << 8)
+            | (u32::from(self.raw[4] & 0x0f) << 16))
+            .cast_signed() << 12) >> 12
+    }
+    /// Sets the raw value of `Tenth`.
+    #[inline(always)]
+    pub fn set_tenth_raw_val(&mut self, value: i32) {
+        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (self.raw[4] & 0xf0) | ((value >> 16).to_le_bytes()[0] & 0x0f);
+    }
+    /// Sets the value of `Tenth`.
+    #[inline(always)]
+    pub fn set_tenth(&mut self, value: f32) -> Result<(), CanError> {
+        let factor = 0.1_f32;
+        let offset = -3.7_f32;
+        let value = (value - offset) / factor;
+        if !(value > -524289_f32 && value < 524288_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: InexactFactors::MESSAGE_ID,
+            });
+        }
+        let value = (value + 0.49999997_f32.copysign(value)) as i32;
+        let value = value.clamp(-524288, 524287);
+        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        self.raw[2] = value.to_le_bytes()[0];
+        self.raw[3] = (value >> 8).to_le_bytes()[0];
+        self.raw[4] = (self.raw[4] & 0xf0) | ((value >> 16).to_le_bytes()[0] & 0x0f);
+        Ok(())
+    }
+    /// Returns the value of `Degrees`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 0.0000001
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn degrees(&self) -> f64 {
+        let signal = ((u32::from(self.raw[4] >> 4) | (u32::from(self.raw[5]) << 4)
+            | (u32::from(self.raw[6]) << 12) | (u32::from(self.raw[7]) << 20))
+            .cast_signed() << 4) >> 4;
+        let factor = 0.0000001_f64;
+        let offset = 0_f64;
+        (signal as f64) * factor + offset
+    }
+    /// Returns the raw value of `Degrees`.
+    ///
+    /// - Start bit: 36
+    /// - Signal size: 28 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn degrees_raw_val(&self) -> i32 {
+        ((u32::from(self.raw[4] >> 4) | (u32::from(self.raw[5]) << 4)
+            | (u32::from(self.raw[6]) << 12) | (u32::from(self.raw[7]) << 20))
+            .cast_signed() << 4) >> 4
+    }
+    /// Sets the raw value of `Degrees`.
+    #[inline(always)]
+    pub fn set_degrees_raw_val(&mut self, value: i32) {
+        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        self.raw[4] = (self.raw[4] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[5] = (value >> 4).to_le_bytes()[0];
+        self.raw[6] = (value >> 12).to_le_bytes()[0];
+        self.raw[7] = (value >> 20).to_le_bytes()[0];
+    }
+    /// Sets the value of `Degrees`.
+    #[inline(always)]
+    pub fn set_degrees(&mut self, value: f64) -> Result<(), CanError> {
+        let factor = 0.0000001_f64;
+        let offset = 0_f64;
+        let value = (value - offset) / factor;
+        if !(value > -134217729_f64 && value < 134217728_f64) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: InexactFactors::MESSAGE_ID,
+            });
+        }
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
+        let value = value.clamp(-134217728, 134217727);
+        let value = u32::from_ne_bytes(value.to_ne_bytes());
+        self.raw[4] = (self.raw[4] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
+        self.raw[5] = (value >> 4).to_le_bytes()[0];
+        self.raw[6] = (value >> 12).to_le_bytes()[0];
+        self.raw[7] = (value >> 20).to_le_bytes()[0];
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for InexactFactors {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 8 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 8];
+        raw.copy_from_slice(&payload[..8]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for InexactFactors {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for InexactFactors {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("InexactFactors")
+                .field("milli", &self.milli())
+                .field("tenth", &self.tenth())
+                .field("degrees", &self.degrees())
+                .finish()
+        } else {
+            f.debug_tuple("InexactFactors").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for InexactFactors {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f, "InexactFactors {{ Milli={:?} Tenth={:?} Degrees={:?} }}", self.milli(),
+            self.tenth(), self.degrees(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for InexactFactors {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        InexactFactors::new(
+                u.float_in_range(0_f32..=65.535_f32)?,
+                u.float_in_range(-52432.5_f32..=52425_f32)?,
+                u.float_in_range(-13.4217728_f64..=13.4217727_f64)?,
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Halves
+///
+/// - Standard ID: 1358 (0x54e)
+/// - Size: 8 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct Halves {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 8],
+}
+impl Halves {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x54e).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 8;
+    pub const NARROW_MIN: f32 = 0_f32;
+    pub const NARROW_MAX: f32 = 127.5_f32;
+    pub const WIDE_MIN: f64 = 0_f64;
+    pub const WIDE_MAX: f64 = 4503599627370495.5_f64;
+    /// Constructs a new `Halves` message from values.
+    pub fn new(narrow: f32, wide: f64) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 8] };
+        res.set_narrow(narrow)?;
+        res.set_wide(wide)?;
+        Ok(res)
+    }
+    /// Returns the raw `Halves` message payload.
+    pub fn raw(&self) -> &[u8; 8] {
+        &self.raw
+    }
+    /// Returns the value of `Narrow`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 0.5
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn narrow(&self) -> f32 {
+        let signal = self.raw[0];
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        (signal as f32) * factor + offset
+    }
+    /// Returns the raw value of `Narrow`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 8 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn narrow_raw_val(&self) -> u8 {
+        self.raw[0]
+    }
+    /// Sets the raw value of `Narrow`.
+    #[inline(always)]
+    pub fn set_narrow_raw_val(&mut self, value: u8) {
+        self.raw[0] = value;
+    }
+    /// Sets the value of `Narrow`.
+    #[inline(always)]
+    pub fn set_narrow(&mut self, value: f32) -> Result<(), CanError> {
+        let factor = 0.5_f32;
+        let offset = 0_f32;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 256_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Halves::MESSAGE_ID,
+            });
+        }
+        let value = (value + 0.49999997_f32) as u8;
+        self.raw[0] = value;
+        Ok(())
+    }
+    /// Returns the value of `Wide`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 0.5
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn wide(&self) -> f64 {
+        let signal = u64::from(self.raw[1]) | (u64::from(self.raw[2]) << 8)
+            | (u64::from(self.raw[3]) << 16) | (u64::from(self.raw[4]) << 24)
+            | (u64::from(self.raw[5]) << 32) | (u64::from(self.raw[6]) << 40)
+            | (u64::from(self.raw[7] & 0x1f) << 48);
+        let factor = 0.5_f64;
+        let offset = 0_f64;
+        (signal as f64) * factor + offset
+    }
+    /// Returns the raw value of `Wide`.
+    ///
+    /// - Start bit: 8
+    /// - Signal size: 53 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn wide_raw_val(&self) -> u64 {
+        u64::from(self.raw[1]) | (u64::from(self.raw[2]) << 8)
+            | (u64::from(self.raw[3]) << 16) | (u64::from(self.raw[4]) << 24)
+            | (u64::from(self.raw[5]) << 32) | (u64::from(self.raw[6]) << 40)
+            | (u64::from(self.raw[7] & 0x1f) << 48)
+    }
+    /// Sets the raw value of `Wide`.
+    #[inline(always)]
+    pub fn set_wide_raw_val(&mut self, value: u64) {
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
+        self.raw[4] = (value >> 24).to_le_bytes()[0];
+        self.raw[5] = (value >> 32).to_le_bytes()[0];
+        self.raw[6] = (value >> 40).to_le_bytes()[0];
+        self.raw[7] = (self.raw[7] & 0xe0) | ((value >> 48).to_le_bytes()[0] & 0x1f);
+    }
+    /// Sets the value of `Wide`.
+    #[inline(always)]
+    pub fn set_wide(&mut self, value: f64) -> Result<(), CanError> {
+        let factor = 0.5_f64;
+        let offset = 0_f64;
+        let value = (value - offset) / factor;
+        if !(value > -8_f64 && value < 9007199254741000_f64) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: Halves::MESSAGE_ID,
+            });
+        }
+        let value = (value + 0.49999999999999994_f64) as u64;
+        let value = value.clamp(0, 9007199254740991);
+        self.raw[1] = value.to_le_bytes()[0];
+        self.raw[2] = (value >> 8).to_le_bytes()[0];
+        self.raw[3] = (value >> 16).to_le_bytes()[0];
+        self.raw[4] = (value >> 24).to_le_bytes()[0];
+        self.raw[5] = (value >> 32).to_le_bytes()[0];
+        self.raw[6] = (value >> 40).to_le_bytes()[0];
+        self.raw[7] = (self.raw[7] & 0xe0) | ((value >> 48).to_le_bytes()[0] & 0x1f);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for Halves {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 8 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 8];
+        raw.copy_from_slice(&payload[..8]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for Halves {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for Halves {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("Halves")
+                .field("narrow", &self.narrow())
+                .field("wide", &self.wide())
+                .finish()
+        } else {
+            f.debug_tuple("Halves").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for Halves {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f, "Halves {{ Narrow={:?} Wide={:?} }}", self.narrow(), self.wide(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for Halves {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        Halves::new(
+                u.float_in_range(0_f32..=127.5_f32)?,
+                u.float_in_range(0_f64..=4503599627370495.5_f64)?,
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
     }
 }
 /// BoolMultiplexor
@@ -5070,7 +5561,8 @@ impl FloatScaledMultiplexor {
                 message_id: FloatScaledMultiplexor::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
+        let value = value.clamp(0, 15);
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
@@ -6673,7 +7165,7 @@ impl ScaledEnums {
                 message_id: ScaledEnums::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
         self.raw[0] = value;
         Ok(())
     }
@@ -6737,7 +7229,7 @@ impl ScaledEnums {
                 message_id: ScaledEnums::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
         self.raw[1] = value;
         Ok(())
     }
@@ -7994,7 +8486,7 @@ impl MultiplexedEnumMuxM1 {
                 message_id: MultiplexedEnum::MESSAGE_ID,
             });
         }
-        let value = value as u8;
+        let value = (value + 0.49999997_f32) as u8;
         self.raw[1] = value;
         Ok(())
     }
@@ -11877,14 +12369,14 @@ impl core::fmt::Display for CanError {
 #[cfg(feature = "std")]
 impl core::error::Error for CanError {}
 #[cfg(feature = "arb")]
-trait UnstructuredFloatExt {
+trait UnstructuredFloatExt<T> {
     fn float_in_range(
         &mut self,
-        range: core::ops::RangeInclusive<f32>,
-    ) -> arbitrary::Result<f32>;
+        range: core::ops::RangeInclusive<T>,
+    ) -> arbitrary::Result<T>;
 }
 #[cfg(feature = "arb")]
-impl UnstructuredFloatExt for arbitrary::Unstructured<'_> {
+impl UnstructuredFloatExt<f32> for arbitrary::Unstructured<'_> {
     fn float_in_range(
         &mut self,
         range: core::ops::RangeInclusive<f32>,
@@ -11895,6 +12387,21 @@ impl UnstructuredFloatExt for arbitrary::Unstructured<'_> {
         let factor = (max - min) / (steps as f32);
         let random_int: u32 = self.int_in_range(0..=steps)?;
         let random = min + factor * (random_int as f32);
+        Ok(random)
+    }
+}
+#[cfg(feature = "arb")]
+impl UnstructuredFloatExt<f64> for arbitrary::Unstructured<'_> {
+    fn float_in_range(
+        &mut self,
+        range: core::ops::RangeInclusive<f64>,
+    ) -> arbitrary::Result<f64> {
+        let min = range.start();
+        let max = range.end();
+        let steps = u32::MAX;
+        let factor = (max - min) / (f64::from(steps));
+        let random_int: u32 = self.int_in_range(0..=steps)?;
+        let random = min + factor * (f64::from(random_int));
         Ok(random)
     }
 }

@@ -803,7 +803,7 @@ impl SteeringWheelAngle {
                 message_id: SteeringWheelAngle::MESSAGE_ID,
             });
         }
-        let value = value as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = (value >> 8).to_le_bytes()[0];
         self.raw[5] = value.to_le_bytes()[0];
@@ -1515,7 +1515,7 @@ impl WheelSpeed {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -1567,7 +1567,7 @@ impl WheelSpeed {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[4] = (value >> 8).to_le_bytes()[0];
         self.raw[5] = value.to_le_bytes()[0];
         Ok(())
@@ -1619,7 +1619,7 @@ impl WheelSpeed {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = (value >> 8).to_le_bytes()[0];
         self.raw[3] = value.to_le_bytes()[0];
         Ok(())
@@ -1671,7 +1671,7 @@ impl WheelSpeed {
                 message_id: WheelSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[6] = (value >> 8).to_le_bytes()[0];
         self.raw[7] = value.to_le_bytes()[0];
         Ok(())
@@ -1789,7 +1789,7 @@ impl VehicleSpeed {
                 message_id: VehicleSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -1841,7 +1841,7 @@ impl VehicleSpeed {
                 message_id: VehicleSpeed::MESSAGE_ID,
             });
         }
-        let value = value as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[4] = (value >> 8).to_le_bytes()[0];
         self.raw[5] = value.to_le_bytes()[0];
         Ok(())

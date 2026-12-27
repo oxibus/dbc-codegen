@@ -37,8 +37,9 @@ use typed_builder::TypedBuilder;
 pub use crate::feature_config::FeatureConfig;
 use crate::pad::PadAdapter;
 use crate::signal_type::{
-    IntSize, ValType, get_described_raw_value, get_int_limits, get_int_scaling, get_scaling_type,
-    get_settable_limits, get_signal_limits, get_signal_raw_range, has_limits, to_f32,
+    F64_EXACT_BITS, IntSize, ValType, get_described_raw_value, get_float_bits, get_int_limits,
+    get_int_scaling, get_scaling_type, get_settable_limits, get_signal_limits,
+    get_signal_raw_range, has_limits,
 };
 use crate::utils::{
     MessageExt as _, SignalExt as _, enum_name, is_screaming_snake_case, is_valid_ident,
@@ -261,9 +262,7 @@ impl Config<'_> {
         if self.error_type_path.is_none() {
             self.render_error(&mut w)?;
         }
-        if has_f32_arbitrary(&dbc) {
-            self.render_arbitrary_helpers(&mut w)?;
-        }
+        self.render_arbitrary_helpers(&mut w, &dbc)?;
         writeln!(w)?;
 
         Ok(())
@@ -1479,11 +1478,11 @@ fn signal_from_payload(w: &mut impl Write, signal: &Signal, msg: &Message) -> Re
 fn scale_raw_value(w: &mut impl Write, signal: &Signal) -> Result<()> {
     let typ = ValType::from_signal(signal);
     match typ {
-        ValType::F32 => {
+        ValType::F32 | ValType::F64 => {
             // Scaling is always done on floats
-            writeln!(w, "let factor = {}_f32;", to_f32(signal.factor))?;
-            writeln!(w, "let offset = {}_f32;", to_f32(signal.offset))?;
-            writeln!(w, "(signal as f32) * factor + offset")?;
+            writeln!(w, "let factor = {};", typ.float_literal(signal.factor))?;
+            writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
+            writeln!(w, "(signal as {typ}) * factor + offset")?;
         }
         ValType::Bool | ValType::UnsignedInt(_) | ValType::SignedInt(_) => {
             let calc = get_scaling_type(signal).context("scaling type")?;
@@ -1522,11 +1521,7 @@ fn read_fn(signal: &Signal, msg: &Message, signed: bool) -> Result<String> {
     bit_access::read_expr(signal.byte_order, start, end, size, signed)
 }
 
-/// Raw values up to this size, including the offset, are scaled as `f32` with an error of less than
-/// one raw unit.
-const F32_EXACT_BITS: f64 = 22.0;
-
-/// Keeps the raw limits finite as `f32`, even if the factor is zero.
+/// Keeps the raw limits finite, even if the factor is zero.
 const MAX_EXTRA_BITS: f64 = 100.0;
 
 /// Convert the physical `value` to the raw one, returning an error if it does not fit into the signal.
@@ -1551,26 +1546,39 @@ fn signal_to_payload(
             let not = if is_inverted_bit(signal) { "!" } else { "" };
             writeln!(w, "let value = {not}value as u8;")?;
         }
-        ValType::F32 => {
-            // Fractions are dropped, so values less than 1 out of range still fit. If `f32` cannot
-            // represent all raw values together with the offset, rounding needs a bigger margin and a clamp.
-            let raw_span = high.checked_sub(low).context("raw range")? as f64;
-            let span = raw_span + (signal.offset / signal.factor).abs();
-            let extra_bits = (span.log2().ceil() - F32_EXACT_BITS).clamp(0.0, MAX_EXTRA_BITS);
-            let margin = extra_bits.exp2();
-            let above = (low as f64 - margin) as f32;
-            let below = (high as f64 + margin) as f32;
-            writeln!(w, "let factor = {}_f32;", to_f32(signal.factor))?;
-            writeln!(w, "let offset = {}_f32;", to_f32(signal.offset))?;
+        ValType::F32 | ValType::F64 => {
+            // Values less than 1 out of range still fit after rounding and clamping. If `f64` cannot
+            // represent all raw values together with the offset, this needs a bigger margin.
+            let float_bits = get_float_bits(signal).context("raw range")?;
+            let margin = (float_bits - F64_EXACT_BITS)
+                .clamp(0.0, MAX_EXTRA_BITS)
+                .exp2();
+            let above = typ.float_literal(low as f64 - margin);
+            let below = typ.float_literal(high as f64 + margin);
+            writeln!(w, "let factor = {};", typ.float_literal(signal.factor))?;
+            writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
             writeln!(w, "let value = (value - offset) / factor;")?;
             // Negated to also reject NaN
-            writeln!(w, "if !(value > {above}_f32 && value < {below}_f32) {{")?;
+            writeln!(w, "if !(value > {above} && value < {below}) {{")?;
             writeln!(w, "    return Err({err});")?;
             writeln!(w, "}}")?;
-            if extra_bits > 0.0 {
-                writeln!(w, "let value = (value as {raw_typ}).clamp({low}, {high});")?;
+            // Round to the nearest raw value, because `round()` is not available in `no_std`.
+            // The conversion drops the fraction, and clamps the value to the integer type.
+            // Adding exactly 0.5 can round the sum up to the next integer, for values just below a half
+            // and for large odd values. The largest float below 0.5 is still enough to round a half up.
+            let half = if typ == ValType::F32 {
+                "0.49999997_f32"
             } else {
-                writeln!(w, "let value = value as {raw_typ};")?;
+                "0.49999999999999994_f64"
+            };
+            let half = if signal.value_type == Signed {
+                format!("{half}.copysign(value)")
+            } else {
+                half.to_string()
+            };
+            writeln!(w, "let value = (value + {half}) as {raw_typ};")?;
+            if !matches!(signal.size, 8 | 16 | 32 | 64) {
+                writeln!(w, "let value = value.clamp({low}, {high});")?;
             }
             writeln!(w)?;
         }
@@ -2025,39 +2033,49 @@ impl core::fmt::Display for CanError {
         })
     }
 
-    fn render_arbitrary_helpers(&self, w: &mut impl Write) -> Result<()> {
+    fn render_arbitrary_helpers(&self, w: &mut impl Write, dbc: &Dbc) -> Result<()> {
+        let is_used = |typ| {
+            get_relevant_messages(dbc)
+                .flat_map(arbitrary_signals)
+                .any(|signal| ValType::from_signal(signal) == typ)
+        };
+        let types = [
+            (ValType::F32, "random_int as f32", "steps as f32"),
+            (ValType::F64, "f64::from(random_int)", "f64::from(steps)"),
+        ];
+        let types: Vec<_> = types.into_iter().filter(|v| is_used(v.0)).collect();
+        if types.is_empty() {
+            return Ok(());
+        }
+
         self.impl_arbitrary.fmt_cfg(&mut *w, |w| {
             self.write_allow_dead_code(w)?;
-            writeln!(w, "trait UnstructuredFloatExt {{")?;
-            writeln!(w, "    fn float_in_range(&mut self, range: core::ops::RangeInclusive<f32>) -> arbitrary::Result<f32>;")?;
+            writeln!(w, "trait UnstructuredFloatExt<T> {{")?;
+            writeln!(w, "    fn float_in_range(&mut self, range: core::ops::RangeInclusive<T>) -> arbitrary::Result<T>;")?;
             writeln!(w, "}}")?;
             writeln!(w)?;
             Ok::<_, Error>(())
         })?;
 
-        self.impl_arbitrary.fmt_cfg(w, |w| {
-            writeln!(w, "impl UnstructuredFloatExt for arbitrary::Unstructured<'_> {{")?;
-            writeln!(w, "    fn float_in_range(&mut self, range: core::ops::RangeInclusive<f32>) -> arbitrary::Result<f32> {{")?;
-            writeln!(w, "        let min = range.start();")?;
-            writeln!(w, "        let max = range.end();")?;
-            writeln!(w, "        let steps = u32::MAX;")?;
-            writeln!(w, "        let factor = (max - min) / (steps as f32);")?;
-            writeln!(w, "        let random_int: u32 = self.int_in_range(0..=steps)?;")?;
-            writeln!(w, "        let random = min + factor * (random_int as f32);")?;
-            writeln!(w, "        Ok(random)")?;
-            writeln!(w, "    }}")?;
-            writeln!(w, "}}")?;
-            writeln!(w)?;
-            Ok::<_, Error>(())
-        })
+        for (typ, random_int, steps) in types {
+            self.impl_arbitrary.fmt_cfg(&mut *w, |w| {
+                writeln!(w, "impl UnstructuredFloatExt<{typ}> for arbitrary::Unstructured<'_> {{")?;
+                writeln!(w, "    fn float_in_range(&mut self, range: core::ops::RangeInclusive<{typ}>) -> arbitrary::Result<{typ}> {{")?;
+                writeln!(w, "        let min = range.start();")?;
+                writeln!(w, "        let max = range.end();")?;
+                writeln!(w, "        let steps = u32::MAX;")?;
+                writeln!(w, "        let factor = (max - min) / ({steps});")?;
+                writeln!(w, "        let random_int: u32 = self.int_in_range(0..=steps)?;")?;
+                writeln!(w, "        let random = min + factor * ({random_int});")?;
+                writeln!(w, "        Ok(random)")?;
+                writeln!(w, "    }}")?;
+                writeln!(w, "}}")?;
+                writeln!(w)?;
+                Ok::<_, Error>(())
+            })?;
+        }
+        Ok(())
     }
-}
-
-/// Whether `Arbitrary` implementations need to generate `f32` values.
-fn has_f32_arbitrary(dbc: &Dbc) -> bool {
-    get_relevant_messages(dbc)
-        .flat_map(arbitrary_signals)
-        .any(|signal| ValType::from_signal(signal) == ValType::F32)
 }
 
 /// The signals that `Arbitrary` implementations generate values for.
@@ -2073,8 +2091,8 @@ fn signal_to_arbitrary(signal: &Signal) -> Result<String> {
         return Ok("u.int_in_range(0..=1)? == 1".to_string());
     }
     let (min, max) = get_settable_limits(signal).context("signal limits")?;
-    Ok(if typ == ValType::F32 {
-        format!("u.float_in_range({min}_f32..={max}_f32)?")
+    Ok(if matches!(typ, ValType::F32 | ValType::F64) {
+        format!("u.float_in_range({min}_{typ}..={max}_{typ})?")
     } else {
         format!("u.int_in_range({min}..={max})?")
     })

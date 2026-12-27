@@ -93,6 +93,9 @@ mod messages {
 }
 ```
 
+Signals with a fractional factor or offset use `f32`, or `f64` if `f32` cannot represent all of their values.
+Setters round to the nearest raw value.
+
 You will most likely want to interact with the generated `Messages` enum, and call `Messages::from_can_message(id, &payload)`.
 
 Note: The generated code contains a lot of documentation.
