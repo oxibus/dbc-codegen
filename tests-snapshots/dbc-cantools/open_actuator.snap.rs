@@ -227,8 +227,12 @@ impl ControlCmd {
             _ => ControlCmdTargetMode::_Other(self.target_mode_phys_val()),
         }
     }
+    /// Returns the physical value of `TargetMode`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn target_mode_phys_val(&self) -> u8 {
+    pub fn target_mode_phys_val(&self) -> u8 {
         self.target_mode_raw_val()
     }
     /// Returns the raw value of `TargetMode`.
@@ -252,7 +256,11 @@ impl ControlCmd {
         &mut self,
         value: ControlCmdTargetMode,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_target_mode_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `TargetMode`.
+    #[inline(always)]
+    pub fn set_target_mode_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,

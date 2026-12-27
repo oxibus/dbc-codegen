@@ -112,8 +112,12 @@ impl ExampleMessage {
             _ => ExampleMessageEmptyChoice::_Other(self.empty_choice_phys_val()),
         }
     }
+    /// Returns the physical value of `empty_choice`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn empty_choice_phys_val(&self) -> i8 {
+    pub fn empty_choice_phys_val(&self) -> i8 {
         self.empty_choice_raw_val()
     }
     /// Returns the raw value of `empty_choice`.
@@ -138,7 +142,11 @@ impl ExampleMessage {
         &mut self,
         value: ExampleMessageEmptyChoice,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
+        self.set_empty_choice_phys_val(i8::from(value))
+    }
+    /// Sets the physical value of `empty_choice`.
+    #[inline(always)]
+    pub fn set_empty_choice_phys_val(&mut self, value: i8) -> Result<(), CanError> {
         if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,
@@ -163,8 +171,12 @@ impl ExampleMessage {
             _ => ExampleMessageNonEmptyChoice::_Other(self.non_empty_choice_phys_val()),
         }
     }
+    /// Returns the physical value of `non_empty_choice`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn non_empty_choice_phys_val(&self) -> i8 {
+    pub fn non_empty_choice_phys_val(&self) -> i8 {
         self.non_empty_choice_raw_val()
     }
     /// Returns the raw value of `non_empty_choice`.
@@ -189,7 +201,11 @@ impl ExampleMessage {
         &mut self,
         value: ExampleMessageNonEmptyChoice,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
+        self.set_non_empty_choice_phys_val(i8::from(value))
+    }
+    /// Sets the physical value of `non_empty_choice`.
+    #[inline(always)]
+    pub fn set_non_empty_choice_phys_val(&mut self, value: i8) -> Result<(), CanError> {
         if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,

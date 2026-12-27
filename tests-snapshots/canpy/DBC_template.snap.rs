@@ -247,8 +247,12 @@ impl CanMultiplexedMultiplexerM0 {
             _ => CanMultiplexedValue0::_Other(self.value0_phys_val()),
         }
     }
+    /// Returns the physical value of `Value0`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn value0_phys_val(&self) -> u8 {
+    pub fn value0_phys_val(&self) -> u8 {
         self.value0_raw_val()
     }
     /// Returns the raw value of `Value0`.
@@ -269,7 +273,11 @@ impl CanMultiplexedMultiplexerM0 {
     /// Sets the value of `Value0`.
     #[inline(always)]
     pub fn set_value0(&mut self, value: CanMultiplexedValue0) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_value0_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `Value0`.
+    #[inline(always)]
+    pub fn set_value0_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanMultiplexed::MESSAGE_ID,
@@ -304,8 +312,12 @@ impl CanMultiplexedMultiplexerM1 {
             _ => CanMultiplexedValue1::_Other(self.value1_phys_val()),
         }
     }
+    /// Returns the physical value of `Value1`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn value1_phys_val(&self) -> u8 {
+    pub fn value1_phys_val(&self) -> u8 {
         self.value1_raw_val()
     }
     /// Returns the raw value of `Value1`.
@@ -326,7 +338,11 @@ impl CanMultiplexedMultiplexerM1 {
     /// Sets the value of `Value1`.
     #[inline(always)]
     pub fn set_value1(&mut self, value: CanMultiplexedValue1) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_value1_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `Value1`.
+    #[inline(always)]
+    pub fn set_value1_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanMultiplexed::MESSAGE_ID,

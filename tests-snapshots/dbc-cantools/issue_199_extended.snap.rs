@@ -118,8 +118,12 @@ impl DriverDoorStatus {
             }
         }
     }
+    /// Returns the physical value of `DriverDoorOpened`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn driver_door_opened_phys_val(&self) -> bool {
+    pub fn driver_door_opened_phys_val(&self) -> bool {
         self.driver_door_opened_raw_val() == 1
     }
     /// Returns the raw value of `DriverDoorOpened`.
@@ -143,7 +147,14 @@ impl DriverDoorStatus {
         &mut self,
         value: DriverDoorStatusDriverDoorOpened,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        self.set_driver_door_opened_phys_val(bool::from(value))
+    }
+    /// Sets the physical value of `DriverDoorOpened`.
+    #[inline(always)]
+    pub fn set_driver_door_opened_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
@@ -519,8 +530,12 @@ impl BlinkerStatus {
             _ => BlinkerStatusRightBlinker::_Other(self.right_blinker_phys_val()),
         }
     }
+    /// Returns the physical value of `RightBlinker`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn right_blinker_phys_val(&self) -> bool {
+    pub fn right_blinker_phys_val(&self) -> bool {
         self.right_blinker_raw_val() == 1
     }
     /// Returns the raw value of `RightBlinker`.
@@ -544,7 +559,11 @@ impl BlinkerStatus {
         &mut self,
         value: BlinkerStatusRightBlinker,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        self.set_right_blinker_phys_val(bool::from(value))
+    }
+    /// Sets the physical value of `RightBlinker`.
+    #[inline(always)]
+    pub fn set_right_blinker_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xbf) | ((value << 6) & 0x40);
         Ok(())
@@ -564,8 +583,12 @@ impl BlinkerStatus {
             _ => BlinkerStatusLeftBlinker::_Other(self.left_blinker_phys_val()),
         }
     }
+    /// Returns the physical value of `LeftBlinker`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn left_blinker_phys_val(&self) -> bool {
+    pub fn left_blinker_phys_val(&self) -> bool {
         self.left_blinker_raw_val() == 1
     }
     /// Returns the raw value of `LeftBlinker`.
@@ -589,7 +612,11 @@ impl BlinkerStatus {
         &mut self,
         value: BlinkerStatusLeftBlinker,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        self.set_left_blinker_phys_val(bool::from(value))
+    }
+    /// Sets the physical value of `LeftBlinker`.
+    #[inline(always)]
+    pub fn set_left_blinker_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
@@ -609,8 +636,12 @@ impl BlinkerStatus {
             _ => BlinkerStatusBlinkerLight::_Other(self.blinker_light_phys_val()),
         }
     }
+    /// Returns the physical value of `BlinkerLight`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn blinker_light_phys_val(&self) -> bool {
+    pub fn blinker_light_phys_val(&self) -> bool {
         self.blinker_light_raw_val() == 1
     }
     /// Returns the raw value of `BlinkerLight`.
@@ -634,7 +665,11 @@ impl BlinkerStatus {
         &mut self,
         value: BlinkerStatusBlinkerLight,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        self.set_blinker_light_phys_val(bool::from(value))
+    }
+    /// Sets the physical value of `BlinkerLight`.
+    #[inline(always)]
+    pub fn set_blinker_light_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[3] = (self.raw[3] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -885,8 +920,12 @@ impl GearShifter {
             _ => GearShifterGearShifter::_Other(self.gear_shifter_phys_val()),
         }
     }
+    /// Returns the physical value of `GearShifter`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn gear_shifter_phys_val(&self) -> u8 {
+    pub fn gear_shifter_phys_val(&self) -> u8 {
         self.gear_shifter_raw_val()
     }
     /// Returns the raw value of `GearShifter`.
@@ -910,7 +949,11 @@ impl GearShifter {
         &mut self,
         value: GearShifterGearShifter,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_gear_shifter_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `GearShifter`.
+    #[inline(always)]
+    pub fn set_gear_shifter_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: GearShifter::MESSAGE_ID,
@@ -1061,8 +1104,12 @@ impl GasPedalRegenCruise {
             }
         }
     }
+    /// Returns the physical value of `CruiseControlActive`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn cruise_control_active_phys_val(&self) -> bool {
+    pub fn cruise_control_active_phys_val(&self) -> bool {
         self.cruise_control_active_raw_val() == 1
     }
     /// Returns the raw value of `CruiseControlActive`.
@@ -1086,7 +1133,14 @@ impl GasPedalRegenCruise {
         &mut self,
         value: GasPedalRegenCruiseCruiseControlActive,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        self.set_cruise_control_active_phys_val(bool::from(value))
+    }
+    /// Sets the physical value of `CruiseControlActive`.
+    #[inline(always)]
+    pub fn set_cruise_control_active_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[7] = (self.raw[7] & 0xfe) | (value & 0x01);
         Ok(())
@@ -1899,8 +1953,12 @@ impl CruiseButtons {
             _ => CruiseButtonsCruiseButtons::_Other(self.cruise_buttons_phys_val()),
         }
     }
+    /// Returns the physical value of `CruiseButtons`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn cruise_buttons_phys_val(&self) -> u8 {
+    pub fn cruise_buttons_phys_val(&self) -> u8 {
         self.cruise_buttons_raw_val()
     }
     /// Returns the raw value of `CruiseButtons`.
@@ -1924,7 +1982,11 @@ impl CruiseButtons {
         &mut self,
         value: CruiseButtonsCruiseButtons,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_cruise_buttons_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `CruiseButtons`.
+    #[inline(always)]
+    pub fn set_cruise_buttons_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=12_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CruiseButtons::MESSAGE_ID,
@@ -2019,8 +2081,12 @@ impl CruiseButtons2 {
             _ => CruiseButtons2LkaGapButton::_Other(self.lka_gap_button_phys_val()),
         }
     }
+    /// Returns the physical value of `LKAGapButton`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn lka_gap_button_phys_val(&self) -> u8 {
+    pub fn lka_gap_button_phys_val(&self) -> u8 {
         self.lka_gap_button_raw_val()
     }
     /// Returns the raw value of `LKAGapButton`.
@@ -2044,7 +2110,11 @@ impl CruiseButtons2 {
         &mut self,
         value: CruiseButtons2LkaGapButton,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_lka_gap_button_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `LKAGapButton`.
+    #[inline(always)]
+    pub fn set_lka_gap_button_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=2_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CruiseButtons2::MESSAGE_ID,

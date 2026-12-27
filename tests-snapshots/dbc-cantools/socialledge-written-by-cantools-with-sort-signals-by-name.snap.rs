@@ -92,8 +92,12 @@ impl DriverHeartbeat {
             }
         }
     }
+    /// Returns the physical value of `DRIVER_HEARTBEAT_cmd`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn driver_heartbeat_cmd_phys_val(&self) -> u8 {
+    pub fn driver_heartbeat_cmd_phys_val(&self) -> u8 {
         self.driver_heartbeat_cmd_raw_val()
     }
     /// Returns the raw value of `DRIVER_HEARTBEAT_cmd`.
@@ -117,7 +121,14 @@ impl DriverHeartbeat {
         &mut self,
         value: DriverHeartbeatDriverHeartbeatCmd,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_driver_heartbeat_cmd_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `DRIVER_HEARTBEAT_cmd`.
+    #[inline(always)]
+    pub fn set_driver_heartbeat_cmd_phys_val(
+        &mut self,
+        value: u8,
+    ) -> Result<(), CanError> {
         if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: DriverHeartbeat::MESSAGE_ID,
@@ -239,8 +250,12 @@ impl IoDebug {
             _ => IoDebugIoDebugTestEnum::_Other(self.io_debug_test_enum_phys_val()),
         }
     }
+    /// Returns the physical value of `IO_DEBUG_test_enum`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn io_debug_test_enum_phys_val(&self) -> u8 {
+    pub fn io_debug_test_enum_phys_val(&self) -> u8 {
         self.io_debug_test_enum_raw_val()
     }
     /// Returns the raw value of `IO_DEBUG_test_enum`.
@@ -264,7 +279,14 @@ impl IoDebug {
         &mut self,
         value: IoDebugIoDebugTestEnum,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_io_debug_test_enum_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `IO_DEBUG_test_enum`.
+    #[inline(always)]
+    pub fn set_io_debug_test_enum_phys_val(
+        &mut self,
+        value: u8,
+    ) -> Result<(), CanError> {
         if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IoDebug::MESSAGE_ID,

@@ -289,6 +289,27 @@ fn single_bits() {
 }
 
 #[test]
+fn enum_physical_values() {
+    let mut m = ScaledSignals::try_from([1, 0].as_slice()).unwrap();
+    assert_eq!(m.state(), ScaledSignalsState::On);
+    assert_eq!(m.state_phys_val(), 0.5);
+    m.set_state_phys_val(-1.5).unwrap();
+    assert_eq!(m.raw(), &[0xfd, 0]);
+    assert_eq!(m.state(), ScaledSignalsState::_Other(-1.5));
+    assert_eq!(
+        m.set_state_phys_val(64.0),
+        Err(CanError::ParameterOutOfRange {
+            message_id: ScaledSignals::MESSAGE_ID
+        })
+    );
+
+    let mut m = SingleBits::try_from([0].as_slice()).unwrap();
+    assert!(m.inverted_enum_phys_val());
+    m.set_inverted_enum_phys_val(false).unwrap();
+    assert_eq!(m.inverted_enum(), SingleBitsInvertedEnum::Idle);
+}
+
+#[test]
 fn negative_factor_setter_overflow_is_an_error() {
     let mut m = ScaledSignals::try_from([0, 0].as_slice()).unwrap();
     m.set_negated(-255).unwrap();

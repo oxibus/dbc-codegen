@@ -705,8 +705,12 @@ impl MsgWithValueTableSigs {
             }
         }
     }
+    /// Returns the physical value of `Sig_with_short_val_table`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn sig_with_short_val_table_phys_val(&self) -> i8 {
+    pub fn sig_with_short_val_table_phys_val(&self) -> i8 {
         self.sig_with_short_val_table_raw_val()
     }
     /// Returns the raw value of `Sig_with_short_val_table`.
@@ -731,7 +735,14 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithShortValTable,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
+        self.set_sig_with_short_val_table_phys_val(i8::from(value))
+    }
+    /// Sets the physical value of `Sig_with_short_val_table`.
+    #[inline(always)]
+    pub fn set_sig_with_short_val_table_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgWithValueTableSigs::MESSAGE_ID,
@@ -774,8 +785,12 @@ impl MsgWithValueTableSigs {
             }
         }
     }
+    /// Returns the physical value of `Sig_with_long_val_table_2`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn sig_with_long_val_table_2_phys_val(&self) -> i8 {
+    pub fn sig_with_long_val_table_2_phys_val(&self) -> i8 {
         self.sig_with_long_val_table_2_raw_val()
     }
     /// Returns the raw value of `Sig_with_long_val_table_2`.
@@ -800,7 +815,14 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithLongValTable2,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
+        self.set_sig_with_long_val_table_2_phys_val(i8::from(value))
+    }
+    /// Sets the physical value of `Sig_with_long_val_table_2`.
+    #[inline(always)]
+    pub fn set_sig_with_long_val_table_2_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgWithValueTableSigs::MESSAGE_ID,
@@ -833,8 +855,12 @@ impl MsgWithValueTableSigs {
             }
         }
     }
+    /// Returns the physical value of `Sig_with_long_val_table_1`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn sig_with_long_val_table_1_phys_val(&self) -> i8 {
+    pub fn sig_with_long_val_table_1_phys_val(&self) -> i8 {
         self.sig_with_long_val_table_1_raw_val()
     }
     /// Returns the raw value of `Sig_with_long_val_table_1`.
@@ -859,7 +885,14 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithLongValTable1,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
+        self.set_sig_with_long_val_table_1_phys_val(i8::from(value))
+    }
+    /// Sets the physical value of `Sig_with_long_val_table_1`.
+    #[inline(always)]
+    pub fn set_sig_with_long_val_table_1_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgWithValueTableSigs::MESSAGE_ID,

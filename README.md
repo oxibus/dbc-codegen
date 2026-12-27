@@ -102,6 +102,22 @@ Give it a try:
 cargo doc --open
 ```
 
+### Signal values
+
+A signal `Foo` has these getters, and a `set_*` method for each of them:
+
+| Getter | Value |
+|---|---|
+| `foo()` | The enum if the signal has value descriptions (`VAL_`), otherwise the physical value |
+| `foo_phys_val()` | The physical value, i.e. `raw * factor + offset`. Only generated if `foo()` does not return it |
+| `foo_raw_val()` | The integer in the payload. Its setter does not check the range |
+
+Inverted bits, i.e. single bits with a physical value of `0` if set and `1` if not, only have `foo()` if they have value
+descriptions. Otherwise, it would be easy to miss that `foo()` was the raw bit before version 0.5.
+
+Multiplexors only have `foo_raw_val()` and `foo_multiplexed()`, which returns the signals selected by the multiplexor.
+They are set together with these signals using `set_m0()`, `set_m1()`, etc.
+
 ### Optional impls
 
 The generator config has the following flags that control what code gets generated:
@@ -297,13 +313,7 @@ SG_ Type : 30|1@0+ (1,0) [0|1] "boolean" Dolor
 …conflicts with the Rust keyword `type`. Therefore, we prefix it with `x`:
 
 ```rust,ignore
-pub fn xtype(&self) -> BarType {
-    match self.xtype_phys_val() {
-        false => BarType::X0off,
-        true => BarType::X1on,
-        x => BarType::_Other(x),
-    }
-}
+pub fn xtype(&self) -> BarType
 ```
 
 ## Development

@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Upgrading
+
+See [signal values](https://github.com/oxibus/dbc-codegen#signal-values) for all accessors of a signal.
+
+**Inverted bits**, i.e. single bits with a physical value of `0` if set and `1` if not, now use the physical value instead of the raw bit:
+
+- Without value descriptions, `foo()` and `set_foo()` are now `foo_phys_val()` and `set_foo_phys_val()`. Remove your own inversion, or use `foo_raw_val()` to keep the raw bit.
+- ⚠️ The compiler does **not** report that `new()` stores the opposite bit for the same argument. Check the arguments of all parameters named `*_phys_val`.
+- ⚠️ The same applies to `bool::from(<enum>)` and `<enum>::_Other(bool)` of inverted bits.
+
+**Other signed single bits** return `true` if the bit is set. It was always `false` before.
+
+**From 0.3**, these changes of 0.4 also apply:
+
+- ⚠️ Do not simply rename `foo_raw()` to `foo_raw_val()`. The old value was scaled, and the new one is not:
+  - Use `foo()`, or `foo_phys_val()` if the signal has value descriptions.
+  - `foo_raw()` of an inverted bit was the raw bit. Use `foo_raw_val() != 0`, because `foo_phys_val()` is the opposite.
+  - Multiplexors only have `foo_raw_val()`. Apply the factor and offset yourself if there are any.
+- `new()` and `set_foo()` use the enum if the signal has value descriptions. Use `set_foo_phys_val()` to set a number.
+- `foo()` of a multiplexor is now `foo_multiplexed()`.
+
 ## [0.4.0](https://github.com/oxibus/dbc-codegen/compare/v0.3.0...v0.4.0) - 2026-09-22
 
 ### Added

@@ -4937,8 +4937,12 @@ impl Bremse53 {
             _ => Bremse53DiagFl::_Other(self.diag_fl_phys_val()),
         }
     }
+    /// Returns the physical value of `Diag_FL`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn diag_fl_phys_val(&self) -> u8 {
+    pub fn diag_fl_phys_val(&self) -> u8 {
         self.diag_fl_raw_val()
     }
     /// Returns the raw value of `Diag_FL`.
@@ -4959,7 +4963,11 @@ impl Bremse53 {
     /// Sets the value of `Diag_FL`.
     #[inline(always)]
     pub fn set_diag_fl(&mut self, value: Bremse53DiagFl) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_diag_fl_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `Diag_FL`.
+    #[inline(always)]
+    pub fn set_diag_fl_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -4987,8 +4995,12 @@ impl Bremse53 {
             _ => Bremse53DiagFr::_Other(self.diag_fr_phys_val()),
         }
     }
+    /// Returns the physical value of `Diag_FR`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn diag_fr_phys_val(&self) -> u8 {
+    pub fn diag_fr_phys_val(&self) -> u8 {
         self.diag_fr_raw_val()
     }
     /// Returns the raw value of `Diag_FR`.
@@ -5009,7 +5021,11 @@ impl Bremse53 {
     /// Sets the value of `Diag_FR`.
     #[inline(always)]
     pub fn set_diag_fr(&mut self, value: Bremse53DiagFr) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_diag_fr_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `Diag_FR`.
+    #[inline(always)]
+    pub fn set_diag_fr_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -5037,8 +5053,12 @@ impl Bremse53 {
             _ => Bremse53DiagRl::_Other(self.diag_rl_phys_val()),
         }
     }
+    /// Returns the physical value of `Diag_RL`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn diag_rl_phys_val(&self) -> u8 {
+    pub fn diag_rl_phys_val(&self) -> u8 {
         self.diag_rl_raw_val()
     }
     /// Returns the raw value of `Diag_RL`.
@@ -5059,7 +5079,11 @@ impl Bremse53 {
     /// Sets the value of `Diag_RL`.
     #[inline(always)]
     pub fn set_diag_rl(&mut self, value: Bremse53DiagRl) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_diag_rl_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `Diag_RL`.
+    #[inline(always)]
+    pub fn set_diag_rl_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -5087,8 +5111,12 @@ impl Bremse53 {
             _ => Bremse53DiagRr::_Other(self.diag_rr_phys_val()),
         }
     }
+    /// Returns the physical value of `Diag_RR`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn diag_rr_phys_val(&self) -> u8 {
+    pub fn diag_rr_phys_val(&self) -> u8 {
         self.diag_rr_raw_val()
     }
     /// Returns the raw value of `Diag_RR`.
@@ -5109,7 +5137,11 @@ impl Bremse53 {
     /// Sets the value of `Diag_RR`.
     #[inline(always)]
     pub fn set_diag_rr(&mut self, value: Bremse53DiagRr) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_diag_rr_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `Diag_RR`.
+    #[inline(always)]
+    pub fn set_diag_rr_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -5352,8 +5384,12 @@ impl Bremse53 {
             _ => Bremse53AbsFaultInfo::_Other(self.abs_fault_info_phys_val()),
         }
     }
+    /// Returns the physical value of `ABS_fault_info`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn abs_fault_info_phys_val(&self) -> u8 {
+    pub fn abs_fault_info_phys_val(&self) -> u8 {
         self.abs_fault_info_raw_val()
     }
     /// Returns the raw value of `ABS_fault_info`.
@@ -5377,7 +5413,11 @@ impl Bremse53 {
         &mut self,
         value: Bremse53AbsFaultInfo,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        self.set_abs_fault_info_phys_val(u8::from(value))
+    }
+    /// Sets the physical value of `ABS_fault_info`.
+    #[inline(always)]
+    pub fn set_abs_fault_info_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
