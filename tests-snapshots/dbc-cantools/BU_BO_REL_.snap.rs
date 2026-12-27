@@ -55,10 +55,9 @@ impl Control {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn state(&self) -> ControlState {
-        let signal = self.raw[0];
-        match signal {
+        match self.state_raw_val() {
             255 => ControlState::Invalid,
-            _ => ControlState::_Other(self.state_phys_val()),
+            _ => ControlState::Other(self.state_phys_val()),
         }
     }
     #[inline(always)]
@@ -83,7 +82,14 @@ impl Control {
     /// Sets the value of `state`.
     #[inline(always)]
     pub fn set_state(&mut self, value: ControlState) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            ControlState::Invalid => self.set_state_raw_val(255),
+            ControlState::Other(v) => self.set_state_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_state_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Control::MESSAGE_ID,
@@ -135,13 +141,14 @@ impl embedded_can::Frame for Control {
 #[derive(Clone, Copy, PartialEq)]
 pub enum ControlState {
     Invalid,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<ControlState> for u8 {
     fn from(val: ControlState) -> u8 {
         match val {
             ControlState::Invalid => 255,
-            ControlState::_Other(x) => x,
+            ControlState::Other(x) => x,
         }
     }
 }

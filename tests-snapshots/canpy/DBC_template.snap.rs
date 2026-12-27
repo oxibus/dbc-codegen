@@ -125,7 +125,7 @@ impl CanMultiplexed {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexer(0)?;
+        self.set_multiplexer_raw_val(0);
         Ok(())
     }
     /// Sets the value of `Multiplexer`.
@@ -137,7 +137,7 @@ impl CanMultiplexed {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexer(1)?;
+        self.set_multiplexer_raw_val(1);
         Ok(())
     }
 }
@@ -186,7 +186,8 @@ pub enum CanMultiplexedValue1 {
     Two,
     One,
     Zero,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<CanMultiplexedValue1> for u8 {
     fn from(val: CanMultiplexedValue1) -> u8 {
@@ -195,7 +196,7 @@ impl From<CanMultiplexedValue1> for u8 {
             CanMultiplexedValue1::Two => 2,
             CanMultiplexedValue1::One => 1,
             CanMultiplexedValue1::Zero => 0,
-            CanMultiplexedValue1::_Other(x) => x,
+            CanMultiplexedValue1::Other(x) => x,
         }
     }
 }
@@ -205,7 +206,8 @@ pub enum CanMultiplexedValue0 {
     Value2,
     Value1,
     Value0,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<CanMultiplexedValue0> for u8 {
     fn from(val: CanMultiplexedValue0) -> u8 {
@@ -213,7 +215,7 @@ impl From<CanMultiplexedValue0> for u8 {
             CanMultiplexedValue0::Value2 => 2,
             CanMultiplexedValue0::Value1 => 1,
             CanMultiplexedValue0::Value0 => 0,
-            CanMultiplexedValue0::_Other(x) => x,
+            CanMultiplexedValue0::Other(x) => x,
         }
     }
 }
@@ -239,12 +241,11 @@ impl CanMultiplexedMultiplexerM0 {
     /// - Receivers: Node0
     #[inline(always)]
     pub fn value0(&self) -> CanMultiplexedValue0 {
-        let signal = self.raw[1];
-        match signal {
+        match self.value0_raw_val() {
             2 => CanMultiplexedValue0::Value2,
             1 => CanMultiplexedValue0::Value1,
             0 => CanMultiplexedValue0::Value0,
-            _ => CanMultiplexedValue0::_Other(self.value0_phys_val()),
+            _ => CanMultiplexedValue0::Other(self.value0_phys_val()),
         }
     }
     #[inline(always)]
@@ -269,7 +270,16 @@ impl CanMultiplexedMultiplexerM0 {
     /// Sets the value of `Value0`.
     #[inline(always)]
     pub fn set_value0(&mut self, value: CanMultiplexedValue0) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            CanMultiplexedValue0::Value2 => self.set_value0_raw_val(2),
+            CanMultiplexedValue0::Value1 => self.set_value0_raw_val(1),
+            CanMultiplexedValue0::Value0 => self.set_value0_raw_val(0),
+            CanMultiplexedValue0::Other(v) => self.set_value0_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_value0_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanMultiplexed::MESSAGE_ID,
@@ -295,13 +305,12 @@ impl CanMultiplexedMultiplexerM1 {
     /// - Receivers: Node1
     #[inline(always)]
     pub fn value1(&self) -> CanMultiplexedValue1 {
-        let signal = self.raw[1];
-        match signal {
+        match self.value1_raw_val() {
             3 => CanMultiplexedValue1::Three,
             2 => CanMultiplexedValue1::Two,
             1 => CanMultiplexedValue1::One,
             0 => CanMultiplexedValue1::Zero,
-            _ => CanMultiplexedValue1::_Other(self.value1_phys_val()),
+            _ => CanMultiplexedValue1::Other(self.value1_phys_val()),
         }
     }
     #[inline(always)]
@@ -326,7 +335,17 @@ impl CanMultiplexedMultiplexerM1 {
     /// Sets the value of `Value1`.
     #[inline(always)]
     pub fn set_value1(&mut self, value: CanMultiplexedValue1) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            CanMultiplexedValue1::Three => self.set_value1_raw_val(3),
+            CanMultiplexedValue1::Two => self.set_value1_raw_val(2),
+            CanMultiplexedValue1::One => self.set_value1_raw_val(1),
+            CanMultiplexedValue1::Zero => self.set_value1_raw_val(0),
+            CanMultiplexedValue1::Other(v) => self.set_value1_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_value1_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=0_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: CanMultiplexed::MESSAGE_ID,

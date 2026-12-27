@@ -122,7 +122,7 @@ impl ExtMuxCascaded {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_muxed_a_2_mux_b(0)?;
+        self.set_muxed_a_2_mux_b_raw_val(0);
         Ok(())
     }
     /// Sets the value of `muxed_A_2_MUX_B`.
@@ -134,7 +134,7 @@ impl ExtMuxCascaded {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_muxed_a_2_mux_b(1)?;
+        self.set_muxed_a_2_mux_b_raw_val(1);
         Ok(())
     }
     /// Returns the raw value of `MUX_A`.
@@ -197,7 +197,7 @@ impl ExtMuxCascaded {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux_a(0)?;
+        self.set_mux_a_raw_val(0);
         Ok(())
     }
     /// Sets the value of `MUX_A`.
@@ -206,7 +206,7 @@ impl ExtMuxCascaded {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux_a(1)?;
+        self.set_mux_a_raw_val(1);
         Ok(())
     }
 }

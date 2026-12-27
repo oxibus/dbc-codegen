@@ -16,7 +16,7 @@ use crate::utils::{
     MessageExt, SignalExt, enum_name, multiplex_enum_name, multiplexed_enum_variant_name,
     multiplexed_enum_variant_wrapper_name,
 };
-use crate::{accessor_name_for, message_ignored};
+use crate::{accessor_name_for, message_ignored, multiplexed_signals};
 
 /// Types that the generated code defines, imports, or uses from the prelude.
 const RESERVED_TYPES: &[&str] = &[
@@ -91,17 +91,15 @@ pub fn make_names_unique(dbc: &mut Dbc) {
 
 fn rename_signals(dbc: &mut Dbc, msg_index: usize, used: &mut Names) {
     let msg = dbc.messages[msg_index].clone();
-    // Nothing is generated for multiplexed signals without a multiplexor
-    let has_multiplexor = msg
-        .signals
-        .iter()
-        .any(|v| v.multiplexer_indicator == Multiplexor);
+    // Nothing is generated for multiplexed signals without a multiplexor. Errors are reported when
+    // generating the code.
     let indexes: BTreeSet<u64> = msg
         .signals
         .iter()
-        .filter(|_| has_multiplexor)
-        .filter_map(multiplexed_index)
-        .collect();
+        .find(|v| v.multiplexer_indicator == Multiplexor)
+        .and_then(|v| multiplexed_signals(&msg, v).ok())
+        .map(|v| v.into_keys().collect())
+        .unwrap_or_default();
     // New names must not take the names of other signals
     let originals: HashSet<String> = msg.signals.iter().map(SignalExt::field_name).collect();
 
@@ -155,13 +153,6 @@ fn candidates(name: &str) -> impl Iterator<Item = String> + '_ {
     std::iter::once(name.to_string()).chain((2_u64..).map(move |v| format!("{name}_{v}")))
 }
 
-fn multiplexed_index(signal: &Signal) -> Option<u64> {
-    match signal.multiplexer_indicator {
-        MultiplexedSignal(index) => Some(index),
-        _ => None,
-    }
-}
-
 fn wrapper_method(switch_index: u64) -> String {
     multiplexed_enum_variant_wrapper_name(switch_index).to_snake_case()
 }
@@ -200,21 +191,22 @@ fn signal_names(
         format!("set_{accessor}"),
         format!("set_{field}_raw_val"),
     ];
+    if signal.multiplexer_indicator != Multiplexor {
+        methods.push(accessor);
+        if has_enum {
+            methods.push(format!("{field}_phys_val"));
+            methods.push(format!("set_{field}_phys_val"));
+        }
+    }
     let multiplexed_index = match signal.multiplexer_indicator {
         Multiplexor => {
             methods.push(format!("{field}_multiplexed"));
             None
         }
-        MultiplexedSignal(_) if indexes.is_empty() => return names,
-        Plain | MultiplexedSignal(_) => {
-            if has_enum {
-                methods.push(format!("{field}_phys_val"));
-            }
-            methods.push(accessor);
-            multiplexed_index(signal)
-        }
+        Plain => None,
+        MultiplexedSignal(index) if indexes.contains(&index) => Some(index),
         // No methods are generated for these signals
-        MultiplexorAndMultiplexedSignal(_) => return names,
+        MultiplexedSignal(_) | MultiplexorAndMultiplexedSignal(_) => return names,
     };
     names.extend(
         methods

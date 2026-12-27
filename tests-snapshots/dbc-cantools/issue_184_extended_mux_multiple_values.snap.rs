@@ -121,7 +121,7 @@ impl ExtMuxMultipleValues {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux(0)?;
+        self.set_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `MUX`.
@@ -130,7 +130,7 @@ impl ExtMuxMultipleValues {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux(1)?;
+        self.set_mux_raw_val(1);
         Ok(())
     }
     /// Sets the value of `MUX`.
@@ -139,7 +139,7 @@ impl ExtMuxMultipleValues {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux(2)?;
+        self.set_mux_raw_val(2);
         Ok(())
     }
 }

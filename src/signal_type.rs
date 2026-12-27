@@ -113,6 +113,22 @@ pub(crate) fn get_signal_raw_range(signal: &Signal) -> Option<(i128, i128)> {
     })
 }
 
+/// The raw value that a value description refers to, or `None` if it does not fit into the signal's bits.
+/// Files often list the bits of a negative value as an unsigned number, or `-1` for all bits of an unsigned signal.
+pub(crate) fn get_described_raw_value(signal: &Signal, described: i64) -> Option<i128> {
+    let (low, high) = get_signal_raw_range(signal)?;
+    let count = high.checked_sub(low)?.checked_add(1)?;
+    let signed_low = count.checked_div(-2)?;
+    let value = i128::from(described);
+    if !(signed_low..count).contains(&value) {
+        return None;
+    }
+    value
+        .checked_sub(low)?
+        .checked_rem_euclid(count)?
+        .checked_add(low)
+}
+
 /// Using the signal's parameters, find the range of values that it spans,
 /// or `None` if converting between raw and physical values can overflow `i128`.
 fn get_signal_value_range(signal: &Signal) -> Option<(i128, i128)> {
@@ -179,19 +195,19 @@ impl ValType {
     }
 }
 
-/// The DBC limits of a signal with an integer physical type, clamped to that type.
+/// The DBC limits of a signal with an integer physical type, rounded inwards and clamped to that type.
+/// If there is no integer between the limits, they are rounded outwards, which would otherwise reject all values.
 /// Files often have a rounded 64-bit limit, e.g. `1.84467440737096E+019`, which is over `u64::MAX`.
 pub(crate) fn get_int_limits(signal: &Signal, typ: ValType) -> Option<(i128, i128)> {
     let (low, high) = typ.int_range()?;
-    let to_int = |value, round: fn(f64) -> f64| match value {
-        NumericValue::Uint(v) => i128::from(v),
-        NumericValue::Int(v) => i128::from(v),
-        NumericValue::Double(v) => round(v) as i128,
+    // Round both ways, because it is only known after sorting which one is the minimum
+    let floor_ceil = |value| match value {
+        NumericValue::Uint(v) => (i128::from(v), i128::from(v)),
+        NumericValue::Int(v) => (i128::from(v), i128::from(v)),
+        NumericValue::Double(v) => (v.floor() as i128, v.ceil() as i128),
     };
-    Some(sorted(
-        to_int(signal.min, f64::ceil).clamp(low, high),
-        to_int(signal.max, f64::floor).clamp(low, high),
-    ))
+    let ((_, min), (max, _)) = sorted(floor_ceil(signal.min), floor_ceil(signal.max));
+    Some(sorted(min.clamp(low, high), max.clamp(low, high)))
 }
 
 /// The DBC limits of a signal with a float physical type.
@@ -341,6 +357,26 @@ mod tests {
     }
 
     #[test]
+    fn test_get_described_raw_value() {
+        let raw = |sign, size, value| get_described_raw_value(&signal(sign, size, 1, 0), value);
+        assert_eq!(raw(Unsigned, 8, 255), Some(255));
+        assert_eq!(raw(Unsigned, 8, 256), None);
+        assert_eq!(raw(Unsigned, 8, -1), Some(255));
+        assert_eq!(raw(Unsigned, 8, -128), Some(128));
+        assert_eq!(raw(Unsigned, 8, -129), None);
+        assert_eq!(raw(Signed, 8, 127), Some(127));
+        assert_eq!(raw(Signed, 8, 128), Some(-128));
+        assert_eq!(raw(Signed, 8, 255), Some(-1));
+        assert_eq!(raw(Signed, 8, 256), None);
+        assert_eq!(raw(Signed, 8, -128), Some(-128));
+        assert_eq!(raw(Signed, 8, -129), None);
+        assert_eq!(raw(Unsigned, 1, -1), Some(1));
+        assert_eq!(raw(Signed, 1, 1), Some(-1));
+        assert_eq!(raw(Unsigned, 64, -1), Some(u64::MAX.into()));
+        assert_eq!(raw(Signed, 64, i64::MIN), Some(i64::MIN.into()));
+    }
+
+    #[test]
     fn test_from_range() {
         assert_eq!(ValType::from_range(0, 255), UnsignedInt(Size8));
         assert_eq!(ValType::from_range(-1, 127), SignedInt(Size8));
@@ -376,6 +412,9 @@ mod tests {
         assert_eq!(limits(8, "-1000", "1000"), "-128..=127");
         assert_eq!(limits(8, "-2.5", "2.5"), "-2..=2");
         assert_eq!(limits(8, "5", "-5"), "-5..=5");
+        assert_eq!(limits(8, "2.5", "-2.5"), "-2..=2");
+        assert_eq!(limits(8, "5.5", "5"), "5..=5");
+        assert_eq!(limits(8, "0.2", "0.8"), "0..=1", "no integer in range");
         assert_eq!(limits(8, "-3.4E+038", "3.4E+038"), "-128..=127");
         assert_eq!(
             limits(64, "-9.22337203685478E+018", "9.22337203685478E+018"),

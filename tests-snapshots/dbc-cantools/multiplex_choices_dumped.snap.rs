@@ -114,7 +114,7 @@ impl Message1 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexor(8)?;
+        self.set_multiplexor_raw_val(8);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
@@ -123,7 +123,7 @@ impl Message1 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexor(24)?;
+        self.set_multiplexor_raw_val(24);
         Ok(())
     }
 }
@@ -170,14 +170,15 @@ impl embedded_can::Frame for Message1 {
 pub enum Message1BitL {
     Off,
     On,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<Message1BitL> for bool {
     fn from(val: Message1BitL) -> bool {
         match val {
             Message1BitL::Off => false,
             Message1BitL::On => true,
-            Message1BitL::_Other(x) => x,
+            Message1BitL::Other(x) => x,
         }
     }
 }
@@ -187,7 +188,8 @@ pub enum Message1Multiplexor {
     Multiplexor8,
     Multiplexor16,
     Multiplexor24,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<Message1Multiplexor> for u8 {
     fn from(val: Message1Multiplexor) -> u8 {
@@ -195,7 +197,7 @@ impl From<Message1Multiplexor> for u8 {
             Message1Multiplexor::Multiplexor8 => 8,
             Message1Multiplexor::Multiplexor16 => 16,
             Message1Multiplexor::Multiplexor24 => 24,
-            Message1Multiplexor::_Other(x) => x,
+            Message1Multiplexor::Other(x) => x,
         }
     }
 }
@@ -221,11 +223,10 @@ impl Message1MultiplexorM8 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn bit_l(&self) -> Message1BitL {
-        let signal = self.raw[3] & 0x01;
-        match signal {
+        match self.bit_l_raw_val() {
             0 => Message1BitL::Off,
             1 => Message1BitL::On,
-            _ => Message1BitL::_Other(self.bit_l_phys_val()),
+            _ => Message1BitL::Other(self.bit_l_phys_val()),
         }
     }
     #[inline(always)]
@@ -250,7 +251,15 @@ impl Message1MultiplexorM8 {
     /// Sets the value of `BIT_L`.
     #[inline(always)]
     pub fn set_bit_l(&mut self, value: Message1BitL) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            Message1BitL::Off => self.set_bit_l_raw_val(0),
+            Message1BitL::On => self.set_bit_l_raw_val(1),
+            Message1BitL::Other(v) => self.set_bit_l_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_bit_l_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
         Ok(())
@@ -690,7 +699,7 @@ impl Message2 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexor(8)?;
+        self.set_multiplexor_raw_val(8);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
@@ -699,7 +708,7 @@ impl Message2 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexor(24)?;
+        self.set_multiplexor_raw_val(24);
         Ok(())
     }
 }
@@ -748,7 +757,8 @@ pub enum Message2Multiplexor {
     Multiplexor8,
     Multiplexor16,
     Multiplexor24,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<Message2Multiplexor> for u8 {
     fn from(val: Message2Multiplexor) -> u8 {
@@ -757,7 +767,7 @@ impl From<Message2Multiplexor> for u8 {
             Message2Multiplexor::Multiplexor8 => 8,
             Message2Multiplexor::Multiplexor16 => 16,
             Message2Multiplexor::Multiplexor24 => 24,
-            Message2Multiplexor::_Other(x) => x,
+            Message2Multiplexor::Other(x) => x,
         }
     }
 }
@@ -1237,7 +1247,7 @@ impl Message3 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexor(8)?;
+        self.set_multiplexor_raw_val(8);
         Ok(())
     }
 }

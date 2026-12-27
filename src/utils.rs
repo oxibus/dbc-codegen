@@ -93,6 +93,16 @@ pub fn enum_variant_name(x: &str) -> String {
     type_name(x) // enum variant and type encoding are identical
 }
 
+/// The enum variant for a value description. `Other` is reserved for values without one.
+pub fn value_variant_name(description: &str) -> String {
+    let name = enum_variant_name(description);
+    if name == "Other" {
+        format!("X{name}")
+    } else {
+        name
+    }
+}
+
 /// Check if a floating point value is an integer
 pub fn is_integer(val: f64) -> bool {
     val.fract().abs() < f64::EPSILON

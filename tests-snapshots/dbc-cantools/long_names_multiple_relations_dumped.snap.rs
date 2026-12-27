@@ -692,8 +692,7 @@ impl MsgWithValueTableSigs {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn sig_with_short_val_table(&self) -> MsgWithValueTableSigsSigWithShortValTable {
-        let signal = self.raw[2];
-        match signal {
+        match self.sig_with_short_val_table_raw_val() {
             1 => {
                 MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x1
             }
@@ -701,7 +700,7 @@ impl MsgWithValueTableSigs {
                 MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0
             }
             _ => {
-                MsgWithValueTableSigsSigWithShortValTable::_Other(
+                MsgWithValueTableSigsSigWithShortValTable::Other(
                     self.sig_with_short_val_table_phys_val(),
                 )
             }
@@ -733,7 +732,24 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithShortValTable,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
+        match value {
+            MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x1 => {
+                self.set_sig_with_short_val_table_raw_val(1)
+            }
+            MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0 => {
+                self.set_sig_with_short_val_table_raw_val(0)
+            }
+            MsgWithValueTableSigsSigWithShortValTable::Other(v) => {
+                self.set_sig_with_short_val_table_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_sig_with_short_val_table_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgWithValueTableSigs::MESSAGE_ID,
@@ -753,8 +769,7 @@ impl MsgWithValueTableSigs {
     pub fn sig_with_long_val_table_2(
         &self,
     ) -> MsgWithValueTableSigsSigWithLongValTable2 {
-        let signal = self.raw[1];
-        match signal {
+        match self.sig_with_long_val_table_2_raw_val() {
             13 => MsgWithValueTableSigsSigWithLongValTable2::Value0xD,
             12 => MsgWithValueTableSigsSigWithLongValTable2::Dvalue0xC,
             11 => MsgWithValueTableSigsSigWithLongValTable2::Value0xB,
@@ -770,7 +785,7 @@ impl MsgWithValueTableSigs {
             1 => MsgWithValueTableSigsSigWithLongValTable2::Value0x1,
             0 => MsgWithValueTableSigsSigWithLongValTable2::Value0x0,
             _ => {
-                MsgWithValueTableSigsSigWithLongValTable2::_Other(
+                MsgWithValueTableSigsSigWithLongValTable2::Other(
                     self.sig_with_long_val_table_2_phys_val(),
                 )
             }
@@ -802,7 +817,60 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithLongValTable2,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
+        match value {
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xD => {
+                self.set_sig_with_long_val_table_2_raw_val(13)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Dvalue0xC => {
+                self.set_sig_with_long_val_table_2_raw_val(12)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xB => {
+                self.set_sig_with_long_val_table_2_raw_val(11)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xA => {
+                self.set_sig_with_long_val_table_2_raw_val(10)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x9 => {
+                self.set_sig_with_long_val_table_2_raw_val(9)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x8 => {
+                self.set_sig_with_long_val_table_2_raw_val(8)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x7 => {
+                self.set_sig_with_long_val_table_2_raw_val(7)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x6 => {
+                self.set_sig_with_long_val_table_2_raw_val(6)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x5 => {
+                self.set_sig_with_long_val_table_2_raw_val(5)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x4 => {
+                self.set_sig_with_long_val_table_2_raw_val(4)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x3 => {
+                self.set_sig_with_long_val_table_2_raw_val(3)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x2 => {
+                self.set_sig_with_long_val_table_2_raw_val(2)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x1 => {
+                self.set_sig_with_long_val_table_2_raw_val(1)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x0 => {
+                self.set_sig_with_long_val_table_2_raw_val(0)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Other(v) => {
+                self.set_sig_with_long_val_table_2_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_sig_with_long_val_table_2_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgWithValueTableSigs::MESSAGE_ID,
@@ -822,14 +890,13 @@ impl MsgWithValueTableSigs {
     pub fn sig_with_long_val_table_1(
         &self,
     ) -> MsgWithValueTableSigsSigWithLongValTable1 {
-        let signal = self.raw[0];
-        match signal {
+        match self.sig_with_long_val_table_1_raw_val() {
             3 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x3,
             2 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2,
             1 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1,
             0 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0,
             _ => {
-                MsgWithValueTableSigsSigWithLongValTable1::_Other(
+                MsgWithValueTableSigsSigWithLongValTable1::Other(
                     self.sig_with_long_val_table_1_phys_val(),
                 )
             }
@@ -861,7 +928,30 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithLongValTable1,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
+        match value {
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x3 => {
+                self.set_sig_with_long_val_table_1_raw_val(3)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2 => {
+                self.set_sig_with_long_val_table_1_raw_val(2)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1 => {
+                self.set_sig_with_long_val_table_1_raw_val(1)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0 => {
+                self.set_sig_with_long_val_table_1_raw_val(0)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::Other(v) => {
+                self.set_sig_with_long_val_table_1_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_sig_with_long_val_table_1_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         if !(0_i8..=0_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MsgWithValueTableSigs::MESSAGE_ID,
@@ -915,7 +1005,8 @@ impl embedded_can::Frame for MsgWithValueTableSigs {
 pub enum MsgWithValueTableSigsSigWithShortValTable {
     VeryLongLongLongDescriptionForTheValue0x1,
     VeryLongLongLongDescriptionForTheValue0x0,
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithShortValTable> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithShortValTable) -> i8 {
@@ -926,7 +1017,7 @@ impl From<MsgWithValueTableSigsSigWithShortValTable> for i8 {
             MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0 => {
                 0
             }
-            MsgWithValueTableSigsSigWithShortValTable::_Other(x) => x,
+            MsgWithValueTableSigsSigWithShortValTable::Other(x) => x,
         }
     }
 }
@@ -947,7 +1038,8 @@ pub enum MsgWithValueTableSigsSigWithLongValTable2 {
     Value0x2,
     Value0x1,
     Value0x0,
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithLongValTable2> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithLongValTable2) -> i8 {
@@ -966,7 +1058,7 @@ impl From<MsgWithValueTableSigsSigWithLongValTable2> for i8 {
             MsgWithValueTableSigsSigWithLongValTable2::Value0x2 => 2,
             MsgWithValueTableSigsSigWithLongValTable2::Value0x1 => 1,
             MsgWithValueTableSigsSigWithLongValTable2::Value0x0 => 0,
-            MsgWithValueTableSigsSigWithLongValTable2::_Other(x) => x,
+            MsgWithValueTableSigsSigWithLongValTable2::Other(x) => x,
         }
     }
 }
@@ -977,7 +1069,8 @@ pub enum MsgWithValueTableSigsSigWithLongValTable1 {
     DescriptionForTheValue0x2,
     DescriptionForTheValue0x1,
     DescriptionForTheValue0x0,
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithLongValTable1> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithLongValTable1) -> i8 {
@@ -986,7 +1079,7 @@ impl From<MsgWithValueTableSigsSigWithLongValTable1> for i8 {
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2 => 2,
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1 => 1,
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0 => 0,
-            MsgWithValueTableSigsSigWithLongValTable1::_Other(x) => x,
+            MsgWithValueTableSigsSigWithLongValTable1::Other(x) => x,
         }
     }
 }

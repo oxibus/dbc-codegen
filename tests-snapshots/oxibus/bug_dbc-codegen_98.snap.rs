@@ -133,7 +133,7 @@ impl TestInput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_input_mux(0)?;
+        self.set_test_input_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
@@ -142,7 +142,7 @@ impl TestInput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_input_mux(1)?;
+        self.set_test_input_mux_raw_val(1);
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
@@ -151,7 +151,7 @@ impl TestInput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_input_mux(2)?;
+        self.set_test_input_mux_raw_val(2);
         Ok(())
     }
     /// Sets the value of `Test_input_Mux`.
@@ -160,7 +160,7 @@ impl TestInput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_input_mux(3)?;
+        self.set_test_input_mux_raw_val(3);
         Ok(())
     }
 }
@@ -209,7 +209,8 @@ pub enum TestInputTestInputMux {
     Multiplexer2,
     Multiplexer3,
     Multiplexer4,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<TestInputTestInputMux> for u8 {
     fn from(val: TestInputTestInputMux) -> u8 {
@@ -218,7 +219,7 @@ impl From<TestInputTestInputMux> for u8 {
             TestInputTestInputMux::Multiplexer2 => 1,
             TestInputTestInputMux::Multiplexer3 => 2,
             TestInputTestInputMux::Multiplexer4 => 3,
-            TestInputTestInputMux::_Other(x) => x,
+            TestInputTestInputMux::Other(x) => x,
         }
     }
 }
@@ -531,7 +532,7 @@ impl TestOutput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_output_mux(0)?;
+        self.set_test_output_mux_raw_val(0);
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
@@ -540,7 +541,7 @@ impl TestOutput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_output_mux(1)?;
+        self.set_test_output_mux_raw_val(1);
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
@@ -549,7 +550,7 @@ impl TestOutput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_output_mux(2)?;
+        self.set_test_output_mux_raw_val(2);
         Ok(())
     }
     /// Sets the value of `Test_output_Mux`.
@@ -558,7 +559,7 @@ impl TestOutput {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_test_output_mux(3)?;
+        self.set_test_output_mux_raw_val(3);
         Ok(())
     }
 }
@@ -607,7 +608,8 @@ pub enum TestOutputTestOutputMux {
     Multiplexer2Out,
     Multiplexer3Out,
     Multiplexer4Out,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<TestOutputTestOutputMux> for u8 {
     fn from(val: TestOutputTestOutputMux) -> u8 {
@@ -616,7 +618,7 @@ impl From<TestOutputTestOutputMux> for u8 {
             TestOutputTestOutputMux::Multiplexer2Out => 1,
             TestOutputTestOutputMux::Multiplexer3Out => 2,
             TestOutputTestOutputMux::Multiplexer4Out => 3,
-            TestOutputTestOutputMux::_Other(x) => x,
+            TestOutputTestOutputMux::Other(x) => x,
         }
     }
 }
