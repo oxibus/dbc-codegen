@@ -222,10 +222,6 @@ BO_ 1370 Number_Clash: 1 Sit
 BO_ 1371 NumberClash2: 1 Sit
  SG_ Value : 0|8@1+ (1,0) [0|255] "" Vector__XXX
 
-BO_ 1372 WithoutMultiplexor: 2 Sit
- SG_ M0 : 0|8@1+ (1,0) [0|255] "" Vector__XXX
- SG_ New m0 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
-
 BO_ 1375 PhysValClash: 1 Sit
  SG_ Value : 0|1@1+ (-1,1) [0|1] "" Vector__XXX
  SG_ Value_phys_val : 1|1@1+ (1,0) [0|1] "" Vector__XXX

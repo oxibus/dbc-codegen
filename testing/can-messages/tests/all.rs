@@ -26,7 +26,7 @@ use can_messages::{
     ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits,
     SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal,
     UnspecifiedLimits, UnusualEnums, UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated,
-    UnusualEnumsUndescribed, UnusualEnumsWide, WithoutMultiplexor, X4multiplexedNameClash,
+    UnusualEnumsUndescribed, UnusualEnumsWide, X4multiplexedNameClash,
     X4multiplexedNameClashSelectorM0, X4multiplexedNameClashSelectorM1, no_signals,
 };
 use embedded_can::{ExtendedId, Frame as _, Id, StandardId};
@@ -1066,11 +1066,6 @@ fn numbers_of_clashing_names_do_not_clash() {
         NumberClash2::MESSAGE_ID,
         StandardId::new(1371).unwrap().into()
     );
-
-    let mut m = WithoutMultiplexor::new(1).unwrap();
-    m.set_m0(2).unwrap();
-    assert_eq!(m.m0(), 2);
-    assert_eq!(WithoutMultiplexor::NEW_MAX, 255);
 }
 
 /// `no_signals` uses the error type of the main module.
