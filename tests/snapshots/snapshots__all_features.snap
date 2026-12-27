@@ -1,0 +1,6 @@
+---
+source: tests/snapshots.rs
+expression: code.into_bytes()
+extension: rs
+snapshot_kind: binary
+---

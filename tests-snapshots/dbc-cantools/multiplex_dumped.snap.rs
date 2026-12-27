@@ -108,7 +108,7 @@ impl Message1 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexor(8)?;
+        self.set_multiplexor_raw_val(8);
         Ok(())
     }
     /// Sets the value of `Multiplexor`.
@@ -117,7 +117,7 @@ impl Message1 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexor(24)?;
+        self.set_multiplexor_raw_val(24);
         Ok(())
     }
 }

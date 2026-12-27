@@ -179,19 +179,19 @@ impl ValType {
     }
 }
 
-/// The DBC limits of a signal with an integer physical type, clamped to that type.
+/// The DBC limits of a signal with an integer physical type, rounded inwards and clamped to that type.
+/// If there is no integer between the limits, they are rounded outwards, which would otherwise reject all values.
 /// Files often have a rounded 64-bit limit, e.g. `1.84467440737096E+019`, which is over `u64::MAX`.
 pub(crate) fn get_int_limits(signal: &Signal, typ: ValType) -> Option<(i128, i128)> {
     let (low, high) = typ.int_range()?;
-    let to_int = |value, round: fn(f64) -> f64| match value {
-        NumericValue::Uint(v) => i128::from(v),
-        NumericValue::Int(v) => i128::from(v),
-        NumericValue::Double(v) => round(v) as i128,
+    // Round both ways, because it is only known after sorting which one is the minimum
+    let floor_ceil = |value| match value {
+        NumericValue::Uint(v) => (i128::from(v), i128::from(v)),
+        NumericValue::Int(v) => (i128::from(v), i128::from(v)),
+        NumericValue::Double(v) => (v.floor() as i128, v.ceil() as i128),
     };
-    Some(sorted(
-        to_int(signal.min, f64::ceil).clamp(low, high),
-        to_int(signal.max, f64::floor).clamp(low, high),
-    ))
+    let ((_, min), (max, _)) = sorted(floor_ceil(signal.min), floor_ceil(signal.max));
+    Some(sorted(min.clamp(low, high), max.clamp(low, high)))
 }
 
 /// The DBC limits of a signal with a float physical type.
@@ -376,6 +376,9 @@ mod tests {
         assert_eq!(limits(8, "-1000", "1000"), "-128..=127");
         assert_eq!(limits(8, "-2.5", "2.5"), "-2..=2");
         assert_eq!(limits(8, "5", "-5"), "-5..=5");
+        assert_eq!(limits(8, "2.5", "-2.5"), "-2..=2");
+        assert_eq!(limits(8, "5.5", "5"), "5..=5");
+        assert_eq!(limits(8, "0.2", "0.8"), "0..=1", "no integer in range");
         assert_eq!(limits(8, "-3.4E+038", "3.4E+038"), "-128..=127");
         assert_eq!(
             limits(64, "-9.22337203685478E+018", "9.22337203685478E+018"),

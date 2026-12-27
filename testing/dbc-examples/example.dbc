@@ -76,6 +76,40 @@ BO_ 1349 LargeOffsets: 6 Sit
  SG_ Wide : 8|8@1+ (1,18446744073709551616) [0|36893488147419103232] "" Vector__XXX
  SG_ WideNegated : 16|32@1- (-4294967297,9223372036854775808) [0|36893488147419103232] "" Vector__XXX
 
+BO_ 1350 BoolMultiplexor: 2 Sit
+ SG_ Mux M : 0|1@1+ (1,0) [0|1] "" Vector__XXX
+ SG_ A m0 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ B m1 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1351 IntScaledMultiplexor: 2 Sit
+ SG_ Mux M : 0|8@1+ (2,0) [0|510] "" Vector__XXX
+ SG_ A m0 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ B m1 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1352 FloatScaledMultiplexor: 2 Sit
+ SG_ Mux M : 0|4@1+ (0.5,1) [0|0] "" Vector__XXX
+ SG_ A m0 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ B m9 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1355 BigEndianMultiplexor: 3 Sit
+ SG_ Mux M : 7|12@0+ (1,0) [0|4095] "" Vector__XXX
+ SG_ A m291 : 23|8@0+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1356 SignedMultiplexor: 2 Sit
+ SG_ Mux M : 0|4@1- (1,0) [-8|7] "" Vector__XXX
+ SG_ A m7 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1357 ExtendedMultiplexor: 4 Sit
+ SG_ Mux M : 0|2@1+ (1,0) [0|3] "" Vector__XXX
+ SG_ A m0 : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ Nested m1M : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ B m10 : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+
+BO_ 1353 ClashingNames: 3 Sit
+ SG_ Res : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ U : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ ID : 16|8@1+ (1,0) [0|255] "" Vector__XXX
+
 BO_ 1363 SingleBits: 1 Sit
  SG_ Inverted : 0|1@1+ (-1,1) [0|1] "" Vector__XXX
  SG_ InvertedEnum : 1|1@1+ (-1,1) [0|1] "" Vector__XXX
@@ -107,3 +141,6 @@ VAL_ 1028 OneFloat 3 "Dolor" 5 "Other";
 VAL_ 1345 State -1 "Invalid" 0 "Off" 1 "On";
 VAL_ 1363 InvertedEnum 0 "Active" 1 "Idle";
 VAL_ 1363 SignedEnum -1 "On" 0 "Off";
+
+SG_MUL_VAL_ 1357 Nested Mux 1-1;
+SG_MUL_VAL_ 1357 B Nested 10-10;

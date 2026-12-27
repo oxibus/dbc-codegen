@@ -493,7 +493,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(0)?;
+        self.set_battery_vt_index_raw_val(0);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -502,7 +502,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(1)?;
+        self.set_battery_vt_index_raw_val(1);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -511,7 +511,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(2)?;
+        self.set_battery_vt_index_raw_val(2);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -520,7 +520,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(3)?;
+        self.set_battery_vt_index_raw_val(3);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -529,7 +529,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(4)?;
+        self.set_battery_vt_index_raw_val(4);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -538,7 +538,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(5)?;
+        self.set_battery_vt_index_raw_val(5);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -547,7 +547,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(6)?;
+        self.set_battery_vt_index_raw_val(6);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -556,7 +556,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(7)?;
+        self.set_battery_vt_index_raw_val(7);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -565,7 +565,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(8)?;
+        self.set_battery_vt_index_raw_val(8);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -574,7 +574,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(9)?;
+        self.set_battery_vt_index_raw_val(9);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -586,7 +586,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(10)?;
+        self.set_battery_vt_index_raw_val(10);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -598,7 +598,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(11)?;
+        self.set_battery_vt_index_raw_val(11);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -610,7 +610,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(12)?;
+        self.set_battery_vt_index_raw_val(12);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -622,7 +622,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(13)?;
+        self.set_battery_vt_index_raw_val(13);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -634,7 +634,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(14)?;
+        self.set_battery_vt_index_raw_val(14);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -646,7 +646,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(15)?;
+        self.set_battery_vt_index_raw_val(15);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -658,7 +658,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(16)?;
+        self.set_battery_vt_index_raw_val(16);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -670,7 +670,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(17)?;
+        self.set_battery_vt_index_raw_val(17);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -682,7 +682,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(18)?;
+        self.set_battery_vt_index_raw_val(18);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -694,7 +694,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(19)?;
+        self.set_battery_vt_index_raw_val(19);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -706,7 +706,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(20)?;
+        self.set_battery_vt_index_raw_val(20);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -718,7 +718,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(21)?;
+        self.set_battery_vt_index_raw_val(21);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -730,7 +730,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(22)?;
+        self.set_battery_vt_index_raw_val(22);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -742,7 +742,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(23)?;
+        self.set_battery_vt_index_raw_val(23);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -754,7 +754,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(24)?;
+        self.set_battery_vt_index_raw_val(24);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -766,7 +766,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(25)?;
+        self.set_battery_vt_index_raw_val(25);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -778,7 +778,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(26)?;
+        self.set_battery_vt_index_raw_val(26);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -790,7 +790,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(27)?;
+        self.set_battery_vt_index_raw_val(27);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -802,7 +802,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(28)?;
+        self.set_battery_vt_index_raw_val(28);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -814,7 +814,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(29)?;
+        self.set_battery_vt_index_raw_val(29);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -826,7 +826,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(30)?;
+        self.set_battery_vt_index_raw_val(30);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -838,7 +838,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(31)?;
+        self.set_battery_vt_index_raw_val(31);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -850,7 +850,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(32)?;
+        self.set_battery_vt_index_raw_val(32);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -862,7 +862,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(33)?;
+        self.set_battery_vt_index_raw_val(33);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -874,7 +874,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(34)?;
+        self.set_battery_vt_index_raw_val(34);
         Ok(())
     }
     /// Sets the value of `BATTERY_VT_INDEX`.
@@ -886,7 +886,7 @@ impl BatteryVt {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_battery_vt_index(35)?;
+        self.set_battery_vt_index_raw_val(35);
         Ok(())
     }
 }

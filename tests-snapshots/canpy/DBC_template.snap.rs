@@ -125,7 +125,7 @@ impl CanMultiplexed {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexer(0)?;
+        self.set_multiplexer_raw_val(0);
         Ok(())
     }
     /// Sets the value of `Multiplexer`.
@@ -137,7 +137,7 @@ impl CanMultiplexed {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_multiplexer(1)?;
+        self.set_multiplexer_raw_val(1);
         Ok(())
     }
 }
