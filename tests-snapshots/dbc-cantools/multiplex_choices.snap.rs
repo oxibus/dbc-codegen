@@ -256,8 +256,12 @@ impl Message1MultiplexorM8 {
             _ => Message1BitL::Other(self.bit_l_phys_val()),
         }
     }
+    /// Returns the physical value of `BIT_L`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn bit_l_phys_val(&self) -> bool {
+    pub fn bit_l_phys_val(&self) -> bool {
         self.bit_l_raw_val() == 1
     }
     /// Returns the raw value of `BIT_L`.
@@ -285,8 +289,9 @@ impl Message1MultiplexorM8 {
         }
         Ok(())
     }
+    /// Sets the physical value of `BIT_L`.
     #[inline(always)]
-    fn set_bit_l_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_bit_l_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
         Ok(())
@@ -417,8 +422,12 @@ impl Message1MultiplexorM16 {
             _ => Message1BitL::Other(self.bit_l_phys_val()),
         }
     }
+    /// Returns the physical value of `BIT_L`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn bit_l_phys_val(&self) -> bool {
+    pub fn bit_l_phys_val(&self) -> bool {
         self.bit_l_raw_val() == 1
     }
     /// Returns the raw value of `BIT_L`.
@@ -446,8 +455,9 @@ impl Message1MultiplexorM16 {
         }
         Ok(())
     }
+    /// Sets the physical value of `BIT_L`.
     #[inline(always)]
-    fn set_bit_l_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_bit_l_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
         Ok(())
@@ -809,8 +819,12 @@ impl Message1MultiplexorM24 {
             _ => Message1BitL::Other(self.bit_l_phys_val()),
         }
     }
+    /// Returns the physical value of `BIT_L`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn bit_l_phys_val(&self) -> bool {
+    pub fn bit_l_phys_val(&self) -> bool {
         self.bit_l_raw_val() == 1
     }
     /// Returns the raw value of `BIT_L`.
@@ -838,8 +852,9 @@ impl Message1MultiplexorM24 {
         }
         Ok(())
     }
+    /// Sets the physical value of `BIT_L`.
     #[inline(always)]
-    fn set_bit_l_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_bit_l_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[3] = (self.raw[3] & 0xfe) | (value & 0x01);
         Ok(())

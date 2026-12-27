@@ -64,8 +64,12 @@ impl Foo {
             _ => FooFoo::Other(self.foo_phys_val()),
         }
     }
+    /// Returns the physical value of `Foo`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn foo_phys_val(&self) -> i8 {
+    pub fn foo_phys_val(&self) -> i8 {
         self.foo_raw_val()
     }
     /// Returns the raw value of `Foo`.
@@ -108,8 +112,9 @@ impl Foo {
         }
         Ok(())
     }
+    /// Sets the physical value of `Foo`.
     #[inline(always)]
-    fn set_foo_phys_val(&mut self, value: i8) -> Result<(), CanError> {
+    pub fn set_foo_phys_val(&mut self, value: i8) -> Result<(), CanError> {
         if !(-128_i8..=127_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,

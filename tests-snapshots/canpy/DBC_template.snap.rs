@@ -247,8 +247,12 @@ impl CanMultiplexedMultiplexerM0 {
             _ => CanMultiplexedValue0::Other(self.value0_phys_val()),
         }
     }
+    /// Returns the physical value of `Value0`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn value0_phys_val(&self) -> u8 {
+    pub fn value0_phys_val(&self) -> u8 {
         self.value0_raw_val()
     }
     /// Returns the raw value of `Value0`.
@@ -277,8 +281,9 @@ impl CanMultiplexedMultiplexerM0 {
         }
         Ok(())
     }
+    /// Sets the physical value of `Value0`.
     #[inline(always)]
-    fn set_value0_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_value0_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         self.raw[1] = value;
         Ok(())
     }
@@ -311,8 +316,12 @@ impl CanMultiplexedMultiplexerM1 {
             _ => CanMultiplexedValue1::Other(self.value1_phys_val()),
         }
     }
+    /// Returns the physical value of `Value1`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn value1_phys_val(&self) -> u8 {
+    pub fn value1_phys_val(&self) -> u8 {
         self.value1_raw_val()
     }
     /// Returns the raw value of `Value1`.
@@ -342,8 +351,9 @@ impl CanMultiplexedMultiplexerM1 {
         }
         Ok(())
     }
+    /// Sets the physical value of `Value1`.
     #[inline(always)]
-    fn set_value1_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_value1_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         self.raw[1] = value;
         Ok(())
     }

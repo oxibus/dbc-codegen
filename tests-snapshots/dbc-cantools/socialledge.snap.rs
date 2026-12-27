@@ -90,8 +90,12 @@ impl DriverHeartbeat {
             }
         }
     }
+    /// Returns the physical value of `DRIVER_HEARTBEAT_cmd`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn driver_heartbeat_cmd_phys_val(&self) -> u8 {
+    pub fn driver_heartbeat_cmd_phys_val(&self) -> u8 {
         self.driver_heartbeat_cmd_raw_val()
     }
     /// Returns the raw value of `DRIVER_HEARTBEAT_cmd`.
@@ -131,8 +135,12 @@ impl DriverHeartbeat {
         }
         Ok(())
     }
+    /// Sets the physical value of `DRIVER_HEARTBEAT_cmd`.
     #[inline(always)]
-    fn set_driver_heartbeat_cmd_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_driver_heartbeat_cmd_phys_val(
+        &mut self,
+        value: u8,
+    ) -> Result<(), CanError> {
         self.raw[0] = value;
         Ok(())
     }
@@ -280,8 +288,12 @@ impl IoDebug {
             _ => IoDebugIoDebugTestEnum::Other(self.io_debug_test_enum_phys_val()),
         }
     }
+    /// Returns the physical value of `IO_DEBUG_test_enum`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn io_debug_test_enum_phys_val(&self) -> u8 {
+    pub fn io_debug_test_enum_phys_val(&self) -> u8 {
         self.io_debug_test_enum_raw_val()
     }
     /// Returns the raw value of `IO_DEBUG_test_enum`.
@@ -316,8 +328,12 @@ impl IoDebug {
         }
         Ok(())
     }
+    /// Sets the physical value of `IO_DEBUG_test_enum`.
     #[inline(always)]
-    fn set_io_debug_test_enum_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_io_debug_test_enum_phys_val(
+        &mut self,
+        value: u8,
+    ) -> Result<(), CanError> {
         self.raw[1] = value;
         Ok(())
     }

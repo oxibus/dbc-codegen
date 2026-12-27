@@ -684,8 +684,12 @@ impl MsgWithValueTableSigs {
             }
         }
     }
+    /// Returns the physical value of `Sig_with_short_val_table`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn sig_with_short_val_table_phys_val(&self) -> i8 {
+    pub fn sig_with_short_val_table_phys_val(&self) -> i8 {
         self.sig_with_short_val_table_raw_val()
     }
     /// Returns the raw value of `Sig_with_short_val_table`.
@@ -723,8 +727,9 @@ impl MsgWithValueTableSigs {
         }
         Ok(())
     }
+    /// Sets the physical value of `Sig_with_short_val_table`.
     #[inline(always)]
-    fn set_sig_with_short_val_table_phys_val(
+    pub fn set_sig_with_short_val_table_phys_val(
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
@@ -763,8 +768,12 @@ impl MsgWithValueTableSigs {
             }
         }
     }
+    /// Returns the physical value of `Sig_with_long_val_table_2`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn sig_with_long_val_table_2_phys_val(&self) -> i8 {
+    pub fn sig_with_long_val_table_2_phys_val(&self) -> i8 {
         self.sig_with_long_val_table_2_raw_val()
     }
     /// Returns the raw value of `Sig_with_long_val_table_2`.
@@ -838,8 +847,9 @@ impl MsgWithValueTableSigs {
         }
         Ok(())
     }
+    /// Sets the physical value of `Sig_with_long_val_table_2`.
     #[inline(always)]
-    fn set_sig_with_long_val_table_2_phys_val(
+    pub fn set_sig_with_long_val_table_2_phys_val(
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {
@@ -868,8 +878,12 @@ impl MsgWithValueTableSigs {
             }
         }
     }
+    /// Returns the physical value of `Sig_with_long_val_table_1`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn sig_with_long_val_table_1_phys_val(&self) -> i8 {
+    pub fn sig_with_long_val_table_1_phys_val(&self) -> i8 {
         self.sig_with_long_val_table_1_raw_val()
     }
     /// Returns the raw value of `Sig_with_long_val_table_1`.
@@ -913,8 +927,9 @@ impl MsgWithValueTableSigs {
         }
         Ok(())
     }
+    /// Sets the physical value of `Sig_with_long_val_table_1`.
     #[inline(always)]
-    fn set_sig_with_long_val_table_1_phys_val(
+    pub fn set_sig_with_long_val_table_1_phys_val(
         &mut self,
         value: i8,
     ) -> Result<(), CanError> {

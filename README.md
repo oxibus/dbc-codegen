@@ -94,7 +94,7 @@ mod messages {
 ```
 
 Signals with a fractional factor or offset use `f32`, or `f64` if `f32` cannot represent all of their values.
-Setters round to the nearest raw value.
+Their setters round to the nearest raw value.
 Signals listed in `SIG_VALTYPE_` contain IEEE 754 floats, and also use `f32` or `f64`. Value descriptions of these signals are ignored.
 
 You will most likely want to interact with the generated `Messages` enum, and call `Messages::from_can_message(id, &payload)`.
@@ -107,6 +107,22 @@ Give it a try:
 ```bash
 cargo doc --open
 ```
+
+### Signal values
+
+A signal `Foo` has these getters, and a `set_*` method for each of them:
+
+| Getter | Value |
+|---|---|
+| `foo()` | The enum if the signal has value descriptions (`VAL_`), otherwise the physical value |
+| `foo_phys_val()` | The physical value, i.e. `raw * factor + offset`. Only generated if `foo()` does not return it |
+| `foo_raw_val()` | The integer in the payload. Its setter does not check the range |
+
+Inverted bits, i.e. single bits with a physical value of `0` if set and `1` if not, only have `foo()` if they have value
+descriptions. Otherwise, it would be easy to miss that `foo()` was the raw bit before version 0.5.
+
+Multiplexors only have `foo_raw_val()` and `foo_multiplexed()`, which returns the signals selected by the multiplexor.
+They are set together with these signals using `set_m0()`, `set_m1()`, etc.
 
 ### Optional impls
 
@@ -306,13 +322,7 @@ SG_ Type : 30|1@0+ (1,0) [0|1] "boolean" Dolor
 …conflicts with the Rust keyword `type`. Therefore, we prefix it with `x`:
 
 ```rust,ignore
-pub fn xtype(&self) -> BarType {
-    match self.xtype_raw_val() {
-        0 => BarType::X0off,
-        1 => BarType::X1on,
-        _ => BarType::Other(self.xtype_phys_val()),
-    }
-}
+pub fn xtype(&self) -> BarType
 ```
 
 ### Value descriptions
@@ -323,7 +333,7 @@ Signals with value descriptions (`VAL_`) use a generated enum in `new()`, getter
 * A negative value of an unsigned signal, or a too large one of a signed signal, stands for the value with the same bits. For example, `-1` means that all bits are set.
 * If a value has several descriptions, the first one is used.
 * `Other` holds the physical value of anything without a description. If a value is described as `Other`, its variant is named `XOther`.
-* If several values have the same description, its variant holds the raw value, e.g. `Reserved(u8)`. Setting it to a value with another description is an error.
+* If several values have the same description, its variant holds the raw value, e.g. `Reserved(u8)`. Setting it to a value without this description is an error.
 * Converting the enum with `From` returns the physical value.
 
 ## Development

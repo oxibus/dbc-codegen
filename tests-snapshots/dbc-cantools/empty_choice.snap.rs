@@ -102,8 +102,12 @@ impl ExampleMessage {
     pub fn empty_choice(&self) -> ExampleMessageEmptyChoice {
         ExampleMessageEmptyChoice::Other(self.empty_choice_phys_val())
     }
+    /// Returns the physical value of `empty_choice`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn empty_choice_phys_val(&self) -> i8 {
+    pub fn empty_choice_phys_val(&self) -> i8 {
         self.empty_choice_raw_val()
     }
     /// Returns the raw value of `empty_choice`.
@@ -133,8 +137,9 @@ impl ExampleMessage {
         }
         Ok(())
     }
+    /// Sets the physical value of `empty_choice`.
     #[inline(always)]
-    fn set_empty_choice_phys_val(&mut self, value: i8) -> Result<(), CanError> {
+    pub fn set_empty_choice_phys_val(&mut self, value: i8) -> Result<(), CanError> {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
@@ -152,8 +157,12 @@ impl ExampleMessage {
             _ => ExampleMessageNonEmptyChoice::Other(self.non_empty_choice_phys_val()),
         }
     }
+    /// Returns the physical value of `non_empty_choice`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn non_empty_choice_phys_val(&self) -> i8 {
+    pub fn non_empty_choice_phys_val(&self) -> i8 {
         self.non_empty_choice_raw_val()
     }
     /// Returns the raw value of `non_empty_choice`.
@@ -189,8 +198,9 @@ impl ExampleMessage {
         }
         Ok(())
     }
+    /// Sets the physical value of `non_empty_choice`.
     #[inline(always)]
-    fn set_non_empty_choice_phys_val(&mut self, value: i8) -> Result<(), CanError> {
+    pub fn set_non_empty_choice_phys_val(&mut self, value: i8) -> Result<(), CanError> {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())

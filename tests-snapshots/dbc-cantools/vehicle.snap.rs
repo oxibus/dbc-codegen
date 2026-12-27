@@ -29098,8 +29098,12 @@ impl RtSbInsStatus {
             _ => RtSbInsStatusInsStatus::Other(self.ins_status_phys_val()),
         }
     }
+    /// Returns the physical value of `INS_Status`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn ins_status_phys_val(&self) -> u8 {
+    pub fn ins_status_phys_val(&self) -> u8 {
         self.ins_status_raw_val()
     }
     /// Returns the raw value of `INS_Status`.
@@ -29131,8 +29135,9 @@ impl RtSbInsStatus {
         }
         Ok(())
     }
+    /// Sets the physical value of `INS_Status`.
     #[inline(always)]
-    fn set_ins_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_ins_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsStatus::MESSAGE_ID,
@@ -29461,8 +29466,12 @@ impl RtSbInsAttitude {
             _ => RtSbInsAttitudeValidityRoll::Other(self.validity_roll_phys_val()),
         }
     }
+    /// Returns the physical value of `Validity_Roll`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn validity_roll_phys_val(&self) -> bool {
+    pub fn validity_roll_phys_val(&self) -> bool {
         self.validity_roll_raw_val() == 1
     }
     /// Returns the raw value of `Validity_Roll`.
@@ -29493,8 +29502,9 @@ impl RtSbInsAttitude {
         }
         Ok(())
     }
+    /// Sets the physical value of `Validity_Roll`.
     #[inline(always)]
-    fn set_validity_roll_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_validity_roll_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
@@ -29513,8 +29523,12 @@ impl RtSbInsAttitude {
             _ => RtSbInsAttitudeValidityPitch::Other(self.validity_pitch_phys_val()),
         }
     }
+    /// Returns the physical value of `Validity_Pitch`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn validity_pitch_phys_val(&self) -> bool {
+    pub fn validity_pitch_phys_val(&self) -> bool {
         self.validity_pitch_raw_val() == 1
     }
     /// Returns the raw value of `Validity_Pitch`.
@@ -29547,8 +29561,9 @@ impl RtSbInsAttitude {
         }
         Ok(())
     }
+    /// Sets the physical value of `Validity_Pitch`.
     #[inline(always)]
-    fn set_validity_pitch_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_validity_pitch_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -29567,8 +29582,12 @@ impl RtSbInsAttitude {
             _ => RtSbInsAttitudeValidityYaw::Other(self.validity_yaw_phys_val()),
         }
     }
+    /// Returns the physical value of `Validity_Yaw`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn validity_yaw_phys_val(&self) -> bool {
+    pub fn validity_yaw_phys_val(&self) -> bool {
         self.validity_yaw_raw_val() == 1
     }
     /// Returns the raw value of `Validity_Yaw`.
@@ -29599,8 +29618,9 @@ impl RtSbInsAttitude {
         }
         Ok(())
     }
+    /// Sets the physical value of `Validity_Yaw`.
     #[inline(always)]
-    fn set_validity_yaw_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_validity_yaw_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
@@ -29816,8 +29836,12 @@ impl RtSbOutputStatus {
             _ => RtSbOutputStatusStatusTrigger::Other(self.status_trigger_phys_val()),
         }
     }
+    /// Returns the physical value of `Status_Trigger`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn status_trigger_phys_val(&self) -> bool {
+    pub fn status_trigger_phys_val(&self) -> bool {
         self.status_trigger_raw_val() == 1
     }
     /// Returns the raw value of `Status_Trigger`.
@@ -29850,8 +29874,9 @@ impl RtSbOutputStatus {
         }
         Ok(())
     }
+    /// Sets the physical value of `Status_Trigger`.
     #[inline(always)]
-    fn set_status_trigger_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_status_trigger_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
@@ -29876,8 +29901,12 @@ impl RtSbOutputStatus {
             }
         }
     }
+    /// Returns the physical value of `Status_Serial_Output_2`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn status_serial_output_2_phys_val(&self) -> bool {
+    pub fn status_serial_output_2_phys_val(&self) -> bool {
         self.status_serial_output_2_raw_val() == 1
     }
     /// Returns the raw value of `Status_Serial_Output_2`.
@@ -29914,8 +29943,9 @@ impl RtSbOutputStatus {
         }
         Ok(())
     }
+    /// Sets the physical value of `Status_Serial_Output_2`.
     #[inline(always)]
-    fn set_status_serial_output_2_phys_val(
+    pub fn set_status_serial_output_2_phys_val(
         &mut self,
         value: bool,
     ) -> Result<(), CanError> {
@@ -29943,8 +29973,12 @@ impl RtSbOutputStatus {
             }
         }
     }
+    /// Returns the physical value of `Status_Serial_Output_1`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn status_serial_output_1_phys_val(&self) -> bool {
+    pub fn status_serial_output_1_phys_val(&self) -> bool {
         self.status_serial_output_1_raw_val() == 1
     }
     /// Returns the raw value of `Status_Serial_Output_1`.
@@ -29981,8 +30015,9 @@ impl RtSbOutputStatus {
         }
         Ok(())
     }
+    /// Sets the physical value of `Status_Serial_Output_1`.
     #[inline(always)]
-    fn set_status_serial_output_1_phys_val(
+    pub fn set_status_serial_output_1_phys_val(
         &mut self,
         value: bool,
     ) -> Result<(), CanError> {
@@ -30010,8 +30045,12 @@ impl RtSbOutputStatus {
             }
         }
     }
+    /// Returns the physical value of `Status_Pulse_Output`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn status_pulse_output_phys_val(&self) -> bool {
+    pub fn status_pulse_output_phys_val(&self) -> bool {
         self.status_pulse_output_raw_val() == 1
     }
     /// Returns the raw value of `Status_Pulse_Output`.
@@ -30048,8 +30087,12 @@ impl RtSbOutputStatus {
         }
         Ok(())
     }
+    /// Sets the physical value of `Status_Pulse_Output`.
     #[inline(always)]
-    fn set_status_pulse_output_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_status_pulse_output_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xef) | ((value << 4) & 0x10);
         Ok(())
@@ -30072,8 +30115,12 @@ impl RtSbOutputStatus {
             }
         }
     }
+    /// Returns the physical value of `Status_Analogue_4`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn status_analogue_4_phys_val(&self) -> bool {
+    pub fn status_analogue_4_phys_val(&self) -> bool {
         self.status_analogue_4_raw_val() == 1
     }
     /// Returns the raw value of `Status_Analogue_4`.
@@ -30110,8 +30157,12 @@ impl RtSbOutputStatus {
         }
         Ok(())
     }
+    /// Sets the physical value of `Status_Analogue_4`.
     #[inline(always)]
-    fn set_status_analogue_4_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_status_analogue_4_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xf7) | ((value << 3) & 0x08);
         Ok(())
@@ -30134,8 +30185,12 @@ impl RtSbOutputStatus {
             }
         }
     }
+    /// Returns the physical value of `Status_Analogue_3`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn status_analogue_3_phys_val(&self) -> bool {
+    pub fn status_analogue_3_phys_val(&self) -> bool {
         self.status_analogue_3_raw_val() == 1
     }
     /// Returns the raw value of `Status_Analogue_3`.
@@ -30172,8 +30227,12 @@ impl RtSbOutputStatus {
         }
         Ok(())
     }
+    /// Sets the physical value of `Status_Analogue_3`.
     #[inline(always)]
-    fn set_status_analogue_3_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_status_analogue_3_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
@@ -30196,8 +30255,12 @@ impl RtSbOutputStatus {
             }
         }
     }
+    /// Returns the physical value of `Status_Analogue_2`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn status_analogue_2_phys_val(&self) -> bool {
+    pub fn status_analogue_2_phys_val(&self) -> bool {
         self.status_analogue_2_raw_val() == 1
     }
     /// Returns the raw value of `Status_Analogue_2`.
@@ -30234,8 +30297,12 @@ impl RtSbOutputStatus {
         }
         Ok(())
     }
+    /// Sets the physical value of `Status_Analogue_2`.
     #[inline(always)]
-    fn set_status_analogue_2_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_status_analogue_2_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -30258,8 +30325,12 @@ impl RtSbOutputStatus {
             }
         }
     }
+    /// Returns the physical value of `Status_Analogue_1`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn status_analogue_1_phys_val(&self) -> bool {
+    pub fn status_analogue_1_phys_val(&self) -> bool {
         self.status_analogue_1_raw_val() == 1
     }
     /// Returns the raw value of `Status_Analogue_1`.
@@ -30296,8 +30367,12 @@ impl RtSbOutputStatus {
         }
         Ok(())
     }
+    /// Sets the physical value of `Status_Analogue_1`.
     #[inline(always)]
-    fn set_status_analogue_1_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_status_analogue_1_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xfe) | (value & 0x01);
         Ok(())
@@ -31510,8 +31585,12 @@ impl RtSbTriggerTimestamp {
             }
         }
     }
+    /// Returns the physical value of `Trigger_Timestamp_Type`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn trigger_timestamp_type_phys_val(&self) -> bool {
+    pub fn trigger_timestamp_type_phys_val(&self) -> bool {
         self.trigger_timestamp_type_raw_val() == 1
     }
     /// Returns the raw value of `Trigger_Timestamp_Type`.
@@ -31548,8 +31627,9 @@ impl RtSbTriggerTimestamp {
         }
         Ok(())
     }
+    /// Sets the physical value of `Trigger_Timestamp_Type`.
     #[inline(always)]
-    fn set_trigger_timestamp_type_phys_val(
+    pub fn set_trigger_timestamp_type_phys_val(
         &mut self,
         value: bool,
     ) -> Result<(), CanError> {
@@ -33918,8 +33998,12 @@ impl RtSbGpsStatus {
             _ => RtSbGpsStatusRtkStatus::Other(self.rtk_status_phys_val()),
         }
     }
+    /// Returns the physical value of `RTK_Status`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn rtk_status_phys_val(&self) -> u8 {
+    pub fn rtk_status_phys_val(&self) -> u8 {
         self.rtk_status_raw_val()
     }
     /// Returns the raw value of `RTK_Status`.
@@ -33959,8 +34043,9 @@ impl RtSbGpsStatus {
         }
         Ok(())
     }
+    /// Sets the physical value of `RTK_Status`.
     #[inline(always)]
-    fn set_rtk_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_rtk_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
@@ -34228,8 +34313,12 @@ impl RtSbGpsStatus {
             _ => RtSbGpsStatusGpsStatus::Other(self.gps_status_phys_val()),
         }
     }
+    /// Returns the physical value of `GPS_Status`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn gps_status_phys_val(&self) -> u8 {
+    pub fn gps_status_phys_val(&self) -> u8 {
         self.gps_status_raw_val()
     }
     /// Returns the raw value of `GPS_Status`.
@@ -34287,8 +34376,9 @@ impl RtSbGpsStatus {
         }
         Ok(())
     }
+    /// Sets the physical value of `GPS_Status`.
     #[inline(always)]
-    fn set_gps_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_gps_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,

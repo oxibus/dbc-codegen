@@ -192,8 +192,12 @@ impl ExampleMessage {
             _ => ExampleMessageEnable::Other(self.enable_phys_val()),
         }
     }
+    /// Returns the physical value of `Enable`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn enable_phys_val(&self) -> bool {
+    pub fn enable_phys_val(&self) -> bool {
         self.enable_raw_val() == 1
     }
     /// Returns the raw value of `Enable`.
@@ -221,8 +225,9 @@ impl ExampleMessage {
         }
         Ok(())
     }
+    /// Sets the physical value of `Enable`.
     #[inline(always)]
-    fn set_enable_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_enable_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0x7f) | ((value << 7) & 0x80);
         Ok(())

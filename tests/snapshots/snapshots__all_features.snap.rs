@@ -649,8 +649,12 @@ impl Bar {
             _ => BarThree::Other(self.three_phys_val()),
         }
     }
+    /// Returns the physical value of `Three`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn three_phys_val(&self) -> u8 {
+    pub fn three_phys_val(&self) -> u8 {
         self.three_raw_val()
     }
     /// Returns the raw value of `Three`.
@@ -680,8 +684,9 @@ impl Bar {
         }
         Ok(())
     }
+    /// Sets the physical value of `Three`.
     #[inline(always)]
-    fn set_three_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_three_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=7_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -712,8 +717,12 @@ impl Bar {
             _ => BarFour::Other(self.four_phys_val()),
         }
     }
+    /// Returns the physical value of `Four`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn four_phys_val(&self) -> u8 {
+    pub fn four_phys_val(&self) -> u8 {
         self.four_raw_val()
     }
     /// Returns the raw value of `Four`.
@@ -743,8 +752,9 @@ impl Bar {
         }
         Ok(())
     }
+    /// Sets the physical value of `Four`.
     #[inline(always)]
-    fn set_four_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_four_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -773,8 +783,12 @@ impl Bar {
             _ => BarType::Other(self.xtype_phys_val()),
         }
     }
+    /// Returns the physical value of `Type`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn xtype_phys_val(&self) -> bool {
+    pub fn xtype_phys_val(&self) -> bool {
         self.xtype_raw_val() == 1
     }
     /// Returns the raw value of `Type`.
@@ -802,8 +816,9 @@ impl Bar {
         }
         Ok(())
     }
+    /// Sets the physical value of `Type`.
     #[inline(always)]
-    fn set_xtype_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_xtype_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[3] = (self.raw[3] & 0xbf) | ((value << 6) & 0x40);
         Ok(())
@@ -1000,8 +1015,12 @@ impl X4wd {
             _ => X4wd4drive::Other(self.x4drive_phys_val()),
         }
     }
+    /// Returns the physical value of `_4DRIVE`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn x4drive_phys_val(&self) -> u8 {
+    pub fn x4drive_phys_val(&self) -> u8 {
         self.x4drive_raw_val()
     }
     /// Returns the raw value of `_4DRIVE`.
@@ -1031,8 +1050,9 @@ impl X4wd {
         }
         Ok(())
     }
+    /// Sets the physical value of `_4DRIVE`.
     #[inline(always)]
-    fn set_x4drive_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_x4drive_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=7_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -1514,8 +1534,12 @@ impl Dolor {
             _ => DolorOneFloat::Other(self.one_float_phys_val()),
         }
     }
+    /// Returns the physical value of `OneFloat`, even if the raw value has a description.
+    ///
+    /// - Factor: 0.5
+    /// - Offset: 0
     #[inline(always)]
-    fn one_float_phys_val(&self) -> f32 {
+    pub fn one_float_phys_val(&self) -> f32 {
         let signal = (u16::from(self.raw[0] & 0x01) << 11)
             | (u16::from(self.raw[1]) << 3) | u16::from(self.raw[2] >> 5);
         let factor = 0.5_f32;
@@ -1550,8 +1574,9 @@ impl Dolor {
         }
         Ok(())
     }
+    /// Sets the physical value of `OneFloat`.
     #[inline(always)]
-    fn set_one_float_phys_val(&mut self, value: f32) -> Result<(), CanError> {
+    pub fn set_one_float_phys_val(&mut self, value: f32) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_f32..=130_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -4537,8 +4562,12 @@ impl ScaledSignals {
             _ => ScaledSignalsState::Other(self.state_phys_val()),
         }
     }
+    /// Returns the physical value of `State`, even if the raw value has a description.
+    ///
+    /// - Factor: 0.5
+    /// - Offset: 0
     #[inline(always)]
-    fn state_phys_val(&self) -> f32 {
+    pub fn state_phys_val(&self) -> f32 {
         let signal = self.raw[0].cast_signed();
         let factor = 0.5_f32;
         let offset = 0_f32;
@@ -4571,8 +4600,9 @@ impl ScaledSignals {
         }
         Ok(())
     }
+    /// Sets the physical value of `State`.
     #[inline(always)]
-    fn set_state_phys_val(&mut self, value: f32) -> Result<(), CanError> {
+    pub fn set_state_phys_val(&mut self, value: f32) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(-64_f32..=63.5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -8951,19 +8981,19 @@ impl SingleBits {
     pub const MESSAGE_SIZE: usize = 1;
     /// Constructs a new `SingleBits` message from values.
     pub fn new(
-        inverted: bool,
+        inverted_phys_val: bool,
         inverted_enum: SingleBitsInvertedEnum,
         signed_bit: bool,
         signed_enum: SingleBitsSignedEnum,
-        signed_inverted: bool,
+        signed_inverted_phys_val: bool,
         signed_negated: bool,
     ) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 1] };
-        res.set_inverted_phys_val(inverted)?;
+        res.set_inverted_phys_val(inverted_phys_val)?;
         res.set_inverted_enum(inverted_enum)?;
         res.set_signed_bit(signed_bit)?;
         res.set_signed_enum(signed_enum)?;
-        res.set_signed_inverted_phys_val(signed_inverted)?;
+        res.set_signed_inverted_phys_val(signed_inverted_phys_val)?;
         res.set_signed_negated(signed_negated)?;
         Ok(res)
     }
@@ -8971,7 +9001,7 @@ impl SingleBits {
     pub fn raw(&self) -> &[u8; 1] {
         &self.raw
     }
-    /// Returns the value of `Inverted`.
+    /// Returns the physical value of `Inverted`.
     ///
     /// - Min: 0
     /// - Max: 1
@@ -8998,7 +9028,7 @@ impl SingleBits {
     pub fn set_inverted_raw_val(&mut self, value: u8) {
         self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
-    /// Sets the value of `Inverted`.
+    /// Sets the physical value of `Inverted`.
     #[inline(always)]
     pub fn set_inverted_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = !value as u8;
@@ -9019,8 +9049,12 @@ impl SingleBits {
             _ => SingleBitsInvertedEnum::Other(self.inverted_enum_phys_val()),
         }
     }
+    /// Returns the physical value of `InvertedEnum`, even if the raw value has a description.
+    ///
+    /// - Factor: -1
+    /// - Offset: 1
     #[inline(always)]
-    fn inverted_enum_phys_val(&self) -> bool {
+    pub fn inverted_enum_phys_val(&self) -> bool {
         self.inverted_enum_raw_val() == 0
     }
     /// Returns the raw value of `InvertedEnum`.
@@ -9051,8 +9085,9 @@ impl SingleBits {
         }
         Ok(())
     }
+    /// Sets the physical value of `InvertedEnum`.
     #[inline(always)]
-    fn set_inverted_enum_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_inverted_enum_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = !value as u8;
         self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -9107,8 +9142,12 @@ impl SingleBits {
             _ => SingleBitsSignedEnum::Other(self.signed_enum_phys_val()),
         }
     }
+    /// Returns the physical value of `SignedEnum`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn signed_enum_phys_val(&self) -> bool {
+    pub fn signed_enum_phys_val(&self) -> bool {
         self.signed_enum_raw_val() != 0
     }
     /// Returns the raw value of `SignedEnum`.
@@ -9140,14 +9179,15 @@ impl SingleBits {
         }
         Ok(())
     }
+    /// Sets the physical value of `SignedEnum`.
     #[inline(always)]
-    fn set_signed_enum_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_signed_enum_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xf7) | ((value << 3) & 0x08);
         Ok(())
     }
-    /// Returns the value of `SignedInverted`.
+    /// Returns the physical value of `SignedInverted`.
     ///
     /// - Min: 0
     /// - Max: 1
@@ -9175,7 +9215,7 @@ impl SingleBits {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xef) | ((value << 4) & 0x10);
     }
-    /// Sets the value of `SignedInverted`.
+    /// Sets the physical value of `SignedInverted`.
     #[inline(always)]
     pub fn set_signed_inverted_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = !value as u8;
@@ -9408,8 +9448,12 @@ impl ScaledEnums {
             _ => ScaledEnumsHalf::Other(self.half_phys_val()),
         }
     }
+    /// Returns the physical value of `Half`, even if the raw value has a description.
+    ///
+    /// - Factor: 0.5
+    /// - Offset: 0
     #[inline(always)]
-    fn half_phys_val(&self) -> f32 {
+    pub fn half_phys_val(&self) -> f32 {
         let signal = self.raw[0];
         let factor = 0.5_f32;
         let offset = 0_f32;
@@ -9442,8 +9486,9 @@ impl ScaledEnums {
         }
         Ok(())
     }
+    /// Sets the physical value of `Half`.
     #[inline(always)]
-    fn set_half_phys_val(&mut self, value: f32) -> Result<(), CanError> {
+    pub fn set_half_phys_val(&mut self, value: f32) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -9475,8 +9520,12 @@ impl ScaledEnums {
             _ => ScaledEnumsTenth::Other(self.tenth_phys_val()),
         }
     }
+    /// Returns the physical value of `Tenth`, even if the raw value has a description.
+    ///
+    /// - Factor: 0.1
+    /// - Offset: -5
     #[inline(always)]
-    fn tenth_phys_val(&self) -> f32 {
+    pub fn tenth_phys_val(&self) -> f32 {
         let signal = self.raw[1];
         let factor = 0.1_f32;
         let offset = -5_f32;
@@ -9512,8 +9561,9 @@ impl ScaledEnums {
         }
         Ok(())
     }
+    /// Sets the physical value of `Tenth`.
     #[inline(always)]
-    fn set_tenth_phys_val(&mut self, value: f32) -> Result<(), CanError> {
+    pub fn set_tenth_phys_val(&mut self, value: f32) -> Result<(), CanError> {
         let factor = 0.1_f32;
         let offset = -5_f32;
         let value = (value - offset) / factor;
@@ -9541,8 +9591,12 @@ impl ScaledEnums {
             _ => ScaledEnumsDouble::Other(self.double_phys_val()),
         }
     }
+    /// Returns the physical value of `Double`, even if the raw value has a description.
+    ///
+    /// - Factor: 2
+    /// - Offset: 10
     #[inline(always)]
-    fn double_phys_val(&self) -> u16 {
+    pub fn double_phys_val(&self) -> u16 {
         let signal = self.raw[2];
         let factor = 2;
         u16::from(signal).saturating_mul(factor).saturating_add(10)
@@ -9578,8 +9632,9 @@ impl ScaledEnums {
         }
         Ok(())
     }
+    /// Sets the physical value of `Double`.
     #[inline(always)]
-    fn set_double_phys_val(&mut self, value: u16) -> Result<(), CanError> {
+    pub fn set_double_phys_val(&mut self, value: u16) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(10_u16..=500_u16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -9613,8 +9668,12 @@ impl ScaledEnums {
             _ => ScaledEnumsSigned::Other(self.signed_phys_val()),
         }
     }
+    /// Returns the physical value of `Signed`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn signed_phys_val(&self) -> i8 {
+    pub fn signed_phys_val(&self) -> i8 {
         self.signed_raw_val()
     }
     /// Returns the raw value of `Signed`.
@@ -9644,8 +9703,9 @@ impl ScaledEnums {
         }
         Ok(())
     }
+    /// Sets the physical value of `Signed`.
     #[inline(always)]
-    fn set_signed_phys_val(&mut self, value: i8) -> Result<(), CanError> {
+    pub fn set_signed_phys_val(&mut self, value: i8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(-100_i8..=100_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -9670,8 +9730,12 @@ impl ScaledEnums {
             _ => ScaledEnumsBits::Other(self.bits_phys_val()),
         }
     }
+    /// Returns the physical value of `Bits`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn bits_phys_val(&self) -> u8 {
+    pub fn bits_phys_val(&self) -> u8 {
         self.bits_raw_val()
     }
     /// Returns the raw value of `Bits`.
@@ -9699,8 +9763,9 @@ impl ScaledEnums {
         }
         Ok(())
     }
+    /// Sets the physical value of `Bits`.
     #[inline(always)]
-    fn set_bits_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_bits_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=1_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -9730,8 +9795,12 @@ impl ScaledEnums {
             _ => ScaledEnumsShifted::Other(self.shifted_phys_val()),
         }
     }
+    /// Returns the physical value of `Shifted`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: -3
     #[inline(always)]
-    fn shifted_phys_val(&self) -> i8 {
+    pub fn shifted_phys_val(&self) -> i8 {
         let signal = self.raw[4] >> 2;
         let factor = 1;
         signal.cast_signed().saturating_mul(factor).saturating_sub(3)
@@ -9762,8 +9831,9 @@ impl ScaledEnums {
         }
         Ok(())
     }
+    /// Sets the physical value of `Shifted`.
     #[inline(always)]
-    fn set_shifted_phys_val(&mut self, value: i8) -> Result<(), CanError> {
+    pub fn set_shifted_phys_val(&mut self, value: i8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_i8..=10_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -10066,8 +10136,12 @@ impl UnusualEnums {
             _ => UnusualEnumsBit::Other(self.bit_phys_val()),
         }
     }
+    /// Returns the physical value of `Bit`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn bit_phys_val(&self) -> bool {
+    pub fn bit_phys_val(&self) -> bool {
         self.bit_raw_val() == 1
     }
     /// Returns the raw value of `Bit`.
@@ -10099,8 +10173,9 @@ impl UnusualEnums {
         }
         Ok(())
     }
+    /// Sets the physical value of `Bit`.
     #[inline(always)]
-    fn set_bit_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_bit_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
@@ -10118,8 +10193,12 @@ impl UnusualEnums {
             _ => UnusualEnumsInverted::Other(self.inverted_phys_val()),
         }
     }
+    /// Returns the physical value of `Inverted`, even if the raw value has a description.
+    ///
+    /// - Factor: -1
+    /// - Offset: 1
     #[inline(always)]
-    fn inverted_phys_val(&self) -> bool {
+    pub fn inverted_phys_val(&self) -> bool {
         self.inverted_raw_val() == 0
     }
     /// Returns the raw value of `Inverted`.
@@ -10151,8 +10230,9 @@ impl UnusualEnums {
         }
         Ok(())
     }
+    /// Sets the physical value of `Inverted`.
     #[inline(always)]
-    fn set_inverted_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_inverted_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = !value as u8;
         self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -10167,8 +10247,12 @@ impl UnusualEnums {
     pub fn undescribed(&self) -> UnusualEnumsUndescribed {
         UnusualEnumsUndescribed::Other(self.undescribed_phys_val())
     }
+    /// Returns the physical value of `Undescribed`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn undescribed_phys_val(&self) -> u8 {
+    pub fn undescribed_phys_val(&self) -> u8 {
         self.undescribed_raw_val()
     }
     /// Returns the raw value of `Undescribed`.
@@ -10197,8 +10281,9 @@ impl UnusualEnums {
         }
         Ok(())
     }
+    /// Sets the physical value of `Undescribed`.
     #[inline(always)]
-    fn set_undescribed_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_undescribed_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -10227,8 +10312,12 @@ impl UnusualEnums {
             _ => UnusualEnumsNegated::Other(self.negated_phys_val()),
         }
     }
+    /// Returns the physical value of `Negated`, even if the raw value has a description.
+    ///
+    /// - Factor: -1
+    /// - Offset: 0
     #[inline(always)]
-    fn negated_phys_val(&self) -> i16 {
+    pub fn negated_phys_val(&self) -> i16 {
         let signal = self.raw[1];
         let factor = -1;
         i16::from(signal).saturating_mul(factor).saturating_add(0)
@@ -10258,8 +10347,9 @@ impl UnusualEnums {
         }
         Ok(())
     }
+    /// Sets the physical value of `Negated`.
     #[inline(always)]
-    fn set_negated_phys_val(&mut self, value: i16) -> Result<(), CanError> {
+    pub fn set_negated_phys_val(&mut self, value: i16) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(-250_i16..=0_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -10291,8 +10381,12 @@ impl UnusualEnums {
             _ => UnusualEnumsWide::Other(self.wide_phys_val()),
         }
     }
+    /// Returns the physical value of `Wide`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn wide_phys_val(&self) -> i64 {
+    pub fn wide_phys_val(&self) -> i64 {
         self.wide_raw_val()
     }
     /// Returns the raw value of `Wide`.
@@ -10332,8 +10426,9 @@ impl UnusualEnums {
         }
         Ok(())
     }
+    /// Sets the physical value of `Wide`.
     #[inline(always)]
-    fn set_wide_phys_val(&mut self, value: i64) -> Result<(), CanError> {
+    pub fn set_wide_phys_val(&mut self, value: i64) -> Result<(), CanError> {
         let value = u64::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -10737,8 +10832,12 @@ impl MultiplexedEnumMuxM1 {
             _ => MultiplexedEnumLevel::Other(self.level_phys_val()),
         }
     }
+    /// Returns the physical value of `Level`, even if the raw value has a description.
+    ///
+    /// - Factor: 0.5
+    /// - Offset: 0
     #[inline(always)]
-    fn level_phys_val(&self) -> f32 {
+    pub fn level_phys_val(&self) -> f32 {
         let signal = self.raw[1];
         let factor = 0.5_f32;
         let offset = 0_f32;
@@ -10769,8 +10868,9 @@ impl MultiplexedEnumMuxM1 {
         }
         Ok(())
     }
+    /// Sets the physical value of `Level`.
     #[inline(always)]
-    fn set_level_phys_val(&mut self, value: f32) -> Result<(), CanError> {
+    pub fn set_level_phys_val(&mut self, value: f32) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_f32..=100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -11278,8 +11378,12 @@ impl NameClash {
             _ => NameClashState2::Other(self.state_2_phys_val()),
         }
     }
+    /// Returns the physical value of `State_2`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn state_2_phys_val(&self) -> u8 {
+    pub fn state_2_phys_val(&self) -> u8 {
         self.state_2_raw_val()
     }
     /// Returns the raw value of `State_2`.
@@ -11307,8 +11411,9 @@ impl NameClash {
         }
         Ok(())
     }
+    /// Sets the physical value of `State_2`.
     #[inline(always)]
-    fn set_state_2_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_state_2_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -12079,8 +12184,12 @@ impl NumberClash {
             _ => NumberClashValue3::Other(self.value_3_phys_val()),
         }
     }
+    /// Returns the physical value of `VALUE_3`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn value_3_phys_val(&self) -> u8 {
+    pub fn value_3_phys_val(&self) -> u8 {
         self.value_3_raw_val()
     }
     /// Returns the raw value of `VALUE_3`.
@@ -12107,8 +12216,9 @@ impl NumberClash {
         }
         Ok(())
     }
+    /// Sets the physical value of `VALUE_3`.
     #[inline(always)]
-    fn set_value_3_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_value_3_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -12131,8 +12241,12 @@ impl NumberClash {
             _ => NumberClashValue2::Other(self.value_2_phys_val()),
         }
     }
+    /// Returns the physical value of `VALUE_2`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn value_2_phys_val(&self) -> u8 {
+    pub fn value_2_phys_val(&self) -> u8 {
         self.value_2_raw_val()
     }
     /// Returns the raw value of `VALUE_2`.
@@ -12159,8 +12273,9 @@ impl NumberClash {
         }
         Ok(())
     }
+    /// Sets the physical value of `VALUE_2`.
     #[inline(always)]
-    fn set_value_2_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_value_2_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -12690,13 +12805,13 @@ impl PhysValClash {
     pub const MESSAGE_SIZE: usize = 1;
     /// Constructs a new `PhysValClash` message from values.
     pub fn new(
-        value: bool,
+        value_phys_val: bool,
         value_phys_val_2: bool,
         state: PhysValClashState,
         set_state_phys_val_2: bool,
     ) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 1] };
-        res.set_value_phys_val(value)?;
+        res.set_value_phys_val(value_phys_val)?;
         res.set_value_phys_val_2(value_phys_val_2)?;
         res.set_state(state)?;
         res.set_set_state_phys_val_2(set_state_phys_val_2)?;
@@ -12706,7 +12821,7 @@ impl PhysValClash {
     pub fn raw(&self) -> &[u8; 1] {
         &self.raw
     }
-    /// Returns the value of `Value`.
+    /// Returns the physical value of `Value`.
     ///
     /// - Min: 0
     /// - Max: 1
@@ -12733,7 +12848,7 @@ impl PhysValClash {
     pub fn set_value_raw_val(&mut self, value: u8) {
         self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
     }
-    /// Sets the value of `Value`.
+    /// Sets the physical value of `Value`.
     #[inline(always)]
     pub fn set_value_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = !value as u8;
@@ -12790,8 +12905,12 @@ impl PhysValClash {
             _ => PhysValClashState::Other(self.state_phys_val()),
         }
     }
+    /// Returns the physical value of `State`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn state_phys_val(&self) -> bool {
+    pub fn state_phys_val(&self) -> bool {
         self.state_raw_val() == 1
     }
     /// Returns the raw value of `State`.
@@ -12819,8 +12938,9 @@ impl PhysValClash {
         }
         Ok(())
     }
+    /// Sets the physical value of `State`.
     #[inline(always)]
-    fn set_state_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_state_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
@@ -13005,8 +13125,12 @@ impl RepeatedClash {
             _ => RepeatedClashRaw2::Other(self.raw_2_phys_val()),
         }
     }
+    /// Returns the physical value of `Raw_2`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn raw_2_phys_val(&self) -> u8 {
+    pub fn raw_2_phys_val(&self) -> u8 {
         self.raw_2_raw_val()
     }
     /// Returns the raw value of `Raw_2`.
@@ -13033,8 +13157,9 @@ impl RepeatedClash {
         }
         Ok(())
     }
+    /// Sets the physical value of `Raw_2`.
     #[inline(always)]
-    fn set_raw_2_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_raw_2_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         #[cfg(feature = "range_checks")]
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
@@ -13399,8 +13524,12 @@ impl RepeatedEnumSelectorM0 {
             _ => RepeatedEnumFlag::Other(self.flag_phys_val()),
         }
     }
+    /// Returns the physical value of `Flag`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn flag_phys_val(&self) -> bool {
+    pub fn flag_phys_val(&self) -> bool {
         self.flag_raw_val() == 1
     }
     /// Returns the raw value of `Flag`.
@@ -13428,8 +13557,9 @@ impl RepeatedEnumSelectorM0 {
         }
         Ok(())
     }
+    /// Sets the physical value of `Flag`.
     #[inline(always)]
-    fn set_flag_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_flag_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xfe) | (value & 0x01);
         Ok(())
@@ -13467,8 +13597,12 @@ impl RepeatedEnumSelectorM1 {
             _ => RepeatedEnumFlag::Other(self.flag_phys_val()),
         }
     }
+    /// Returns the physical value of `Flag`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn flag_phys_val(&self) -> bool {
+    pub fn flag_phys_val(&self) -> bool {
         self.flag_raw_val() == 1
     }
     /// Returns the raw value of `Flag`.
@@ -13496,8 +13630,9 @@ impl RepeatedEnumSelectorM1 {
         }
         Ok(())
     }
+    /// Sets the physical value of `Flag`.
     #[inline(always)]
-    fn set_flag_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_flag_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xfe) | (value & 0x01);
         Ok(())
@@ -13523,12 +13658,12 @@ impl RepeatedInverted {
     /// Constructs a new `RepeatedInverted` message from values.
     pub fn new(
         value: RepeatedInvertedValue,
-        value_2: bool,
+        value_2_phys_val: bool,
         set_value_2_phys_val_2: bool,
     ) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 1] };
         res.set_value(value)?;
-        res.set_value_2_phys_val(value_2)?;
+        res.set_value_2_phys_val(value_2_phys_val)?;
         res.set_set_value_2_phys_val_2(set_value_2_phys_val_2)?;
         Ok(res)
     }
@@ -13550,8 +13685,12 @@ impl RepeatedInverted {
             _ => RepeatedInvertedValue::Other(self.value_phys_val()),
         }
     }
+    /// Returns the physical value of `Value`, even if the raw value has a description.
+    ///
+    /// - Factor: -1
+    /// - Offset: 1
     #[inline(always)]
-    fn value_phys_val(&self) -> bool {
+    pub fn value_phys_val(&self) -> bool {
         self.value_raw_val() == 0
     }
     /// Returns the raw value of `Value`.
@@ -13579,13 +13718,14 @@ impl RepeatedInverted {
         }
         Ok(())
     }
+    /// Sets the physical value of `Value`.
     #[inline(always)]
-    fn set_value_phys_val(&mut self, value: bool) -> Result<(), CanError> {
+    pub fn set_value_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = !value as u8;
         self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
     }
-    /// Returns the value of `Value_2`.
+    /// Returns the physical value of `Value_2`.
     ///
     /// Renamed from `Value` to avoid a name clash.
     ///
@@ -13614,7 +13754,7 @@ impl RepeatedInverted {
     pub fn set_value_2_raw_val(&mut self, value: u8) {
         self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
     }
-    /// Sets the value of `Value_2`.
+    /// Sets the physical value of `Value_2`.
     #[inline(always)]
     pub fn set_value_2_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = !value as u8;

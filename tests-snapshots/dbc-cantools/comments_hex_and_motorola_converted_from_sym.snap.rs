@@ -335,8 +335,12 @@ impl Msg2 {
             _ => Msg2Test7::Other(self.test7_phys_val()),
         }
     }
+    /// Returns the physical value of `Test7`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn test7_phys_val(&self) -> u8 {
+    pub fn test7_phys_val(&self) -> u8 {
         self.test7_raw_val()
     }
     /// Returns the raw value of `Test7`.
@@ -366,8 +370,9 @@ impl Msg2 {
         }
         Ok(())
     }
+    /// Sets the physical value of `Test7`.
     #[inline(always)]
-    fn set_test7_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_test7_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         self.raw[7] = value;
         Ok(())
     }

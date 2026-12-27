@@ -457,9 +457,9 @@ impl Config<'_> {
                 .iter()
                 .filter_map(|signal| {
                     if matches!(signal.multiplexer_indicator, Plain | Multiplexor) {
-                        let field = signal.field_name();
+                        let accessor = accessor_name(dbc, msg, signal);
                         let typ = signal_pub_type(dbc, msg, signal);
-                        Some(format!("{field}: {typ}"))
+                        Some(format!("{accessor}: {typ}"))
                     } else {
                         None
                     }
@@ -485,7 +485,7 @@ impl Config<'_> {
                 for signal in &msg.signals {
                     if matches!(signal.multiplexer_indicator, Plain | Multiplexor) {
                         let accessor = accessor_name(dbc, msg, signal);
-                        writeln!(w, "{res}.set_{accessor}({})?;", signal.field_name())?;
+                        writeln!(w, "{res}.set_{accessor}({accessor})?;")?;
                     }
                 }
                 writeln!(w, "Ok({res})")?;
@@ -883,7 +883,10 @@ impl Config<'_> {
         dbc: &Dbc,
         msg: &Message,
     ) -> Result<()> {
-        writeln!(w, "/// Returns the value of `{}`.", signal.name)?;
+        let fn_name = signal.field_name();
+        let accessor = accessor_name(dbc, msg, signal);
+        let kind = value_kind(&accessor, &fn_name);
+        writeln!(w, "/// Returns the {kind} of `{}`.", signal.name)?;
         if let Some(comment) = dbc.signal_comment(msg.id, &signal.name) {
             writeln!(w, "///")?;
             for line in comment.trim().lines() {
@@ -908,7 +911,6 @@ impl Config<'_> {
             writeln!(w, "/// - Receivers: {}", signal.receivers.join(", "))?;
         }
 
-        let fn_name = signal.field_name();
         let variants = dbc.value_descriptions_for_signal(msg.id, &signal.name);
         if variants.is_none() {
             writeln!(w, "/// - Factor: {}", signal.factor)?;
@@ -951,10 +953,17 @@ impl Config<'_> {
             writeln!(w, "}}")?;
             writeln!(w)?;
 
-            // Private helper for the `Other()` fallback above.
+            writeln!(
+                w,
+                "/// Returns the physical value of `{}`, even if the raw value has a description.",
+                signal.name
+            )?;
+            writeln!(w, "///")?;
+            writeln!(w, "/// - Factor: {}", signal.factor)?;
+            writeln!(w, "/// - Offset: {}", signal.offset)?;
             writeln!(w, "#[inline(always)]")?;
             let typ = ValType::from_signal(signal);
-            writeln!(w, "fn {fn_name}_phys_val(&self) -> {typ} {{")?;
+            writeln!(w, "pub fn {fn_name}_phys_val(&self) -> {typ} {{")?;
             {
                 let mut w = PadAdapter::wrap(w);
                 signal_from_payload(&mut w, signal, msg).context("signal from payload")?;
@@ -963,7 +972,6 @@ impl Config<'_> {
             writeln!(w)?;
         } else {
             let typ = physical_type(dbc, msg, signal);
-            let accessor = accessor_name(dbc, msg, signal);
             writeln!(w, "pub fn {accessor}(&self) -> {typ} {{")?;
             {
                 let mut w = PadAdapter::wrap(w);
@@ -1006,7 +1014,8 @@ impl Config<'_> {
         let param_type = signal_pub_type(dbc, msg, signal);
         let variants = signal_variants(dbc, msg, signal);
 
-        writeln!(w, "/// Sets the value of `{}`.", signal.name)?;
+        let kind = value_kind(&accessor, &field);
+        writeln!(w, "/// Sets the {kind} of `{}`.", signal.name)?;
         writeln!(w, "#[inline(always)]")?;
         writeln!(
             w,
@@ -1024,11 +1033,11 @@ impl Config<'_> {
         writeln!(w)?;
 
         if variants.is_some() {
-            // Private helper for the `Other()` variant above.
+            writeln!(w, "/// Sets the physical value of `{}`.", signal.name)?;
             writeln!(w, "#[inline(always)]")?;
             writeln!(
                 w,
-                "fn set_{field}_phys_val(&mut self, value: {typ}) -> Result<(), CanError> {{",
+                "pub fn set_{field}_phys_val(&mut self, value: {typ}) -> Result<(), CanError> {{",
             )?;
             {
                 let mut w = PadAdapter::wrap(w);
@@ -1486,10 +1495,11 @@ fn le_start_end_bit(signal: &Signal, msg: &Message) -> Result<(u64, u64)> {
     Ok((start_bit, end_bit))
 }
 
-/// The name of the getter, and of the setter after `set_`.
+/// The name of the getter, of the setter after `set_`, and of the parameter of `new()`.
 ///
 /// Inverted bits have a `_phys_val` suffix, so that the name tells that the value is not the raw
-/// bit. Enums don't need it, because their named variants stand for raw values.
+/// bit. Enums don't need it, because their named variants stand for raw values. They have separate
+/// `_phys_val` accessors for the number.
 fn accessor_name(dbc: &Dbc, msg: &Message, signal: &Signal) -> String {
     let has_enum = dbc
         .value_descriptions_for_signal(msg.id, &signal.name)
@@ -1504,6 +1514,15 @@ fn accessor_name_for(signal: &Signal, has_enum: bool) -> String {
         format!("{field}_phys_val")
     } else {
         field
+    }
+}
+
+/// How the documentation of an accessor calls its value.
+fn value_kind(accessor: &str, field: &str) -> &'static str {
+    if accessor == field {
+        "value"
+    } else {
+        "physical value"
     }
 }
 

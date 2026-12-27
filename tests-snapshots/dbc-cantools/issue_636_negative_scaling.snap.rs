@@ -67,8 +67,12 @@ impl ExampleMessage {
             _ => ExampleMessageTemperature::Other(self.temperature_phys_val()),
         }
     }
+    /// Returns the physical value of `Temperature`, even if the raw value has a description.
+    ///
+    /// - Factor: -0.01
+    /// - Offset: 4100
     #[inline(always)]
-    fn temperature_phys_val(&self) -> f32 {
+    pub fn temperature_phys_val(&self) -> f32 {
         let signal = (u16::from(self.raw[0] & 0x0f) << 8) | u16::from(self.raw[1]);
         let factor = -0.01_f32;
         let offset = 4100_f32;
@@ -103,8 +107,9 @@ impl ExampleMessage {
         }
         Ok(())
     }
+    /// Sets the physical value of `Temperature`.
     #[inline(always)]
-    fn set_temperature_phys_val(&mut self, value: f32) -> Result<(), CanError> {
+    pub fn set_temperature_phys_val(&mut self, value: f32) -> Result<(), CanError> {
         if !(4070_f32..=4100_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ExampleMessage::MESSAGE_ID,

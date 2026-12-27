@@ -60,8 +60,12 @@ impl Control {
             _ => ControlState::Other(self.state_phys_val()),
         }
     }
+    /// Returns the physical value of `state`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn state_phys_val(&self) -> u8 {
+    pub fn state_phys_val(&self) -> u8 {
         self.state_raw_val()
     }
     /// Returns the raw value of `state`.
@@ -88,8 +92,9 @@ impl Control {
         }
         Ok(())
     }
+    /// Sets the physical value of `state`.
     #[inline(always)]
-    fn set_state_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_state_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Control::MESSAGE_ID,

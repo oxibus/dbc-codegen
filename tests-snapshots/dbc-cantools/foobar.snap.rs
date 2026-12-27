@@ -321,8 +321,12 @@ impl Fum {
             _ => FumFam::Other(self.fam_phys_val()),
         }
     }
+    /// Returns the physical value of `Fam`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn fam_phys_val(&self) -> i16 {
+    pub fn fam_phys_val(&self) -> i16 {
         self.fam_raw_val()
     }
     /// Returns the raw value of `Fam`.
@@ -353,8 +357,9 @@ impl Fum {
         }
         Ok(())
     }
+    /// Sets the physical value of `Fam`.
     #[inline(always)]
-    fn set_fam_phys_val(&mut self, value: i16) -> Result<(), CanError> {
+    pub fn set_fam_phys_val(&mut self, value: i16) -> Result<(), CanError> {
         if !(0_i16..=8_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Fum::MESSAGE_ID,

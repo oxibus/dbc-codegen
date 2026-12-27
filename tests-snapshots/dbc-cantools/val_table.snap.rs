@@ -59,8 +59,12 @@ impl Message1 {
             _ => Message1Signal1::Other(self.signal1_phys_val()),
         }
     }
+    /// Returns the physical value of `Signal1`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn signal1_phys_val(&self) -> i8 {
+    pub fn signal1_phys_val(&self) -> i8 {
         self.signal1_raw_val()
     }
     /// Returns the raw value of `Signal1`.
@@ -89,8 +93,9 @@ impl Message1 {
         }
         Ok(())
     }
+    /// Sets the physical value of `Signal1`.
     #[inline(always)]
-    fn set_signal1_phys_val(&mut self, value: i8) -> Result<(), CanError> {
+    pub fn set_signal1_phys_val(&mut self, value: i8) -> Result<(), CanError> {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())

@@ -60,8 +60,12 @@ impl Message1 {
             _ => Message1Signal1::Other(self.signal_1_phys_val()),
         }
     }
+    /// Returns the physical value of `signal_1`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn signal_1_phys_val(&self) -> u8 {
+    pub fn signal_1_phys_val(&self) -> u8 {
         self.signal_1_raw_val()
     }
     /// Returns the raw value of `signal_1`.
@@ -88,8 +92,9 @@ impl Message1 {
         }
         Ok(())
     }
+    /// Sets the physical value of `signal_1`.
     #[inline(always)]
-    fn set_signal_1_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_signal_1_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=100_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message1::MESSAGE_ID,

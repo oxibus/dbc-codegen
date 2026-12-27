@@ -70,8 +70,12 @@ impl Message0 {
             _ => Message0FooSignal::Other(self.foo_signal_phys_val()),
         }
     }
+    /// Returns the physical value of `FooSignal`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn foo_signal_phys_val(&self) -> u8 {
+    pub fn foo_signal_phys_val(&self) -> u8 {
         self.foo_signal_raw_val()
     }
     /// Returns the raw value of `FooSignal`.
@@ -101,8 +105,9 @@ impl Message0 {
         }
         Ok(())
     }
+    /// Sets the physical value of `FooSignal`.
     #[inline(always)]
-    fn set_foo_signal_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_foo_signal_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message0::MESSAGE_ID,
@@ -130,8 +135,12 @@ impl Message0 {
             _ => Message0BarSignal::Other(self.bar_signal_phys_val()),
         }
     }
+    /// Returns the physical value of `BarSignal`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
     #[inline(always)]
-    fn bar_signal_phys_val(&self) -> u8 {
+    pub fn bar_signal_phys_val(&self) -> u8 {
         self.bar_signal_raw_val()
     }
     /// Returns the raw value of `BarSignal`.
@@ -165,8 +174,9 @@ impl Message0 {
         }
         Ok(())
     }
+    /// Sets the physical value of `BarSignal`.
     #[inline(always)]
-    fn set_bar_signal_phys_val(&mut self, value: u8) -> Result<(), CanError> {
+    pub fn set_bar_signal_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0..=7).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message0::MESSAGE_ID,
