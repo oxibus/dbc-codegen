@@ -46,3 +46,14 @@ fn scaling_overflow() {
         );
     }
 }
+
+#[test]
+fn multiplexor_index_does_not_fit() {
+    let err = generate(
+        "SG_ Mux M : 0|2@1+ (1,0) [0|3] \"\" ECU\n SG_ Sig m4 : 8|8@1+ (1,0) [0|255] \"\"",
+    );
+    assert!(
+        err.contains("multiplexor `Mux` of message `Msg` cannot have the value 4"),
+        "{err}"
+    );
+}

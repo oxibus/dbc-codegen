@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// RT_SB_INS_Vel_Body_Axes
     RtSbInsVelBodyAxes(RtSbInsVelBodyAxes),
@@ -1217,7 +1217,7 @@ impl RtSbInsVelBodyAxes {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
@@ -1280,7 +1280,7 @@ impl RtSbInsVelBodyAxes {
                 message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -1532,7 +1532,7 @@ impl RtDl1mk3Speed {
                 message_id: RtDl1mk3Speed::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -1584,8 +1584,7 @@ impl RtDl1mk3Speed {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1787,7 +1786,7 @@ impl RtDl1mk3GpsTime {
                 message_id: RtDl1mk3GpsTime::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         self.raw[4] = (value >> 16).to_le_bytes()[0];
@@ -2028,7 +2027,7 @@ impl RtDl1mk3GpsPosLlh2 {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -2090,7 +2089,7 @@ impl RtDl1mk3GpsPosLlh2 {
                 message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -2236,7 +2235,7 @@ impl RtDl1mk3GpsPosLlh1 {
                 message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -2620,7 +2619,7 @@ impl RtDl1mk3GpsSpeed {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -2679,7 +2678,7 @@ impl RtDl1mk3GpsSpeed {
                 message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -2864,8 +2863,7 @@ impl RtIrTempTemp7 {
     }
     /// Returns the value of `IR_Temperature_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -2906,7 +2904,7 @@ impl RtIrTempTemp7 {
                 message_id: RtIrTempTemp7::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -2992,8 +2990,7 @@ impl RtIrTempTempRr2 {
     }
     /// Returns the value of `IR_Temperature_32`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3034,7 +3031,7 @@ impl RtIrTempTempRr2 {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -3042,8 +3039,7 @@ impl RtIrTempTempRr2 {
     }
     /// Returns the value of `IR_Temperature_31`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3084,7 +3080,7 @@ impl RtIrTempTempRr2 {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -3092,8 +3088,7 @@ impl RtIrTempTempRr2 {
     }
     /// Returns the value of `IR_Temperature_30`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3134,7 +3129,7 @@ impl RtIrTempTempRr2 {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -3142,8 +3137,7 @@ impl RtIrTempTempRr2 {
     }
     /// Returns the value of `IR_Temperature_29`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3184,7 +3178,7 @@ impl RtIrTempTempRr2 {
                 message_id: RtIrTempTempRr2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -3270,8 +3264,7 @@ impl RtIrTempTempRl2 {
     }
     /// Returns the value of `IR_Temperature_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3312,7 +3305,7 @@ impl RtIrTempTempRl2 {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -3320,8 +3313,7 @@ impl RtIrTempTempRl2 {
     }
     /// Returns the value of `IR_Temperature_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3362,7 +3354,7 @@ impl RtIrTempTempRl2 {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -3370,8 +3362,7 @@ impl RtIrTempTempRl2 {
     }
     /// Returns the value of `IR_Temperature_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3412,7 +3403,7 @@ impl RtIrTempTempRl2 {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -3420,8 +3411,7 @@ impl RtIrTempTempRl2 {
     }
     /// Returns the value of `IR_Temperature_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3462,7 +3452,7 @@ impl RtIrTempTempRl2 {
                 message_id: RtIrTempTempRl2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -3548,8 +3538,7 @@ impl RtIrTempTempFr2 {
     }
     /// Returns the value of `IR_Temperature_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3590,7 +3579,7 @@ impl RtIrTempTempFr2 {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -3598,8 +3587,7 @@ impl RtIrTempTempFr2 {
     }
     /// Returns the value of `IR_Temperature_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3640,7 +3628,7 @@ impl RtIrTempTempFr2 {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -3648,8 +3636,7 @@ impl RtIrTempTempFr2 {
     }
     /// Returns the value of `IR_Temperature_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3690,7 +3677,7 @@ impl RtIrTempTempFr2 {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -3698,8 +3685,7 @@ impl RtIrTempTempFr2 {
     }
     /// Returns the value of `IR_Temperature_13`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3740,7 +3726,7 @@ impl RtIrTempTempFr2 {
                 message_id: RtIrTempTempFr2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -3826,8 +3812,7 @@ impl RtIrTempTempFl2 {
     }
     /// Returns the value of `IR_Temperature_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3868,7 +3853,7 @@ impl RtIrTempTempFl2 {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -3876,8 +3861,7 @@ impl RtIrTempTempFl2 {
     }
     /// Returns the value of `IR_Temperature_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3918,7 +3902,7 @@ impl RtIrTempTempFl2 {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -3926,8 +3910,7 @@ impl RtIrTempTempFl2 {
     }
     /// Returns the value of `IR_Temperature_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -3968,7 +3951,7 @@ impl RtIrTempTempFl2 {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -3976,8 +3959,7 @@ impl RtIrTempTempFl2 {
     }
     /// Returns the value of `IR_Temperature_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4018,7 +4000,7 @@ impl RtIrTempTempFl2 {
                 message_id: RtIrTempTempFl2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -4104,8 +4086,7 @@ impl RtIrTempTempRr1 {
     }
     /// Returns the value of `IR_Temperature_28`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4146,7 +4127,7 @@ impl RtIrTempTempRr1 {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -4154,8 +4135,7 @@ impl RtIrTempTempRr1 {
     }
     /// Returns the value of `IR_Temperature_27`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4196,7 +4176,7 @@ impl RtIrTempTempRr1 {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -4204,8 +4184,7 @@ impl RtIrTempTempRr1 {
     }
     /// Returns the value of `IR_Temperature_26`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4246,7 +4225,7 @@ impl RtIrTempTempRr1 {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -4254,8 +4233,7 @@ impl RtIrTempTempRr1 {
     }
     /// Returns the value of `IR_Temperature_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4296,7 +4274,7 @@ impl RtIrTempTempRr1 {
                 message_id: RtIrTempTempRr1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -4382,8 +4360,7 @@ impl RtIrTempTempRl1 {
     }
     /// Returns the value of `IR_Temperature_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4424,7 +4401,7 @@ impl RtIrTempTempRl1 {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -4432,8 +4409,7 @@ impl RtIrTempTempRl1 {
     }
     /// Returns the value of `IR_Temperature_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4474,7 +4450,7 @@ impl RtIrTempTempRl1 {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -4482,8 +4458,7 @@ impl RtIrTempTempRl1 {
     }
     /// Returns the value of `IR_Temperature_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4524,7 +4499,7 @@ impl RtIrTempTempRl1 {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -4532,8 +4507,7 @@ impl RtIrTempTempRl1 {
     }
     /// Returns the value of `IR_Temperature_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4574,7 +4548,7 @@ impl RtIrTempTempRl1 {
                 message_id: RtIrTempTempRl1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -4660,8 +4634,7 @@ impl RtIrTempTempFr1 {
     }
     /// Returns the value of `IR_Temperature_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4702,7 +4675,7 @@ impl RtIrTempTempFr1 {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -4710,8 +4683,7 @@ impl RtIrTempTempFr1 {
     }
     /// Returns the value of `IR_Temperature_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4752,7 +4724,7 @@ impl RtIrTempTempFr1 {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -4760,8 +4732,7 @@ impl RtIrTempTempFr1 {
     }
     /// Returns the value of `IR_Temperature_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4802,7 +4773,7 @@ impl RtIrTempTempFr1 {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -4810,8 +4781,7 @@ impl RtIrTempTempFr1 {
     }
     /// Returns the value of `IR_Temperature_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4852,7 +4822,7 @@ impl RtIrTempTempFr1 {
                 message_id: RtIrTempTempFr1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -4938,8 +4908,7 @@ impl RtIrTempTempFl1 {
     }
     /// Returns the value of `IR_Temperature_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -4980,7 +4949,7 @@ impl RtIrTempTempFl1 {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -4988,8 +4957,7 @@ impl RtIrTempTempFl1 {
     }
     /// Returns the value of `IR_Temperature_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5030,7 +4998,7 @@ impl RtIrTempTempFl1 {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -5038,8 +5006,7 @@ impl RtIrTempTempFl1 {
     }
     /// Returns the value of `IR_Temperature_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5080,7 +5047,7 @@ impl RtIrTempTempFl1 {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -5088,8 +5055,7 @@ impl RtIrTempTempFl1 {
     }
     /// Returns the value of `IR_Temperature_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5130,7 +5096,7 @@ impl RtIrTempTempFl1 {
                 message_id: RtIrTempTempFl1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -5202,8 +5168,7 @@ impl RtIrTempTemp32 {
     }
     /// Returns the value of `IR_Temperature_32`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5244,7 +5209,7 @@ impl RtIrTempTemp32 {
                 message_id: RtIrTempTemp32::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -5316,8 +5281,7 @@ impl RtIrTempTemp31 {
     }
     /// Returns the value of `IR_Temperature_31`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5358,7 +5322,7 @@ impl RtIrTempTemp31 {
                 message_id: RtIrTempTemp31::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -5430,8 +5394,7 @@ impl RtIrTempTemp30 {
     }
     /// Returns the value of `IR_Temperature_30`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5472,7 +5435,7 @@ impl RtIrTempTemp30 {
                 message_id: RtIrTempTemp30::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -5544,8 +5507,7 @@ impl RtIrTempTemp29 {
     }
     /// Returns the value of `IR_Temperature_29`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5586,7 +5548,7 @@ impl RtIrTempTemp29 {
                 message_id: RtIrTempTemp29::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -5658,8 +5620,7 @@ impl RtIrTempTemp28 {
     }
     /// Returns the value of `IR_Temperature_28`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5700,7 +5661,7 @@ impl RtIrTempTemp28 {
                 message_id: RtIrTempTemp28::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -5772,8 +5733,7 @@ impl RtIrTempTemp27 {
     }
     /// Returns the value of `IR_Temperature_27`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5814,7 +5774,7 @@ impl RtIrTempTemp27 {
                 message_id: RtIrTempTemp27::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -5886,8 +5846,7 @@ impl RtIrTempTemp26 {
     }
     /// Returns the value of `IR_Temperature_26`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -5928,7 +5887,7 @@ impl RtIrTempTemp26 {
                 message_id: RtIrTempTemp26::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -6000,8 +5959,7 @@ impl RtIrTempTemp25 {
     }
     /// Returns the value of `IR_Temperature_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6042,7 +6000,7 @@ impl RtIrTempTemp25 {
                 message_id: RtIrTempTemp25::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -6114,8 +6072,7 @@ impl RtIrTempTemp24 {
     }
     /// Returns the value of `IR_Temperature_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6156,7 +6113,7 @@ impl RtIrTempTemp24 {
                 message_id: RtIrTempTemp24::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -6228,8 +6185,7 @@ impl RtIrTempTemp22 {
     }
     /// Returns the value of `IR_Temperature_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6270,7 +6226,7 @@ impl RtIrTempTemp22 {
                 message_id: RtIrTempTemp22::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -6342,8 +6298,7 @@ impl RtIrTempTemp23 {
     }
     /// Returns the value of `IR_Temperature_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6384,7 +6339,7 @@ impl RtIrTempTemp23 {
                 message_id: RtIrTempTemp23::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -6456,8 +6411,7 @@ impl RtIrTempTemp21 {
     }
     /// Returns the value of `IR_Temperature_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6498,7 +6452,7 @@ impl RtIrTempTemp21 {
                 message_id: RtIrTempTemp21::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -6570,8 +6524,7 @@ impl RtIrTempTemp20 {
     }
     /// Returns the value of `IR_Temperature_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6612,7 +6565,7 @@ impl RtIrTempTemp20 {
                 message_id: RtIrTempTemp20::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -6684,8 +6637,7 @@ impl RtIrTempTemp19 {
     }
     /// Returns the value of `IR_Temperature_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6726,7 +6678,7 @@ impl RtIrTempTemp19 {
                 message_id: RtIrTempTemp19::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -6798,8 +6750,7 @@ impl RtIrTempTemp18 {
     }
     /// Returns the value of `IR_Temperature_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6840,7 +6791,7 @@ impl RtIrTempTemp18 {
                 message_id: RtIrTempTemp18::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -6912,8 +6863,7 @@ impl RtIrTempTemp16 {
     }
     /// Returns the value of `IR_Temperature_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -6954,7 +6904,7 @@ impl RtIrTempTemp16 {
                 message_id: RtIrTempTemp16::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -7026,8 +6976,7 @@ impl RtIrTempTemp15 {
     }
     /// Returns the value of `IR_Temperature_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7068,7 +7017,7 @@ impl RtIrTempTemp15 {
                 message_id: RtIrTempTemp15::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -7140,8 +7089,7 @@ impl RtIrTempTemp14 {
     }
     /// Returns the value of `IR_Temperature_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7182,7 +7130,7 @@ impl RtIrTempTemp14 {
                 message_id: RtIrTempTemp14::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -7254,8 +7202,7 @@ impl RtIrTempTemp13 {
     }
     /// Returns the value of `IR_Temperature_13`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7296,7 +7243,7 @@ impl RtIrTempTemp13 {
                 message_id: RtIrTempTemp13::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -7368,8 +7315,7 @@ impl RtIrTempTemp12 {
     }
     /// Returns the value of `IR_Temperature_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7410,7 +7356,7 @@ impl RtIrTempTemp12 {
                 message_id: RtIrTempTemp12::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -7482,8 +7428,7 @@ impl RtIrTempTemp11 {
     }
     /// Returns the value of `IR_Temperature_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7524,7 +7469,7 @@ impl RtIrTempTemp11 {
                 message_id: RtIrTempTemp11::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -7596,8 +7541,7 @@ impl RtIrTempTemp10 {
     }
     /// Returns the value of `IR_Temperature_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7638,7 +7582,7 @@ impl RtIrTempTemp10 {
                 message_id: RtIrTempTemp10::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -7710,8 +7654,7 @@ impl RtIrTempTemp8 {
     }
     /// Returns the value of `IR_Temperature_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7752,7 +7695,7 @@ impl RtIrTempTemp8 {
                 message_id: RtIrTempTemp8::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -7824,8 +7767,7 @@ impl RtIrTempTemp9 {
     }
     /// Returns the value of `IR_Temperature_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7866,7 +7808,7 @@ impl RtIrTempTemp9 {
                 message_id: RtIrTempTemp9::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -7938,8 +7880,7 @@ impl RtIrTempTemp17 {
     }
     /// Returns the value of `IR_Temperature_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -7980,7 +7921,7 @@ impl RtIrTempTemp17 {
                 message_id: RtIrTempTemp17::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -8052,8 +7993,7 @@ impl RtIrTempTemp6 {
     }
     /// Returns the value of `IR_Temperature_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8094,7 +8034,7 @@ impl RtIrTempTemp6 {
                 message_id: RtIrTempTemp6::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -8166,8 +8106,7 @@ impl RtIrTempTemp5 {
     }
     /// Returns the value of `IR_Temperature_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8208,7 +8147,7 @@ impl RtIrTempTemp5 {
                 message_id: RtIrTempTemp5::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -8280,8 +8219,7 @@ impl RtIrTempTemp4 {
     }
     /// Returns the value of `IR_Temperature_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8322,7 +8260,7 @@ impl RtIrTempTemp4 {
                 message_id: RtIrTempTemp4::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -8394,8 +8332,7 @@ impl RtIrTempTemp3 {
     }
     /// Returns the value of `IR_Temperature_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8436,7 +8373,7 @@ impl RtIrTempTemp3 {
                 message_id: RtIrTempTemp3::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -8508,8 +8445,7 @@ impl RtIrTempTemp2 {
     }
     /// Returns the value of `IR_Temperature_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8550,7 +8486,7 @@ impl RtIrTempTemp2 {
                 message_id: RtIrTempTemp2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -8622,8 +8558,7 @@ impl RtIrTempTemp1 {
     }
     /// Returns the value of `IR_Temperature_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -8664,7 +8599,7 @@ impl RtIrTempTemp1 {
                 message_id: RtIrTempTemp1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -8787,7 +8722,7 @@ impl RtSbTrigFinalCondition {
                 message_id: RtSbTrigFinalCondition::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
@@ -9039,7 +8974,7 @@ impl RtSbTrigInitialCondition {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -9097,7 +9032,7 @@ impl RtSbTrigInitialCondition {
                 message_id: RtSbTrigInitialCondition::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
@@ -9296,7 +9231,7 @@ impl RtSbTrigDirectDist {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         self.raw[6] = (value >> 16).to_le_bytes()[0];
@@ -9356,7 +9291,7 @@ impl RtSbTrigDirectDist {
                 message_id: RtSbTrigDirectDist::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         self.raw[2] = (value >> 16).to_le_bytes()[0];
@@ -9489,7 +9424,7 @@ impl RtSbTrigForwardDist {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -9553,7 +9488,7 @@ impl RtSbTrigForwardDist {
                 message_id: RtSbTrigForwardDist::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -9678,7 +9613,7 @@ impl RtSbTrigPathDist {
                 message_id: RtSbTrigPathDist::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         self.raw[2] = (value >> 16).to_le_bytes()[0];
@@ -9817,7 +9752,7 @@ impl RtSbTrigAccel {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -9875,7 +9810,7 @@ impl RtSbTrigAccel {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[3] = value.to_le_bytes()[0];
         self.raw[4] = (value >> 8).to_le_bytes()[0];
@@ -9932,7 +9867,7 @@ impl RtSbTrigAccel {
                 message_id: RtSbTrigAccel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
@@ -9942,8 +9877,7 @@ impl RtSbTrigAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -9978,8 +9912,7 @@ impl RtSbTrigAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10014,8 +9947,7 @@ impl RtSbTrigAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10112,8 +10044,7 @@ impl RtDl1mk3MeasureTime12 {
     }
     /// Returns the value of `Measured_Time_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10219,8 +10150,7 @@ impl RtDl1mk3MeasureTime11 {
     }
     /// Returns the value of `Measured_Time_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10326,8 +10256,7 @@ impl RtDl1mk3MeasureTime10 {
     }
     /// Returns the value of `Measured_Time_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10433,8 +10362,7 @@ impl RtDl1mk3MeasureTime9 {
     }
     /// Returns the value of `Measured_Time_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10540,8 +10468,7 @@ impl RtDl1mk3MeasureTime8 {
     }
     /// Returns the value of `Measured_Time_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10647,8 +10574,7 @@ impl RtDl1mk3MeasureTime7 {
     }
     /// Returns the value of `Measured_Time_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10754,8 +10680,7 @@ impl RtDl1mk3MeasureTime6 {
     }
     /// Returns the value of `Measured_Time_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10861,8 +10786,7 @@ impl RtDl1mk3MeasureTime5 {
     }
     /// Returns the value of `Measured_Time_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -10968,8 +10892,7 @@ impl RtDl1mk3MeasureTime4 {
     }
     /// Returns the value of `Measured_Time_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -11075,8 +10998,7 @@ impl RtDl1mk3MeasureTime3 {
     }
     /// Returns the value of `Measured_Time_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -11182,8 +11104,7 @@ impl RtDl1mk3MeasureTime2 {
     }
     /// Returns the value of `Measured_Time_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -11289,8 +11210,7 @@ impl RtDl1mk3MeasureTime1 {
     }
     /// Returns the value of `Measured_Time_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -11396,8 +11316,7 @@ impl RtDl1mk3Rpm {
     }
     /// Returns the value of `RPM`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -11495,8 +11414,7 @@ impl RtDl1mk3Freq4 {
     }
     /// Returns the value of `Frequency_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -11535,7 +11453,7 @@ impl RtDl1mk3Freq4 {
                 message_id: RtDl1mk3Freq4::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -11606,8 +11524,7 @@ impl RtDl1mk3Freq3 {
     }
     /// Returns the value of `Frequency_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -11646,7 +11563,7 @@ impl RtDl1mk3Freq3 {
                 message_id: RtDl1mk3Freq3::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -11717,8 +11634,7 @@ impl RtDl1mk3Freq2 {
     }
     /// Returns the value of `Frequency_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -11757,7 +11673,7 @@ impl RtDl1mk3Freq2 {
                 message_id: RtDl1mk3Freq2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -11828,8 +11744,7 @@ impl RtDl1mk3Misc3 {
     }
     /// Returns the value of `Misc_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -11868,7 +11783,7 @@ impl RtDl1mk3Misc3 {
                 message_id: RtDl1mk3Misc3::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -11939,8 +11854,7 @@ impl RtDl1mk3Misc2 {
     }
     /// Returns the value of `Misc_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -11979,7 +11893,7 @@ impl RtDl1mk3Misc2 {
                 message_id: RtDl1mk3Misc2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -12050,8 +11964,7 @@ impl RtDl1mk3Misc1 {
     }
     /// Returns the value of `Misc_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -12090,7 +12003,7 @@ impl RtDl1mk3Misc1 {
                 message_id: RtDl1mk3Misc1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -12161,8 +12074,7 @@ impl RtDl1mk3Aux31 {
     }
     /// Returns the value of `AUX_31`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12201,7 +12113,7 @@ impl RtDl1mk3Aux31 {
                 message_id: RtDl1mk3Aux31::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -12272,8 +12184,7 @@ impl RtDl1mk3Aux30 {
     }
     /// Returns the value of `AUX_30`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12312,7 +12223,7 @@ impl RtDl1mk3Aux30 {
                 message_id: RtDl1mk3Aux30::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -12383,8 +12294,7 @@ impl RtDl1mk3Aux29 {
     }
     /// Returns the value of `AUX_29`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12423,7 +12333,7 @@ impl RtDl1mk3Aux29 {
                 message_id: RtDl1mk3Aux29::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -12494,8 +12404,7 @@ impl RtDl1mk3Aux28 {
     }
     /// Returns the value of `AUX_28`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12534,7 +12443,7 @@ impl RtDl1mk3Aux28 {
                 message_id: RtDl1mk3Aux28::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -12605,8 +12514,7 @@ impl RtDl1mk3Aux27 {
     }
     /// Returns the value of `AUX_27`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12645,7 +12553,7 @@ impl RtDl1mk3Aux27 {
                 message_id: RtDl1mk3Aux27::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -12716,8 +12624,7 @@ impl RtDl1mk3Aux26 {
     }
     /// Returns the value of `AUX_26`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12756,7 +12663,7 @@ impl RtDl1mk3Aux26 {
                 message_id: RtDl1mk3Aux26::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -12827,8 +12734,7 @@ impl RtDl1mk3Aux25 {
     }
     /// Returns the value of `AUX_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12867,7 +12773,7 @@ impl RtDl1mk3Aux25 {
                 message_id: RtDl1mk3Aux25::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -12938,8 +12844,7 @@ impl RtDl1mk3Aux24 {
     }
     /// Returns the value of `AUX_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -12978,7 +12883,7 @@ impl RtDl1mk3Aux24 {
                 message_id: RtDl1mk3Aux24::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -13049,8 +12954,7 @@ impl RtDl1mk3Aux23 {
     }
     /// Returns the value of `AUX_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13089,7 +12993,7 @@ impl RtDl1mk3Aux23 {
                 message_id: RtDl1mk3Aux23::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -13160,8 +13064,7 @@ impl RtDl1mk3Aux22 {
     }
     /// Returns the value of `AUX_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 10
@@ -13270,8 +13173,7 @@ impl RtDl1mk3Aux21 {
     }
     /// Returns the value of `AUX_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13310,7 +13212,7 @@ impl RtDl1mk3Aux21 {
                 message_id: RtDl1mk3Aux21::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -13381,8 +13283,7 @@ impl RtDl1mk3Aux20 {
     }
     /// Returns the value of `AUX_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13421,7 +13322,7 @@ impl RtDl1mk3Aux20 {
                 message_id: RtDl1mk3Aux20::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -13492,8 +13393,7 @@ impl RtDl1mk3Aux19 {
     }
     /// Returns the value of `AUX_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13532,7 +13432,7 @@ impl RtDl1mk3Aux19 {
                 message_id: RtDl1mk3Aux19::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -13603,8 +13503,7 @@ impl RtDl1mk3Aux18 {
     }
     /// Returns the value of `AUX_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13643,7 +13542,7 @@ impl RtDl1mk3Aux18 {
                 message_id: RtDl1mk3Aux18::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -13714,8 +13613,7 @@ impl RtDl1mk3Aux17 {
     }
     /// Returns the value of `AUX_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13754,7 +13652,7 @@ impl RtDl1mk3Aux17 {
                 message_id: RtDl1mk3Aux17::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -13825,8 +13723,7 @@ impl RtDl1mk3Aux16 {
     }
     /// Returns the value of `AUX_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13865,7 +13762,7 @@ impl RtDl1mk3Aux16 {
                 message_id: RtDl1mk3Aux16::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -13936,8 +13833,7 @@ impl RtDl1mk3Aux15 {
     }
     /// Returns the value of `AUX_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -13976,7 +13872,7 @@ impl RtDl1mk3Aux15 {
                 message_id: RtDl1mk3Aux15::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -14047,8 +13943,7 @@ impl RtDl1mk3Aux14 {
     }
     /// Returns the value of `AUX_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14087,7 +13982,7 @@ impl RtDl1mk3Aux14 {
                 message_id: RtDl1mk3Aux14::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -14158,8 +14053,7 @@ impl RtDl1mk3Aux13 {
     }
     /// Returns the value of `AUX_13`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14198,7 +14092,7 @@ impl RtDl1mk3Aux13 {
                 message_id: RtDl1mk3Aux13::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -14269,8 +14163,7 @@ impl RtDl1mk3Aux12 {
     }
     /// Returns the value of `AUX_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14309,7 +14202,7 @@ impl RtDl1mk3Aux12 {
                 message_id: RtDl1mk3Aux12::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -14380,8 +14273,7 @@ impl RtDl1mk3Aux11 {
     }
     /// Returns the value of `AUX_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14420,7 +14312,7 @@ impl RtDl1mk3Aux11 {
                 message_id: RtDl1mk3Aux11::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -14491,8 +14383,7 @@ impl RtDl1mk3Aux9 {
     }
     /// Returns the value of `AUX_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14531,7 +14422,7 @@ impl RtDl1mk3Aux9 {
                 message_id: RtDl1mk3Aux9::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -14602,8 +14493,7 @@ impl RtDl1mk3Aux10 {
     }
     /// Returns the value of `AUX_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14642,7 +14532,7 @@ impl RtDl1mk3Aux10 {
                 message_id: RtDl1mk3Aux10::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -14713,8 +14603,7 @@ impl RtDl1mk3Aux8 {
     }
     /// Returns the value of `AUX_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14753,7 +14642,7 @@ impl RtDl1mk3Aux8 {
                 message_id: RtDl1mk3Aux8::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -14824,8 +14713,7 @@ impl RtDl1mk3Aux7 {
     }
     /// Returns the value of `AUX_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14864,7 +14752,7 @@ impl RtDl1mk3Aux7 {
                 message_id: RtDl1mk3Aux7::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -14935,8 +14823,7 @@ impl RtDl1mk3Aux6 {
     }
     /// Returns the value of `AUX_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -14975,7 +14862,7 @@ impl RtDl1mk3Aux6 {
                 message_id: RtDl1mk3Aux6::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -15046,8 +14933,7 @@ impl RtDl1mk3Aux5 {
     }
     /// Returns the value of `AUX_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15086,7 +14972,7 @@ impl RtDl1mk3Aux5 {
                 message_id: RtDl1mk3Aux5::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -15157,8 +15043,7 @@ impl RtDl1mk3Aux4 {
     }
     /// Returns the value of `AUX_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15197,7 +15082,7 @@ impl RtDl1mk3Aux4 {
                 message_id: RtDl1mk3Aux4::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -15268,8 +15153,7 @@ impl RtDl1mk3Aux3 {
     }
     /// Returns the value of `AUX_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15308,7 +15192,7 @@ impl RtDl1mk3Aux3 {
                 message_id: RtDl1mk3Aux3::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -15379,8 +15263,7 @@ impl RtDl1mk3Aux2 {
     }
     /// Returns the value of `AUX_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15419,7 +15302,7 @@ impl RtDl1mk3Aux2 {
                 message_id: RtDl1mk3Aux2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -15490,8 +15373,7 @@ impl RtDl1mk3Aux1 {
     }
     /// Returns the value of `AUX_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15530,7 +15412,7 @@ impl RtDl1mk3Aux1 {
                 message_id: RtDl1mk3Aux1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -15601,8 +15483,7 @@ impl RtDl1mk3Pressure5 {
     }
     /// Returns the value of `Pressure_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15644,7 +15525,7 @@ impl RtDl1mk3Pressure5 {
                 message_id: RtDl1mk3Pressure5::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -15717,8 +15598,7 @@ impl RtDl1mk3Pressure4 {
     }
     /// Returns the value of `Pressure_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15760,7 +15640,7 @@ impl RtDl1mk3Pressure4 {
                 message_id: RtDl1mk3Pressure4::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -15833,8 +15713,7 @@ impl RtDl1mk3Pressure3 {
     }
     /// Returns the value of `Pressure_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15876,7 +15755,7 @@ impl RtDl1mk3Pressure3 {
                 message_id: RtDl1mk3Pressure3::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -15949,8 +15828,7 @@ impl RtDl1mk3Pressure2 {
     }
     /// Returns the value of `Pressure_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -15992,7 +15870,7 @@ impl RtDl1mk3Pressure2 {
                 message_id: RtDl1mk3Pressure2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -16065,8 +15943,7 @@ impl RtDl1mk3Pressure1 {
     }
     /// Returns the value of `Pressure_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16108,7 +15985,7 @@ impl RtDl1mk3Pressure1 {
                 message_id: RtDl1mk3Pressure1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -16181,8 +16058,7 @@ impl RtDl1mk3Angle3 {
     }
     /// Returns the value of `Angle_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16223,7 +16099,7 @@ impl RtDl1mk3Angle3 {
                 message_id: RtDl1mk3Angle3::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -16295,8 +16171,7 @@ impl RtDl1mk3Angle2 {
     }
     /// Returns the value of `Angle_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16337,7 +16212,7 @@ impl RtDl1mk3Angle2 {
                 message_id: RtDl1mk3Angle2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -16409,8 +16284,7 @@ impl RtDl1mk3Angle1 {
     }
     /// Returns the value of `Angle_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16451,7 +16325,7 @@ impl RtDl1mk3Angle1 {
                 message_id: RtDl1mk3Angle1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -16523,8 +16397,7 @@ impl RtDl1mk3Temp25 {
     }
     /// Returns the value of `Temperature_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16565,7 +16438,7 @@ impl RtDl1mk3Temp25 {
                 message_id: RtDl1mk3Temp25::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -16637,8 +16510,7 @@ impl RtDl1mk3Temp24 {
     }
     /// Returns the value of `Temperature_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16679,7 +16551,7 @@ impl RtDl1mk3Temp24 {
                 message_id: RtDl1mk3Temp24::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -16751,8 +16623,7 @@ impl RtDl1mk3Temp23 {
     }
     /// Returns the value of `Temperature_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16793,7 +16664,7 @@ impl RtDl1mk3Temp23 {
                 message_id: RtDl1mk3Temp23::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -16865,8 +16736,7 @@ impl RtDl1mk3Temp22 {
     }
     /// Returns the value of `Temperature_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -16907,7 +16777,7 @@ impl RtDl1mk3Temp22 {
                 message_id: RtDl1mk3Temp22::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -16979,8 +16849,7 @@ impl RtDl1mk3Temp21 {
     }
     /// Returns the value of `Temperature_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17021,7 +16890,7 @@ impl RtDl1mk3Temp21 {
                 message_id: RtDl1mk3Temp21::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -17093,8 +16962,7 @@ impl RtDl1mk3Temp20 {
     }
     /// Returns the value of `Temperature_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17135,7 +17003,7 @@ impl RtDl1mk3Temp20 {
                 message_id: RtDl1mk3Temp20::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -17207,8 +17075,7 @@ impl RtDl1mk3Temp19 {
     }
     /// Returns the value of `Temperature_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17249,7 +17116,7 @@ impl RtDl1mk3Temp19 {
                 message_id: RtDl1mk3Temp19::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -17321,8 +17188,7 @@ impl RtDl1mk3Temp18 {
     }
     /// Returns the value of `Temperature_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17363,7 +17229,7 @@ impl RtDl1mk3Temp18 {
                 message_id: RtDl1mk3Temp18::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -17435,8 +17301,7 @@ impl RtDl1mk3Temp17 {
     }
     /// Returns the value of `Temperature_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17477,7 +17342,7 @@ impl RtDl1mk3Temp17 {
                 message_id: RtDl1mk3Temp17::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -17549,8 +17414,7 @@ impl RtDl1mk3Temp16 {
     }
     /// Returns the value of `Temperature_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17591,7 +17455,7 @@ impl RtDl1mk3Temp16 {
                 message_id: RtDl1mk3Temp16::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -17663,8 +17527,7 @@ impl RtDl1mk3Temp15 {
     }
     /// Returns the value of `Temperature_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17705,7 +17568,7 @@ impl RtDl1mk3Temp15 {
                 message_id: RtDl1mk3Temp15::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -17777,8 +17640,7 @@ impl RtDl1mk3Temp14 {
     }
     /// Returns the value of `Temperature_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17819,7 +17681,7 @@ impl RtDl1mk3Temp14 {
                 message_id: RtDl1mk3Temp14::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -17891,8 +17753,7 @@ impl RtDl1mk3Temp13 {
     }
     /// Returns the value of `Temperature_13`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -17933,7 +17794,7 @@ impl RtDl1mk3Temp13 {
                 message_id: RtDl1mk3Temp13::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -18005,8 +17866,7 @@ impl RtDl1mk3Temp12 {
     }
     /// Returns the value of `Temperature_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18047,7 +17907,7 @@ impl RtDl1mk3Temp12 {
                 message_id: RtDl1mk3Temp12::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -18119,8 +17979,7 @@ impl RtDl1mk3Temp11 {
     }
     /// Returns the value of `Temperature_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18161,7 +18020,7 @@ impl RtDl1mk3Temp11 {
                 message_id: RtDl1mk3Temp11::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -18233,8 +18092,7 @@ impl RtDl1mk3Temp10 {
     }
     /// Returns the value of `Temperature_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18275,7 +18133,7 @@ impl RtDl1mk3Temp10 {
                 message_id: RtDl1mk3Temp10::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -18347,8 +18205,7 @@ impl RtDl1mk3Temp9 {
     }
     /// Returns the value of `Temperature_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18389,7 +18246,7 @@ impl RtDl1mk3Temp9 {
                 message_id: RtDl1mk3Temp9::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -18461,8 +18318,7 @@ impl RtDl1mk3Temp8 {
     }
     /// Returns the value of `Temperature_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18503,7 +18359,7 @@ impl RtDl1mk3Temp8 {
                 message_id: RtDl1mk3Temp8::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -18575,8 +18431,7 @@ impl RtDl1mk3Temp7 {
     }
     /// Returns the value of `Temperature_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18617,7 +18472,7 @@ impl RtDl1mk3Temp7 {
                 message_id: RtDl1mk3Temp7::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -18689,8 +18544,7 @@ impl RtDl1mk3Temp6 {
     }
     /// Returns the value of `Temperature_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18731,7 +18585,7 @@ impl RtDl1mk3Temp6 {
                 message_id: RtDl1mk3Temp6::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -18803,8 +18657,7 @@ impl RtDl1mk3Temp5 {
     }
     /// Returns the value of `Temperature_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18845,7 +18698,7 @@ impl RtDl1mk3Temp5 {
                 message_id: RtDl1mk3Temp5::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -18917,8 +18770,7 @@ impl RtDl1mk3Temp4 {
     }
     /// Returns the value of `Temperature_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -18959,7 +18811,7 @@ impl RtDl1mk3Temp4 {
                 message_id: RtDl1mk3Temp4::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -19031,8 +18883,7 @@ impl RtDl1mk3Temp3 {
     }
     /// Returns the value of `Temperature_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -19073,7 +18924,7 @@ impl RtDl1mk3Temp3 {
                 message_id: RtDl1mk3Temp3::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -19145,8 +18996,7 @@ impl RtDl1mk3Temp2 {
     }
     /// Returns the value of `Temperature_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -19187,7 +19037,7 @@ impl RtDl1mk3Temp2 {
                 message_id: RtDl1mk3Temp2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -19259,8 +19109,7 @@ impl RtDl1mk3Temp1 {
     }
     /// Returns the value of `Temperature_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.1
@@ -19301,7 +19150,7 @@ impl RtDl1mk3Temp1 {
                 message_id: RtDl1mk3Temp1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -19373,8 +19222,7 @@ impl RtDl1mk3Analog32 {
     }
     /// Returns the value of `Analog_32`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -19413,7 +19261,7 @@ impl RtDl1mk3Analog32 {
                 message_id: RtDl1mk3Analog32::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -19484,8 +19332,7 @@ impl RtDl1mk3Analog31 {
     }
     /// Returns the value of `Analog_31`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -19524,7 +19371,7 @@ impl RtDl1mk3Analog31 {
                 message_id: RtDl1mk3Analog31::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -19595,8 +19442,7 @@ impl RtDl1mk3Analog30 {
     }
     /// Returns the value of `Analog_30`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -19635,7 +19481,7 @@ impl RtDl1mk3Analog30 {
                 message_id: RtDl1mk3Analog30::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -19706,8 +19552,7 @@ impl RtDl1mk3Analog29 {
     }
     /// Returns the value of `Analog_29`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -19746,7 +19591,7 @@ impl RtDl1mk3Analog29 {
                 message_id: RtDl1mk3Analog29::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -19817,8 +19662,7 @@ impl RtDl1mk3Analog28 {
     }
     /// Returns the value of `Analog_28`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -19857,7 +19701,7 @@ impl RtDl1mk3Analog28 {
                 message_id: RtDl1mk3Analog28::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -19928,8 +19772,7 @@ impl RtDl1mk3Analog27 {
     }
     /// Returns the value of `Analog_27`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -19968,7 +19811,7 @@ impl RtDl1mk3Analog27 {
                 message_id: RtDl1mk3Analog27::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -20039,8 +19882,7 @@ impl RtDl1mk3Analog26 {
     }
     /// Returns the value of `Analog_26`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20079,7 +19921,7 @@ impl RtDl1mk3Analog26 {
                 message_id: RtDl1mk3Analog26::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -20150,8 +19992,7 @@ impl RtDl1mk3Analog25 {
     }
     /// Returns the value of `Analog_25`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20190,7 +20031,7 @@ impl RtDl1mk3Analog25 {
                 message_id: RtDl1mk3Analog25::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -20261,8 +20102,7 @@ impl RtDl1mk3Analog15 {
     }
     /// Returns the value of `Analog_15`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20301,7 +20141,7 @@ impl RtDl1mk3Analog15 {
                 message_id: RtDl1mk3Analog15::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -20372,8 +20212,7 @@ impl RtDl1mk3Analog14 {
     }
     /// Returns the value of `Analog_14`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20412,7 +20251,7 @@ impl RtDl1mk3Analog14 {
                 message_id: RtDl1mk3Analog14::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -20483,8 +20322,7 @@ impl RtDl1mk3Analog17 {
     }
     /// Returns the value of `Analog_17`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20523,7 +20361,7 @@ impl RtDl1mk3Analog17 {
                 message_id: RtDl1mk3Analog17::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -20594,8 +20432,7 @@ impl RtDl1mk3Analog24 {
     }
     /// Returns the value of `Analog_24`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20634,7 +20471,7 @@ impl RtDl1mk3Analog24 {
                 message_id: RtDl1mk3Analog24::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -20705,8 +20542,7 @@ impl RtDl1mk3Analog23 {
     }
     /// Returns the value of `Analog_23`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20745,7 +20581,7 @@ impl RtDl1mk3Analog23 {
                 message_id: RtDl1mk3Analog23::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -20816,8 +20652,7 @@ impl RtDl1mk3Analog22 {
     }
     /// Returns the value of `Analog_22`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20856,7 +20691,7 @@ impl RtDl1mk3Analog22 {
                 message_id: RtDl1mk3Analog22::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -20927,8 +20762,7 @@ impl RtDl1mk3Analog21 {
     }
     /// Returns the value of `Analog_21`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -20967,7 +20801,7 @@ impl RtDl1mk3Analog21 {
                 message_id: RtDl1mk3Analog21::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -21038,8 +20872,7 @@ impl RtDl1mk3Analog20 {
     }
     /// Returns the value of `Analog_20`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21078,7 +20911,7 @@ impl RtDl1mk3Analog20 {
                 message_id: RtDl1mk3Analog20::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -21149,8 +20982,7 @@ impl RtDl1mk3Analog19 {
     }
     /// Returns the value of `Analog_19`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21189,7 +21021,7 @@ impl RtDl1mk3Analog19 {
                 message_id: RtDl1mk3Analog19::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -21260,8 +21092,7 @@ impl RtDl1mk3Analog16 {
     }
     /// Returns the value of `Analog_16`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21300,7 +21131,7 @@ impl RtDl1mk3Analog16 {
                 message_id: RtDl1mk3Analog16::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -21371,8 +21202,7 @@ impl RtDl1mk3Analog18 {
     }
     /// Returns the value of `Analog_18`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21411,7 +21241,7 @@ impl RtDl1mk3Analog18 {
                 message_id: RtDl1mk3Analog18::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -21482,8 +21312,7 @@ impl RtDl1mk3Analog12 {
     }
     /// Returns the value of `Analog_12`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21522,7 +21351,7 @@ impl RtDl1mk3Analog12 {
                 message_id: RtDl1mk3Analog12::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -21593,8 +21422,7 @@ impl RtDl1mk3Analog11 {
     }
     /// Returns the value of `Analog_11`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21633,7 +21461,7 @@ impl RtDl1mk3Analog11 {
                 message_id: RtDl1mk3Analog11::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -21704,8 +21532,7 @@ impl RtDl1mk3Analog10 {
     }
     /// Returns the value of `Analog_10`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21744,7 +21571,7 @@ impl RtDl1mk3Analog10 {
                 message_id: RtDl1mk3Analog10::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -21815,8 +21642,7 @@ impl RtDl1mk3Analog9 {
     }
     /// Returns the value of `Analog_9`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21855,7 +21681,7 @@ impl RtDl1mk3Analog9 {
                 message_id: RtDl1mk3Analog9::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -21926,8 +21752,7 @@ impl RtDl1mk3Analog8 {
     }
     /// Returns the value of `Analog_8`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -21966,7 +21791,7 @@ impl RtDl1mk3Analog8 {
                 message_id: RtDl1mk3Analog8::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -22037,8 +21862,7 @@ impl RtDl1mk3Analog7 {
     }
     /// Returns the value of `Analog_7`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22077,7 +21901,7 @@ impl RtDl1mk3Analog7 {
                 message_id: RtDl1mk3Analog7::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -22148,8 +21972,7 @@ impl RtDl1mk3Analog6 {
     }
     /// Returns the value of `Analog_6`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22188,7 +22011,7 @@ impl RtDl1mk3Analog6 {
                 message_id: RtDl1mk3Analog6::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -22259,8 +22082,7 @@ impl RtDl1mk3Analog5 {
     }
     /// Returns the value of `Analog_5`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22299,7 +22121,7 @@ impl RtDl1mk3Analog5 {
                 message_id: RtDl1mk3Analog5::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -22370,8 +22192,7 @@ impl RtDl1mk3Analog4 {
     }
     /// Returns the value of `Analog_4`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22410,7 +22231,7 @@ impl RtDl1mk3Analog4 {
                 message_id: RtDl1mk3Analog4::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -22481,8 +22302,7 @@ impl RtDl1mk3Analog3 {
     }
     /// Returns the value of `Analog_3`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22521,7 +22341,7 @@ impl RtDl1mk3Analog3 {
                 message_id: RtDl1mk3Analog3::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -22592,8 +22412,7 @@ impl RtDl1mk3Analog2 {
     }
     /// Returns the value of `Analog_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22632,7 +22451,7 @@ impl RtDl1mk3Analog2 {
                 message_id: RtDl1mk3Analog2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -22703,8 +22522,7 @@ impl RtDl1mk3Analog1 {
     }
     /// Returns the value of `Analog_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 0.001
@@ -22743,7 +22561,7 @@ impl RtDl1mk3Analog1 {
                 message_id: RtDl1mk3Analog1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = (value >> 8).to_le_bytes()[0];
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -22883,7 +22701,7 @@ impl RtDl1mk3Accel {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -22940,7 +22758,7 @@ impl RtDl1mk3Accel {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -22997,7 +22815,7 @@ impl RtDl1mk3Accel {
                 message_id: RtDl1mk3Accel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -23047,8 +22865,7 @@ impl RtDl1mk3Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -23083,8 +22900,7 @@ impl RtDl1mk3Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -23119,8 +22935,7 @@ impl RtDl1mk3Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -23279,7 +23094,7 @@ impl RtSbInsVpt4VelNed2 {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -23336,7 +23151,7 @@ impl RtSbInsVpt4VelNed2 {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -23397,7 +23212,7 @@ impl RtSbInsVpt4VelNed2 {
                 message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -23530,7 +23345,7 @@ impl RtSbInsVpt4VelNed1 {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -23593,7 +23408,7 @@ impl RtSbInsVpt4VelNed1 {
                 message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -23726,7 +23541,7 @@ impl RtSbInsVpt4Offset {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -23783,7 +23598,7 @@ impl RtSbInsVpt4Offset {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -23840,7 +23655,7 @@ impl RtSbInsVpt4Offset {
                 message_id: RtSbInsVpt4Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -23971,7 +23786,7 @@ impl RtSbInsVpt3VelNed2 {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -24028,7 +23843,7 @@ impl RtSbInsVpt3VelNed2 {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -24089,7 +23904,7 @@ impl RtSbInsVpt3VelNed2 {
                 message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -24222,7 +24037,7 @@ impl RtSbInsVpt3VelNed1 {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -24285,7 +24100,7 @@ impl RtSbInsVpt3VelNed1 {
                 message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -24418,7 +24233,7 @@ impl RtSbInsVpt3Offset {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -24475,7 +24290,7 @@ impl RtSbInsVpt3Offset {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -24532,7 +24347,7 @@ impl RtSbInsVpt3Offset {
                 message_id: RtSbInsVpt3Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -24663,7 +24478,7 @@ impl RtSbInsVpt2VelNed2 {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -24720,7 +24535,7 @@ impl RtSbInsVpt2VelNed2 {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -24781,7 +24596,7 @@ impl RtSbInsVpt2VelNed2 {
                 message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -24914,7 +24729,7 @@ impl RtSbInsVpt2VelNed1 {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -24977,7 +24792,7 @@ impl RtSbInsVpt2VelNed1 {
                 message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -25110,7 +24925,7 @@ impl RtSbInsVpt2Offset {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -25167,7 +24982,7 @@ impl RtSbInsVpt2Offset {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -25224,7 +25039,7 @@ impl RtSbInsVpt2Offset {
                 message_id: RtSbInsVpt2Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -25355,7 +25170,7 @@ impl RtSbInsVpt1VelNed2 {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -25412,7 +25227,7 @@ impl RtSbInsVpt1VelNed2 {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -25473,7 +25288,7 @@ impl RtSbInsVpt1VelNed2 {
                 message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -25606,7 +25421,7 @@ impl RtSbInsVpt1VelNed1 {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -25669,7 +25484,7 @@ impl RtSbInsVpt1VelNed1 {
                 message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -25802,7 +25617,7 @@ impl RtSbInsVpt1Offset {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -25859,7 +25674,7 @@ impl RtSbInsVpt1Offset {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -25916,7 +25731,7 @@ impl RtSbInsVpt1Offset {
                 message_id: RtSbInsVpt1Offset::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -26055,7 +25870,7 @@ impl RtSbInsSlip {
                 message_id: RtSbInsSlip::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -26152,7 +25967,7 @@ impl RtSbInsSlip {
                 message_id: RtSbInsSlip::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -26395,7 +26210,7 @@ impl RtSbInsVelEcef2 {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -26458,7 +26273,7 @@ impl RtSbInsVelEcef2 {
                 message_id: RtSbInsVelEcef2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value.to_le_bytes()[0];
@@ -26673,7 +26488,7 @@ impl RtSbInsVelEcef1 {
                 message_id: RtSbInsVelEcef1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -26958,7 +26773,7 @@ impl RtSbInsVelNed2 {
                 message_id: RtSbInsVelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -27173,7 +26988,7 @@ impl RtSbInsVelNed1 {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
@@ -27236,7 +27051,7 @@ impl RtSbInsVelNed1 {
                 message_id: RtSbInsVelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -27477,7 +27292,7 @@ impl RtSbInsPosEcef2 {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -27541,7 +27356,7 @@ impl RtSbInsPosEcef2 {
                 message_id: RtSbInsPosEcef2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -27689,7 +27504,7 @@ impl RtSbInsPosEcef1 {
                 message_id: RtSbInsPosEcef1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -28049,7 +27864,7 @@ impl RtSbInsPosLlh2 {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -28111,7 +27926,7 @@ impl RtSbInsPosLlh2 {
                 message_id: RtSbInsPosLlh2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -28257,7 +28072,7 @@ impl RtSbInsPosLlh1 {
                 message_id: RtSbInsPosLlh1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -28644,7 +28459,7 @@ impl RtSbInsHeadingGradient2 {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -28739,7 +28554,7 @@ impl RtSbInsHeadingGradient2 {
                 message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -28989,7 +28804,7 @@ impl RtSbInsHeadingGradient {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -29086,7 +28901,7 @@ impl RtSbInsHeadingGradient {
                 message_id: RtSbInsHeadingGradient::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -29276,12 +29091,11 @@ impl RtSbInsStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn ins_status(&self) -> RtSbInsStatusInsStatus {
-        let signal = self.raw[0];
-        match signal {
+        match self.ins_status_raw_val() {
             2 => RtSbInsStatusInsStatus::Converged,
             1 => RtSbInsStatusInsStatus::Initialised,
             0 => RtSbInsStatusInsStatus::Uninitialised,
-            _ => RtSbInsStatusInsStatus::_Other(self.ins_status_phys_val()),
+            _ => RtSbInsStatusInsStatus::Other(self.ins_status_phys_val()),
         }
     }
     #[inline(always)]
@@ -29309,7 +29123,16 @@ impl RtSbInsStatus {
         &mut self,
         value: RtSbInsStatusInsStatus,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            RtSbInsStatusInsStatus::Converged => self.set_ins_status_raw_val(2),
+            RtSbInsStatusInsStatus::Initialised => self.set_ins_status_raw_val(1),
+            RtSbInsStatusInsStatus::Uninitialised => self.set_ins_status_raw_val(0),
+            RtSbInsStatusInsStatus::Other(v) => self.set_ins_status_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_ins_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbInsStatus::MESSAGE_ID,
@@ -29363,7 +29186,8 @@ pub enum RtSbInsStatusInsStatus {
     Converged,
     Initialised,
     Uninitialised,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<RtSbInsStatusInsStatus> for u8 {
     fn from(val: RtSbInsStatusInsStatus) -> u8 {
@@ -29371,7 +29195,7 @@ impl From<RtSbInsStatusInsStatus> for u8 {
             RtSbInsStatusInsStatus::Converged => 2,
             RtSbInsStatusInsStatus::Initialised => 1,
             RtSbInsStatusInsStatus::Uninitialised => 0,
-            RtSbInsStatusInsStatus::_Other(x) => x,
+            RtSbInsStatusInsStatus::Other(x) => x,
         }
     }
 }
@@ -29469,7 +29293,7 @@ impl RtSbInsAttitude {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -29524,7 +29348,7 @@ impl RtSbInsAttitude {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -29579,7 +29403,7 @@ impl RtSbInsAttitude {
                 message_id: RtSbInsAttitude::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -29631,11 +29455,10 @@ impl RtSbInsAttitude {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn validity_roll(&self) -> RtSbInsAttitudeValidityRoll {
-        let signal = (self.raw[0] >> 2) & 0x01;
-        match signal {
+        match self.validity_roll_raw_val() {
             1 => RtSbInsAttitudeValidityRoll::Valid,
             0 => RtSbInsAttitudeValidityRoll::Invalid,
-            _ => RtSbInsAttitudeValidityRoll::_Other(self.validity_roll_phys_val()),
+            _ => RtSbInsAttitudeValidityRoll::Other(self.validity_roll_phys_val()),
         }
     }
     #[inline(always)]
@@ -29663,7 +29486,15 @@ impl RtSbInsAttitude {
         &mut self,
         value: RtSbInsAttitudeValidityRoll,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbInsAttitudeValidityRoll::Valid => self.set_validity_roll_raw_val(1),
+            RtSbInsAttitudeValidityRoll::Invalid => self.set_validity_roll_raw_val(0),
+            RtSbInsAttitudeValidityRoll::Other(v) => self.set_validity_roll_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_validity_roll_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
@@ -29676,11 +29507,10 @@ impl RtSbInsAttitude {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn validity_pitch(&self) -> RtSbInsAttitudeValidityPitch {
-        let signal = (self.raw[0] >> 1) & 0x01;
-        match signal {
+        match self.validity_pitch_raw_val() {
             1 => RtSbInsAttitudeValidityPitch::Valid,
             0 => RtSbInsAttitudeValidityPitch::Invalid,
-            _ => RtSbInsAttitudeValidityPitch::_Other(self.validity_pitch_phys_val()),
+            _ => RtSbInsAttitudeValidityPitch::Other(self.validity_pitch_phys_val()),
         }
     }
     #[inline(always)]
@@ -29708,7 +29538,17 @@ impl RtSbInsAttitude {
         &mut self,
         value: RtSbInsAttitudeValidityPitch,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbInsAttitudeValidityPitch::Valid => self.set_validity_pitch_raw_val(1),
+            RtSbInsAttitudeValidityPitch::Invalid => self.set_validity_pitch_raw_val(0),
+            RtSbInsAttitudeValidityPitch::Other(v) => {
+                self.set_validity_pitch_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_validity_pitch_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -29721,11 +29561,10 @@ impl RtSbInsAttitude {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn validity_yaw(&self) -> RtSbInsAttitudeValidityYaw {
-        let signal = self.raw[0] & 0x01;
-        match signal {
+        match self.validity_yaw_raw_val() {
             1 => RtSbInsAttitudeValidityYaw::Valid,
             0 => RtSbInsAttitudeValidityYaw::Invalid,
-            _ => RtSbInsAttitudeValidityYaw::_Other(self.validity_yaw_phys_val()),
+            _ => RtSbInsAttitudeValidityYaw::Other(self.validity_yaw_phys_val()),
         }
     }
     #[inline(always)]
@@ -29753,7 +29592,15 @@ impl RtSbInsAttitude {
         &mut self,
         value: RtSbInsAttitudeValidityYaw,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbInsAttitudeValidityYaw::Valid => self.set_validity_yaw_raw_val(1),
+            RtSbInsAttitudeValidityYaw::Invalid => self.set_validity_yaw_raw_val(0),
+            RtSbInsAttitudeValidityYaw::Other(v) => self.set_validity_yaw_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_validity_yaw_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
         Ok(())
@@ -29802,14 +29649,15 @@ impl embedded_can::Frame for RtSbInsAttitude {
 pub enum RtSbInsAttitudeValidityRoll {
     Valid,
     Invalid,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbInsAttitudeValidityRoll> for bool {
     fn from(val: RtSbInsAttitudeValidityRoll) -> bool {
         match val {
             RtSbInsAttitudeValidityRoll::Valid => true,
             RtSbInsAttitudeValidityRoll::Invalid => false,
-            RtSbInsAttitudeValidityRoll::_Other(x) => x,
+            RtSbInsAttitudeValidityRoll::Other(x) => x,
         }
     }
 }
@@ -29818,14 +29666,15 @@ impl From<RtSbInsAttitudeValidityRoll> for bool {
 pub enum RtSbInsAttitudeValidityPitch {
     Valid,
     Invalid,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbInsAttitudeValidityPitch> for bool {
     fn from(val: RtSbInsAttitudeValidityPitch) -> bool {
         match val {
             RtSbInsAttitudeValidityPitch::Valid => true,
             RtSbInsAttitudeValidityPitch::Invalid => false,
-            RtSbInsAttitudeValidityPitch::_Other(x) => x,
+            RtSbInsAttitudeValidityPitch::Other(x) => x,
         }
     }
 }
@@ -29834,14 +29683,15 @@ impl From<RtSbInsAttitudeValidityPitch> for bool {
 pub enum RtSbInsAttitudeValidityYaw {
     Valid,
     Invalid,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbInsAttitudeValidityYaw> for bool {
     fn from(val: RtSbInsAttitudeValidityYaw) -> bool {
         match val {
             RtSbInsAttitudeValidityYaw::Valid => true,
             RtSbInsAttitudeValidityYaw::Invalid => false,
-            RtSbInsAttitudeValidityYaw::_Other(x) => x,
+            RtSbInsAttitudeValidityYaw::Other(x) => x,
         }
     }
 }
@@ -29943,7 +29793,7 @@ impl RtSbOutputStatus {
                 message_id: RtSbOutputStatus::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         self.raw[6] = (value >> 16).to_le_bytes()[0];
@@ -29960,11 +29810,10 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_trigger(&self) -> RtSbOutputStatusStatusTrigger {
-        let signal = self.raw[1] >> 7;
-        match signal {
+        match self.status_trigger_raw_val() {
             1 => RtSbOutputStatusStatusTrigger::Active,
             0 => RtSbOutputStatusStatusTrigger::Inactive,
-            _ => RtSbOutputStatusStatusTrigger::_Other(self.status_trigger_phys_val()),
+            _ => RtSbOutputStatusStatusTrigger::Other(self.status_trigger_phys_val()),
         }
     }
     #[inline(always)]
@@ -29992,7 +29841,17 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusTrigger,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusTrigger::Active => self.set_status_trigger_raw_val(1),
+            RtSbOutputStatusStatusTrigger::Inactive => self.set_status_trigger_raw_val(0),
+            RtSbOutputStatusStatusTrigger::Other(v) => {
+                self.set_status_trigger_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_trigger_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
@@ -30007,12 +29866,11 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_serial_output_2(&self) -> RtSbOutputStatusStatusSerialOutput2 {
-        let signal = (self.raw[1] >> 6) & 0x01;
-        match signal {
+        match self.status_serial_output_2_raw_val() {
             1 => RtSbOutputStatusStatusSerialOutput2::Active,
             0 => RtSbOutputStatusStatusSerialOutput2::Inactive,
             _ => {
-                RtSbOutputStatusStatusSerialOutput2::_Other(
+                RtSbOutputStatusStatusSerialOutput2::Other(
                     self.status_serial_output_2_phys_val(),
                 )
             }
@@ -30043,7 +29901,24 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusSerialOutput2,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusSerialOutput2::Active => {
+                self.set_status_serial_output_2_raw_val(1)
+            }
+            RtSbOutputStatusStatusSerialOutput2::Inactive => {
+                self.set_status_serial_output_2_raw_val(0)
+            }
+            RtSbOutputStatusStatusSerialOutput2::Other(v) => {
+                self.set_status_serial_output_2_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_serial_output_2_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xbf) | ((value << 6) & 0x40);
         Ok(())
@@ -30058,12 +29933,11 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_serial_output_1(&self) -> RtSbOutputStatusStatusSerialOutput1 {
-        let signal = (self.raw[1] >> 5) & 0x01;
-        match signal {
+        match self.status_serial_output_1_raw_val() {
             1 => RtSbOutputStatusStatusSerialOutput1::Active,
             0 => RtSbOutputStatusStatusSerialOutput1::Inactive,
             _ => {
-                RtSbOutputStatusStatusSerialOutput1::_Other(
+                RtSbOutputStatusStatusSerialOutput1::Other(
                     self.status_serial_output_1_phys_val(),
                 )
             }
@@ -30094,7 +29968,24 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusSerialOutput1,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusSerialOutput1::Active => {
+                self.set_status_serial_output_1_raw_val(1)
+            }
+            RtSbOutputStatusStatusSerialOutput1::Inactive => {
+                self.set_status_serial_output_1_raw_val(0)
+            }
+            RtSbOutputStatusStatusSerialOutput1::Other(v) => {
+                self.set_status_serial_output_1_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_serial_output_1_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xdf) | ((value << 5) & 0x20);
         Ok(())
@@ -30109,12 +30000,11 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_pulse_output(&self) -> RtSbOutputStatusStatusPulseOutput {
-        let signal = (self.raw[1] >> 4) & 0x01;
-        match signal {
+        match self.status_pulse_output_raw_val() {
             1 => RtSbOutputStatusStatusPulseOutput::Active,
             0 => RtSbOutputStatusStatusPulseOutput::Inactive,
             _ => {
-                RtSbOutputStatusStatusPulseOutput::_Other(
+                RtSbOutputStatusStatusPulseOutput::Other(
                     self.status_pulse_output_phys_val(),
                 )
             }
@@ -30145,7 +30035,21 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusPulseOutput,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusPulseOutput::Active => {
+                self.set_status_pulse_output_raw_val(1)
+            }
+            RtSbOutputStatusStatusPulseOutput::Inactive => {
+                self.set_status_pulse_output_raw_val(0)
+            }
+            RtSbOutputStatusStatusPulseOutput::Other(v) => {
+                self.set_status_pulse_output_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_pulse_output_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xef) | ((value << 4) & 0x10);
         Ok(())
@@ -30160,14 +30064,11 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_4(&self) -> RtSbOutputStatusStatusAnalogue4 {
-        let signal = (self.raw[1] >> 3) & 0x01;
-        match signal {
+        match self.status_analogue_4_raw_val() {
             1 => RtSbOutputStatusStatusAnalogue4::Active,
             0 => RtSbOutputStatusStatusAnalogue4::Inactive,
             _ => {
-                RtSbOutputStatusStatusAnalogue4::_Other(
-                    self.status_analogue_4_phys_val(),
-                )
+                RtSbOutputStatusStatusAnalogue4::Other(self.status_analogue_4_phys_val())
             }
         }
     }
@@ -30196,7 +30097,21 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue4,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusAnalogue4::Active => {
+                self.set_status_analogue_4_raw_val(1)
+            }
+            RtSbOutputStatusStatusAnalogue4::Inactive => {
+                self.set_status_analogue_4_raw_val(0)
+            }
+            RtSbOutputStatusStatusAnalogue4::Other(v) => {
+                self.set_status_analogue_4_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_analogue_4_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xf7) | ((value << 3) & 0x08);
         Ok(())
@@ -30211,14 +30126,11 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_3(&self) -> RtSbOutputStatusStatusAnalogue3 {
-        let signal = (self.raw[1] >> 2) & 0x01;
-        match signal {
+        match self.status_analogue_3_raw_val() {
             1 => RtSbOutputStatusStatusAnalogue3::Active,
             0 => RtSbOutputStatusStatusAnalogue3::Inactive,
             _ => {
-                RtSbOutputStatusStatusAnalogue3::_Other(
-                    self.status_analogue_3_phys_val(),
-                )
+                RtSbOutputStatusStatusAnalogue3::Other(self.status_analogue_3_phys_val())
             }
         }
     }
@@ -30247,7 +30159,21 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue3,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusAnalogue3::Active => {
+                self.set_status_analogue_3_raw_val(1)
+            }
+            RtSbOutputStatusStatusAnalogue3::Inactive => {
+                self.set_status_analogue_3_raw_val(0)
+            }
+            RtSbOutputStatusStatusAnalogue3::Other(v) => {
+                self.set_status_analogue_3_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_analogue_3_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xfb) | ((value << 2) & 0x04);
         Ok(())
@@ -30262,14 +30188,11 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_2(&self) -> RtSbOutputStatusStatusAnalogue2 {
-        let signal = (self.raw[1] >> 1) & 0x01;
-        match signal {
+        match self.status_analogue_2_raw_val() {
             1 => RtSbOutputStatusStatusAnalogue2::Active,
             0 => RtSbOutputStatusStatusAnalogue2::Inactive,
             _ => {
-                RtSbOutputStatusStatusAnalogue2::_Other(
-                    self.status_analogue_2_phys_val(),
-                )
+                RtSbOutputStatusStatusAnalogue2::Other(self.status_analogue_2_phys_val())
             }
         }
     }
@@ -30298,7 +30221,21 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue2,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusAnalogue2::Active => {
+                self.set_status_analogue_2_raw_val(1)
+            }
+            RtSbOutputStatusStatusAnalogue2::Inactive => {
+                self.set_status_analogue_2_raw_val(0)
+            }
+            RtSbOutputStatusStatusAnalogue2::Other(v) => {
+                self.set_status_analogue_2_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_analogue_2_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xfd) | ((value << 1) & 0x02);
         Ok(())
@@ -30313,14 +30250,11 @@ impl RtSbOutputStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn status_analogue_1(&self) -> RtSbOutputStatusStatusAnalogue1 {
-        let signal = self.raw[1] & 0x01;
-        match signal {
+        match self.status_analogue_1_raw_val() {
             1 => RtSbOutputStatusStatusAnalogue1::Active,
             0 => RtSbOutputStatusStatusAnalogue1::Inactive,
             _ => {
-                RtSbOutputStatusStatusAnalogue1::_Other(
-                    self.status_analogue_1_phys_val(),
-                )
+                RtSbOutputStatusStatusAnalogue1::Other(self.status_analogue_1_phys_val())
             }
         }
     }
@@ -30349,7 +30283,21 @@ impl RtSbOutputStatus {
         &mut self,
         value: RtSbOutputStatusStatusAnalogue1,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbOutputStatusStatusAnalogue1::Active => {
+                self.set_status_analogue_1_raw_val(1)
+            }
+            RtSbOutputStatusStatusAnalogue1::Inactive => {
+                self.set_status_analogue_1_raw_val(0)
+            }
+            RtSbOutputStatusStatusAnalogue1::Other(v) => {
+                self.set_status_analogue_1_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_status_analogue_1_phys_val(&mut self, value: bool) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[1] = (self.raw[1] & 0xfe) | (value & 0x01);
         Ok(())
@@ -30358,8 +30306,7 @@ impl RtSbOutputStatus {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -30437,14 +30384,15 @@ impl embedded_can::Frame for RtSbOutputStatus {
 pub enum RtSbOutputStatusStatusTrigger {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusTrigger> for bool {
     fn from(val: RtSbOutputStatusStatusTrigger) -> bool {
         match val {
             RtSbOutputStatusStatusTrigger::Active => true,
             RtSbOutputStatusStatusTrigger::Inactive => false,
-            RtSbOutputStatusStatusTrigger::_Other(x) => x,
+            RtSbOutputStatusStatusTrigger::Other(x) => x,
         }
     }
 }
@@ -30453,14 +30401,15 @@ impl From<RtSbOutputStatusStatusTrigger> for bool {
 pub enum RtSbOutputStatusStatusSerialOutput2 {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusSerialOutput2> for bool {
     fn from(val: RtSbOutputStatusStatusSerialOutput2) -> bool {
         match val {
             RtSbOutputStatusStatusSerialOutput2::Active => true,
             RtSbOutputStatusStatusSerialOutput2::Inactive => false,
-            RtSbOutputStatusStatusSerialOutput2::_Other(x) => x,
+            RtSbOutputStatusStatusSerialOutput2::Other(x) => x,
         }
     }
 }
@@ -30469,14 +30418,15 @@ impl From<RtSbOutputStatusStatusSerialOutput2> for bool {
 pub enum RtSbOutputStatusStatusSerialOutput1 {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusSerialOutput1> for bool {
     fn from(val: RtSbOutputStatusStatusSerialOutput1) -> bool {
         match val {
             RtSbOutputStatusStatusSerialOutput1::Active => true,
             RtSbOutputStatusStatusSerialOutput1::Inactive => false,
-            RtSbOutputStatusStatusSerialOutput1::_Other(x) => x,
+            RtSbOutputStatusStatusSerialOutput1::Other(x) => x,
         }
     }
 }
@@ -30485,14 +30435,15 @@ impl From<RtSbOutputStatusStatusSerialOutput1> for bool {
 pub enum RtSbOutputStatusStatusPulseOutput {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusPulseOutput> for bool {
     fn from(val: RtSbOutputStatusStatusPulseOutput) -> bool {
         match val {
             RtSbOutputStatusStatusPulseOutput::Active => true,
             RtSbOutputStatusStatusPulseOutput::Inactive => false,
-            RtSbOutputStatusStatusPulseOutput::_Other(x) => x,
+            RtSbOutputStatusStatusPulseOutput::Other(x) => x,
         }
     }
 }
@@ -30501,14 +30452,15 @@ impl From<RtSbOutputStatusStatusPulseOutput> for bool {
 pub enum RtSbOutputStatusStatusAnalogue4 {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue4> for bool {
     fn from(val: RtSbOutputStatusStatusAnalogue4) -> bool {
         match val {
             RtSbOutputStatusStatusAnalogue4::Active => true,
             RtSbOutputStatusStatusAnalogue4::Inactive => false,
-            RtSbOutputStatusStatusAnalogue4::_Other(x) => x,
+            RtSbOutputStatusStatusAnalogue4::Other(x) => x,
         }
     }
 }
@@ -30517,14 +30469,15 @@ impl From<RtSbOutputStatusStatusAnalogue4> for bool {
 pub enum RtSbOutputStatusStatusAnalogue3 {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue3> for bool {
     fn from(val: RtSbOutputStatusStatusAnalogue3) -> bool {
         match val {
             RtSbOutputStatusStatusAnalogue3::Active => true,
             RtSbOutputStatusStatusAnalogue3::Inactive => false,
-            RtSbOutputStatusStatusAnalogue3::_Other(x) => x,
+            RtSbOutputStatusStatusAnalogue3::Other(x) => x,
         }
     }
 }
@@ -30533,14 +30486,15 @@ impl From<RtSbOutputStatusStatusAnalogue3> for bool {
 pub enum RtSbOutputStatusStatusAnalogue2 {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue2> for bool {
     fn from(val: RtSbOutputStatusStatusAnalogue2) -> bool {
         match val {
             RtSbOutputStatusStatusAnalogue2::Active => true,
             RtSbOutputStatusStatusAnalogue2::Inactive => false,
-            RtSbOutputStatusStatusAnalogue2::_Other(x) => x,
+            RtSbOutputStatusStatusAnalogue2::Other(x) => x,
         }
     }
 }
@@ -30549,14 +30503,15 @@ impl From<RtSbOutputStatusStatusAnalogue2> for bool {
 pub enum RtSbOutputStatusStatusAnalogue1 {
     Active,
     Inactive,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbOutputStatusStatusAnalogue1> for bool {
     fn from(val: RtSbOutputStatusStatusAnalogue1) -> bool {
         match val {
             RtSbOutputStatusStatusAnalogue1::Active => true,
             RtSbOutputStatusStatusAnalogue1::Inactive => false,
-            RtSbOutputStatusStatusAnalogue1::_Other(x) => x,
+            RtSbOutputStatusStatusAnalogue1::Other(x) => x,
         }
     }
 }
@@ -30654,7 +30609,7 @@ impl RtSbGpsHeadingGradient2 {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -30749,7 +30704,7 @@ impl RtSbGpsHeadingGradient2 {
                 message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -30993,7 +30948,7 @@ impl RtSbCumulativeDistance2 {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         self.raw[6] = (value >> 16).to_le_bytes()[0];
@@ -31050,7 +31005,7 @@ impl RtSbCumulativeDistance2 {
                 message_id: RtSbCumulativeDistance2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
@@ -31061,8 +31016,7 @@ impl RtSbCumulativeDistance2 {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -31100,8 +31054,7 @@ impl RtSbCumulativeDistance2 {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -31259,7 +31212,7 @@ impl RtSbCumulativeDistance1 {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         self.raw[6] = (value >> 16).to_le_bytes()[0];
@@ -31316,7 +31269,7 @@ impl RtSbCumulativeDistance1 {
                 message_id: RtSbCumulativeDistance1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
@@ -31327,8 +31280,7 @@ impl RtSbCumulativeDistance1 {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -31366,8 +31318,7 @@ impl RtSbCumulativeDistance1 {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -31532,7 +31483,7 @@ impl RtSbTriggerTimestamp {
                 message_id: RtSbTriggerTimestamp::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u64;
+        let value = (value + 0.49999999999999994_f64) as u64;
         let value = value.clamp(0, 1099511627775);
         self.raw[3] = value.to_le_bytes()[0];
         self.raw[4] = (value >> 8).to_le_bytes()[0];
@@ -31549,12 +31500,11 @@ impl RtSbTriggerTimestamp {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn trigger_timestamp_type(&self) -> RtSbTriggerTimestampTriggerTimestampType {
-        let signal = self.raw[2] >> 7;
-        match signal {
+        match self.trigger_timestamp_type_raw_val() {
             1 => RtSbTriggerTimestampTriggerTimestampType::RisingEdge,
             0 => RtSbTriggerTimestampTriggerTimestampType::FallingEdge,
             _ => {
-                RtSbTriggerTimestampTriggerTimestampType::_Other(
+                RtSbTriggerTimestampTriggerTimestampType::Other(
                     self.trigger_timestamp_type_phys_val(),
                 )
             }
@@ -31585,7 +31535,24 @@ impl RtSbTriggerTimestamp {
         &mut self,
         value: RtSbTriggerTimestampTriggerTimestampType,
     ) -> Result<(), CanError> {
-        let value = bool::from(value);
+        match value {
+            RtSbTriggerTimestampTriggerTimestampType::RisingEdge => {
+                self.set_trigger_timestamp_type_raw_val(1)
+            }
+            RtSbTriggerTimestampTriggerTimestampType::FallingEdge => {
+                self.set_trigger_timestamp_type_raw_val(0)
+            }
+            RtSbTriggerTimestampTriggerTimestampType::Other(v) => {
+                self.set_trigger_timestamp_type_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_trigger_timestamp_type_phys_val(
+        &mut self,
+        value: bool,
+    ) -> Result<(), CanError> {
         let value = value as u8;
         self.raw[2] = (self.raw[2] & 0x7f) | ((value << 7) & 0x80);
         Ok(())
@@ -31684,8 +31651,7 @@ impl RtSbTriggerTimestamp {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -31763,14 +31729,15 @@ impl embedded_can::Frame for RtSbTriggerTimestamp {
 pub enum RtSbTriggerTimestampTriggerTimestampType {
     RisingEdge,
     FallingEdge,
-    _Other(bool),
+    /// The physical value, if the raw value has no description.
+    Other(bool),
 }
 impl From<RtSbTriggerTimestampTriggerTimestampType> for bool {
     fn from(val: RtSbTriggerTimestampTriggerTimestampType) -> bool {
         match val {
             RtSbTriggerTimestampTriggerTimestampType::RisingEdge => true,
             RtSbTriggerTimestampTriggerTimestampType::FallingEdge => false,
-            RtSbTriggerTimestampTriggerTimestampType::_Other(x) => x,
+            RtSbTriggerTimestampTriggerTimestampType::Other(x) => x,
         }
     }
 }
@@ -31870,7 +31837,7 @@ impl RtImu06GyroRates {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -31927,7 +31894,7 @@ impl RtImu06GyroRates {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -31984,7 +31951,7 @@ impl RtImu06GyroRates {
                 message_id: RtImu06GyroRates::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -31994,8 +31961,7 @@ impl RtImu06GyroRates {
     ///
     /// Dimensionless.  Lower values imply but do not guarantee better accuracy than higher values.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -32268,7 +32234,7 @@ impl RtImu06Accel {
                 message_id: RtImu06Accel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -32325,7 +32291,7 @@ impl RtImu06Accel {
                 message_id: RtImu06Accel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -32382,7 +32348,7 @@ impl RtImu06Accel {
                 message_id: RtImu06Accel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -32432,8 +32398,7 @@ impl RtImu06Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -32468,8 +32433,7 @@ impl RtImu06Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -32504,8 +32468,7 @@ impl RtImu06Accel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -32665,7 +32628,7 @@ impl RtSbSpeed {
                 message_id: RtSbSpeed::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -32717,8 +32680,7 @@ impl RtSbSpeed {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -32926,7 +32888,7 @@ impl RtSbRtkSlip {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -32983,7 +32945,7 @@ impl RtSbRtkSlip {
                 message_id: RtSbRtkSlip::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -33270,7 +33232,7 @@ impl RtSbRtkAttitude {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -33327,7 +33289,7 @@ impl RtSbRtkAttitude {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -33384,7 +33346,7 @@ impl RtSbRtkAttitude {
                 message_id: RtSbRtkAttitude::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -33667,7 +33629,7 @@ impl RtSbGpsMcycleLean {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -33724,7 +33686,7 @@ impl RtSbGpsMcycleLean {
                 message_id: RtSbGpsMcycleLean::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -33947,14 +33909,13 @@ impl RtSbGpsStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn rtk_status(&self) -> RtSbGpsStatusRtkStatus {
-        let signal = self.raw[7];
-        match signal {
+        match self.rtk_status_raw_val() {
             4 => RtSbGpsStatusRtkStatus::MultipleRtkSolutionsFound,
             3 => RtSbGpsStatusRtkStatus::RtkSolutionOk,
             2 => RtSbGpsStatusRtkStatus::RtkSolutionFailed,
             1 => RtSbGpsStatusRtkStatus::NotEnoughCommonSatellites,
             0 => RtSbGpsStatusRtkStatus::NotAttemptingRtkSolution,
-            _ => RtSbGpsStatusRtkStatus::_Other(self.rtk_status_phys_val()),
+            _ => RtSbGpsStatusRtkStatus::Other(self.rtk_status_phys_val()),
         }
     }
     #[inline(always)]
@@ -33982,7 +33943,24 @@ impl RtSbGpsStatus {
         &mut self,
         value: RtSbGpsStatusRtkStatus,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            RtSbGpsStatusRtkStatus::MultipleRtkSolutionsFound => {
+                self.set_rtk_status_raw_val(4)
+            }
+            RtSbGpsStatusRtkStatus::RtkSolutionOk => self.set_rtk_status_raw_val(3),
+            RtSbGpsStatusRtkStatus::RtkSolutionFailed => self.set_rtk_status_raw_val(2),
+            RtSbGpsStatusRtkStatus::NotEnoughCommonSatellites => {
+                self.set_rtk_status_raw_val(1)
+            }
+            RtSbGpsStatusRtkStatus::NotAttemptingRtkSolution => {
+                self.set_rtk_status_raw_val(0)
+            }
+            RtSbGpsStatusRtkStatus::Other(v) => self.set_rtk_status_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_rtk_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
@@ -34236,22 +34214,18 @@ impl RtSbGpsStatus {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn gps_status(&self) -> RtSbGpsStatusGpsStatus {
-        let signal = self.raw[0];
-        match signal {
+        match self.gps_status_raw_val() {
             12 => RtSbGpsStatusGpsStatus::LockCarrierSpeedAndPosition,
             11 => RtSbGpsStatusGpsStatus::LockDopplerSpeedAndPosition,
             10 => RtSbGpsStatusGpsStatus::LockPositionButNoSpeed,
-            9 => RtSbGpsStatusGpsStatus::Unused(9),
-            8 => RtSbGpsStatusGpsStatus::Unused(8),
-            7 => RtSbGpsStatusGpsStatus::Unused(7),
-            6 => RtSbGpsStatusGpsStatus::Unused(6),
+            v @ 6..=9 => RtSbGpsStatusGpsStatus::Unused(v),
             5 => RtSbGpsStatusGpsStatus::ExceededMaxSpeedOrAlt,
             4 => RtSbGpsStatusGpsStatus::SolutionFailed,
             3 => RtSbGpsStatusGpsStatus::SolutionAborted,
             2 => RtSbGpsStatusGpsStatus::InsufficientSatellites,
             1 => RtSbGpsStatusGpsStatus::SearchingForSatellites,
             0 => RtSbGpsStatusGpsStatus::GpsModuleNotDetected,
-            _ => RtSbGpsStatusGpsStatus::_Other(self.gps_status_phys_val()),
+            _ => RtSbGpsStatusGpsStatus::Other(self.gps_status_phys_val()),
         }
     }
     #[inline(always)]
@@ -34279,7 +34253,42 @@ impl RtSbGpsStatus {
         &mut self,
         value: RtSbGpsStatusGpsStatus,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            RtSbGpsStatusGpsStatus::LockCarrierSpeedAndPosition => {
+                self.set_gps_status_raw_val(12)
+            }
+            RtSbGpsStatusGpsStatus::LockDopplerSpeedAndPosition => {
+                self.set_gps_status_raw_val(11)
+            }
+            RtSbGpsStatusGpsStatus::LockPositionButNoSpeed => {
+                self.set_gps_status_raw_val(10)
+            }
+            RtSbGpsStatusGpsStatus::Unused(v @ 6..=9) => self.set_gps_status_raw_val(v),
+            RtSbGpsStatusGpsStatus::Unused(_) => {
+                return Err(CanError::ParameterOutOfRange {
+                    message_id: RtSbGpsStatus::MESSAGE_ID,
+                });
+            }
+            RtSbGpsStatusGpsStatus::ExceededMaxSpeedOrAlt => {
+                self.set_gps_status_raw_val(5)
+            }
+            RtSbGpsStatusGpsStatus::SolutionFailed => self.set_gps_status_raw_val(4),
+            RtSbGpsStatusGpsStatus::SolutionAborted => self.set_gps_status_raw_val(3),
+            RtSbGpsStatusGpsStatus::InsufficientSatellites => {
+                self.set_gps_status_raw_val(2)
+            }
+            RtSbGpsStatusGpsStatus::SearchingForSatellites => {
+                self.set_gps_status_raw_val(1)
+            }
+            RtSbGpsStatusGpsStatus::GpsModuleNotDetected => {
+                self.set_gps_status_raw_val(0)
+            }
+            RtSbGpsStatusGpsStatus::Other(v) => self.set_gps_status_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_gps_status_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: RtSbGpsStatus::MESSAGE_ID,
@@ -34335,7 +34344,8 @@ pub enum RtSbGpsStatusRtkStatus {
     RtkSolutionFailed,
     NotEnoughCommonSatellites,
     NotAttemptingRtkSolution,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<RtSbGpsStatusRtkStatus> for u8 {
     fn from(val: RtSbGpsStatusRtkStatus) -> u8 {
@@ -34345,7 +34355,7 @@ impl From<RtSbGpsStatusRtkStatus> for u8 {
             RtSbGpsStatusRtkStatus::RtkSolutionFailed => 2,
             RtSbGpsStatusRtkStatus::NotEnoughCommonSatellites => 1,
             RtSbGpsStatusRtkStatus::NotAttemptingRtkSolution => 0,
-            RtSbGpsStatusRtkStatus::_Other(x) => x,
+            RtSbGpsStatusRtkStatus::Other(x) => x,
         }
     }
 }
@@ -34355,6 +34365,7 @@ pub enum RtSbGpsStatusGpsStatus {
     LockCarrierSpeedAndPosition,
     LockDopplerSpeedAndPosition,
     LockPositionButNoSpeed,
+    /// The raw value, because several values have this description.
     Unused(u8),
     ExceededMaxSpeedOrAlt,
     SolutionFailed,
@@ -34362,7 +34373,8 @@ pub enum RtSbGpsStatusGpsStatus {
     InsufficientSatellites,
     SearchingForSatellites,
     GpsModuleNotDetected,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<RtSbGpsStatusGpsStatus> for u8 {
     fn from(val: RtSbGpsStatusGpsStatus) -> u8 {
@@ -34377,7 +34389,7 @@ impl From<RtSbGpsStatusGpsStatus> for u8 {
             RtSbGpsStatusGpsStatus::InsufficientSatellites => 2,
             RtSbGpsStatusGpsStatus::SearchingForSatellites => 1,
             RtSbGpsStatusGpsStatus::GpsModuleNotDetected => 0,
-            RtSbGpsStatusGpsStatus::_Other(x) => x,
+            RtSbGpsStatusGpsStatus::Other(x) => x,
         }
     }
 }
@@ -34465,7 +34477,7 @@ impl RtSbGpsPosEcef2 {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -34529,7 +34541,7 @@ impl RtSbGpsPosEcef2 {
                 message_id: RtSbGpsPosEcef2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -34677,7 +34689,7 @@ impl RtSbGpsPosEcef1 {
                 message_id: RtSbGpsPosEcef1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -35037,7 +35049,7 @@ impl RtSbGpsPosLlh2 {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -35099,7 +35111,7 @@ impl RtSbGpsPosLlh2 {
                 message_id: RtSbGpsPosLlh2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -35245,7 +35257,7 @@ impl RtSbGpsPosLlh1 {
                 message_id: RtSbGpsPosLlh1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -35632,7 +35644,7 @@ impl RtSbGpsHeadingGradient {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -35729,7 +35741,7 @@ impl RtSbGpsHeadingGradient {
                 message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -35976,7 +35988,7 @@ impl RtSbGpsVelEcef2 {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -36039,7 +36051,7 @@ impl RtSbGpsVelEcef2 {
                 message_id: RtSbGpsVelEcef2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value.to_le_bytes()[0];
@@ -36254,7 +36266,7 @@ impl RtSbGpsVelEcef1 {
                 message_id: RtSbGpsVelEcef1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -36539,7 +36551,7 @@ impl RtSbGpsVelNed2 {
                 message_id: RtSbGpsVelNed2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -36754,7 +36766,7 @@ impl RtSbGpsVelNed1 {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
@@ -36817,7 +36829,7 @@ impl RtSbGpsVelNed1 {
                 message_id: RtSbGpsVelNed1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64.copysign(value)) as i32;
+        let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -37065,7 +37077,7 @@ impl RtSbGpsSpeed {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -37124,7 +37136,7 @@ impl RtSbGpsSpeed {
                 message_id: RtSbGpsSpeed::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         let value = value.clamp(0, 16777215);
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -37414,7 +37426,7 @@ impl RtSbGpsTime {
                 message_id: RtSbGpsTime::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f64) as u32;
+        let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         self.raw[4] = (value >> 16).to_le_bytes()[0];
@@ -37666,7 +37678,7 @@ impl RtSbAccel {
                 message_id: RtSbAccel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -37723,7 +37735,7 @@ impl RtSbAccel {
                 message_id: RtSbAccel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -37780,7 +37792,7 @@ impl RtSbAccel {
                 message_id: RtSbAccel::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -37830,8 +37842,7 @@ impl RtSbAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -37866,8 +37877,7 @@ impl RtSbAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -37902,8 +37912,7 @@ impl RtSbAccel {
     ///
     /// Valid when bit is set, invalid when bit is clear.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -38072,7 +38081,7 @@ impl RtSbGyroRates {
                 message_id: RtSbGyroRates::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -38129,7 +38138,7 @@ impl RtSbGyroRates {
                 message_id: RtSbGyroRates::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -38186,7 +38195,7 @@ impl RtSbGyroRates {
                 message_id: RtSbGyroRates::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -38196,8 +38205,7 @@ impl RtSbGyroRates {
     ///
     /// Dimensionless.  Lower values imply but do not guarantee better accuracy than higher values.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

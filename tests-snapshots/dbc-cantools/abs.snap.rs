@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// BREMSE_33
     Bremse33(Bremse33),
@@ -163,7 +163,7 @@ impl Bremse33 {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -217,7 +217,7 @@ impl Bremse33 {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -271,7 +271,7 @@ impl Bremse33 {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -325,7 +325,7 @@ impl Bremse33 {
                 message_id: Bremse33::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -757,7 +757,7 @@ impl Mm510Tx1 {
                 message_id: Mm510Tx1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -811,7 +811,7 @@ impl Mm510Tx1 {
                 message_id: Mm510Tx1::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -933,7 +933,7 @@ impl Mm510Tx2 {
                 message_id: Mm510Tx2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -987,7 +987,7 @@ impl Mm510Tx2 {
                 message_id: Mm510Tx2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1106,7 +1106,7 @@ impl Mm510Tx3 {
                 message_id: Mm510Tx3::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1239,7 +1239,7 @@ impl Bremse2 {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1293,7 +1293,7 @@ impl Bremse2 {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1347,7 +1347,7 @@ impl Bremse2 {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1401,7 +1401,7 @@ impl Bremse2 {
                 message_id: Bremse2::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -1639,8 +1639,7 @@ impl Bremse31 {
     }
     /// Returns the value of `Idle_Time`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: "-"
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1807,7 +1806,7 @@ impl Bremse32 {
                 message_id: Bremse32::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u8;
+        let value = (value + 0.49999997_f32) as u8;
         self.raw[0] = value;
         Ok(())
     }
@@ -1859,7 +1858,7 @@ impl Bremse32 {
                 message_id: Bremse32::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u8;
+        let value = (value + 0.49999997_f32) as u8;
         self.raw[1] = value;
         Ok(())
     }
@@ -2187,7 +2186,7 @@ impl Bremse51 {
                 message_id: Bremse51::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2241,7 +2240,7 @@ impl Bremse51 {
                 message_id: Bremse51::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -2604,7 +2603,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(1)?;
+        self.set_mplx_sw_info_raw_val(1);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2613,7 +2612,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(2)?;
+        self.set_mplx_sw_info_raw_val(2);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2622,7 +2621,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(3)?;
+        self.set_mplx_sw_info_raw_val(3);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2631,7 +2630,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(4)?;
+        self.set_mplx_sw_info_raw_val(4);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2640,7 +2639,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(5)?;
+        self.set_mplx_sw_info_raw_val(5);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2649,7 +2648,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(6)?;
+        self.set_mplx_sw_info_raw_val(6);
         Ok(())
     }
     /// Sets the value of `Mplx_SW_Info`.
@@ -2658,7 +2657,7 @@ impl Bremse52 {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mplx_sw_info(7)?;
+        self.set_mplx_sw_info_raw_val(7);
         Ok(())
     }
 }
@@ -2701,6 +2700,7 @@ impl embedded_can::Frame for Bremse52 {
     }
 }
 /// Defined values for multiplexed signal BREMSE_52
+#[derive(Clone, Copy)]
 pub enum Bremse52MplxSwInfoIndex {
     M1(Bremse52MplxSwInfoM1),
     M2(Bremse52MplxSwInfoM2),
@@ -2710,7 +2710,7 @@ pub enum Bremse52MplxSwInfoIndex {
     M6(Bremse52MplxSwInfoM6),
     M7(Bremse52MplxSwInfoM7),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM1 {
     raw: [u8; 8],
 }
@@ -2959,7 +2959,7 @@ impl Bremse52MplxSwInfoM1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM2 {
     raw: [u8; 8],
 }
@@ -3234,7 +3234,7 @@ impl Bremse52MplxSwInfoM2 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM3 {
     raw: [u8; 8],
 }
@@ -3509,7 +3509,7 @@ impl Bremse52MplxSwInfoM3 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM4 {
     raw: [u8; 8],
 }
@@ -3784,7 +3784,7 @@ impl Bremse52MplxSwInfoM4 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM5 {
     raw: [u8; 8],
 }
@@ -4033,7 +4033,7 @@ impl Bremse52MplxSwInfoM5 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM6 {
     raw: [u8; 8],
 }
@@ -4080,7 +4080,7 @@ impl Bremse52MplxSwInfoM6 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct Bremse52MplxSwInfoM7 {
     raw: [u8; 8],
 }
@@ -4337,7 +4337,7 @@ impl Bremse50 {
                 message_id: Bremse50::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4431,7 +4431,7 @@ impl Bremse50 {
                 message_id: Bremse50::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32) as u16;
+        let value = (value + 0.49999997_f32) as u16;
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
         Ok(())
@@ -4688,7 +4688,7 @@ impl Bremse53 {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
@@ -4923,12 +4923,11 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_fl(&self) -> Bremse53DiagFl {
-        let signal = self.raw[4] & 0x03;
-        match signal {
+        match self.diag_fl_raw_val() {
             2 => Bremse53DiagFl::SignalError,
             1 => Bremse53DiagFl::LineError,
             0 => Bremse53DiagFl::SignalOk,
-            _ => Bremse53DiagFl::_Other(self.diag_fl_phys_val()),
+            _ => Bremse53DiagFl::Other(self.diag_fl_phys_val()),
         }
     }
     #[inline(always)]
@@ -4953,7 +4952,16 @@ impl Bremse53 {
     /// Sets the value of `Diag_FL`.
     #[inline(always)]
     pub fn set_diag_fl(&mut self, value: Bremse53DiagFl) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Bremse53DiagFl::SignalError => self.set_diag_fl_raw_val(2),
+            Bremse53DiagFl::LineError => self.set_diag_fl_raw_val(1),
+            Bremse53DiagFl::SignalOk => self.set_diag_fl_raw_val(0),
+            Bremse53DiagFl::Other(v) => self.set_diag_fl_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_diag_fl_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -4973,12 +4981,11 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_fr(&self) -> Bremse53DiagFr {
-        let signal = (self.raw[4] >> 2) & 0x03;
-        match signal {
+        match self.diag_fr_raw_val() {
             2 => Bremse53DiagFr::SignalError,
             1 => Bremse53DiagFr::LineError,
             0 => Bremse53DiagFr::SignalOk,
-            _ => Bremse53DiagFr::_Other(self.diag_fr_phys_val()),
+            _ => Bremse53DiagFr::Other(self.diag_fr_phys_val()),
         }
     }
     #[inline(always)]
@@ -5003,7 +5010,16 @@ impl Bremse53 {
     /// Sets the value of `Diag_FR`.
     #[inline(always)]
     pub fn set_diag_fr(&mut self, value: Bremse53DiagFr) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Bremse53DiagFr::SignalError => self.set_diag_fr_raw_val(2),
+            Bremse53DiagFr::LineError => self.set_diag_fr_raw_val(1),
+            Bremse53DiagFr::SignalOk => self.set_diag_fr_raw_val(0),
+            Bremse53DiagFr::Other(v) => self.set_diag_fr_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_diag_fr_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -5023,12 +5039,11 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_rl(&self) -> Bremse53DiagRl {
-        let signal = (self.raw[4] >> 4) & 0x03;
-        match signal {
+        match self.diag_rl_raw_val() {
             2 => Bremse53DiagRl::SignalError,
             1 => Bremse53DiagRl::LineError,
             0 => Bremse53DiagRl::SignalOk,
-            _ => Bremse53DiagRl::_Other(self.diag_rl_phys_val()),
+            _ => Bremse53DiagRl::Other(self.diag_rl_phys_val()),
         }
     }
     #[inline(always)]
@@ -5053,7 +5068,16 @@ impl Bremse53 {
     /// Sets the value of `Diag_RL`.
     #[inline(always)]
     pub fn set_diag_rl(&mut self, value: Bremse53DiagRl) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Bremse53DiagRl::SignalError => self.set_diag_rl_raw_val(2),
+            Bremse53DiagRl::LineError => self.set_diag_rl_raw_val(1),
+            Bremse53DiagRl::SignalOk => self.set_diag_rl_raw_val(0),
+            Bremse53DiagRl::Other(v) => self.set_diag_rl_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_diag_rl_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -5073,12 +5097,11 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn diag_rr(&self) -> Bremse53DiagRr {
-        let signal = self.raw[4] >> 6;
-        match signal {
+        match self.diag_rr_raw_val() {
             2 => Bremse53DiagRr::SignalError,
             1 => Bremse53DiagRr::LineError,
             0 => Bremse53DiagRr::SignalOk,
-            _ => Bremse53DiagRr::_Other(self.diag_rr_phys_val()),
+            _ => Bremse53DiagRr::Other(self.diag_rr_phys_val()),
         }
     }
     #[inline(always)]
@@ -5103,7 +5126,16 @@ impl Bremse53 {
     /// Sets the value of `Diag_RR`.
     #[inline(always)]
     pub fn set_diag_rr(&mut self, value: Bremse53DiagRr) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Bremse53DiagRr::SignalError => self.set_diag_rr_raw_val(2),
+            Bremse53DiagRr::LineError => self.set_diag_rr_raw_val(1),
+            Bremse53DiagRr::SignalOk => self.set_diag_rr_raw_val(0),
+            Bremse53DiagRr::Other(v) => self.set_diag_rr_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_diag_rr_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -5338,12 +5370,11 @@ impl Bremse53 {
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn abs_fault_info(&self) -> Bremse53AbsFaultInfo {
-        let signal = self.raw[5] >> 6;
-        match signal {
+        match self.abs_fault_info_raw_val() {
             2 => Bremse53AbsFaultInfo::ActiveFaultsStored,
             1 => Bremse53AbsFaultInfo::InactiveFaultsStored,
             0 => Bremse53AbsFaultInfo::NoFaultsStored,
-            _ => Bremse53AbsFaultInfo::_Other(self.abs_fault_info_phys_val()),
+            _ => Bremse53AbsFaultInfo::Other(self.abs_fault_info_phys_val()),
         }
     }
     #[inline(always)]
@@ -5371,7 +5402,20 @@ impl Bremse53 {
         &mut self,
         value: Bremse53AbsFaultInfo,
     ) -> Result<(), CanError> {
-        let value = u8::from(value);
+        match value {
+            Bremse53AbsFaultInfo::ActiveFaultsStored => {
+                self.set_abs_fault_info_raw_val(2)
+            }
+            Bremse53AbsFaultInfo::InactiveFaultsStored => {
+                self.set_abs_fault_info_raw_val(1)
+            }
+            Bremse53AbsFaultInfo::NoFaultsStored => self.set_abs_fault_info_raw_val(0),
+            Bremse53AbsFaultInfo::Other(v) => self.set_abs_fault_info_phys_val(v)?,
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_abs_fault_info_phys_val(&mut self, value: u8) -> Result<(), CanError> {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Bremse53::MESSAGE_ID,
@@ -5431,7 +5475,7 @@ impl Bremse53 {
                 message_id: Bremse53::MESSAGE_ID,
             });
         }
-        let value = (value + 0.5_f32.copysign(value)) as i16;
+        let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
         self.raw[7] = (value >> 8).to_le_bytes()[0];
@@ -5482,7 +5526,8 @@ pub enum Bremse53DiagFl {
     SignalError,
     LineError,
     SignalOk,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<Bremse53DiagFl> for u8 {
     fn from(val: Bremse53DiagFl) -> u8 {
@@ -5490,7 +5535,7 @@ impl From<Bremse53DiagFl> for u8 {
             Bremse53DiagFl::SignalError => 2,
             Bremse53DiagFl::LineError => 1,
             Bremse53DiagFl::SignalOk => 0,
-            Bremse53DiagFl::_Other(x) => x,
+            Bremse53DiagFl::Other(x) => x,
         }
     }
 }
@@ -5500,7 +5545,8 @@ pub enum Bremse53DiagFr {
     SignalError,
     LineError,
     SignalOk,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<Bremse53DiagFr> for u8 {
     fn from(val: Bremse53DiagFr) -> u8 {
@@ -5508,7 +5554,7 @@ impl From<Bremse53DiagFr> for u8 {
             Bremse53DiagFr::SignalError => 2,
             Bremse53DiagFr::LineError => 1,
             Bremse53DiagFr::SignalOk => 0,
-            Bremse53DiagFr::_Other(x) => x,
+            Bremse53DiagFr::Other(x) => x,
         }
     }
 }
@@ -5518,7 +5564,8 @@ pub enum Bremse53DiagRl {
     SignalError,
     LineError,
     SignalOk,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<Bremse53DiagRl> for u8 {
     fn from(val: Bremse53DiagRl) -> u8 {
@@ -5526,7 +5573,7 @@ impl From<Bremse53DiagRl> for u8 {
             Bremse53DiagRl::SignalError => 2,
             Bremse53DiagRl::LineError => 1,
             Bremse53DiagRl::SignalOk => 0,
-            Bremse53DiagRl::_Other(x) => x,
+            Bremse53DiagRl::Other(x) => x,
         }
     }
 }
@@ -5536,7 +5583,8 @@ pub enum Bremse53DiagRr {
     SignalError,
     LineError,
     SignalOk,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<Bremse53DiagRr> for u8 {
     fn from(val: Bremse53DiagRr) -> u8 {
@@ -5544,7 +5592,7 @@ impl From<Bremse53DiagRr> for u8 {
             Bremse53DiagRr::SignalError => 2,
             Bremse53DiagRr::LineError => 1,
             Bremse53DiagRr::SignalOk => 0,
-            Bremse53DiagRr::_Other(x) => x,
+            Bremse53DiagRr::Other(x) => x,
         }
     }
 }
@@ -5554,7 +5602,8 @@ pub enum Bremse53AbsFaultInfo {
     ActiveFaultsStored,
     InactiveFaultsStored,
     NoFaultsStored,
-    _Other(u8),
+    /// The physical value, if the raw value has no description.
+    Other(u8),
 }
 impl From<Bremse53AbsFaultInfo> for u8 {
     fn from(val: Bremse53AbsFaultInfo) -> u8 {
@@ -5562,7 +5611,7 @@ impl From<Bremse53AbsFaultInfo> for u8 {
             Bremse53AbsFaultInfo::ActiveFaultsStored => 2,
             Bremse53AbsFaultInfo::InactiveFaultsStored => 1,
             Bremse53AbsFaultInfo::NoFaultsStored => 0,
-            Bremse53AbsFaultInfo::_Other(x) => x,
+            Bremse53AbsFaultInfo::Other(x) => x,
         }
     }
 }

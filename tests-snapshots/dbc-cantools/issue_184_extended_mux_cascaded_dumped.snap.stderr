@@ -5,9 +5,9 @@ error[E0425]: cannot find type `ExtMuxCascadedMuxAIndex` in this scope
     |                                                   ^^^^^^^^^^^^^^^^^^^^^^^ not found in this scope
     |
 note: similarly named enum `ExtMuxCascadedMuxedA2MuxBIndex` defined here
-   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:242:1
+   --> tests-snapshots/dbc-cantools/issue_184_extended_mux_cascaded_dumped.snap.rs:243:1
     |
-242 | pub enum ExtMuxCascadedMuxedA2MuxBIndex {
+243 | pub enum ExtMuxCascadedMuxedA2MuxBIndex {
     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 help: an enum with a similar name exists
     |

@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// Msg_Long_Name_56789_123456789_12
     MsgLongName5678912345678912(MsgLongName5678912345678912),
@@ -17,8 +17,8 @@ pub enum Messages {
     RxTx1(RxTx1),
     /// MSG_CASE_TEST
     MsgCaseTest(MsgCaseTest),
-    /// msg_case_test
-    MsgCaseTest(MsgCaseTest),
+    /// msg_case_test_2
+    MsgCaseTest2(MsgCaseTest2),
     /// Msg_with_value_table_sigs
     MsgWithValueTableSigs(MsgWithValueTableSigs),
     /// Msg_Long_Name_56789_1234567_0000
@@ -41,8 +41,8 @@ impl Messages {
             MsgCaseTest::MESSAGE_ID => {
                 Messages::MsgCaseTest(MsgCaseTest::try_from(payload)?)
             }
-            MsgCaseTest::MESSAGE_ID => {
-                Messages::MsgCaseTest(MsgCaseTest::try_from(payload)?)
+            MsgCaseTest2::MESSAGE_ID => {
+                Messages::MsgCaseTest2(MsgCaseTest2::try_from(payload)?)
             }
             MsgWithValueTableSigs::MESSAGE_ID => {
                 Messages::MsgWithValueTableSigs(
@@ -101,8 +101,7 @@ impl MsgLongName5678912345678912 {
     }
     /// Returns the value of `rx_twice_11111111111111111111111`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -139,8 +138,7 @@ impl MsgLongName5678912345678912 {
     }
     /// Returns the value of `rx_twice_short`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -185,8 +183,7 @@ impl MsgLongName5678912345678912 {
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefghi_ab`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -297,8 +294,7 @@ impl TxTwice {
     }
     /// Returns the value of `rx_twice_long_yyyyyyyyyyyyyyyyyy`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Receiver_1, Receiver_2_zzzzzzzzzzzzzzzzzzzzz
     /// - Factor: 1
@@ -335,8 +331,7 @@ impl TxTwice {
     }
     /// Returns the value of `rx_twice_short`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Receiver_2_zzzzzzzzzzzzzzzzzzzzz, Receiver_1
     /// - Factor: 1
@@ -433,8 +428,7 @@ impl RxTx1 {
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefg_0000`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -575,28 +569,30 @@ impl embedded_can::Frame for MsgCaseTest {
         &self.raw
     }
 }
-/// msg_case_test
+/// msg_case_test_2
 ///
 /// - Standard ID: 3 (0x3)
 /// - Size: 8 bytes
+///
+/// Renamed from `msg_case_test` to avoid a name clash.
 #[derive(Clone, Copy)]
-pub struct MsgCaseTest {
+pub struct MsgCaseTest2 {
     raw: [u8; 8],
 }
-impl MsgCaseTest {
+impl MsgCaseTest2 {
     pub const MESSAGE_ID: embedded_can::Id = Id::Standard(StandardId::new(0x3).unwrap());
     pub const MESSAGE_SIZE: usize = 8;
-    /// Constructs a new `msg_case_test` message from values.
+    /// Constructs a new `msg_case_test_2` message from values.
     pub fn new() -> Result<Self, CanError> {
         let res = Self { raw: [0x00; 8] };
         Ok(res)
     }
-    /// Returns the raw `msg_case_test` message payload.
+    /// Returns the raw `msg_case_test_2` message payload.
     pub fn raw(&self) -> &[u8; 8] {
         &self.raw
     }
 }
-impl core::convert::TryFrom<&[u8]> for MsgCaseTest {
+impl core::convert::TryFrom<&[u8]> for MsgCaseTest2 {
     type Error = CanError;
     #[inline(always)]
     fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
@@ -608,7 +604,7 @@ impl core::convert::TryFrom<&[u8]> for MsgCaseTest {
         Ok(Self { raw })
     }
 }
-impl embedded_can::Frame for MsgCaseTest {
+impl embedded_can::Frame for MsgCaseTest2 {
     fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
         if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
     }
@@ -669,14 +665,12 @@ impl MsgWithValueTableSigs {
     }
     /// Returns the value of `Sig_with_short_val_table`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn sig_with_short_val_table(&self) -> MsgWithValueTableSigsSigWithShortValTable {
-        let signal = self.raw[2];
-        match signal {
+        match self.sig_with_short_val_table_raw_val() {
             1 => {
                 MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x1
             }
@@ -684,7 +678,7 @@ impl MsgWithValueTableSigs {
                 MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0
             }
             _ => {
-                MsgWithValueTableSigsSigWithShortValTable::_Other(
+                MsgWithValueTableSigsSigWithShortValTable::Other(
                     self.sig_with_short_val_table_phys_val(),
                 )
             }
@@ -716,23 +710,38 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithShortValTable,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
+        match value {
+            MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x1 => {
+                self.set_sig_with_short_val_table_raw_val(1)
+            }
+            MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0 => {
+                self.set_sig_with_short_val_table_raw_val(0)
+            }
+            MsgWithValueTableSigsSigWithShortValTable::Other(v) => {
+                self.set_sig_with_short_val_table_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_sig_with_short_val_table_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value;
         Ok(())
     }
     /// Returns the value of `Sig_with_long_val_table_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn sig_with_long_val_table_2(
         &self,
     ) -> MsgWithValueTableSigsSigWithLongValTable2 {
-        let signal = self.raw[1];
-        match signal {
+        match self.sig_with_long_val_table_2_raw_val() {
             13 => MsgWithValueTableSigsSigWithLongValTable2::Value0xD,
             12 => MsgWithValueTableSigsSigWithLongValTable2::Dvalue0xC,
             11 => MsgWithValueTableSigsSigWithLongValTable2::Value0xB,
@@ -748,7 +757,7 @@ impl MsgWithValueTableSigs {
             1 => MsgWithValueTableSigsSigWithLongValTable2::Value0x1,
             0 => MsgWithValueTableSigsSigWithLongValTable2::Value0x0,
             _ => {
-                MsgWithValueTableSigsSigWithLongValTable2::_Other(
+                MsgWithValueTableSigsSigWithLongValTable2::Other(
                     self.sig_with_long_val_table_2_phys_val(),
                 )
             }
@@ -780,29 +789,80 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithLongValTable2,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
+        match value {
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xD => {
+                self.set_sig_with_long_val_table_2_raw_val(13)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Dvalue0xC => {
+                self.set_sig_with_long_val_table_2_raw_val(12)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xB => {
+                self.set_sig_with_long_val_table_2_raw_val(11)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0xA => {
+                self.set_sig_with_long_val_table_2_raw_val(10)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x9 => {
+                self.set_sig_with_long_val_table_2_raw_val(9)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x8 => {
+                self.set_sig_with_long_val_table_2_raw_val(8)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x7 => {
+                self.set_sig_with_long_val_table_2_raw_val(7)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x6 => {
+                self.set_sig_with_long_val_table_2_raw_val(6)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x5 => {
+                self.set_sig_with_long_val_table_2_raw_val(5)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x4 => {
+                self.set_sig_with_long_val_table_2_raw_val(4)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x3 => {
+                self.set_sig_with_long_val_table_2_raw_val(3)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x2 => {
+                self.set_sig_with_long_val_table_2_raw_val(2)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x1 => {
+                self.set_sig_with_long_val_table_2_raw_val(1)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Value0x0 => {
+                self.set_sig_with_long_val_table_2_raw_val(0)
+            }
+            MsgWithValueTableSigsSigWithLongValTable2::Other(v) => {
+                self.set_sig_with_long_val_table_2_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_sig_with_long_val_table_2_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value;
         Ok(())
     }
     /// Returns the value of `Sig_with_long_val_table_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     #[inline(always)]
     pub fn sig_with_long_val_table_1(
         &self,
     ) -> MsgWithValueTableSigsSigWithLongValTable1 {
-        let signal = self.raw[0];
-        match signal {
+        match self.sig_with_long_val_table_1_raw_val() {
             3 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x3,
             2 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2,
             1 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1,
             0 => MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0,
             _ => {
-                MsgWithValueTableSigsSigWithLongValTable1::_Other(
+                MsgWithValueTableSigsSigWithLongValTable1::Other(
                     self.sig_with_long_val_table_1_phys_val(),
                 )
             }
@@ -834,7 +894,30 @@ impl MsgWithValueTableSigs {
         &mut self,
         value: MsgWithValueTableSigsSigWithLongValTable1,
     ) -> Result<(), CanError> {
-        let value = i8::from(value);
+        match value {
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x3 => {
+                self.set_sig_with_long_val_table_1_raw_val(3)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2 => {
+                self.set_sig_with_long_val_table_1_raw_val(2)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1 => {
+                self.set_sig_with_long_val_table_1_raw_val(1)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0 => {
+                self.set_sig_with_long_val_table_1_raw_val(0)
+            }
+            MsgWithValueTableSigsSigWithLongValTable1::Other(v) => {
+                self.set_sig_with_long_val_table_1_phys_val(v)?
+            }
+        }
+        Ok(())
+    }
+    #[inline(always)]
+    fn set_sig_with_long_val_table_1_phys_val(
+        &mut self,
+        value: i8,
+    ) -> Result<(), CanError> {
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value;
         Ok(())
@@ -883,7 +966,8 @@ impl embedded_can::Frame for MsgWithValueTableSigs {
 pub enum MsgWithValueTableSigsSigWithShortValTable {
     VeryLongLongLongDescriptionForTheValue0x1,
     VeryLongLongLongDescriptionForTheValue0x0,
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithShortValTable> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithShortValTable) -> i8 {
@@ -894,7 +978,7 @@ impl From<MsgWithValueTableSigsSigWithShortValTable> for i8 {
             MsgWithValueTableSigsSigWithShortValTable::VeryLongLongLongDescriptionForTheValue0x0 => {
                 0
             }
-            MsgWithValueTableSigsSigWithShortValTable::_Other(x) => x,
+            MsgWithValueTableSigsSigWithShortValTable::Other(x) => x,
         }
     }
 }
@@ -915,7 +999,8 @@ pub enum MsgWithValueTableSigsSigWithLongValTable2 {
     Value0x2,
     Value0x1,
     Value0x0,
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithLongValTable2> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithLongValTable2) -> i8 {
@@ -934,7 +1019,7 @@ impl From<MsgWithValueTableSigsSigWithLongValTable2> for i8 {
             MsgWithValueTableSigsSigWithLongValTable2::Value0x2 => 2,
             MsgWithValueTableSigsSigWithLongValTable2::Value0x1 => 1,
             MsgWithValueTableSigsSigWithLongValTable2::Value0x0 => 0,
-            MsgWithValueTableSigsSigWithLongValTable2::_Other(x) => x,
+            MsgWithValueTableSigsSigWithLongValTable2::Other(x) => x,
         }
     }
 }
@@ -945,7 +1030,8 @@ pub enum MsgWithValueTableSigsSigWithLongValTable1 {
     DescriptionForTheValue0x2,
     DescriptionForTheValue0x1,
     DescriptionForTheValue0x0,
-    _Other(i8),
+    /// The physical value, if the raw value has no description.
+    Other(i8),
 }
 impl From<MsgWithValueTableSigsSigWithLongValTable1> for i8 {
     fn from(val: MsgWithValueTableSigsSigWithLongValTable1) -> i8 {
@@ -954,7 +1040,7 @@ impl From<MsgWithValueTableSigsSigWithLongValTable1> for i8 {
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x2 => 2,
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x1 => 1,
             MsgWithValueTableSigsSigWithLongValTable1::DescriptionForTheValue0x0 => 0,
-            MsgWithValueTableSigsSigWithLongValTable1::_Other(x) => x,
+            MsgWithValueTableSigsSigWithLongValTable1::Other(x) => x,
         }
     }
 }
@@ -989,8 +1075,7 @@ impl MsgLongName5678912345670000 {
     }
     /// Returns the value of `rx_twice_11111111111111111111111`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1032,8 +1117,7 @@ impl MsgLongName5678912345670000 {
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefg_0001`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1138,8 +1222,7 @@ impl MsgLongName5678912345670001 {
     }
     /// Returns the value of `rx_twice_short`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -1173,8 +1256,7 @@ impl MsgLongName5678912345670001 {
     }
     /// Returns the value of `Sig_used_twice_efgh_abcdefg_0002`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1

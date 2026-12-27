@@ -7,7 +7,7 @@ pub const DBC_FILE_VERSION: &str = "";
 #[allow(unused_imports)]
 use embedded_can::{Id, StandardId, ExtendedId};
 /// All messages
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Messages {
     /// ext_MUX_indep_multiplexors
     ExtMuxIndepMultiplexors(ExtMuxIndepMultiplexors),
@@ -128,7 +128,7 @@ impl ExtMuxIndepMultiplexors {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux_b(0)?;
+        self.set_mux_b_raw_val(0);
         Ok(())
     }
     /// Sets the value of `MUX_B`.
@@ -140,7 +140,7 @@ impl ExtMuxIndepMultiplexors {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux_b(1)?;
+        self.set_mux_b_raw_val(1);
         Ok(())
     }
     /// Sets the value of `MUX_B`.
@@ -152,7 +152,7 @@ impl ExtMuxIndepMultiplexors {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux_b(2)?;
+        self.set_mux_b_raw_val(2);
         Ok(())
     }
     /// Returns the raw value of `MUX_A`.
@@ -222,7 +222,7 @@ impl ExtMuxIndepMultiplexors {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux_a(0)?;
+        self.set_mux_a_raw_val(0);
         Ok(())
     }
     /// Sets the value of `MUX_A`.
@@ -234,7 +234,7 @@ impl ExtMuxIndepMultiplexors {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux_a(1)?;
+        self.set_mux_a_raw_val(1);
         Ok(())
     }
     /// Sets the value of `MUX_A`.
@@ -246,7 +246,7 @@ impl ExtMuxIndepMultiplexors {
         for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
             *dst |= *src;
         }
-        self.set_mux_a(2)?;
+        self.set_mux_a_raw_val(2);
         Ok(())
     }
 }
@@ -289,12 +289,13 @@ impl embedded_can::Frame for ExtMuxIndepMultiplexors {
     }
 }
 /// Defined values for multiplexed signal ext_MUX_indep_multiplexors
+#[derive(Clone, Copy)]
 pub enum ExtMuxIndepMultiplexorsMuxBIndex {
     M0(ExtMuxIndepMultiplexorsMuxBM0),
     M1(ExtMuxIndepMultiplexorsMuxBM1),
     M2(ExtMuxIndepMultiplexorsMuxBM2),
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxIndepMultiplexorsMuxBM0 {
     raw: [u8; 8],
 }
@@ -304,8 +305,7 @@ impl ExtMuxIndepMultiplexorsMuxBM0 {
     }
     /// Returns the value of `muxed_A_0`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -338,7 +338,7 @@ impl ExtMuxIndepMultiplexorsMuxBM0 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxIndepMultiplexorsMuxBM1 {
     raw: [u8; 8],
 }
@@ -348,8 +348,7 @@ impl ExtMuxIndepMultiplexorsMuxBM1 {
     }
     /// Returns the value of `muxed_B_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -383,8 +382,7 @@ impl ExtMuxIndepMultiplexorsMuxBM1 {
     }
     /// Returns the value of `muxed_A_1`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
@@ -417,7 +415,7 @@ impl ExtMuxIndepMultiplexorsMuxBM1 {
         Ok(())
     }
 }
-#[derive(Default)]
+#[derive(Clone, Copy, Default)]
 pub struct ExtMuxIndepMultiplexorsMuxBM2 {
     raw: [u8; 8],
 }
@@ -427,8 +425,7 @@ impl ExtMuxIndepMultiplexorsMuxBM2 {
     }
     /// Returns the value of `muxed_B_2`.
     ///
-    /// - Min: Not specified
-    /// - Max: Not specified
+    /// - Min/Max: Not specified
     /// - Unit: Not specified
     /// - Receivers: Vector__XXX
     /// - Factor: 1
