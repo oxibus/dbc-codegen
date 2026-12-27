@@ -122,14 +122,7 @@ impl ExampleMessage {
         let factor = -0.01_f32;
         let offset = 4100_f32;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f32 && value < 4095.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ExampleMessage::MESSAGE_ID,
-                signal: Some("Temperature"),
-            });
-        }
         let value = (value + 0.49999997_f32) as u16;
-        let value = value.clamp(0, 4095);
         self.raw[0] = (self.raw[0] & 0xf0) | ((value >> 8).to_le_bytes()[0] & 0x0f);
         self.raw[1] = value.to_le_bytes()[0];
         Ok(())
@@ -181,9 +174,10 @@ pub enum ExampleMessageTemperature {
     /// The physical value, if the raw value has no description.
     Other(f32),
 }
-impl From<ExampleMessageTemperature> for f32 {
-    fn from(val: ExampleMessageTemperature) -> f32 {
-        let signal: u16 = match val {
+impl ExampleMessageTemperature {
+    /// Returns the physical value of `Temperature`.
+    pub fn phys_val(self) -> f32 {
+        let signal: u16 = match self {
             ExampleMessageTemperature::Error => 4095,
             ExampleMessageTemperature::Init => 4094,
             ExampleMessageTemperature::Other(x) => return x,

@@ -330,12 +330,6 @@ impl ControlCmd {
         let factor = 0.0154286_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ControlCmd::MESSAGE_ID,
-                signal: Some("PositionCmd_64"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -391,14 +385,7 @@ impl ControlCmd {
         let factor = 0.0166667_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -512.5_f32 && value < 511.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ControlCmd::MESSAGE_ID,
-                signal: Some("TorqueCommand_8"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
-        let value = value.clamp(-512, 511);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (self.raw[5] & 0xfc) | ((value >> 8).to_le_bytes()[0] & 0x03);
@@ -453,14 +440,7 @@ impl ControlCmd {
         let factor = 0.186666_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f32 && value < 63.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: ControlCmd::MESSAGE_ID,
-                signal: Some("TorqueCloseLoopMax_32"),
-            });
-        }
         let value = (value + 0.49999997_f32) as u8;
-        let value = value.clamp(0, 63);
         self.raw[5] = (self.raw[5] & 0x03) | ((value << 2) & 0xfc);
         Ok(())
     }
@@ -1386,14 +1366,7 @@ impl TorqueSensorData {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -2048.5_f32 && value < 2047.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: TorqueSensorData::MESSAGE_ID,
-                signal: Some("TorqueSense"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
-        let value = value.clamp(-2048, 2047);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = (self.raw[1] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
         self.raw[2] = (value >> 4).to_le_bytes()[0];

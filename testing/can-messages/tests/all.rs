@@ -523,7 +523,7 @@ fn described_values_are_symmetrical() {
     ] {
         m.set_half(value).unwrap();
         assert_eq!((m.half(), m.half_raw_val()), (value, raw));
-        assert_eq!(f32::from(value), physical);
+        assert_eq!(value.phys_val(), physical);
     }
 
     // The physical value of 3 is inexact
@@ -534,7 +534,7 @@ fn described_values_are_symmetrical() {
     ] {
         m.set_tenth(value).unwrap();
         assert_eq!((m.tenth(), m.tenth_raw_val()), (value, raw));
-        assert_eq!(f32::from(value), physical);
+        assert_eq!(value.phys_val(), physical);
     }
 
     for (value, raw, physical) in [
@@ -546,7 +546,7 @@ fn described_values_are_symmetrical() {
     ] {
         m.set_double(value).unwrap();
         assert_eq!((m.double(), m.double_raw_val()), (value, raw));
-        assert_eq!(u16::from(value), physical);
+        assert_eq!(value.phys_val(), physical);
     }
 
     for (value, raw, physical) in [
@@ -557,7 +557,7 @@ fn described_values_are_symmetrical() {
     ] {
         m.set_shifted(value).unwrap();
         assert_eq!((m.shifted(), m.shifted_raw_val()), (value, raw));
-        assert_eq!(i8::from(value), physical);
+        assert_eq!(value.phys_val(), physical);
     }
 
     // The file lists the bits of negative values as if the signal was unsigned
@@ -622,7 +622,7 @@ fn unusual_enums_are_symmetrical() {
         assert_eq!((m.bit(), m.inverted()), (Bit::Any(raw), Inverted::Any(raw)));
         assert_eq!((m.bit_raw_val(), m.inverted_raw_val()), (raw, raw));
         assert_eq!(bool::from(m.bit()), raw == 1);
-        assert_eq!(bool::from(m.inverted()), raw == 0);
+        assert_eq!(m.inverted().phys_val(), raw == 0);
     }
 
     // None of the descriptions fit, so there are no variants for them
@@ -637,7 +637,7 @@ fn unusual_enums_are_symmetrical() {
     ] {
         m.set_negated(value).unwrap();
         assert_eq!((m.negated(), m.negated_raw_val()), (value, raw));
-        assert_eq!(i16::from(value), physical);
+        assert_eq!(value.phys_val(), physical);
     }
 
     for (value, raw) in [(Wide::Min, i64::MIN), (Wide::Invalid, -1)] {
@@ -711,7 +711,7 @@ fn single_bits() {
     assert_eq!(m.signed_bit_raw_val(), -1);
     // Value descriptions list raw values
     assert_eq!(m.inverted_enum(), SingleBitsInvertedEnum::Active);
-    assert!(bool::from(m.inverted_enum()));
+    assert!(m.inverted_enum().phys_val());
     assert_eq!(m.signed_enum(), SingleBitsSignedEnum::On);
     assert!(bool::from(m.signed_enum()));
 

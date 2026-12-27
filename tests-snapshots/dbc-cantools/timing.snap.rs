@@ -100,14 +100,7 @@ impl Foo {
         let factor = 0.01_f32;
         let offset = 250_f32;
         let value = (value - offset) / factor;
-        if !(value > -2048.5_f32 && value < 2047.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Foo::MESSAGE_ID,
-                signal: Some("Foo"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
-        let value = value.clamp(-2048, 2047);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
         self.raw[1] = (value >> 3).to_le_bytes()[0];
@@ -226,14 +219,7 @@ impl Bar {
         let factor = 0.01_f32;
         let offset = 250_f32;
         let value = (value - offset) / factor;
-        if !(value > -2048.5_f32 && value < 2047.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: Bar::MESSAGE_ID,
-                signal: Some("Foo"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
-        let value = value.clamp(-2048, 2047);
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xfe) | ((value >> 11).to_le_bytes()[0] & 0x01);
         self.raw[1] = (value >> 3).to_le_bytes()[0];

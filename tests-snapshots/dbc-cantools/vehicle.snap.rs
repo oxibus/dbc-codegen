@@ -1213,14 +1213,7 @@ impl RtSbInsVelBodyAxes {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
-                signal: Some("INS_Vel_Sideways_2D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -1278,14 +1271,7 @@ impl RtSbInsVelBodyAxes {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVelBodyAxes::MESSAGE_ID,
-                signal: Some("INS_Vel_Forwards_2D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -1533,12 +1519,6 @@ impl RtDl1mk3Speed {
         let factor = 0.00001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtDl1mk3Speed::MESSAGE_ID,
-                signal: Some("Speed"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -1791,12 +1771,6 @@ impl RtDl1mk3GpsTime {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtDl1mk3GpsTime::MESSAGE_ID,
-                signal: Some("GPS_Time"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -2035,12 +2009,6 @@ impl RtDl1mk3GpsPosLlh2 {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
-                signal: Some("GPS_Pos_LLH_Altitude"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -2099,12 +2067,6 @@ impl RtDl1mk3GpsPosLlh2 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtDl1mk3GpsPosLlh2::MESSAGE_ID,
-                signal: Some("GPS_Pos_LLH_Longitude"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -2247,12 +2209,6 @@ impl RtDl1mk3GpsPosLlh1 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtDl1mk3GpsPosLlh1::MESSAGE_ID,
-                signal: Some("GPS_Pos_LLH_Latitude"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -2636,14 +2592,7 @@ impl RtDl1mk3GpsSpeed {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 16777215.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
-                signal: Some("GPS_Speed_3D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
-        let value = value.clamp(0, 16777215);
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
         self.raw[7] = (value >> 16).to_le_bytes()[0];
@@ -2697,14 +2646,7 @@ impl RtDl1mk3GpsSpeed {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 16777215.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtDl1mk3GpsSpeed::MESSAGE_ID,
-                signal: Some("GPS_Speed_2D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
-        let value = value.clamp(0, 16777215);
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         self.raw[4] = (value >> 16).to_le_bytes()[0];
@@ -8808,14 +8750,7 @@ impl RtSbTrigFinalCondition {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 16777215.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbTrigFinalCondition::MESSAGE_ID,
-                signal: Some("Final_Speed"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
-        let value = value.clamp(0, 16777215);
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
         self.raw[3] = (value >> 16).to_le_bytes()[0];
@@ -9064,12 +8999,6 @@ impl RtSbTrigInitialCondition {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbTrigInitialCondition::MESSAGE_ID,
-                signal: Some("Initial_Heading"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -9124,14 +9053,7 @@ impl RtSbTrigInitialCondition {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 16777215.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbTrigInitialCondition::MESSAGE_ID,
-                signal: Some("Initial_Speed"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
-        let value = value.clamp(0, 16777215);
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
         self.raw[3] = (value >> 16).to_le_bytes()[0];
@@ -9325,12 +9247,6 @@ impl RtSbTrigDirectDist {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbTrigDirectDist::MESSAGE_ID,
-                signal: Some("Path_Distance_2D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -9387,12 +9303,6 @@ impl RtSbTrigDirectDist {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbTrigDirectDist::MESSAGE_ID,
-                signal: Some("Direct_Distance"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -9522,12 +9432,6 @@ impl RtSbTrigForwardDist {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbTrigForwardDist::MESSAGE_ID,
-                signal: Some("Deviation_Distance"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -9588,12 +9492,6 @@ impl RtSbTrigForwardDist {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbTrigForwardDist::MESSAGE_ID,
-                signal: Some("Forward_Distance"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -9715,12 +9613,6 @@ impl RtSbTrigPathDist {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbTrigPathDist::MESSAGE_ID,
-                signal: Some("Path_Distance_3D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -9856,14 +9748,7 @@ impl RtSbTrigAccel {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 16777215.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbTrigAccel::MESSAGE_ID,
-                signal: Some("Triggered_Time"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
-        let value = value.clamp(0, 16777215);
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
         self.raw[7] = (value >> 16).to_le_bytes()[0];
@@ -23327,12 +23212,6 @@ impl RtSbInsVpt4VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_4_Slip"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
@@ -23386,12 +23265,6 @@ impl RtSbInsVpt4VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_4_Heading"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -23449,14 +23322,7 @@ impl RtSbInsVpt4VelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt4VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_4_Vel_NED_D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -23584,14 +23450,7 @@ impl RtSbInsVpt4VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
-                signal: Some("Virtual_4_Vel_NED_E"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -23649,14 +23508,7 @@ impl RtSbInsVpt4VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt4VelNed1::MESSAGE_ID,
-                signal: Some("Virtual_4_Vel_NED_N"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -23784,12 +23636,6 @@ impl RtSbInsVpt4Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt4Offset::MESSAGE_ID,
-                signal: Some("Virtual_4_Offset_Z"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -23843,12 +23689,6 @@ impl RtSbInsVpt4Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt4Offset::MESSAGE_ID,
-                signal: Some("Virtual_4_Offset_Y"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -23902,12 +23742,6 @@ impl RtSbInsVpt4Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt4Offset::MESSAGE_ID,
-                signal: Some("Virtual_4_Offset_X"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -24035,12 +23869,6 @@ impl RtSbInsVpt3VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_3_Slip"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
@@ -24094,12 +23922,6 @@ impl RtSbInsVpt3VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_3_Heading"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -24157,14 +23979,7 @@ impl RtSbInsVpt3VelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt3VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_3_Vel_NED_D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -24292,14 +24107,7 @@ impl RtSbInsVpt3VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
-                signal: Some("Virtual_3_Vel_NED_E"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -24357,14 +24165,7 @@ impl RtSbInsVpt3VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt3VelNed1::MESSAGE_ID,
-                signal: Some("Virtual_3_Vel_NED_N"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -24492,12 +24293,6 @@ impl RtSbInsVpt3Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt3Offset::MESSAGE_ID,
-                signal: Some("Virtual_3_Offset_Z"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -24551,12 +24346,6 @@ impl RtSbInsVpt3Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt3Offset::MESSAGE_ID,
-                signal: Some("Virtual_3_Offset_Y"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -24610,12 +24399,6 @@ impl RtSbInsVpt3Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt3Offset::MESSAGE_ID,
-                signal: Some("Virtual_3_Offset_X"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -24743,12 +24526,6 @@ impl RtSbInsVpt2VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_2_Slip"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
@@ -24802,12 +24579,6 @@ impl RtSbInsVpt2VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_2_Heading"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -24865,14 +24636,7 @@ impl RtSbInsVpt2VelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt2VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_2_Vel_NED_D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -25000,14 +24764,7 @@ impl RtSbInsVpt2VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
-                signal: Some("Virtual_2_Vel_NED_E"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -25065,14 +24822,7 @@ impl RtSbInsVpt2VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt2VelNed1::MESSAGE_ID,
-                signal: Some("Virtual_2_Vel_NED_N"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -25200,12 +24950,6 @@ impl RtSbInsVpt2Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt2Offset::MESSAGE_ID,
-                signal: Some("Virtual_2_Offset_Z"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -25259,12 +25003,6 @@ impl RtSbInsVpt2Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt2Offset::MESSAGE_ID,
-                signal: Some("Virtual_2_Offset_Y"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -25318,12 +25056,6 @@ impl RtSbInsVpt2Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt2Offset::MESSAGE_ID,
-                signal: Some("Virtual_2_Offset_X"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -25451,12 +25183,6 @@ impl RtSbInsVpt1VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_1_Slip"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
@@ -25510,12 +25236,6 @@ impl RtSbInsVpt1VelNed2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_1_Heading"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -25573,14 +25293,7 @@ impl RtSbInsVpt1VelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt1VelNed2::MESSAGE_ID,
-                signal: Some("Virtual_1_Vel_NED_D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -25708,14 +25421,7 @@ impl RtSbInsVpt1VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
-                signal: Some("Virtual_1_Vel_NED_E"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -25773,14 +25479,7 @@ impl RtSbInsVpt1VelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt1VelNed1::MESSAGE_ID,
-                signal: Some("Virtual_1_Vel_NED_N"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
         self.raw[1] = (value >> 8).to_le_bytes()[0];
@@ -25908,12 +25607,6 @@ impl RtSbInsVpt1Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt1Offset::MESSAGE_ID,
-                signal: Some("Virtual_1_Offset_Z"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -25967,12 +25660,6 @@ impl RtSbInsVpt1Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt1Offset::MESSAGE_ID,
-                signal: Some("Virtual_1_Offset_Y"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -26026,12 +25713,6 @@ impl RtSbInsVpt1Offset {
         let factor = 0.001_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVpt1Offset::MESSAGE_ID,
-                signal: Some("Virtual_1_Offset_X"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -26513,14 +26194,7 @@ impl RtSbInsVelEcef2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVelEcef2::MESSAGE_ID,
-                signal: Some("INS_Vel_ECEF_Z"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -26578,14 +26252,7 @@ impl RtSbInsVelEcef2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVelEcef2::MESSAGE_ID,
-                signal: Some("INS_Vel_ECEF_Y"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
@@ -26795,14 +26462,7 @@ impl RtSbInsVelEcef1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVelEcef1::MESSAGE_ID,
-                signal: Some("INS_Vel_ECEF_X"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -27085,14 +26745,7 @@ impl RtSbInsVelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVelNed2::MESSAGE_ID,
-                signal: Some("INS_Vel_NED_D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -27303,14 +26956,7 @@ impl RtSbInsVelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVelNed1::MESSAGE_ID,
-                signal: Some("INS_Vel_NED_E"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -27368,14 +27014,7 @@ impl RtSbInsVelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsVelNed1::MESSAGE_ID,
-                signal: Some("INS_Vel_NED_N"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -27612,12 +27251,6 @@ impl RtSbInsPosEcef2 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsPosEcef2::MESSAGE_ID,
-                signal: Some("INS_Pos_ECEF_Z"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -27678,12 +27311,6 @@ impl RtSbInsPosEcef2 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsPosEcef2::MESSAGE_ID,
-                signal: Some("INS_Pos_ECEF_Y"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -27828,12 +27455,6 @@ impl RtSbInsPosEcef1 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsPosEcef1::MESSAGE_ID,
-                signal: Some("INS_Pos_ECEF_X"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -28193,12 +27814,6 @@ impl RtSbInsPosLlh2 {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsPosLlh2::MESSAGE_ID,
-                signal: Some("INS_Pos_LLH_Altitude"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -28257,12 +27872,6 @@ impl RtSbInsPosLlh2 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsPosLlh2::MESSAGE_ID,
-                signal: Some("INS_Pos_LLH_Longitude"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -28405,12 +28014,6 @@ impl RtSbInsPosLlh1 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsPosLlh1::MESSAGE_ID,
-                signal: Some("INS_Pos_LLH_Latitude"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -28797,12 +28400,6 @@ impl RtSbInsHeadingGradient2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
-                signal: Some("INS_Gradient"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
@@ -28895,12 +28492,6 @@ impl RtSbInsHeadingGradient2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f32 && value < 65535.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsHeadingGradient2::MESSAGE_ID,
-                signal: Some("INS_Heading_2"),
-            });
-        }
         let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -29148,12 +28739,6 @@ impl RtSbInsHeadingGradient {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsHeadingGradient::MESSAGE_ID,
-                signal: Some("INS_Gradient"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
@@ -29248,12 +28833,6 @@ impl RtSbInsHeadingGradient {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbInsHeadingGradient::MESSAGE_ID,
-                signal: Some("INS_Heading"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -30179,12 +29758,6 @@ impl RtSbOutputStatus {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbOutputStatus::MESSAGE_ID,
-                signal: Some("GPS_Time"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -31032,12 +30605,6 @@ impl RtSbGpsHeadingGradient2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
-                signal: Some("GPS_Gradient"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
@@ -31130,12 +30697,6 @@ impl RtSbGpsHeadingGradient2 {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f32 && value < 65535.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsHeadingGradient2::MESSAGE_ID,
-                signal: Some("GPS_Heading_2"),
-            });
-        }
         let value = (value + 0.49999997_f32) as u16;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -31377,12 +30938,6 @@ impl RtSbCumulativeDistance2 {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbCumulativeDistance2::MESSAGE_ID,
-                signal: Some("Cumulative_Distance"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -31436,14 +30991,7 @@ impl RtSbCumulativeDistance2 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 16777215.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbCumulativeDistance2::MESSAGE_ID,
-                signal: Some("Cumulative_Time"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
-        let value = value.clamp(0, 16777215);
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
         self.raw[3] = (value >> 16).to_le_bytes()[0];
@@ -31645,12 +31193,6 @@ impl RtSbCumulativeDistance1 {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbCumulativeDistance1::MESSAGE_ID,
-                signal: Some("Cumulative_Distance"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -31704,14 +31246,7 @@ impl RtSbCumulativeDistance1 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 16777215.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbCumulativeDistance1::MESSAGE_ID,
-                signal: Some("Cumulative_Time"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
-        let value = value.clamp(0, 16777215);
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
         self.raw[3] = (value >> 16).to_le_bytes()[0];
@@ -31920,14 +31455,7 @@ impl RtSbTriggerTimestamp {
         let factor = 0.000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 1099511627775.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbTriggerTimestamp::MESSAGE_ID,
-                signal: Some("GPS_High_Resolution_Time"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u64;
-        let value = value.clamp(0, 1099511627775);
         self.raw[3] = value.to_le_bytes()[0];
         self.raw[4] = (value >> 8).to_le_bytes()[0];
         self.raw[5] = (value >> 16).to_le_bytes()[0];
@@ -32281,12 +31809,6 @@ impl RtImu06GyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtImu06GyroRates::MESSAGE_ID,
-                signal: Some("Gyro_Rate_Roll"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
@@ -32340,12 +31862,6 @@ impl RtImu06GyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtImu06GyroRates::MESSAGE_ID,
-                signal: Some("Gyro_Rate_Pitch"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -32399,12 +31915,6 @@ impl RtImu06GyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtImu06GyroRates::MESSAGE_ID,
-                signal: Some("Gyro_Rate_Yaw"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -33085,12 +32595,6 @@ impl RtSbSpeed {
         let factor = 0.00001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbSpeed::MESSAGE_ID,
-                signal: Some("Speed"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -33698,12 +33202,6 @@ impl RtSbRtkAttitude {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbRtkAttitude::MESSAGE_ID,
-                signal: Some("RTK_Attitude_Roll"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
@@ -33757,12 +33255,6 @@ impl RtSbRtkAttitude {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbRtkAttitude::MESSAGE_ID,
-                signal: Some("RTK_Attitude_Pitch"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -34102,12 +33594,6 @@ impl RtSbGpsMcycleLean {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsMcycleLean::MESSAGE_ID,
-                signal: Some("GPS_Mcycle_Lean_Angle"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -34956,12 +34442,6 @@ impl RtSbGpsPosEcef2 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsPosEcef2::MESSAGE_ID,
-                signal: Some("GPS_Pos_ECEF_Z"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -35022,12 +34502,6 @@ impl RtSbGpsPosEcef2 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsPosEcef2::MESSAGE_ID,
-                signal: Some("GPS_Pos_ECEF_Y"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -35172,12 +34646,6 @@ impl RtSbGpsPosEcef1 {
         let factor = 0.01_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsPosEcef1::MESSAGE_ID,
-                signal: Some("GPS_Pos_ECEF_X"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -35537,12 +35005,6 @@ impl RtSbGpsPosLlh2 {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsPosLlh2::MESSAGE_ID,
-                signal: Some("GPS_Pos_LLH_Altitude"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -35601,12 +35063,6 @@ impl RtSbGpsPosLlh2 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsPosLlh2::MESSAGE_ID,
-                signal: Some("GPS_Pos_LLH_Longitude"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = value.to_le_bytes()[0];
@@ -35749,12 +35205,6 @@ impl RtSbGpsPosLlh1 {
         let factor = 0.0000001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -2147483648.5_f64 && value < 2147483647.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsPosLlh1::MESSAGE_ID,
-                signal: Some("GPS_Pos_LLH_Latitude"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -36141,12 +35591,6 @@ impl RtSbGpsHeadingGradient {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
-                signal: Some("GPS_Gradient"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
@@ -36241,12 +35685,6 @@ impl RtSbGpsHeadingGradient {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsHeadingGradient::MESSAGE_ID,
-                signal: Some("GPS_Heading"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
@@ -36491,14 +35929,7 @@ impl RtSbGpsVelEcef2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsVelEcef2::MESSAGE_ID,
-                signal: Some("GPS_Vel_ECEF_Z"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -36556,14 +35987,7 @@ impl RtSbGpsVelEcef2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsVelEcef2::MESSAGE_ID,
-                signal: Some("GPS_Vel_ECEF_Y"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[1] = value.to_le_bytes()[0];
         self.raw[2] = (value >> 8).to_le_bytes()[0];
@@ -36773,14 +36197,7 @@ impl RtSbGpsVelEcef1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsVelEcef1::MESSAGE_ID,
-                signal: Some("GPS_Vel_ECEF_X"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
         self.raw[5] = (value >> 8).to_le_bytes()[0];
@@ -37063,14 +36480,7 @@ impl RtSbGpsVelNed2 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsVelNed2::MESSAGE_ID,
-                signal: Some("GPS_Vel_NED_D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -37281,14 +36691,7 @@ impl RtSbGpsVelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsVelNed1::MESSAGE_ID,
-                signal: Some("GPS_Vel_NED_E"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
@@ -37346,14 +36749,7 @@ impl RtSbGpsVelNed1 {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -8388608.5_f64 && value < 8388607.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsVelNed1::MESSAGE_ID,
-                signal: Some("GPS_Vel_NED_N"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64.copysign(value)) as i32;
-        let value = value.clamp(-8388608, 8388607);
         let value = u32::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -37597,14 +36993,7 @@ impl RtSbGpsSpeed {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 16777215.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsSpeed::MESSAGE_ID,
-                signal: Some("GPS_Speed_3D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
-        let value = value.clamp(0, 16777215);
         self.raw[5] = value.to_le_bytes()[0];
         self.raw[6] = (value >> 8).to_le_bytes()[0];
         self.raw[7] = (value >> 16).to_le_bytes()[0];
@@ -37658,14 +37047,7 @@ impl RtSbGpsSpeed {
         let factor = 0.0001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 16777215.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsSpeed::MESSAGE_ID,
-                signal: Some("GPS_Speed_2D"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
-        let value = value.clamp(0, 16777215);
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
         self.raw[4] = (value >> 16).to_le_bytes()[0];
@@ -37952,12 +37334,6 @@ impl RtSbGpsTime {
         let factor = 0.001_f64;
         let offset = 0_f64;
         let value = (value - offset) / factor;
-        if !(value > -0.5_f64 && value < 4294967295.5_f64) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGpsTime::MESSAGE_ID,
-                signal: Some("GPS_Time"),
-            });
-        }
         let value = (value + 0.49999999999999994_f64) as u32;
         self.raw[2] = value.to_le_bytes()[0];
         self.raw[3] = (value >> 8).to_le_bytes()[0];
@@ -38617,12 +37993,6 @@ impl RtSbGyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGyroRates::MESSAGE_ID,
-                signal: Some("Gyro_Rate_Roll"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[6] = value.to_le_bytes()[0];
@@ -38676,12 +38046,6 @@ impl RtSbGyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGyroRates::MESSAGE_ID,
-                signal: Some("Gyro_Rate_Pitch"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[4] = value.to_le_bytes()[0];
@@ -38735,12 +38099,6 @@ impl RtSbGyroRates {
         let factor = 0.01_f32;
         let offset = 0_f32;
         let value = (value - offset) / factor;
-        if !(value > -32768.5_f32 && value < 32767.5_f32) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: RtSbGyroRates::MESSAGE_ID,
-                signal: Some("Gyro_Rate_Yaw"),
-            });
-        }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
         let value = u16::from_ne_bytes(value.to_ne_bytes());
         self.raw[2] = value.to_le_bytes()[0];

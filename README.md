@@ -356,7 +356,7 @@ Signals with value descriptions (`VAL_`) use a generated enum in `new()`, getter
 * `Other` holds the physical value of anything without a description. If a value is described as `Other`, its variant is named `XOther`.
 * The sign of a number is a part of the name: `+5V` is `Plus5v`, and `-5V` is `Minus5v`.
 * If several values have the same description, its variant holds the raw value, e.g. `Reserved(u8)`. Setting it to a value without this description is an error.
-* Converting the enum with `From` returns the physical value.
+* Convert the enum to a number or `bool` with `From`. If the raw and physical values differ, use `phys_val()` instead, which returns the physical one.
 
 ## Upgrading from 0.4
 
@@ -368,7 +368,8 @@ Changes marked with ⚠️ are **not** reported by the compiler. If you upgrade 
 
 - Without value descriptions, `foo()` and `set_foo()` are now `foo_phys_val()` and `set_foo_phys_val()`. Remove your own inversion, or use `foo_raw_val()` to keep the raw bit.
 - ⚠️ `new()` stores the opposite bit for the same argument. Check all parameters named `*_phys_val`.
-- ⚠️ `bool::from(<enum>)`, the value in `<enum>::Other(bool)`, and the `Debug` output are also the opposite.
+- `bool::from(<enum>)` is now `<enum>.phys_val()`, and returns the opposite.
+- ⚠️ The value in `<enum>::Other(bool)` and the `Debug` output are also the opposite.
 
 **Other single bits:**
 
@@ -379,7 +380,7 @@ Changes marked with ⚠️ are **not** reported by the compiler. If you upgrade 
 
 - `_Other` is now `Other`. If a value is described as `Other`, first rename that variant to `XOther`.
 - ⚠️ If the signal has a factor or offset, `set_foo(<enum>)` and `new()` now store the described raw value. Remove any workaround for this.
-- ⚠️ Converting the enum with `From` returns the physical value for all variants. Replace code like `set_foo_raw_val(u8::from(Foo::On))` with `set_foo(Foo::On)`.
+- If the signal has a factor or offset, `phys_val()` replaces `From`, and returns the physical value for all variants. Replace code like `set_foo_raw_val(u8::from(Foo::On))` with `set_foo(Foo::On)`.
 - ⚠️ Described values are accepted even if they are outside of the DBC range.
 - ⚠️ Variants for several values, e.g. `Reserved(u8)`, hold the raw value. Setting one to a value without this description is an error.
 - The sign of a number is a part of the variant name: `-40 C` is now `Minus40C` instead of `X40C`, and `+5V` and `-5V` are `Plus5v` and `Minus5v` instead of sharing `X5v`.

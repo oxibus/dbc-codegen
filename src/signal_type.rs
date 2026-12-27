@@ -308,6 +308,37 @@ pub(crate) fn get_setter_limits(signal: &Signal, typ: ValType) -> Option<(String
     Some((typ.float_digits(min), typ.float_digits(max)))
 }
 
+/// Whether both limits from [`get_setter_limits`] convert to raw values that the signal can have.
+/// Scaling and rounding never change the order of values, so then everything between them fits too.
+/// `above` and `below` are the exclusive limits of the raw value before rounding.
+pub(crate) fn setter_limits_fit(
+    signal: &Signal,
+    typ: ValType,
+    above: f64,
+    below: f64,
+) -> Option<bool> {
+    let (low, high) = get_signal_raw_range(signal)?;
+    // The same calculation as in the generated code
+    let fits = |limit: f64| {
+        let (raw, rounded) = if typ == F32 {
+            let raw = (limit as f32 - signal.offset as f32) / signal.factor as f32;
+            (
+                f64::from(raw),
+                (raw + 0.499_999_97_f32.copysign(raw)) as i128,
+            )
+        } else {
+            let raw = (limit - signal.offset) / signal.factor;
+            (
+                raw,
+                (raw + 0.499_999_999_999_999_94_f64.copysign(raw)) as i128,
+            )
+        };
+        raw > above && raw < below && (low..=high).contains(&rounded)
+    };
+    let (min, max) = get_setter_limits(signal, typ)?;
+    Some(fits(min.parse().ok()?) && fits(max.parse().ok()?))
+}
+
 /// Like [`get_signal_limits`], but without the values that do not fit into the bits of the signal.
 /// The result is never an empty range, even if none of the values fit.
 pub(crate) fn get_settable_limits(signal: &Signal) -> Option<(String, String)> {
