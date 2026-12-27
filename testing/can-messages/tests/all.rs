@@ -4,6 +4,7 @@
 use arbitrary::{Arbitrary as _, Unstructured};
 #[cfg(feature = "arb")]
 use can_messages::WideFloats;
+use can_messages::padding::{Padded, PaddedSelectorM0, PaddedSelectorM1};
 use can_messages::{
     Amet, Bar, BarFour, BarThree, BarType, BigEndianMultiplexor, BigEndianMultiplexorMuxM291,
     BoolMultiplexor, BoolMultiplexorMuxIndex, BoolMultiplexorMuxM1, CanError, ClashingNames, Dolor,
@@ -11,7 +12,10 @@ use can_messages::{
     FloatScaledMultiplexor, FloatScaledMultiplexorMuxM9, Foo, Halves, IeeeFloats, InexactFactors,
     IntScaledMultiplexor, IntScaledMultiplexorMuxM1, LargeOffsets, LargerIntsWithOffsets, Messages,
     MsgExtendedId, MultiplexTest, MultiplexTestMultiplexorIndex, MultiplexTestMultiplexorM0,
-    MultiplexedEnum, MultiplexedEnumLevel, MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1,
+    MultiplexedBigEndian, MultiplexedBigEndianSelectorM0, MultiplexedBigEndianSelectorM1,
+    MultiplexedCanFd, MultiplexedCanFdSelectorM1, MultiplexedEnum, MultiplexedEnumLevel,
+    MultiplexedEnumMuxIndex, MultiplexedEnumMuxM1, MultiplexedLayouts,
+    MultiplexedLayoutsSelectorM0, MultiplexedLayoutsSelectorM1, MultiplexedLayoutsSelectorM2,
     NameClash, NameClash2, NameClashState, NameClashState2, NarrowPhysicalTypes,
     NegativeFactorTest, NumberClash, NumberClash2, NumberClash3, NumberClashValue2,
     NumberClashValue3, Option2, PhysValClash, PhysValClashState, RangesWiderThanSignals,
@@ -226,6 +230,115 @@ fn signal_names_do_not_clash() {
     assert!(!m.is_extended());
     #[cfg(feature = "arb")]
     ClashingNames::arbitrary(&mut Unstructured::new(&[3, 4, 5])).unwrap();
+}
+
+#[test]
+fn setting_multiplexed_signals_replaces_previous_ones() {
+    let m0 = |value| {
+        let mut m0 = MultiplexedLayoutsSelectorM0::default();
+        m0.set_short(value).unwrap();
+        m0
+    };
+    let mut m1 = MultiplexedLayoutsSelectorM1::new();
+    m1.set_long(0xffff).unwrap();
+    let mut m2 = MultiplexedLayoutsSelectorM2::new();
+    m2.set_overlaps_always(0xaa).unwrap();
+
+    let mut m = MultiplexedLayouts::new(0, 0x11).unwrap();
+    m.set_m0(m0(0x0f)).unwrap();
+    assert_eq!(m.raw(), &[0x10, 0xf1, 0x00, 0]);
+    m.set_m0(m0(0xf0)).unwrap();
+    assert_eq!(m.raw(), &[0x10, 0x01, 0x0f, 0]);
+
+    m.set_m1(m1).unwrap();
+    assert_eq!(m.raw(), &[0x11, 0xf1, 0xff, 0x0f]);
+    // Also resets the bits that only `m1` uses
+    m.set_m0(m0(0x0f)).unwrap();
+    assert_eq!(m.raw(), &[0x10, 0xf1, 0x00, 0]);
+    assert_eq!(m.always(), 0x11);
+
+    m.set_m2(m2).unwrap();
+    assert_eq!(m.raw(), &[0x12, 0xaa, 0x00, 0]);
+}
+
+#[test]
+fn setting_big_endian_multiplexed_signals_replaces_previous_ones() {
+    let mut m0 = MultiplexedBigEndianSelectorM0::new();
+    m0.set_short(0x5).unwrap();
+    let mut m1 = MultiplexedBigEndianSelectorM1::new();
+    m1.set_long(0xfff).unwrap();
+
+    let mut m = MultiplexedBigEndian::new(0, 0xa).unwrap();
+    m.set_m1(m1).unwrap();
+    assert_eq!(m.raw(), &[0x1a, 0xff, 0xf0]);
+    m.set_m0(m0).unwrap();
+    assert_eq!(m.raw(), &[0x0a, 0x50, 0x00]);
+}
+
+/// The standard library only implements `Default` for arrays of up to 32 items.
+#[test]
+fn multiplexed_types_of_long_messages_have_a_default() {
+    let mut m1 = MultiplexedCanFdSelectorM1::default();
+    m1.set_last(0xff).unwrap();
+    let mut m = MultiplexedCanFd::new(0).unwrap();
+    m.set_m1(m1).unwrap();
+    assert_eq!((m.raw()[0], m.raw()[63]), (1, 0xff));
+}
+
+/// `serde` only implements its traits for arrays of up to 32 items.
+#[test]
+#[cfg(feature = "serde")]
+fn long_messages_can_be_serialized() {
+    let mut m1 = MultiplexedCanFdSelectorM1::new();
+    m1.set_last(0x12).unwrap();
+    let mut m = MultiplexedCanFd::new(0).unwrap();
+    m.set_m1(m1).unwrap();
+
+    let json = serde_json::to_string(&m1).unwrap();
+    let m1: MultiplexedCanFdSelectorM1 = serde_json::from_str(&json).unwrap();
+    assert_eq!(m1.last(), 0x12);
+
+    let json = serde_json::to_string(&m).unwrap();
+    let restored: MultiplexedCanFd = serde_json::from_str(&json).unwrap();
+    assert_eq!(restored.raw(), m.raw());
+}
+
+/// Bits without a signal for the current multiplexor value are padded with ones.
+#[test]
+fn multiplexed_signals_are_padded() {
+    let mut m0 = PaddedSelectorM0::default();
+    m0.set_short(0x5).unwrap();
+    let mut m1 = PaddedSelectorM1::new();
+    m1.set_long(0x123).unwrap();
+
+    let mut m = Padded::new(0, 0xa).unwrap();
+    assert_eq!(m.raw(), &[0xa0, 0xff, 0xff, 0xff]);
+    m.set_m1(m1).unwrap();
+    assert_eq!(m.raw(), &[0xa1, 0x23, 0xf1, 0xff]);
+    m.set_m0(m0).unwrap();
+    assert_eq!(m.raw(), &[0xa0, 0xf5, 0xff, 0xff]);
+}
+
+#[test]
+fn changing_a_multiplexed_signal_keeps_the_others() {
+    let mut m0 = MultiplexTestMultiplexorM0::new();
+    m0.set_multiplexed_signal_zero_a(1.2).unwrap();
+    m0.set_multiplexed_signal_zero_b(2.5).unwrap();
+    let mut m = MultiplexTest::new(0, 2).unwrap();
+    m.set_m0(m0).unwrap();
+
+    let Ok(MultiplexTestMultiplexorIndex::M0(mut m0)) = m.multiplexor_multiplexed() else {
+        panic!("wrong multiplexor");
+    };
+    m0.set_multiplexed_signal_zero_a(0.5).unwrap();
+    m.set_m0(m0).unwrap();
+
+    let Ok(MultiplexTestMultiplexorIndex::M0(m0)) = m.multiplexor_multiplexed() else {
+        panic!("wrong multiplexor");
+    };
+    assert_eq!(m0.multiplexed_signal_zero_a(), 0.5);
+    assert_eq!(m0.multiplexed_signal_zero_b(), 2.5);
+    assert_eq!(m.unmultiplexed_signal(), 2);
 }
 
 #[test]

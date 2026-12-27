@@ -482,405 +482,513 @@ impl BatteryVt {
         self.raw[1] = (value >> 8).to_le_bytes()[0];
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: BatteryVtBatteryVtIndexM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: BatteryVtBatteryVtIndexM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: BatteryVtBatteryVtIndexM2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(2);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 3, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m3(&mut self, value: BatteryVtBatteryVtIndexM3) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(3);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 4, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m4(&mut self, value: BatteryVtBatteryVtIndexM4) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(4);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 5, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m5(&mut self, value: BatteryVtBatteryVtIndexM5) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(5);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 6, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m6(&mut self, value: BatteryVtBatteryVtIndexM6) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(6);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 7, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m7(&mut self, value: BatteryVtBatteryVtIndexM7) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(7);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 8, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m8(&mut self, value: BatteryVtBatteryVtIndexM8) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(8);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 9, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m9(&mut self, value: BatteryVtBatteryVtIndexM9) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(9);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 10, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m10(
         &mut self,
         value: BatteryVtBatteryVtIndexM10,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(10);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 11, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m11(
         &mut self,
         value: BatteryVtBatteryVtIndexM11,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(11);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 12, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m12(
         &mut self,
         value: BatteryVtBatteryVtIndexM12,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(12);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 13, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m13(
         &mut self,
         value: BatteryVtBatteryVtIndexM13,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(13);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 14, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m14(
         &mut self,
         value: BatteryVtBatteryVtIndexM14,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(14);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 15, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m15(
         &mut self,
         value: BatteryVtBatteryVtIndexM15,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(15);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 16, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m16(
         &mut self,
         value: BatteryVtBatteryVtIndexM16,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(16);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 17, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m17(
         &mut self,
         value: BatteryVtBatteryVtIndexM17,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(17);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 18, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m18(
         &mut self,
         value: BatteryVtBatteryVtIndexM18,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(18);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 19, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m19(
         &mut self,
         value: BatteryVtBatteryVtIndexM19,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(19);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 20, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m20(
         &mut self,
         value: BatteryVtBatteryVtIndexM20,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(20);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 21, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m21(
         &mut self,
         value: BatteryVtBatteryVtIndexM21,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(21);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 22, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m22(
         &mut self,
         value: BatteryVtBatteryVtIndexM22,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(22);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 23, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m23(
         &mut self,
         value: BatteryVtBatteryVtIndexM23,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(23);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 24, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m24(
         &mut self,
         value: BatteryVtBatteryVtIndexM24,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(24);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 25, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m25(
         &mut self,
         value: BatteryVtBatteryVtIndexM25,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(25);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 26, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m26(
         &mut self,
         value: BatteryVtBatteryVtIndexM26,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(26);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 27, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m27(
         &mut self,
         value: BatteryVtBatteryVtIndexM27,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(27);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 28, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m28(
         &mut self,
         value: BatteryVtBatteryVtIndexM28,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(28);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 29, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m29(
         &mut self,
         value: BatteryVtBatteryVtIndexM29,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(29);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 30, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m30(
         &mut self,
         value: BatteryVtBatteryVtIndexM30,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(30);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 31, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m31(
         &mut self,
         value: BatteryVtBatteryVtIndexM31,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(31);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 32, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m32(
         &mut self,
         value: BatteryVtBatteryVtIndexM32,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(32);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 33, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m33(
         &mut self,
         value: BatteryVtBatteryVtIndexM33,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(33);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 34, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m34(
         &mut self,
         value: BatteryVtBatteryVtIndexM34,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(34);
         Ok(())
     }
-    /// Sets the value of `BATTERY_VT_INDEX`.
+    /// Sets the raw value of `BATTERY_VT_INDEX` to 35, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m35(
         &mut self,
         value: BatteryVtBatteryVtIndexM35,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
         self.set_battery_vt_index_raw_val(35);
         Ok(())
     }
@@ -963,13 +1071,18 @@ pub enum BatteryVtBatteryVtIndexIndex {
     M34(BatteryVtBatteryVtIndexM34),
     M35(BatteryVtBatteryVtIndexM35),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM0 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_00`.
     ///
@@ -1040,13 +1153,18 @@ impl BatteryVtBatteryVtIndexM0 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM1 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_01`.
     ///
@@ -1117,13 +1235,18 @@ impl BatteryVtBatteryVtIndexM1 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM2 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_02`.
     ///
@@ -1194,13 +1317,18 @@ impl BatteryVtBatteryVtIndexM2 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM3 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM3 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM3 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_03`.
     ///
@@ -1271,13 +1399,18 @@ impl BatteryVtBatteryVtIndexM3 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM4 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM4 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM4 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_04`.
     ///
@@ -1348,13 +1481,18 @@ impl BatteryVtBatteryVtIndexM4 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM5 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM5 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM5 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_05`.
     ///
@@ -1425,13 +1563,18 @@ impl BatteryVtBatteryVtIndexM5 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM6 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM6 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM6 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_06`.
     ///
@@ -1502,13 +1645,18 @@ impl BatteryVtBatteryVtIndexM6 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM7 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM7 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM7 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_07`.
     ///
@@ -1579,13 +1727,18 @@ impl BatteryVtBatteryVtIndexM7 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM8 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM8 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM8 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_08`.
     ///
@@ -1656,13 +1809,18 @@ impl BatteryVtBatteryVtIndexM8 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM9 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM9 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM9 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_09`.
     ///
@@ -1733,13 +1891,18 @@ impl BatteryVtBatteryVtIndexM9 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM10 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM10 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM10 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_10`.
     ///
@@ -1810,13 +1973,18 @@ impl BatteryVtBatteryVtIndexM10 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM11 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM11 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM11 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_11`.
     ///
@@ -1887,13 +2055,18 @@ impl BatteryVtBatteryVtIndexM11 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM12 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM12 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM12 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_12`.
     ///
@@ -1964,13 +2137,18 @@ impl BatteryVtBatteryVtIndexM12 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM13 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM13 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM13 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_13`.
     ///
@@ -2041,13 +2219,18 @@ impl BatteryVtBatteryVtIndexM13 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM14 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM14 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM14 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_14`.
     ///
@@ -2118,13 +2301,18 @@ impl BatteryVtBatteryVtIndexM14 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM15 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM15 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM15 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_15`.
     ///
@@ -2195,13 +2383,18 @@ impl BatteryVtBatteryVtIndexM15 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM16 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM16 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM16 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_16`.
     ///
@@ -2272,13 +2465,18 @@ impl BatteryVtBatteryVtIndexM16 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM17 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM17 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM17 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_17`.
     ///
@@ -2349,13 +2547,18 @@ impl BatteryVtBatteryVtIndexM17 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM18 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM18 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM18 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_18`.
     ///
@@ -2426,13 +2629,18 @@ impl BatteryVtBatteryVtIndexM18 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM19 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM19 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM19 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_19`.
     ///
@@ -2503,13 +2711,18 @@ impl BatteryVtBatteryVtIndexM19 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM20 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM20 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM20 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_20`.
     ///
@@ -2580,13 +2793,18 @@ impl BatteryVtBatteryVtIndexM20 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM21 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM21 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM21 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_21`.
     ///
@@ -2657,13 +2875,18 @@ impl BatteryVtBatteryVtIndexM21 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM22 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM22 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM22 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_22`.
     ///
@@ -2734,13 +2957,18 @@ impl BatteryVtBatteryVtIndexM22 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM23 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM23 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM23 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_23`.
     ///
@@ -2811,13 +3039,18 @@ impl BatteryVtBatteryVtIndexM23 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM24 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM24 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM24 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_24`.
     ///
@@ -2888,13 +3121,18 @@ impl BatteryVtBatteryVtIndexM24 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM25 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM25 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM25 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_25`.
     ///
@@ -2965,13 +3203,18 @@ impl BatteryVtBatteryVtIndexM25 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM26 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM26 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM26 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_26`.
     ///
@@ -3042,13 +3285,18 @@ impl BatteryVtBatteryVtIndexM26 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM27 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM27 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM27 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_27`.
     ///
@@ -3119,13 +3367,18 @@ impl BatteryVtBatteryVtIndexM27 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM28 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM28 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM28 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_28`.
     ///
@@ -3196,13 +3449,18 @@ impl BatteryVtBatteryVtIndexM28 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM29 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM29 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM29 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_29`.
     ///
@@ -3273,13 +3531,18 @@ impl BatteryVtBatteryVtIndexM29 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM30 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM30 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM30 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_30`.
     ///
@@ -3350,13 +3613,18 @@ impl BatteryVtBatteryVtIndexM30 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM31 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM31 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM31 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_31`.
     ///
@@ -3427,13 +3695,18 @@ impl BatteryVtBatteryVtIndexM31 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM32 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM32 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM32 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_32`.
     ///
@@ -3504,13 +3777,18 @@ impl BatteryVtBatteryVtIndexM32 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM33 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM33 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM33 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_33`.
     ///
@@ -3581,13 +3859,18 @@ impl BatteryVtBatteryVtIndexM33 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM34 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM34 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM34 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_34`.
     ///
@@ -3658,13 +3941,18 @@ impl BatteryVtBatteryVtIndexM34 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct BatteryVtBatteryVtIndexM35 {
     raw: [u8; 6],
 }
+impl Default for BatteryVtBatteryVtIndexM35 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl BatteryVtBatteryVtIndexM35 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 6] }
+        Self { raw: [0x00; 6] }
     }
     /// Returns the value of `MODULE_TEMP_35`.
     ///

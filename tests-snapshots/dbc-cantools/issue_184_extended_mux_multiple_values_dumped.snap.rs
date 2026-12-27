@@ -110,30 +110,30 @@ impl ExtMuxMultipleValues {
         self.raw[0] = value;
         Ok(())
     }
-    /// Sets the value of `MUX`.
+    /// Sets the raw value of `MUX` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtMuxMultipleValuesMuxM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_mux_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `MUX`.
+    /// Sets the raw value of `MUX` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtMuxMultipleValuesMuxM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_mux_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `MUX`.
+    /// Sets the raw value of `MUX` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtMuxMultipleValuesMuxM2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_mux_raw_val(2);
         Ok(())
     }
@@ -183,13 +183,18 @@ pub enum ExtMuxMultipleValuesMuxIndex {
     M1(ExtMuxMultipleValuesMuxM1),
     M2(ExtMuxMultipleValuesMuxM2),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtMuxMultipleValuesMuxM0 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxMultipleValuesMuxM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxMultipleValuesMuxM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_0_3_4_5`.
     ///
@@ -226,13 +231,18 @@ impl ExtMuxMultipleValuesMuxM0 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtMuxMultipleValuesMuxM1 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxMultipleValuesMuxM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxMultipleValuesMuxM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_1`.
     ///
@@ -269,13 +279,18 @@ impl ExtMuxMultipleValuesMuxM1 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtMuxMultipleValuesMuxM2 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxMultipleValuesMuxM2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxMultipleValuesMuxM2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_2`.
     ///

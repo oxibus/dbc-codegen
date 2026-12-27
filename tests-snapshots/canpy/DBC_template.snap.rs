@@ -111,27 +111,27 @@ impl CanMultiplexed {
         self.raw[0] = value;
         Ok(())
     }
-    /// Sets the value of `Multiplexer`.
+    /// Sets the raw value of `Multiplexer` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(
         &mut self,
         value: CanMultiplexedMultiplexerM0,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_multiplexer_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `Multiplexer`.
+    /// Sets the raw value of `Multiplexer` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(
         &mut self,
         value: CanMultiplexedMultiplexerM1,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_multiplexer_raw_val(1);
         Ok(())
     }
@@ -220,13 +220,18 @@ pub enum CanMultiplexedMultiplexerIndex {
     M0(CanMultiplexedMultiplexerM0),
     M1(CanMultiplexedMultiplexerM1),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct CanMultiplexedMultiplexerM0 {
     raw: [u8; 2],
 }
+impl Default for CanMultiplexedMultiplexerM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl CanMultiplexedMultiplexerM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `Value0`.
     ///
@@ -278,13 +283,18 @@ impl CanMultiplexedMultiplexerM0 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct CanMultiplexedMultiplexerM1 {
     raw: [u8; 2],
 }
+impl Default for CanMultiplexedMultiplexerM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl CanMultiplexedMultiplexerM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `Value1`.
     ///

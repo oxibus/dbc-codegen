@@ -119,39 +119,42 @@ impl ExtMuxIndepMultiplexors {
         self.raw[2] = value;
         Ok(())
     }
-    /// Sets the value of `MUX_B`.
+    /// Sets the raw value of `MUX_B` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxBM0,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_b_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `MUX_B`.
+    /// Sets the raw value of `MUX_B` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxBM1,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_b_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `MUX_B`.
+    /// Sets the raw value of `MUX_B` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxBM2,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_b_raw_val(2);
         Ok(())
     }
@@ -213,39 +216,42 @@ impl ExtMuxIndepMultiplexors {
         self.raw[0] = value;
         Ok(())
     }
-    /// Sets the value of `MUX_A`.
+    /// Sets the raw value of `MUX_A` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxAM0,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_a_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `MUX_A`.
+    /// Sets the raw value of `MUX_A` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxAM1,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_a_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `MUX_A`.
+    /// Sets the raw value of `MUX_A` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(
         &mut self,
         value: ExtMuxIndepMultiplexorsMuxAM2,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[3] = value.raw[3];
         self.set_mux_a_raw_val(2);
         Ok(())
     }
@@ -295,13 +301,18 @@ pub enum ExtMuxIndepMultiplexorsMuxBIndex {
     M1(ExtMuxIndepMultiplexorsMuxBM1),
     M2(ExtMuxIndepMultiplexorsMuxBM2),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtMuxIndepMultiplexorsMuxBM0 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxIndepMultiplexorsMuxBM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxIndepMultiplexorsMuxBM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_A_0`.
     ///
@@ -338,13 +349,18 @@ impl ExtMuxIndepMultiplexorsMuxBM0 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtMuxIndepMultiplexorsMuxBM1 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxIndepMultiplexorsMuxBM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxIndepMultiplexorsMuxBM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_B_1`.
     ///
@@ -415,13 +431,18 @@ impl ExtMuxIndepMultiplexorsMuxBM1 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtMuxIndepMultiplexorsMuxBM2 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxIndepMultiplexorsMuxBM2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxIndepMultiplexorsMuxBM2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_B_2`.
     ///

@@ -2597,66 +2597,108 @@ impl Bremse52 {
         self.raw[0] = value;
         Ok(())
     }
-    /// Sets the value of `Mplx_SW_Info`.
+    /// Sets the raw value of `Mplx_SW_Info` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: Bremse52MplxSwInfoM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_mplx_sw_info_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `Mplx_SW_Info`.
+    /// Sets the raw value of `Mplx_SW_Info` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: Bremse52MplxSwInfoM2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_mplx_sw_info_raw_val(2);
         Ok(())
     }
-    /// Sets the value of `Mplx_SW_Info`.
+    /// Sets the raw value of `Mplx_SW_Info` to 3, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m3(&mut self, value: Bremse52MplxSwInfoM3) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_mplx_sw_info_raw_val(3);
         Ok(())
     }
-    /// Sets the value of `Mplx_SW_Info`.
+    /// Sets the raw value of `Mplx_SW_Info` to 4, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m4(&mut self, value: Bremse52MplxSwInfoM4) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_mplx_sw_info_raw_val(4);
         Ok(())
     }
-    /// Sets the value of `Mplx_SW_Info`.
+    /// Sets the raw value of `Mplx_SW_Info` to 5, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m5(&mut self, value: Bremse52MplxSwInfoM5) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_mplx_sw_info_raw_val(5);
         Ok(())
     }
-    /// Sets the value of `Mplx_SW_Info`.
+    /// Sets the raw value of `Mplx_SW_Info` to 6, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m6(&mut self, value: Bremse52MplxSwInfoM6) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_mplx_sw_info_raw_val(6);
         Ok(())
     }
-    /// Sets the value of `Mplx_SW_Info`.
+    /// Sets the raw value of `Mplx_SW_Info` to 7, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m7(&mut self, value: Bremse52MplxSwInfoM7) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_mplx_sw_info_raw_val(7);
         Ok(())
     }
@@ -2710,13 +2752,18 @@ pub enum Bremse52MplxSwInfoIndex {
     M6(Bremse52MplxSwInfoM6),
     M7(Bremse52MplxSwInfoM7),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct Bremse52MplxSwInfoM1 {
     raw: [u8; 8],
 }
+impl Default for Bremse52MplxSwInfoM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Bremse52MplxSwInfoM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `SW_version_High_upper`.
     ///
@@ -2959,13 +3006,18 @@ impl Bremse52MplxSwInfoM1 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct Bremse52MplxSwInfoM2 {
     raw: [u8; 8],
 }
+impl Default for Bremse52MplxSwInfoM2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Bremse52MplxSwInfoM2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `BB_dig1`.
     ///
@@ -3234,13 +3286,18 @@ impl Bremse52MplxSwInfoM2 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct Bremse52MplxSwInfoM3 {
     raw: [u8; 8],
 }
+impl Default for Bremse52MplxSwInfoM3 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Bremse52MplxSwInfoM3 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Appl_Id_01`.
     ///
@@ -3509,13 +3566,18 @@ impl Bremse52MplxSwInfoM3 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct Bremse52MplxSwInfoM4 {
     raw: [u8; 8],
 }
+impl Default for Bremse52MplxSwInfoM4 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Bremse52MplxSwInfoM4 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Appl_Id_08`.
     ///
@@ -3784,13 +3846,18 @@ impl Bremse52MplxSwInfoM4 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct Bremse52MplxSwInfoM5 {
     raw: [u8; 8],
 }
+impl Default for Bremse52MplxSwInfoM5 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Bremse52MplxSwInfoM5 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `Appl_date_01`.
     ///
@@ -4033,13 +4100,18 @@ impl Bremse52MplxSwInfoM5 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct Bremse52MplxSwInfoM6 {
     raw: [u8; 8],
 }
+impl Default for Bremse52MplxSwInfoM6 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Bremse52MplxSwInfoM6 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `SW_CAN_ident`.
     ///
@@ -4080,13 +4152,18 @@ impl Bremse52MplxSwInfoM6 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct Bremse52MplxSwInfoM7 {
     raw: [u8; 8],
 }
+impl Default for Bremse52MplxSwInfoM7 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Bremse52MplxSwInfoM7 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `HU_date_year`.
     ///

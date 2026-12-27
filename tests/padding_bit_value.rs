@@ -94,3 +94,23 @@ fn non_byte_aligned_signal_keeps_unused_bits_padded() {
         "expected only the signal bit range to be overwritten, got:\n{code}"
     );
 }
+
+/// Multiplexed signals must replace the padding, and unused bits must keep it.
+#[test]
+fn multiplexed_signals_are_padded() {
+    let dbc = SIMPLE_DBC.to_string()
+        + r#"
+BO_ 3 MUX_MESSAGE: 3 TEST_NODE
+ SG_ MUX M : 0|8@1+ (1,0) [0|255] "" TEST_NODE
+ SG_ VALUE m0 : 8|4@1+ (1,0) [0|15] "" TEST_NODE
+"#;
+    let code = Config::builder()
+        .dbc_name("padding_bit_value")
+        .dbc_content(&dbc)
+        .padding_bit_value(true)
+        .build()
+        .generate()
+        .unwrap();
+    assert!(code.contains("pub fn new() -> Self {\n        Self { raw: [0xFF; 3] }"));
+    assert!(code.contains("self.raw[1] = (self.raw[1] & 0xf0) | (value.raw[1] & 0x0f);"));
+}

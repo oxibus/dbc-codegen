@@ -91,21 +91,21 @@ impl Msg1 {
         self.raw[0] = value;
         Ok(())
     }
-    /// Sets the value of `sig1`.
+    /// Sets the raw value of `sig1` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: Msg1Sig1M1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_sig1_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `sig1`.
+    /// Sets the raw value of `sig1` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: Msg1Sig1M2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_sig1_raw_val(2);
         Ok(())
     }
@@ -154,13 +154,18 @@ pub enum Msg1Sig1Index {
     M1(Msg1Sig1M1),
     M2(Msg1Sig1M2),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct Msg1Sig1M1 {
     raw: [u8; 2],
 }
+impl Default for Msg1Sig1M1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Msg1Sig1M1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `sig12`.
     ///
@@ -203,13 +208,18 @@ impl Msg1Sig1M1 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct Msg1Sig1M2 {
     raw: [u8; 2],
 }
+impl Default for Msg1Sig1M2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl Msg1Sig1M2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 2] }
+        Self { raw: [0x00; 2] }
     }
     /// Returns the value of `sig22`.
     ///

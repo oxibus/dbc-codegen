@@ -864,27 +864,37 @@ impl SensorSonars {
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
-    /// Sets the value of `SENSOR_SONARS_mux`.
+    /// Sets the raw value of `SENSOR_SONARS_mux` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(
         &mut self,
         value: SensorSonarsSensorSonarsMuxM0,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_sensor_sonars_mux_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `SENSOR_SONARS_mux`.
+    /// Sets the raw value of `SENSOR_SONARS_mux` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(
         &mut self,
         value: SensorSonarsSensorSonarsMuxM1,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_sensor_sonars_mux_raw_val(1);
         Ok(())
     }
@@ -972,13 +982,18 @@ pub enum SensorSonarsSensorSonarsMuxIndex {
     M0(SensorSonarsSensorSonarsMuxM0),
     M1(SensorSonarsSensorSonarsMuxM1),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct SensorSonarsSensorSonarsMuxM0 {
     raw: [u8; 8],
 }
+impl Default for SensorSonarsSensorSonarsMuxM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl SensorSonarsSensorSonarsMuxM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `SENSOR_SONARS_left`.
     ///
@@ -1169,13 +1184,18 @@ impl SensorSonarsSensorSonarsMuxM0 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct SensorSonarsSensorSonarsMuxM1 {
     raw: [u8; 8],
 }
+impl Default for SensorSonarsSensorSonarsMuxM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl SensorSonarsSensorSonarsMuxM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `SENSOR_SONARS_no_filt_left`.
     ///

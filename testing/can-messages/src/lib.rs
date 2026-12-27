@@ -12,3 +12,7 @@ pub mod no_messages {
 pub mod no_signals {
     include!(concat!(env!("OUT_DIR"), "/no_signals.rs"));
 }
+
+pub mod padding {
+    include!(concat!(env!("OUT_DIR"), "/padding.rs"));
+}

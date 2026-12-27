@@ -180,7 +180,7 @@ fn create_content(test: &Test, path: &Path) -> anyhow::Result<String> {
 }
 
 /// Fixtures use the default configuration, so this covers the optional parts of the generated code.
-/// `can-messages` compiles and runs the same code, except for `serde`.
+/// `can-messages` compiles and runs the same code.
 #[test]
 fn all_features() {
     let dbc = fs::read_to_string("testing/dbc-examples/example.dbc").unwrap();

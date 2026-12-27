@@ -131,15 +131,15 @@ impl MuxedFrame {
         self.raw[0] = value;
         Ok(())
     }
-    /// Sets the value of `MultiplexorSig`.
+    /// Sets the raw value of `MultiplexorSig` to 42, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m42(
         &mut self,
         value: MuxedFrameMultiplexorSigM42,
     ) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
         self.set_multiplexor_sig_raw_val(42);
         Ok(())
     }
@@ -187,13 +187,18 @@ impl embedded_can::Frame for MuxedFrame {
 pub enum MuxedFrameMultiplexorSigIndex {
     M42(MuxedFrameMultiplexorSigM42),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct MuxedFrameMultiplexorSigM42 {
     raw: [u8; 8],
 }
+impl Default for MuxedFrameMultiplexorSigM42 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl MuxedFrameMultiplexorSigM42 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `MultiplexedSig`.
     ///

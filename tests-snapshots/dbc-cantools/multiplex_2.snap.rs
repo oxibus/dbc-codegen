@@ -105,21 +105,23 @@ impl Shared {
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: SharedS0M1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
+        self.raw[1] = value.raw[1];
         self.set_s0_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: SharedS0M2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
+        self.raw[1] = value.raw[1];
         self.set_s0_raw_val(2);
         Ok(())
     }
@@ -168,13 +170,18 @@ pub enum SharedS0Index {
     M1(SharedS0M1),
     M2(SharedS0M2),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct SharedS0M1 {
     raw: [u8; 8],
 }
+impl Default for SharedS0M1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl SharedS0M1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `S1`.
     ///
@@ -216,13 +223,18 @@ impl SharedS0M1 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct SharedS0M2 {
     raw: [u8; 8],
 }
+impl Default for SharedS0M2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl SharedS0M2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `S2`.
     ///
@@ -330,21 +342,23 @@ impl Normal {
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: NormalS0M0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
+        self.raw[1] = value.raw[1];
         self.set_s0_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: NormalS0M1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
+        self.raw[1] = value.raw[1];
         self.set_s0_raw_val(1);
         Ok(())
     }
@@ -393,13 +407,18 @@ pub enum NormalS0Index {
     M0(NormalS0M0),
     M1(NormalS0M1),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct NormalS0M0 {
     raw: [u8; 8],
 }
+impl Default for NormalS0M0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl NormalS0M0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `S1`.
     ///
@@ -441,13 +460,18 @@ impl NormalS0M0 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct NormalS0M1 {
     raw: [u8; 8],
 }
+impl Default for NormalS0M1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl NormalS0M1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `S2`.
     ///
@@ -564,30 +588,48 @@ impl Extended {
         self.raw[4] = value;
         Ok(())
     }
-    /// Sets the value of `S6`.
+    /// Sets the raw value of `S6` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedS6M0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_s6_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `S6`.
+    /// Sets the raw value of `S6` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtendedS6M1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_s6_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `S6`.
+    /// Sets the raw value of `S6` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtendedS6M2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_s6_raw_val(2);
         Ok(())
     }
@@ -634,30 +676,48 @@ impl Extended {
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedS0M0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_s0_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtendedS0M1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_s0_raw_val(1);
         Ok(())
     }
-    /// Sets the value of `S0`.
+    /// Sets the raw value of `S0` to 2, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m2(&mut self, value: ExtendedS0M2) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[0] = (self.raw[0] & 0x0f) | (value.raw[0] & 0xf0);
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
+        self.raw[7] = value.raw[7];
         self.set_s0_raw_val(2);
         Ok(())
     }
@@ -707,13 +767,18 @@ pub enum ExtendedS6Index {
     M1(ExtendedS6M1),
     M2(ExtendedS6M2),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtendedS6M0 {
     raw: [u8; 8],
 }
+impl Default for ExtendedS6M0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtendedS6M0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `S3`.
     ///
@@ -786,13 +851,18 @@ impl ExtendedS6M0 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtendedS6M1 {
     raw: [u8; 8],
 }
+impl Default for ExtendedS6M1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtendedS6M1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `S7`.
     ///
@@ -887,13 +957,18 @@ impl ExtendedS6M1 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtendedS6M2 {
     raw: [u8; 8],
 }
+impl Default for ExtendedS6M2 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtendedS6M2 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `S8`.
     ///
@@ -1058,21 +1133,31 @@ impl ExtendedTypes {
         self.raw[0] = (self.raw[0] & 0xe0) | (value & 0x1f);
         Ok(())
     }
-    /// Sets the value of `S11`.
+    /// Sets the raw value of `S11` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtendedTypesS11M0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = (self.raw[1] & 0xf0) | (value.raw[1] & 0x0f);
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
         self.set_s11_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `S11`.
+    /// Sets the raw value of `S11` to 5, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m5(&mut self, value: ExtendedTypesS11M5) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = (self.raw[1] & 0xf0) | (value.raw[1] & 0x0f);
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
+        self.raw[4] = value.raw[4];
+        self.raw[5] = value.raw[5];
+        self.raw[6] = value.raw[6];
         self.set_s11_raw_val(5);
         Ok(())
     }
@@ -1121,13 +1206,18 @@ pub enum ExtendedTypesS11Index {
     M0(ExtendedTypesS11M0),
     M5(ExtendedTypesS11M5),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtendedTypesS11M0 {
     raw: [u8; 8],
 }
+impl Default for ExtendedTypesS11M0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtendedTypesS11M0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `S10`.
     ///
@@ -1183,13 +1273,18 @@ impl ExtendedTypesS11M0 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtendedTypesS11M5 {
     raw: [u8; 8],
 }
+impl Default for ExtendedTypesS11M5 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtendedTypesS11M5 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `S9`.
     ///

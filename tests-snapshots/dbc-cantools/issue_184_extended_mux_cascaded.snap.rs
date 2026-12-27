@@ -105,21 +105,25 @@ impl ExtMuxCascaded {
         self.raw[0] = value;
         Ok(())
     }
-    /// Sets the value of `MUX_A`.
+    /// Sets the raw value of `MUX_A` to 0, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m0(&mut self, value: ExtMuxCascadedMuxAM0) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
         self.set_mux_a_raw_val(0);
         Ok(())
     }
-    /// Sets the value of `MUX_A`.
+    /// Sets the raw value of `MUX_A` to 1, and replaces all multiplexed signals with the
+    /// contents of `value`, including the ones that were not set there. Other signals are only changed
+    /// if they overlap with them.
     #[inline(always)]
     pub fn set_m1(&mut self, value: ExtMuxCascadedMuxAM1) -> Result<(), CanError> {
-        for (dst, src) in self.raw.iter_mut().zip(value.raw.iter()) {
-            *dst |= *src;
-        }
+        self.raw[1] = value.raw[1];
+        self.raw[2] = value.raw[2];
+        self.raw[3] = value.raw[3];
         self.set_mux_a_raw_val(1);
         Ok(())
     }
@@ -168,13 +172,18 @@ pub enum ExtMuxCascadedMuxAIndex {
     M0(ExtMuxCascadedMuxAM0),
     M1(ExtMuxCascadedMuxAM1),
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtMuxCascadedMuxAM0 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxCascadedMuxAM0 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxCascadedMuxAM0 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_B_0`.
     ///
@@ -211,13 +220,18 @@ impl ExtMuxCascadedMuxAM0 {
         Ok(())
     }
 }
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Copy)]
 pub struct ExtMuxCascadedMuxAM1 {
     raw: [u8; 8],
 }
+impl Default for ExtMuxCascadedMuxAM1 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl ExtMuxCascadedMuxAM1 {
     pub fn new() -> Self {
-        Self { raw: [0u8; 8] }
+        Self { raw: [0x00; 8] }
     }
     /// Returns the value of `muxed_B_1`.
     ///
