@@ -59,7 +59,7 @@ pub struct Config<'a> {
     /// Content of a dbc-file as a UTF-8 string. Use [`can_dbc::decode_cp1252`] or other encodings if needed.
     pub dbc_content: &'a str,
 
-    /// Optional: Print debug info to stdout while generating code. Default: `false`.
+    /// Optional: Print debug info to stderr while generating code. Default: `false`.
     #[builder(default)]
     pub debug_prints: bool,
 
@@ -75,7 +75,7 @@ pub struct Config<'a> {
     #[builder(default)]
     pub impl_arbitrary: FeatureConfig<'a>,
 
-    /// Optional: `impl Serialize` and `impl Deserialize` for generated types.. Default: `Never`.
+    /// Optional: `impl Serialize` and `impl Deserialize` for generated types. Needs the `serde` and `serde_bytes` crates. Default: `Never`.
     #[builder(default)]
     pub impl_serde: FeatureConfig<'a>,
 
