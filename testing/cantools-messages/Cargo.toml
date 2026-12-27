@@ -12,8 +12,8 @@ publish = false
 fuzz = []
 
 [build-dependencies]
-bindgen = "0.73.2"
-cc = "1.2"
+bindgen.workspace = true
+cc.workspace = true
 
 [dev-dependencies]
-can-messages = { path = "../can-messages" }
+can-messages.workspace = true
