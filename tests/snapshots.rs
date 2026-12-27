@@ -9,7 +9,6 @@ use can_dbc::decode_cp1252;
 use dbc_codegen::{Config, FeatureConfig};
 use insta::{assert_binary_snapshot, assert_debug_snapshot, with_settings};
 use test_each_file::test_each_path;
-use walkdir::WalkDir;
 
 struct TestConfig {
     test_root: &'static str,
@@ -173,6 +172,10 @@ fn create_content(test: &Test, path: &Path) -> anyhow::Result<String> {
         .build()
         .generate()
         .map(|mut v| {
+            if !test.config.create_snapshot {
+                // Some names in `vw_meb` are garbled. This lint can only be allowed for a whole crate.
+                v.insert_str(0, "#![allow(uncommon_codepoints)]\n");
+            }
             // Append a main function because trybuild requires one
             v += "\n\n#[allow(dead_code)]\nfn main() {}\n";
             v
@@ -199,41 +202,13 @@ fn all_features() {
     assert_binary_snapshot!("all_features.rs", code.into_bytes());
 }
 
-static BAD_TESTS: &[&str] = &[
-    //
-    "issue_199.snap.rs",
-    "issue_199_extended.snap.rs",
-    //
-    "gm_global_a_lowspeed.snap.rs",
-    "vw_meb.snap.rs",
-    "vw_mqbevo.snap.rs",
-    /* generator/honda */ "_bosch_2018.snap.rs",
-];
-
 // Trybuild spawns a nested `cargo` that inherits this process' environment, so
 // the flags it must (not) see are set by the `test-compile` justfile recipe.
 // Run this test with `just test-compile` or `just bless-compile`.
 #[test]
 fn compile_test() {
     let t = trybuild::TestCases::new();
-
-    // Once all tests are fixed, switch to this:
-    // t.pass("tests-snapshots/**/*.rs");
-
-    for entry in WalkDir::new("tests-snapshots")
-        .into_iter()
-        .filter_map(Result::ok)
-    {
-        let path = entry.path();
-        if path.extension().and_then(|s| s.to_str()) != Some("rs") {
-            continue;
-        }
-        if BAD_TESTS.iter().any(|bad| path.ends_with(bad)) {
-            t.compile_fail(path);
-        } else {
-            t.pass(path);
-        }
-    }
+    t.pass("tests-snapshots/**/*.rs");
 }
 
 #[test]

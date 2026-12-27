@@ -56,9 +56,9 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
 
 [[package]]
 name = "can-dbc"
-version = "10.0.0"
+version = "11.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e39bde77280df32da397aaabc992cd252639af9cec2dff19f293668a9c0c162f"
+checksum = "68f4bfc369b7ef6beb7deae5caf56022af5115b04bf6cd37623b11c690bd2aad"
 dependencies = [
  "can-dbc-pest",
  "serde",
@@ -92,7 +92,6 @@ name = "cantools-messages"
 version = "0.1.0"
 dependencies = [
  "bindgen",
- "can-messages",
  "cc",
 ]
 

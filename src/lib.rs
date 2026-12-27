@@ -209,7 +209,10 @@ impl Config<'_> {
                 "error_type_path: {path:?} is not a valid Rust type path"
             );
         }
-        let mut dbc = Dbc::try_from(self.dbc_content).context("could not parse DBC file")?;
+        let mut dbc: Dbc = self
+            .dbc_content
+            .parse()
+            .context("could not parse DBC file")?;
         if self.debug_prints {
             eprintln!("{dbc:#?}");
         }
