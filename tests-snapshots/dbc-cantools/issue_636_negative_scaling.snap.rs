@@ -174,9 +174,10 @@ pub enum ExampleMessageTemperature {
     /// The physical value, if the raw value has no description.
     Other(f32),
 }
-impl From<ExampleMessageTemperature> for f32 {
-    fn from(val: ExampleMessageTemperature) -> f32 {
-        let signal: u16 = match val {
+impl ExampleMessageTemperature {
+    /// Returns the physical value of `Temperature`.
+    pub fn phys_val(self) -> f32 {
+        let signal: u16 = match self {
             ExampleMessageTemperature::Error => 4095,
             ExampleMessageTemperature::Init => 4094,
             ExampleMessageTemperature::Other(x) => return x,

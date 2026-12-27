@@ -1110,14 +1110,29 @@ impl Config<'_> {
         let is_bool = signal_ty == ValType::Bool;
         let is_inverted = is_inverted_bit(signal);
         let is_scaled = !is_bool && !is_unscaled(signal) && !variants.is_empty();
-        writeln!(w, "impl From<{type_name}> for {signal_ty} {{")?;
-        writeln!(w, "fn from(val: {type_name}) -> {signal_ty} {{")?;
+        let is_raw = if is_bool {
+            !is_inverted
+        } else {
+            is_unscaled(signal)
+        };
+        let input = if is_raw {
+            writeln!(w, "impl From<{type_name}> for {signal_ty} {{")?;
+            writeln!(w, "fn from(val: {type_name}) -> {signal_ty} {{")?;
+            "val"
+        } else {
+            // With `From`, it would not be clear if the result is the raw or the physical value
+            self.write_allow_dead_code(w)?;
+            writeln!(w, "impl {type_name} {{")?;
+            writeln!(w, "/// Returns the physical value of `{}`.", signal.name)?;
+            writeln!(w, "pub fn phys_val(self) -> {signal_ty} {{")?;
+            "self"
+        };
         let assign = if is_scaled {
             format!("let signal: {} = ", ValType::from_signal_int(signal))
         } else {
             String::new()
         };
-        writeln!(w, "{assign}match val {{")?;
+        writeln!(w, "{assign}match {input} {{")?;
         for EnumVariant { name, values, .. } in &variants {
             match values {
                 DescribedValues::Single(value) => {
