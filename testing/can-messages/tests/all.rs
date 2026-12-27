@@ -21,9 +21,9 @@ use can_messages::{
     PhysValClash, PhysValClashState, RangesClashSelectorM1, RangesClashSelectorM3,
     RangesWiderThanSignals, RepeatedClash, RepeatedClashRaw2, RepeatedEnumFlag,
     RepeatedEnumSelectorM0, RepeatedEnumSelectorM1, RepeatedInverted, RepeatedInvertedValue,
-    Result2, RoundedLimits, ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble, ScaledEnumsHalf,
-    ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth, ScaledFloats, ScaledSignals,
-    ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits,
+    Result2, RoundedLimits, ScaledBits, ScaledEnums, ScaledEnumsBits, ScaledEnumsDouble,
+    ScaledEnumsHalf, ScaledEnumsShifted, ScaledEnumsSigned, ScaledEnumsTenth, ScaledFloats,
+    ScaledSignals, ScaledSignalsState, SignedMultiplexor, SignedMultiplexorMuxM7, SingleBits,
     SingleBitsInvertedEnum, SingleBitsSignedEnum, TruncatedBeSignal, TruncatedLeSignal,
     UnspecifiedLimits, UnusualEnums, UnusualEnumsBit, UnusualEnumsInverted, UnusualEnumsNegated,
     UnusualEnumsUndescribed, UnusualEnumsWide, X4multiplexedNameClash,
@@ -659,13 +659,10 @@ fn single_bits() {
         true,
         SingleBitsSignedEnum::On,
         true,
-        true,
     )
     .unwrap();
-    assert_eq!(m.raw(), &[0b10_1100]);
+    assert_eq!(m.raw(), &[0b1100]);
     assert!(m.signed_inverted_phys_val());
-    // The physical value is 1 or 2, so this is not an inverted bit
-    assert!(m.signed_negated());
     assert!(m.inverted_phys_val());
     assert!(m.signed_bit());
     assert_eq!(m.signed_bit_raw_val(), -1);
@@ -680,14 +677,31 @@ fn single_bits() {
     m.set_signed_bit(false).unwrap();
     m.set_signed_enum(SingleBitsSignedEnum::Off).unwrap();
     m.set_signed_inverted_phys_val(false).unwrap();
-    m.set_signed_negated(false).unwrap();
-    assert_eq!(m.raw(), &[0b01_0011]);
+    assert_eq!(m.raw(), &[0b1_0011]);
     assert!(!m.signed_inverted_phys_val());
-    assert!(!m.signed_negated());
     assert!(!m.inverted_phys_val());
     assert!(!m.signed_bit());
     assert_eq!(m.inverted_enum(), SingleBitsInvertedEnum::Idle);
     assert_eq!(m.signed_enum(), SingleBitsSignedEnum::Off);
+}
+
+/// Only bits with a physical value of 0 or 1 are booleans.
+#[test]
+fn scaled_bits() {
+    let mut m = ScaledBits::new(2, 100, -0.4).unwrap();
+    assert_eq!(m.raw(), &[0b111]);
+    assert_eq!((m.one_or_two(), m.percent(), m.tenth()), (2, 100, -0.4));
+
+    m.set_one_or_two(1).unwrap();
+    m.set_percent(0).unwrap();
+    m.set_tenth(-0.5).unwrap();
+    assert_eq!(m.raw(), &[0]);
+    assert_eq!((m.one_or_two(), m.percent(), m.tenth()), (1, 0, -0.5));
+
+    let err = Err(CanError::ParameterOutOfRange {
+        message_id: ScaledBits::MESSAGE_ID,
+    });
+    assert_eq!((m.set_one_or_two(0), m.set_percent(101)), (err, err));
 }
 
 #[test]
