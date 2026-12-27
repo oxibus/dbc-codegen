@@ -6,8 +6,8 @@ edition = "2024"
 publish = false
 
 [dependencies]
-can-messages = { path = "../can-messages" }
-embedded-can = "0.4.1"
+can-messages.workspace = true
+embedded-can.workspace = true
 
 [dev-dependencies]
-approx = "0.7"
+approx.workspace = true

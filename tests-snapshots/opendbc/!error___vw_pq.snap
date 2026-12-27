@@ -5,6 +5,6 @@ Error {
     context: "could not generate Rust code",
     source: Error {
         context: "write message `Motor_2`",
-        source: "signal `MO2_Getr_Code` is multiplexed by `MO2_Mp_Code`, which is not the multiplexor of the message",
+        source: "signal `MO2_Getr_Code` is multiplexed, but the message has no multiplexor",
     },
 }

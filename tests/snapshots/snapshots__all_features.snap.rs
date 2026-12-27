@@ -79,12 +79,16 @@ pub enum Messages {
     ClashingNames(ClashingNames),
     /// SingleBits
     SingleBits(SingleBits),
+    /// ScaledBits
+    ScaledBits(ScaledBits),
     /// ScaledEnums
     ScaledEnums(ScaledEnums),
     /// UnusualEnums
     UnusualEnums(UnusualEnums),
     /// Self_
     XSelf(XSelf),
+    /// WideEnum
+    WideEnum(WideEnum),
     /// MultiplexedEnum
     MultiplexedEnum(MultiplexedEnum),
     /// LargerIntsWithOffsets
@@ -105,8 +109,6 @@ pub enum Messages {
     NumberClash3(NumberClash3),
     /// NumberClash2
     NumberClash2(NumberClash2),
-    /// WithoutMultiplexor
-    WithoutMultiplexor(WithoutMultiplexor),
     /// PhysValClash
     PhysValClash(PhysValClash),
     /// RepeatedClash
@@ -216,6 +218,9 @@ impl Messages {
             SingleBits::MESSAGE_ID => {
                 Messages::SingleBits(SingleBits::try_from(payload)?)
             }
+            ScaledBits::MESSAGE_ID => {
+                Messages::ScaledBits(ScaledBits::try_from(payload)?)
+            }
             ScaledEnums::MESSAGE_ID => {
                 Messages::ScaledEnums(ScaledEnums::try_from(payload)?)
             }
@@ -223,6 +228,7 @@ impl Messages {
                 Messages::UnusualEnums(UnusualEnums::try_from(payload)?)
             }
             XSelf::MESSAGE_ID => Messages::XSelf(XSelf::try_from(payload)?),
+            WideEnum::MESSAGE_ID => Messages::WideEnum(WideEnum::try_from(payload)?),
             MultiplexedEnum::MESSAGE_ID => {
                 Messages::MultiplexedEnum(MultiplexedEnum::try_from(payload)?)
             }
@@ -248,9 +254,6 @@ impl Messages {
             }
             NumberClash2::MESSAGE_ID => {
                 Messages::NumberClash2(NumberClash2::try_from(payload)?)
-            }
-            WithoutMultiplexor::MESSAGE_ID => {
-                Messages::WithoutMultiplexor(WithoutMultiplexor::try_from(payload)?)
             }
             PhysValClash::MESSAGE_ID => {
                 Messages::PhysValClash(PhysValClash::try_from(payload)?)
@@ -8989,7 +8992,6 @@ impl SingleBits {
         signed_bit: bool,
         signed_enum: SingleBitsSignedEnum,
         signed_inverted_phys_val: bool,
-        signed_negated: bool,
     ) -> Result<Self, CanError> {
         let mut res = Self { raw: [0x00; 1] };
         res.set_inverted_phys_val(inverted_phys_val)?;
@@ -8997,7 +8999,6 @@ impl SingleBits {
         res.set_signed_bit(signed_bit)?;
         res.set_signed_enum(signed_enum)?;
         res.set_signed_inverted_phys_val(signed_inverted_phys_val)?;
-        res.set_signed_negated(signed_negated)?;
         Ok(res)
     }
     /// Returns the raw `SingleBits` message payload.
@@ -9226,42 +9227,6 @@ impl SingleBits {
         self.raw[0] = (self.raw[0] & 0xef) | ((value << 4) & 0x10);
         Ok(())
     }
-    /// Returns the value of `SignedNegated`.
-    ///
-    /// - Min: 1
-    /// - Max: 2
-    /// - Unit: Not specified
-    /// - Receivers: Vector__XXX
-    /// - Factor: -1
-    /// - Offset: 1
-    #[inline(always)]
-    pub fn signed_negated(&self) -> bool {
-        self.signed_negated_raw_val() != 0
-    }
-    /// Returns the raw value of `SignedNegated`.
-    ///
-    /// - Start bit: 5
-    /// - Signal size: 1 bits
-    /// - Byte order: LittleEndian
-    /// - Value type: Signed
-    #[inline(always)]
-    pub fn signed_negated_raw_val(&self) -> i8 {
-        (((self.raw[0] >> 5) & 0x01).cast_signed() << 7) >> 7
-    }
-    /// Sets the raw value of `SignedNegated`.
-    #[inline(always)]
-    pub fn set_signed_negated_raw_val(&mut self, value: i8) {
-        let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw[0] = (self.raw[0] & 0xdf) | ((value << 5) & 0x20);
-    }
-    /// Sets the value of `SignedNegated`.
-    #[inline(always)]
-    pub fn set_signed_negated(&mut self, value: bool) -> Result<(), CanError> {
-        let value = value as u8;
-        let value = u8::from_ne_bytes(value.to_ne_bytes());
-        self.raw[0] = (self.raw[0] & 0xdf) | ((value << 5) & 0x20);
-        Ok(())
-    }
 }
 impl core::convert::TryFrom<&[u8]> for SingleBits {
     type Error = CanError;
@@ -9310,7 +9275,6 @@ impl core::fmt::Debug for SingleBits {
                 .field("signed_bit", &self.signed_bit())
                 .field("signed_enum", &self.signed_enum())
                 .field("signed_inverted", &self.signed_inverted_phys_val())
-                .field("signed_negated", &self.signed_negated())
                 .finish()
         } else {
             f.debug_tuple("SingleBits").field(&self.raw).finish()
@@ -9322,9 +9286,9 @@ impl defmt::Format for SingleBits {
     fn format(&self, f: defmt::Formatter) {
         defmt::write!(
             f,
-            "SingleBits {{ Inverted={:?} InvertedEnum={:?} SignedBit={:?} SignedEnum={:?} SignedInverted={:?} SignedNegated={:?} }}",
+            "SingleBits {{ Inverted={:?} InvertedEnum={:?} SignedBit={:?} SignedEnum={:?} SignedInverted={:?} }}",
             self.inverted_phys_val(), self.inverted_enum(), self.signed_bit(), self
-            .signed_enum(), self.signed_inverted_phys_val(), self.signed_negated(),
+            .signed_enum(), self.signed_inverted_phys_val(),
         );
     }
 }
@@ -9336,7 +9300,6 @@ impl<'a> Arbitrary<'a> for SingleBits {
                 SingleBitsInvertedEnum::Other(u.int_in_range(0..=1)? == 1),
                 u.int_in_range(0..=1)? == 1,
                 SingleBitsSignedEnum::Other(u.int_in_range(0..=1)? == 1),
-                u.int_in_range(0..=1)? == 1,
                 u.int_in_range(0..=1)? == 1,
             )
             .map_err(|_| arbitrary::Error::IncorrectFormat)
@@ -9382,6 +9345,260 @@ impl From<SingleBitsSignedEnum> for bool {
             SingleBitsSignedEnum::Off => false,
             SingleBitsSignedEnum::Other(x) => x,
         }
+    }
+}
+/// ScaledBits
+///
+/// - Standard ID: 1394 (0x572)
+/// - Size: 1 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct ScaledBits {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 1],
+}
+impl ScaledBits {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x572).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 1;
+    pub const ONE_OR_TWO_MIN: u8 = 1_u8;
+    pub const ONE_OR_TWO_MAX: u8 = 2_u8;
+    pub const PERCENT_MIN: u8 = 0_u8;
+    pub const PERCENT_MAX: u8 = 100_u8;
+    pub const TENTH_MIN: f32 = -0.5_f32;
+    pub const TENTH_MAX: f32 = -0.4_f32;
+    /// Constructs a new `ScaledBits` message from values.
+    pub fn new(one_or_two: u8, percent: u8, tenth: f32) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 1] };
+        res.set_one_or_two(one_or_two)?;
+        res.set_percent(percent)?;
+        res.set_tenth(tenth)?;
+        Ok(res)
+    }
+    /// Returns the raw `ScaledBits` message payload.
+    pub fn raw(&self) -> &[u8; 1] {
+        &self.raw
+    }
+    /// Returns the value of `OneOrTwo`.
+    ///
+    /// - Min: 1
+    /// - Max: 2
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: -1
+    /// - Offset: 1
+    #[inline(always)]
+    pub fn one_or_two(&self) -> u8 {
+        let signal = ((self.raw[0] & 0x01).cast_signed() << 7) >> 7;
+        let factor = -1;
+        (i16::from(signal).saturating_mul(factor).saturating_add(1)) as u8
+    }
+    /// Returns the raw value of `OneOrTwo`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Signed
+    #[inline(always)]
+    pub fn one_or_two_raw_val(&self) -> i8 {
+        ((self.raw[0] & 0x01).cast_signed() << 7) >> 7
+    }
+    /// Sets the raw value of `OneOrTwo`.
+    #[inline(always)]
+    pub fn set_one_or_two_raw_val(&mut self, value: i8) {
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
+    }
+    /// Sets the value of `OneOrTwo`.
+    #[inline(always)]
+    pub fn set_one_or_two(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(1_u8..=2_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledBits::MESSAGE_ID,
+            });
+        }
+        let value = i16::from(value);
+        let factor = -1;
+        let value = value
+            .checked_sub(1)
+            .and_then(|v| v.checked_div(factor))
+            .filter(|v| (-1..=0).contains(v))
+            .ok_or(CanError::ParameterOutOfRange {
+                message_id: ScaledBits::MESSAGE_ID,
+            })?;
+        let value = value as i8;
+        let value = u8::from_ne_bytes(value.to_ne_bytes());
+        self.raw[0] = (self.raw[0] & 0xfe) | (value & 0x01);
+        Ok(())
+    }
+    /// Returns the value of `Percent`.
+    ///
+    /// - Min: 0
+    /// - Max: 100
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 100
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn percent(&self) -> u8 {
+        let signal = (self.raw[0] >> 1) & 0x01;
+        let factor = 100;
+        signal.saturating_mul(factor).saturating_add(0)
+    }
+    /// Returns the raw value of `Percent`.
+    ///
+    /// - Start bit: 1
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn percent_raw_val(&self) -> u8 {
+        (self.raw[0] >> 1) & 0x01
+    }
+    /// Sets the raw value of `Percent`.
+    #[inline(always)]
+    pub fn set_percent_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
+    }
+    /// Sets the value of `Percent`.
+    #[inline(always)]
+    pub fn set_percent(&mut self, value: u8) -> Result<(), CanError> {
+        #[cfg(feature = "range_checks")]
+        if !(0_u8..=100_u8).contains(&value) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledBits::MESSAGE_ID,
+            });
+        }
+        let factor = 100;
+        let value = value
+            .checked_sub(0)
+            .and_then(|v| v.checked_div(factor))
+            .filter(|v| (0..=1).contains(v))
+            .ok_or(CanError::ParameterOutOfRange {
+                message_id: ScaledBits::MESSAGE_ID,
+            })?;
+        self.raw[0] = (self.raw[0] & 0xfd) | ((value << 1) & 0x02);
+        Ok(())
+    }
+    /// Returns the value of `Tenth`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    /// - Factor: 0.1
+    /// - Offset: -0.5
+    #[inline(always)]
+    pub fn tenth(&self) -> f32 {
+        let signal = (self.raw[0] >> 2) & 0x01;
+        let factor = 0.1_f32;
+        let offset = -0.5_f32;
+        (signal as f32) * factor + offset
+    }
+    /// Returns the raw value of `Tenth`.
+    ///
+    /// - Start bit: 2
+    /// - Signal size: 1 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn tenth_raw_val(&self) -> u8 {
+        (self.raw[0] >> 2) & 0x01
+    }
+    /// Sets the raw value of `Tenth`.
+    #[inline(always)]
+    pub fn set_tenth_raw_val(&mut self, value: u8) {
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
+    }
+    /// Sets the value of `Tenth`.
+    #[inline(always)]
+    pub fn set_tenth(&mut self, value: f32) -> Result<(), CanError> {
+        let factor = 0.1_f32;
+        let offset = -0.5_f32;
+        let value = (value - offset) / factor;
+        if !(value > -1_f32 && value < 2_f32) {
+            return Err(CanError::ParameterOutOfRange {
+                message_id: ScaledBits::MESSAGE_ID,
+            });
+        }
+        let value = (value + 0.49999997_f32) as u8;
+        let value = value.clamp(0, 1);
+        self.raw[0] = (self.raw[0] & 0xfb) | ((value << 2) & 0x04);
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for ScaledBits {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 1 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 1];
+        raw.copy_from_slice(&payload[..1]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for ScaledBits {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for ScaledBits {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("ScaledBits")
+                .field("one_or_two", &self.one_or_two())
+                .field("percent", &self.percent())
+                .field("tenth", &self.tenth())
+                .finish()
+        } else {
+            f.debug_tuple("ScaledBits").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for ScaledBits {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(
+            f, "ScaledBits {{ OneOrTwo={:?} Percent={:?} Tenth={:?} }}", self
+            .one_or_two(), self.percent(), self.tenth(),
+        );
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for ScaledBits {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        ScaledBits::new(
+                u.int_in_range(1..=2)?,
+                u.int_in_range(0..=100)?,
+                u.float_in_range(-0.5_f32..=-0.4_f32)?,
+            )
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
     }
 }
 /// ScaledEnums
@@ -10914,6 +11131,190 @@ impl From<XSelfLevel> for u8 {
             XSelfLevel::Ab => 11,
             XSelfLevel::AB => 12,
             XSelfLevel::Other(x) => x,
+        }
+    }
+}
+/// WideEnum
+///
+/// - Standard ID: 1395 (0x573)
+/// - Size: 8 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct WideEnum {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 8],
+}
+impl WideEnum {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x573).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 8;
+    pub const UNSIGNED_MIN: u64 = 0_u64;
+    pub const UNSIGNED_MAX: u64 = 18446744073709551615_u64;
+    /// Constructs a new `WideEnum` message from values.
+    pub fn new(unsigned: WideEnumUnsigned) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 8] };
+        res.set_unsigned(unsigned)?;
+        Ok(res)
+    }
+    /// Returns the raw `WideEnum` message payload.
+    pub fn raw(&self) -> &[u8; 8] {
+        &self.raw
+    }
+    /// Returns the value of `Unsigned`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn unsigned(&self) -> WideEnumUnsigned {
+        match self.unsigned_raw_val() {
+            0 => WideEnumUnsigned::Off,
+            18446744073709551614 => WideEnumUnsigned::Error,
+            18446744073709551615 => WideEnumUnsigned::Invalid,
+            _ => WideEnumUnsigned::Other(self.unsigned_phys_val()),
+        }
+    }
+    /// Returns the physical value of `Unsigned`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn unsigned_phys_val(&self) -> u64 {
+        self.unsigned_raw_val()
+    }
+    /// Returns the raw value of `Unsigned`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 64 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn unsigned_raw_val(&self) -> u64 {
+        u64::from(self.raw[0]) | (u64::from(self.raw[1]) << 8)
+            | (u64::from(self.raw[2]) << 16) | (u64::from(self.raw[3]) << 24)
+            | (u64::from(self.raw[4]) << 32) | (u64::from(self.raw[5]) << 40)
+            | (u64::from(self.raw[6]) << 48) | (u64::from(self.raw[7]) << 56)
+    }
+    /// Sets the raw value of `Unsigned`.
+    #[inline(always)]
+    pub fn set_unsigned_raw_val(&mut self, value: u64) {
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (value >> 56).to_le_bytes()[0];
+    }
+    /// Sets the value of `Unsigned`.
+    #[inline(always)]
+    pub fn set_unsigned(&mut self, value: WideEnumUnsigned) -> Result<(), CanError> {
+        match value {
+            WideEnumUnsigned::Off => self.set_unsigned_raw_val(0),
+            WideEnumUnsigned::Error => self.set_unsigned_raw_val(18446744073709551614),
+            WideEnumUnsigned::Invalid => self.set_unsigned_raw_val(18446744073709551615),
+            WideEnumUnsigned::Other(v) => self.set_unsigned_phys_val(v)?,
+        }
+        Ok(())
+    }
+    /// Sets the physical value of `Unsigned`.
+    #[inline(always)]
+    pub fn set_unsigned_phys_val(&mut self, value: u64) -> Result<(), CanError> {
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (value >> 56).to_le_bytes()[0];
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for WideEnum {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 8 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 8];
+        raw.copy_from_slice(&payload[..8]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for WideEnum {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for WideEnum {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("WideEnum").field("unsigned", &self.unsigned()).finish()
+        } else {
+            f.debug_tuple("WideEnum").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for WideEnum {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "WideEnum {{ Unsigned={:?} }}", self.unsigned(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for WideEnum {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        WideEnum::new(WideEnumUnsigned::Other(u.int_in_range(0..=18446744073709551615)?))
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for Unsigned
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum WideEnumUnsigned {
+    Off,
+    Error,
+    Invalid,
+    /// The physical value, if the raw value has no description.
+    Other(u64),
+}
+impl From<WideEnumUnsigned> for u64 {
+    fn from(val: WideEnumUnsigned) -> u64 {
+        match val {
+            WideEnumUnsigned::Off => 0,
+            WideEnumUnsigned::Error => 18446744073709551614,
+            WideEnumUnsigned::Invalid => 18446744073709551615,
+            WideEnumUnsigned::Other(x) => x,
         }
     }
 }
@@ -12949,137 +13350,6 @@ impl defmt::Format for NumberClash2 {
 impl<'a> Arbitrary<'a> for NumberClash2 {
     fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
         NumberClash2::new(u.int_in_range(0..=255)?)
-            .map_err(|_| arbitrary::Error::IncorrectFormat)
-    }
-}
-/// WithoutMultiplexor
-///
-/// - Standard ID: 1372 (0x55c)
-/// - Size: 2 bytes
-/// - Transmitter: Sit
-#[derive(Clone, Copy)]
-#[cfg_attr(feature = "serde", derive(Serialize))]
-#[cfg_attr(feature = "serde", derive(Deserialize))]
-pub struct WithoutMultiplexor {
-    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
-    raw: [u8; 2],
-}
-impl WithoutMultiplexor {
-    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
-        StandardId::new(0x55c).unwrap(),
-    );
-    pub const MESSAGE_SIZE: usize = 2;
-    pub const M0_MIN: u8 = 0_u8;
-    pub const M0_MAX: u8 = 255_u8;
-    pub const NEW_MIN: u8 = 0_u8;
-    pub const NEW_MAX: u8 = 255_u8;
-    /// Constructs a new `WithoutMultiplexor` message from values.
-    pub fn new(m0: u8) -> Result<Self, CanError> {
-        let mut res = Self { raw: [0x00; 2] };
-        res.set_m0(m0)?;
-        Ok(res)
-    }
-    /// Returns the raw `WithoutMultiplexor` message payload.
-    pub fn raw(&self) -> &[u8; 2] {
-        &self.raw
-    }
-    /// Returns the value of `M0`.
-    ///
-    /// - Min: 0
-    /// - Max: 255
-    /// - Unit: Not specified
-    /// - Receivers: Vector__XXX
-    /// - Factor: 1
-    /// - Offset: 0
-    #[inline(always)]
-    pub fn m0(&self) -> u8 {
-        self.m0_raw_val()
-    }
-    /// Returns the raw value of `M0`.
-    ///
-    /// - Start bit: 0
-    /// - Signal size: 8 bits
-    /// - Byte order: LittleEndian
-    /// - Value type: Unsigned
-    #[inline(always)]
-    pub fn m0_raw_val(&self) -> u8 {
-        self.raw[0]
-    }
-    /// Sets the raw value of `M0`.
-    #[inline(always)]
-    pub fn set_m0_raw_val(&mut self, value: u8) {
-        self.raw[0] = value;
-    }
-    /// Sets the value of `M0`.
-    #[inline(always)]
-    pub fn set_m0(&mut self, value: u8) -> Result<(), CanError> {
-        #[cfg(feature = "range_checks")]
-        if !(0_u8..=255_u8).contains(&value) {
-            return Err(CanError::ParameterOutOfRange {
-                message_id: WithoutMultiplexor::MESSAGE_ID,
-            });
-        }
-        self.raw[0] = value;
-        Ok(())
-    }
-}
-impl core::convert::TryFrom<&[u8]> for WithoutMultiplexor {
-    type Error = CanError;
-    #[inline(always)]
-    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
-        if payload.len() != 2 {
-            return Err(CanError::InvalidPayloadSize);
-        }
-        let mut raw = [0u8; 2];
-        raw.copy_from_slice(&payload[..2]);
-        Ok(Self { raw })
-    }
-}
-impl embedded_can::Frame for WithoutMultiplexor {
-    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
-        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
-    }
-    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
-        unimplemented!()
-    }
-    fn is_extended(&self) -> bool {
-        match Self::MESSAGE_ID {
-            Id::Standard(_) => false,
-            Id::Extended(_) => true,
-        }
-    }
-    fn is_remote_frame(&self) -> bool {
-        false
-    }
-    fn id(&self) -> Id {
-        Self::MESSAGE_ID
-    }
-    fn dlc(&self) -> usize {
-        self.raw.len()
-    }
-    fn data(&self) -> &[u8] {
-        &self.raw
-    }
-}
-impl core::fmt::Debug for WithoutMultiplexor {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        if f.alternate() {
-            f.debug_struct("WithoutMultiplexor").field("m0", &self.m0()).finish()
-        } else {
-            f.debug_tuple("WithoutMultiplexor").field(&self.raw).finish()
-        }
-    }
-}
-#[cfg(feature = "defmt")]
-impl defmt::Format for WithoutMultiplexor {
-    fn format(&self, f: defmt::Formatter) {
-        defmt::write!(f, "WithoutMultiplexor {{ M0={:?} }}", self.m0(),);
-    }
-}
-#[cfg(feature = "arb")]
-impl<'a> Arbitrary<'a> for WithoutMultiplexor {
-    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
-        WithoutMultiplexor::new(u.int_in_range(0..=255)?)
             .map_err(|_| arbitrary::Error::IncorrectFormat)
     }
 }
