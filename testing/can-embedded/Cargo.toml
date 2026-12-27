@@ -10,10 +10,10 @@ arb = ["dep:arbitrary"]
 std = []
 
 [dependencies]
-arbitrary = { version = "1.4", optional = true }
-defmt = "1.1.1"
-embedded-can = "0.4.1"
+arbitrary = { workspace = true, optional = true }
+defmt.workspace = true
+embedded-can.workspace = true
 
 [build-dependencies]
-anyhow = "1.0.101"
-dbc-codegen = { path = "../.." }
+anyhow.workspace = true
+dbc-codegen.workspace = true

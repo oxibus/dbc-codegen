@@ -83,6 +83,8 @@ pub enum Messages {
     ScaledEnums(ScaledEnums),
     /// UnusualEnums
     UnusualEnums(UnusualEnums),
+    /// WideEnum
+    WideEnum(WideEnum),
     /// MultiplexedEnum
     MultiplexedEnum(MultiplexedEnum),
     /// LargerIntsWithOffsets
@@ -218,6 +220,7 @@ impl Messages {
             UnusualEnums::MESSAGE_ID => {
                 Messages::UnusualEnums(UnusualEnums::try_from(payload)?)
             }
+            WideEnum::MESSAGE_ID => Messages::WideEnum(WideEnum::try_from(payload)?),
             MultiplexedEnum::MESSAGE_ID => {
                 Messages::MultiplexedEnum(MultiplexedEnum::try_from(payload)?)
             }
@@ -10612,6 +10615,190 @@ impl From<UnusualEnumsWide> for i64 {
             UnusualEnumsWide::Min => -9223372036854775808,
             UnusualEnumsWide::Invalid => -1,
             UnusualEnumsWide::Other(x) => x,
+        }
+    }
+}
+/// WideEnum
+///
+/// - Standard ID: 1395 (0x573)
+/// - Size: 8 bytes
+/// - Transmitter: Sit
+#[derive(Clone, Copy)]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub struct WideEnum {
+    #[cfg_attr(feature = "serde", serde(with = "serde_bytes"))]
+    raw: [u8; 8],
+}
+impl WideEnum {
+    pub const MESSAGE_ID: embedded_can::Id = Id::Standard(
+        StandardId::new(0x573).unwrap(),
+    );
+    pub const MESSAGE_SIZE: usize = 8;
+    pub const UNSIGNED_MIN: u64 = 0_u64;
+    pub const UNSIGNED_MAX: u64 = 18446744073709551615_u64;
+    /// Constructs a new `WideEnum` message from values.
+    pub fn new(unsigned: WideEnumUnsigned) -> Result<Self, CanError> {
+        let mut res = Self { raw: [0x00; 8] };
+        res.set_unsigned(unsigned)?;
+        Ok(res)
+    }
+    /// Returns the raw `WideEnum` message payload.
+    pub fn raw(&self) -> &[u8; 8] {
+        &self.raw
+    }
+    /// Returns the value of `Unsigned`.
+    ///
+    /// - Min/Max: Not specified
+    /// - Unit: Not specified
+    /// - Receivers: Vector__XXX
+    #[inline(always)]
+    pub fn unsigned(&self) -> WideEnumUnsigned {
+        match self.unsigned_raw_val() {
+            0 => WideEnumUnsigned::Off,
+            18446744073709551614 => WideEnumUnsigned::Error,
+            18446744073709551615 => WideEnumUnsigned::Invalid,
+            _ => WideEnumUnsigned::Other(self.unsigned_phys_val()),
+        }
+    }
+    /// Returns the physical value of `Unsigned`, even if the raw value has a description.
+    ///
+    /// - Factor: 1
+    /// - Offset: 0
+    #[inline(always)]
+    pub fn unsigned_phys_val(&self) -> u64 {
+        self.unsigned_raw_val()
+    }
+    /// Returns the raw value of `Unsigned`.
+    ///
+    /// - Start bit: 0
+    /// - Signal size: 64 bits
+    /// - Byte order: LittleEndian
+    /// - Value type: Unsigned
+    #[inline(always)]
+    pub fn unsigned_raw_val(&self) -> u64 {
+        u64::from(self.raw[0]) | (u64::from(self.raw[1]) << 8)
+            | (u64::from(self.raw[2]) << 16) | (u64::from(self.raw[3]) << 24)
+            | (u64::from(self.raw[4]) << 32) | (u64::from(self.raw[5]) << 40)
+            | (u64::from(self.raw[6]) << 48) | (u64::from(self.raw[7]) << 56)
+    }
+    /// Sets the raw value of `Unsigned`.
+    #[inline(always)]
+    pub fn set_unsigned_raw_val(&mut self, value: u64) {
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (value >> 56).to_le_bytes()[0];
+    }
+    /// Sets the value of `Unsigned`.
+    #[inline(always)]
+    pub fn set_unsigned(&mut self, value: WideEnumUnsigned) -> Result<(), CanError> {
+        match value {
+            WideEnumUnsigned::Off => self.set_unsigned_raw_val(0),
+            WideEnumUnsigned::Error => self.set_unsigned_raw_val(18446744073709551614),
+            WideEnumUnsigned::Invalid => self.set_unsigned_raw_val(18446744073709551615),
+            WideEnumUnsigned::Other(v) => self.set_unsigned_phys_val(v)?,
+        }
+        Ok(())
+    }
+    /// Sets the physical value of `Unsigned`.
+    #[inline(always)]
+    pub fn set_unsigned_phys_val(&mut self, value: u64) -> Result<(), CanError> {
+        self.raw[0] = value.to_le_bytes()[0];
+        self.raw[1] = (value >> 8).to_le_bytes()[0];
+        self.raw[2] = (value >> 16).to_le_bytes()[0];
+        self.raw[3] = (value >> 24).to_le_bytes()[0];
+        self.raw[4] = (value >> 32).to_le_bytes()[0];
+        self.raw[5] = (value >> 40).to_le_bytes()[0];
+        self.raw[6] = (value >> 48).to_le_bytes()[0];
+        self.raw[7] = (value >> 56).to_le_bytes()[0];
+        Ok(())
+    }
+}
+impl core::convert::TryFrom<&[u8]> for WideEnum {
+    type Error = CanError;
+    #[inline(always)]
+    fn try_from(payload: &[u8]) -> Result<Self, Self::Error> {
+        if payload.len() != 8 {
+            return Err(CanError::InvalidPayloadSize);
+        }
+        let mut raw = [0u8; 8];
+        raw.copy_from_slice(&payload[..8]);
+        Ok(Self { raw })
+    }
+}
+impl embedded_can::Frame for WideEnum {
+    fn new(id: impl Into<Id>, data: &[u8]) -> Option<Self> {
+        if id.into() != Self::MESSAGE_ID { None } else { data.try_into().ok() }
+    }
+    fn new_remote(_id: impl Into<Id>, _dlc: usize) -> Option<Self> {
+        unimplemented!()
+    }
+    fn is_extended(&self) -> bool {
+        match Self::MESSAGE_ID {
+            Id::Standard(_) => false,
+            Id::Extended(_) => true,
+        }
+    }
+    fn is_remote_frame(&self) -> bool {
+        false
+    }
+    fn id(&self) -> Id {
+        Self::MESSAGE_ID
+    }
+    fn dlc(&self) -> usize {
+        self.raw.len()
+    }
+    fn data(&self) -> &[u8] {
+        &self.raw
+    }
+}
+impl core::fmt::Debug for WideEnum {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        if f.alternate() {
+            f.debug_struct("WideEnum").field("unsigned", &self.unsigned()).finish()
+        } else {
+            f.debug_tuple("WideEnum").field(&self.raw).finish()
+        }
+    }
+}
+#[cfg(feature = "defmt")]
+impl defmt::Format for WideEnum {
+    fn format(&self, f: defmt::Formatter) {
+        defmt::write!(f, "WideEnum {{ Unsigned={:?} }}", self.unsigned(),);
+    }
+}
+#[cfg(feature = "arb")]
+impl<'a> Arbitrary<'a> for WideEnum {
+    fn arbitrary(u: &mut Unstructured<'a>) -> Result<Self, arbitrary::Error> {
+        WideEnum::new(WideEnumUnsigned::Other(u.int_in_range(0..=18446744073709551615)?))
+            .map_err(|_| arbitrary::Error::IncorrectFormat)
+    }
+}
+/// Defined values for Unsigned
+#[derive(Clone, Copy, PartialEq)]
+#[derive(Debug)]
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
+#[cfg_attr(feature = "serde", derive(Serialize))]
+#[cfg_attr(feature = "serde", derive(Deserialize))]
+pub enum WideEnumUnsigned {
+    Off,
+    Error,
+    Invalid,
+    /// The physical value, if the raw value has no description.
+    Other(u64),
+}
+impl From<WideEnumUnsigned> for u64 {
+    fn from(val: WideEnumUnsigned) -> u64 {
+        match val {
+            WideEnumUnsigned::Off => 0,
+            WideEnumUnsigned::Error => 18446744073709551614,
+            WideEnumUnsigned::Invalid => 18446744073709551615,
+            WideEnumUnsigned::Other(x) => x,
         }
     }
 }

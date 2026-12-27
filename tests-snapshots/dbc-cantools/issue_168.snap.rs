@@ -51,6 +51,7 @@ impl Foo {
         ExtendedId::new(0x12330).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 100;
     pub const FOO_MIN: f32 = 229.53_f32;
     pub const FOO_MAX: f32 = 270.47_f32;
     pub const BAR_MIN: f32 = 0_f32;
@@ -440,6 +441,7 @@ impl Bar {
         ExtendedId::new(0x12332).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 4;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 100;
     pub const BINARY32_MIN: f32 = f32::MIN;
     pub const BINARY32_MAX: f32 = f32::MAX;
     /// Constructs a new `Bar` message from values.
@@ -550,6 +552,7 @@ impl CanFd {
         ExtendedId::new(0x12333).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 64;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 100;
     pub const FIE_MIN: u64 = 0_u64;
     pub const FIE_MAX: u64 = 18446744073709551615_u64;
     pub const FAS_MIN: u64 = 0_u64;
@@ -716,6 +719,7 @@ impl Foobar {
         StandardId::new(0x30c).unwrap(),
     );
     pub const MESSAGE_SIZE: usize = 8;
+    pub const MESSAGE_CYCLE_TIME_MS: u32 = 100;
     pub const ACC_02_CRC_MIN: i16 = 0_i16;
     pub const ACC_02_CRC_MAX: i16 = 1_i16;
     /// Constructs a new `FOOBAR` message from values.

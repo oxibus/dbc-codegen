@@ -43,7 +43,7 @@ fn infinite_scaling() {
     }
 }
 
-/// The pseudo message can have the same ID as a real one, and signals that are not supported.
+/// The pseudo message can have signals that are not supported, or with the same names as real ones.
 #[test]
 fn independent_signals_are_ignored() {
     let code = try_generate(
@@ -53,12 +53,14 @@ fn independent_signals_are_ignored() {
 BO_ 0 Msg: 8 ECU
  SG_ Sig : 0|8@1+ (1,0) [0|0] "" ECU
 
+VAL_ 1073741824 Sig 1 "Unused" ;
 VAL_ 0 Sig 1 "On" ;
 VAL_ 0 Sig 1 "Repeated" ;"#,
     )
     .unwrap();
     assert_eq!(code.matches("pub enum MsgSig ").count(), 1);
-    assert!(code.contains("On,") && !code.contains("Repeated"));
+    assert!(code.contains("On,"));
+    assert!(!code.contains("Unused") && !code.contains("Repeated"));
 }
 
 /// Rust does not allow a single `\r` in documentation.
