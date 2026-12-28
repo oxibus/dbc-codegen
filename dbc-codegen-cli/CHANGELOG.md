@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.5.0](https://github.com/oxibus/dbc-codegen/compare/v0.4.0...v0.5.0) - 2026-12-28
 
+The generated code has breaking changes, so follow the [upgrade notes](https://github.com/oxibus/dbc-codegen/blob/v0.5.0/CHANGELOG.md#upgrading-from-04) after generating it again. The command line arguments are the same.
+
+- Files that are not valid UTF-8 are read as Windows-1252, with a warning.
+- If there is an error, the existing output file is not changed.
+- Parsing errors show the location in the DBC file.
+
 ### Added
 
 - [**breaking**] make signal names in errors optional ([#256](https://github.com/oxibus/dbc-codegen/pull/256))
