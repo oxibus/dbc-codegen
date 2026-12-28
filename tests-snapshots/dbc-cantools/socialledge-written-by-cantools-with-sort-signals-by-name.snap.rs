@@ -337,7 +337,7 @@ impl IoDebug {
         if !(value > -0.5_f32 && value < 255.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: IoDebug::MESSAGE_ID,
-                signal: "IO_DEBUG_test_float",
+                signal: Some("IO_DEBUG_test_float"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -529,7 +529,7 @@ impl MotorCmd {
         if !(0_u8..=9_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MotorCmd::MESSAGE_ID,
-                signal: "MOTOR_CMD_drive",
+                signal: Some("MOTOR_CMD_drive"),
             });
         }
         self.raw[0] = (self.raw[0] & 0x0f) | ((value << 4) & 0xf0);
@@ -571,7 +571,7 @@ impl MotorCmd {
         if !(-5_i8..=5_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MotorCmd::MESSAGE_ID,
-                signal: "MOTOR_CMD_steer",
+                signal: Some("MOTOR_CMD_steer"),
             });
         }
         let factor = 1;
@@ -581,7 +581,7 @@ impl MotorCmd {
             .filter(|v| (-8..=7).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MotorCmd::MESSAGE_ID,
-                signal: "MOTOR_CMD_steer",
+                signal: Some("MOTOR_CMD_steer"),
             })?;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -696,7 +696,7 @@ impl MotorStatus {
         if !(value > -0.5_f32 && value < 65535.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MotorStatus::MESSAGE_ID,
-                signal: "MOTOR_STATUS_speed_kph",
+                signal: Some("MOTOR_STATUS_speed_kph"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -858,7 +858,7 @@ impl SensorSonars {
         if !(0..=4095).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
-                signal: "SENSOR_SONARS_err_count",
+                signal: Some("SENSOR_SONARS_err_count"),
             });
         }
         self.raw[0] = (self.raw[0] & 0x0f) | ((value.to_le_bytes()[0] << 4) & 0xf0);
@@ -914,7 +914,7 @@ impl SensorSonars {
         if !(0..=15).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
-                signal: "SENSOR_SONARS_mux",
+                signal: Some("SENSOR_SONARS_mux"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -1051,7 +1051,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
         if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
-                signal: "SENSOR_SONARS_left",
+                signal: Some("SENSOR_SONARS_left"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1099,7 +1099,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
         if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
-                signal: "SENSOR_SONARS_middle",
+                signal: Some("SENSOR_SONARS_middle"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1147,7 +1147,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
         if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
-                signal: "SENSOR_SONARS_rear",
+                signal: Some("SENSOR_SONARS_rear"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1195,7 +1195,7 @@ impl SensorSonarsSensorSonarsMuxM0 {
         if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
-                signal: "SENSOR_SONARS_right",
+                signal: Some("SENSOR_SONARS_right"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1260,7 +1260,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
-                signal: "SENSOR_SONARS_no_filt_left",
+                signal: Some("SENSOR_SONARS_no_filt_left"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1311,7 +1311,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
-                signal: "SENSOR_SONARS_no_filt_middle",
+                signal: Some("SENSOR_SONARS_no_filt_middle"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1362,7 +1362,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
-                signal: "SENSOR_SONARS_no_filt_rear",
+                signal: Some("SENSOR_SONARS_no_filt_rear"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1413,7 +1413,7 @@ impl SensorSonarsSensorSonarsMuxM1 {
         if !(value > -0.5_f32 && value < 4095.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SensorSonars::MESSAGE_ID,
-                signal: "SENSOR_SONARS_no_filt_right",
+                signal: Some("SENSOR_SONARS_no_filt_right"),
             });
         }
         let value = (value + 0.49999997_f32) as u16;
@@ -1432,8 +1432,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

@@ -128,7 +128,7 @@ impl ControlCmd {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
-                signal: "CRC8_CMD1",
+                signal: Some("CRC8_CMD1"),
             });
         }
         self.raw[0] = value;
@@ -167,7 +167,7 @@ impl ControlCmd {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
-                signal: "Counter_CMD1",
+                signal: Some("Counter_CMD1"),
             });
         }
         self.raw[6] = (self.raw[6] & 0xf0) | (value & 0x0f);
@@ -206,7 +206,7 @@ impl ControlCmd {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
-                signal: "TargetMotorID_CMD1",
+                signal: Some("TargetMotorID_CMD1"),
             });
         }
         self.raw[1] = (self.raw[1] & 0xcf) | ((value << 4) & 0x30);
@@ -275,7 +275,7 @@ impl ControlCmd {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
-                signal: "TargetMode",
+                signal: Some("TargetMode"),
             });
         }
         self.raw[1] = (self.raw[1] & 0xf8) | (value & 0x07);
@@ -324,7 +324,7 @@ impl ControlCmd {
         if !(-450_f32..=450_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
-                signal: "PositionCmd_64",
+                signal: Some("PositionCmd_64"),
             });
         }
         let factor = 0.0154286_f32;
@@ -379,7 +379,7 @@ impl ControlCmd {
         if !(-8.000015_f32..=8.000015_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
-                signal: "TorqueCommand_8",
+                signal: Some("TorqueCommand_8"),
             });
         }
         let factor = 0.0166667_f32;
@@ -434,7 +434,7 @@ impl ControlCmd {
         if !(0_f32..=8_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlCmd::MESSAGE_ID,
-                signal: "TorqueCloseLoopMax_32",
+                signal: Some("TorqueCloseLoopMax_32"),
             });
         }
         let factor = 0.186666_f32;
@@ -579,7 +579,7 @@ impl LimitsCmd {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LimitsCmd::MESSAGE_ID,
-                signal: "CRC8_CMD2",
+                signal: Some("CRC8_CMD2"),
             });
         }
         self.raw[0] = value;
@@ -618,7 +618,7 @@ impl LimitsCmd {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: LimitsCmd::MESSAGE_ID,
-                signal: "Counter_CMD2",
+                signal: Some("Counter_CMD2"),
             });
         }
         self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
@@ -804,7 +804,7 @@ impl ControlStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
-                signal: "CRC8_STAT1",
+                signal: Some("CRC8_STAT1"),
             });
         }
         self.raw[0] = value;
@@ -843,7 +843,7 @@ impl ControlStatus {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
-                signal: "Counter_STAT1",
+                signal: Some("Counter_STAT1"),
             });
         }
         self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
@@ -889,7 +889,7 @@ impl ControlStatus {
         if !(-8_f32..=8_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
-                signal: "TorqueActual",
+                signal: Some("TorqueActual"),
             });
         }
         let factor = 0.015625_f32;
@@ -898,7 +898,7 @@ impl ControlStatus {
         if !(value > -512.5_f32 && value < 511.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
-                signal: "TorqueActual",
+                signal: Some("TorqueActual"),
             });
         }
         let value = (value + 0.49999997_f32.copysign(value)) as i16;
@@ -944,7 +944,7 @@ impl ControlStatus {
         if !(0_f32..=8_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
-                signal: "TorqueCloseLoopActual",
+                signal: Some("TorqueCloseLoopActual"),
             });
         }
         let factor = 0.125_f32;
@@ -953,7 +953,7 @@ impl ControlStatus {
         if !(value > -0.5_f32 && value < 63.5_f32) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: ControlStatus::MESSAGE_ID,
-                signal: "TorqueCloseLoopActual",
+                signal: Some("TorqueCloseLoopActual"),
             });
         }
         let value = (value + 0.49999997_f32) as u8;
@@ -1069,7 +1069,7 @@ impl SystemStatus {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SystemStatus::MESSAGE_ID,
-                signal: "CRC8_STAT2",
+                signal: Some("CRC8_STAT2"),
             });
         }
         self.raw[0] = value;
@@ -1108,7 +1108,7 @@ impl SystemStatus {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SystemStatus::MESSAGE_ID,
-                signal: "Counter_STAT2",
+                signal: Some("Counter_STAT2"),
             });
         }
         self.raw[1] = (self.raw[1] & 0x0f) | ((value << 4) & 0xf0);
@@ -1149,7 +1149,7 @@ impl SystemStatus {
         if !(-60_i16..=195_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: SystemStatus::MESSAGE_ID,
-                signal: "ChipTemp",
+                signal: Some("ChipTemp"),
             });
         }
         let factor = 1;
@@ -1159,7 +1159,7 @@ impl SystemStatus {
             .filter(|v| (0..=255).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: SystemStatus::MESSAGE_ID,
-                signal: "ChipTemp",
+                signal: Some("ChipTemp"),
             })?;
         let value = value as u8;
         self.raw[2] = value;
@@ -1273,7 +1273,7 @@ impl TorqueSensorData {
         if !(0_u8..=255_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TorqueSensorData::MESSAGE_ID,
-                signal: "CRC8_DATA1",
+                signal: Some("CRC8_DATA1"),
             });
         }
         self.raw[0] = value;
@@ -1312,7 +1312,7 @@ impl TorqueSensorData {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TorqueSensorData::MESSAGE_ID,
-                signal: "Counter_DATA1",
+                signal: Some("Counter_DATA1"),
             });
         }
         self.raw[1] = (self.raw[1] & 0xf0) | (value & 0x0f);
@@ -1360,7 +1360,7 @@ impl TorqueSensorData {
         if !(-20_f32..=20_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: TorqueSensorData::MESSAGE_ID,
-                signal: "TorqueSense",
+                signal: Some("TorqueSense"),
             });
         }
         let factor = 0.01_f32;
@@ -1420,8 +1420,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

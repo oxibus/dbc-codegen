@@ -108,7 +108,7 @@ impl Message1 {
         if !(0..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message1::MESSAGE_ID,
-                signal: "Multiplexor",
+                signal: Some("Multiplexor"),
             });
         }
         self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
@@ -1040,7 +1040,7 @@ impl Message2 {
         if !(0..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message2::MESSAGE_ID,
-                signal: "Multiplexor",
+                signal: Some("Multiplexor"),
             });
         }
         self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
@@ -1880,7 +1880,7 @@ impl Message3 {
         if !(0..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message3::MESSAGE_ID,
-                signal: "Multiplexor",
+                signal: Some("Multiplexor"),
             });
         }
         self.raw[0] = (self.raw[0] & 0x03) | ((value << 2) & 0xfc);
@@ -2095,8 +2095,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

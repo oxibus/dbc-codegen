@@ -94,6 +94,11 @@ pub struct Config<'a> {
     #[builder(default = FeatureConfig::Always)]
     pub check_ranges: FeatureConfig<'a>,
 
+    /// Optional: Store signal names in `CanError::ParameterOutOfRange`. They make errors easier to
+    /// understand, but need space in the binary. Without them, `signal` is `None`. Default: `Always`
+    #[builder(default = FeatureConfig::Always)]
+    pub error_signal_names: FeatureConfig<'a>,
+
     /// Optional: Allow dead code in the generated module. Default: `false`.
     #[builder(default)]
     pub allow_dead_code: bool,
@@ -948,7 +953,8 @@ impl Config<'_> {
             "{visibility}fn set_{accessor}(&mut self, value: {param_type}) -> Result<(), CanError> {{",
         )?;
         if let Some(variants) = variants {
-            render_set_variant(w, signal, msg, variants)?;
+            let err = self.out_of_range_error(msg, signal);
+            render_set_variant(w, signal, msg, variants, &err)?;
         } else {
             self.render_set_signal_body(w, signal, dbc, msg)?;
         }
@@ -976,6 +982,7 @@ impl Config<'_> {
         msg: &Message,
     ) -> Result<()> {
         let physical_typ = physical_type(dbc, msg, signal);
+        let err = self.out_of_range_error(msg, signal);
         // Without limits, `signal_to_payload` still checks that the value fits into the signal
         let has_check = physical_typ != ValType::Bool && has_limits(signal);
         if has_check {
@@ -991,7 +998,6 @@ impl Config<'_> {
                     get_setter_limits(signal, typ)
                 }
                 .context("signal limits")?;
-                let err = out_of_range_error(msg, signal);
                 writeln!(
                     w,
                     "if !({min}_{typ}..={max}_{typ}).contains(&value) {{ return Err({err}); }}"
@@ -999,10 +1005,10 @@ impl Config<'_> {
             }
         }
         if is_ieee_float(dbc, msg, signal) {
-            return ieee_float_to_payload(w, signal, msg, physical_typ);
+            return ieee_float_to_payload(w, signal, msg, physical_typ, &err);
         }
         let range_checked = has_check && matches!(self.check_ranges, FeatureConfig::Always);
-        signal_to_payload(w, signal, msg, range_checked).context("signal to payload")?;
+        signal_to_payload(w, signal, msg, range_checked, &err).context("signal to payload")?;
 
         Ok(())
     }
@@ -1253,6 +1259,7 @@ fn render_set_variant(
     signal: &Signal,
     msg: &Message,
     variants: &[ValDescription],
+    err: &str,
 ) -> Result<()> {
     let field = signal.field_name();
     let enum_type = enum_name(msg, signal);
@@ -1273,11 +1280,7 @@ fn render_set_variant(
             DescribedValues::Several(values) => {
                 let pattern = any_of_pattern(values);
                 writeln!(w, "{enum_type}::{name}(v @ {pattern}) => v,")?;
-                writeln!(
-                    w,
-                    "{enum_type}::{name}(_) => return Err({}),",
-                    out_of_range_error(msg, signal),
-                )?;
+                writeln!(w, "{enum_type}::{name}(_) => return Err({err}),")?;
             }
         }
     }
@@ -1505,13 +1508,13 @@ fn ieee_float_to_payload(
     signal: &Signal,
     msg: &Message,
     typ: ValType,
+    err: &str,
 ) -> Result<()> {
     if !is_unscaled(signal) {
         writeln!(w, "let factor = {};", typ.float_literal(signal.factor))?;
         writeln!(w, "let offset = {};", typ.float_literal(signal.offset))?;
         writeln!(w, "let raw = (value - offset) / factor;")?;
         // Infinity and NaN are valid, but scaling must not turn a finite value into them
-        let err = out_of_range_error(msg, signal);
         writeln!(
             w,
             "if value.is_finite() && !raw.is_finite() {{ return Err({err}); }}"
@@ -1608,15 +1611,6 @@ fn read_fn(signal: &Signal, msg: &Message, signed: bool) -> Result<String> {
     bit_access::read_expr(signal.byte_order, start, end, size, signed)
 }
 
-/// Expression creating the error for a value that the signal cannot have.
-fn out_of_range_error(msg: &Message, signal: &Signal) -> String {
-    format!(
-        "CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID, signal: {:?} }}",
-        msg.type_name(),
-        signal.name,
-    )
-}
-
 /// Keeps the raw limits finite, even if the factor is zero.
 const MAX_EXTRA_BITS: f64 = 100.0;
 
@@ -1627,12 +1621,12 @@ fn signal_to_payload(
     signal: &Signal,
     msg: &Message,
     range_checked: bool,
+    err: &str,
 ) -> Result<()> {
     let (low, high) =
         get_signal_raw_range(signal).context("only signals of 1 to 64 bits are supported")?;
     let typ = ValType::from_signal(signal);
     let raw_typ = ValType::from_signal_int(signal);
-    let err = out_of_range_error(msg, signal);
     match typ {
         ValType::Bool => {
             // Map boolean to byte so we can pack it
@@ -2094,8 +2088,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
@@ -2133,7 +2128,7 @@ impl core::fmt::Display for CanError {
             Self::ParameterOutOfRange { message_id, signal } => {
                 defmt::write!(
                     f,
-                    "ParameterOutOfRange {{ message_id: {}, signal: {=str} }}",
+                    "ParameterOutOfRange {{ message_id: {}, signal: {} }}",
                     FormatId(message_id),
                     signal
                 );
@@ -2429,6 +2424,23 @@ impl Config<'_> {
         // Generate everything first to keep the existing file in case of an error
         let code = self.generate()?;
         fs::write(path, code).with_context(|| format!("could not write `{}`", path.display()))
+    }
+
+    /// Expression creating the error for a value that the signal cannot have.
+    fn out_of_range_error(&self, msg: &Message, signal: &Signal) -> String {
+        let name = &signal.name;
+        let name = match self.error_signal_names {
+            FeatureConfig::Always => format!("Some({name:?})"),
+            // The type of the field does not depend on the feature, so the same code can use both
+            FeatureConfig::Gated(gate) => {
+                format!("cfg!(feature = {gate:?}).then_some({name:?})")
+            }
+            FeatureConfig::Never => "None".to_string(),
+        };
+        format!(
+            "CanError::ParameterOutOfRange {{ message_id: {}::MESSAGE_ID, signal: {name} }}",
+            msg.type_name(),
+        )
     }
 
     /// Initial value of all payload bytes in new messages.

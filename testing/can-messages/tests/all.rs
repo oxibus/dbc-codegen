@@ -39,7 +39,7 @@ fn check_range_value_error() {
         result.unwrap_err(),
         CanError::ParameterOutOfRange {
             message_id: Id::Standard(StandardId::new(512).unwrap()),
-            signal: "Four",
+            signal: Some("Four"),
         }
     );
 }
@@ -425,14 +425,14 @@ fn offset_integers() {
         m.set_twelve(-2000),
         Err(CanError::ParameterOutOfRange {
             message_id: Id::Standard(StandardId::new(1338).unwrap()),
-            signal: "Twelve",
+            signal: Some("Twelve"),
         })
     );
     assert_eq!(
         m.set_sixteen(65536),
         Err(CanError::ParameterOutOfRange {
             message_id: Id::Standard(StandardId::new(1338).unwrap()),
-            signal: "Sixteen",
+            signal: Some("Sixteen"),
         })
     );
 }
@@ -477,7 +477,7 @@ fn enum_setters_and_getters_are_symmetrical() {
         bar.set_three(BarThree::Other(8)),
         Err(CanError::ParameterOutOfRange {
             message_id: Id::Standard(StandardId::new(512).unwrap()),
-            signal: "Three",
+            signal: Some("Three"),
         })
     );
 }
@@ -685,7 +685,7 @@ fn undescribed_values_of_duplicate_descriptions_are_an_error() {
     let err = |signal| {
         Err(CanError::ParameterOutOfRange {
             message_id: ScaledEnums::MESSAGE_ID,
-            signal,
+            signal: Some(signal),
         })
     };
     let mut m = ScaledEnums::try_from([9; 5].as_slice()).unwrap();
@@ -744,7 +744,7 @@ fn scaled_bits() {
     let err = |signal| {
         Err(CanError::ParameterOutOfRange {
             message_id: ScaledBits::MESSAGE_ID,
-            signal,
+            signal: Some(signal),
         })
     };
     assert_eq!(
@@ -765,7 +765,7 @@ fn enum_physical_values() {
         m.set_state_phys_val(64.0),
         Err(CanError::ParameterOutOfRange {
             message_id: ScaledSignals::MESSAGE_ID,
-            signal: "State",
+            signal: Some("State"),
         })
     );
 
@@ -785,7 +785,7 @@ fn negative_factor_setter_overflow_is_an_error() {
         m.set_negated(i16::MIN),
         Err(CanError::ParameterOutOfRange {
             message_id: ScaledSignals::MESSAGE_ID,
-            signal: "Negated",
+            signal: Some("Negated"),
         })
     );
     assert_eq!(m.negated(), -255);
@@ -796,7 +796,7 @@ fn setters_reject_values_not_fitting_the_signal() {
     let err = |signal| {
         Err(CanError::ParameterOutOfRange {
             message_id: RangesWiderThanSignals::MESSAGE_ID,
-            signal,
+            signal: Some(signal),
         })
     };
     let mut m = RangesWiderThanSignals::try_from([0; 16].as_slice()).unwrap();
@@ -919,7 +919,7 @@ fn ieee_floats() {
             m.set_scaled(value),
             Err(CanError::ParameterOutOfRange {
                 message_id: IeeeFloats::MESSAGE_ID,
-                signal: "Scaled",
+                signal: Some("Scaled"),
             })
         );
     }
@@ -935,7 +935,7 @@ fn ieee_float_scaling_overflow_is_an_error() {
         m.set_half(3.0e38),
         Err(CanError::ParameterOutOfRange {
             message_id: ScaledFloats::MESSAGE_ID,
-            signal: "Half",
+            signal: Some("Half"),
         })
     );
     assert_eq!(m.half(), 1.5);
@@ -961,7 +961,7 @@ fn setters_accept_the_values_of_getters_at_the_limits() {
     let err = |signal| {
         Err(CanError::ParameterOutOfRange {
             message_id: InexactLimits::MESSAGE_ID,
-            signal,
+            signal: Some(signal),
         })
     };
     assert_eq!(m.set_tenth(62.32), err("Tenth"));
@@ -977,7 +977,7 @@ fn scaled_integers_are_rounded_to_the_nearest_raw_value() {
     let err = |signal| {
         Err(CanError::ParameterOutOfRange {
             message_id: ScaledIntegers::MESSAGE_ID,
-            signal,
+            signal: Some(signal),
         })
     };
     let mut m = ScaledIntegers::try_from([0; 4].as_slice()).unwrap();
@@ -1070,7 +1070,7 @@ fn unspecified_limits_only_reject_values_not_fitting_the_signal() {
     let err = |signal| {
         Err(CanError::ParameterOutOfRange {
             message_id: UnspecifiedLimits::MESSAGE_ID,
-            signal,
+            signal: Some(signal),
         })
     };
     let mut m = UnspecifiedLimits::new(1, -2048, 500, -64.0).unwrap();

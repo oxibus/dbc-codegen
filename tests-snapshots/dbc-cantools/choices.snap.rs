@@ -96,7 +96,7 @@ impl Foo {
             FooFoo::Reserved(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: Foo::MESSAGE_ID,
-                    signal: "Foo",
+                    signal: Some("Foo"),
                 });
             }
             FooFoo::Unused2 => 4,
@@ -104,7 +104,7 @@ impl Foo {
             FooFoo::Unused(_) => {
                 return Err(CanError::ParameterOutOfRange {
                     message_id: Foo::MESSAGE_ID,
-                    signal: "Foo",
+                    signal: Some("Foo"),
                 });
             }
             FooFoo::XÄ => 1,
@@ -121,7 +121,7 @@ impl Foo {
         if !(-128_i8..=127_i8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
-                signal: "Foo",
+                signal: Some("Foo"),
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -203,8 +203,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

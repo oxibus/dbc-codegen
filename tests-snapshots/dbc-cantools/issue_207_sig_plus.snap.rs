@@ -88,7 +88,7 @@ impl MyMsg {
         if !(-128_i16..=127_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
-                signal: "myExtraSigWithPlus",
+                signal: Some("myExtraSigWithPlus"),
             });
         }
         let factor = 1;
@@ -98,7 +98,7 @@ impl MyMsg {
             .filter(|v| (-128..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
-                signal: "myExtraSigWithPlus",
+                signal: Some("myExtraSigWithPlus"),
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -141,7 +141,7 @@ impl MyMsg {
         if !(-128_i16..=127_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
-                signal: "myNormalSig",
+                signal: Some("myNormalSig"),
             });
         }
         let factor = 1;
@@ -151,7 +151,7 @@ impl MyMsg {
             .filter(|v| (-128..=127).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: MyMsg::MESSAGE_ID,
-                signal: "myNormalSig",
+                signal: Some("myNormalSig"),
             })?;
         let value = value as i8;
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -206,8 +206,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

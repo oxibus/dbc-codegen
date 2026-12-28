@@ -107,7 +107,7 @@ impl Aft1psi2 {
         if !(0_f32..=6425.5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
-                signal: "HtrRes",
+                signal: Some("HtrRes"),
             });
         }
         let factor = 0.1_f32;
@@ -154,7 +154,7 @@ impl Aft1psi2 {
         if !(0_u32..=62500_u32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
-                signal: "MaxRes",
+                signal: Some("MaxRes"),
             });
         }
         let factor = 250;
@@ -167,7 +167,7 @@ impl Aft1psi2 {
             .filter(|v| (0..=65535).contains(v))
             .ok_or(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
-                signal: "MaxRes",
+                signal: Some("MaxRes"),
             })?;
         let value = value as u16;
         self.raw[4] = value.to_le_bytes()[0];
@@ -211,7 +211,7 @@ impl Aft1psi2 {
         if !(-273_f32..=1734.9688_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
-                signal: "Temp",
+                signal: Some("Temp"),
             });
         }
         let factor = 0.03125_f32;
@@ -255,7 +255,7 @@ impl Aft1psi2 {
         if !(0_u8..=250_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
-                signal: "RegenFailedCount",
+                signal: Some("RegenFailedCount"),
             });
         }
         self.raw[1] = value;
@@ -294,7 +294,7 @@ impl Aft1psi2 {
         if !(0_u8..=3_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
-                signal: "PwrSupply",
+                signal: Some("PwrSupply"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xcf) | ((value << 4) & 0x30);
@@ -333,7 +333,7 @@ impl Aft1psi2 {
         if !(0_u8..=15_u8).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Aft1psi2::MESSAGE_ID,
-                signal: "DetectionStatus",
+                signal: Some("DetectionStatus"),
             });
         }
         self.raw[0] = (self.raw[0] & 0xf0) | (value & 0x0f);
@@ -387,8 +387,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

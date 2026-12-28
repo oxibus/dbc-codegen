@@ -153,7 +153,7 @@ impl Message378910 {
         if !(-4..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
-                signal: "s3big",
+                signal: Some("s3big"),
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -193,7 +193,7 @@ impl Message378910 {
         if !(-4..=3).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
-                signal: "s3",
+                signal: Some("s3"),
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -237,7 +237,7 @@ impl Message378910 {
         if !(-512..=511).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
-                signal: "s10big",
+                signal: Some("s10big"),
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -315,7 +315,7 @@ impl Message378910 {
         if !(-64..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
-                signal: "s7big",
+                signal: Some("s7big"),
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -357,7 +357,7 @@ impl Message378910 {
         if !(-256..=255).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
-                signal: "s9",
+                signal: Some("s9"),
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -434,7 +434,7 @@ impl Message378910 {
         if !(-64..=63).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message378910::MESSAGE_ID,
-                signal: "s7",
+                signal: Some("s7"),
             });
         }
         let value = u8::from_ne_bytes(value.to_ne_bytes());
@@ -547,7 +547,7 @@ impl Message63big1 {
         if !(-4611686018427387904..=4611686018427387903).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message63big1::MESSAGE_ID,
-                signal: "s63big",
+                signal: Some("s63big"),
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
@@ -667,7 +667,7 @@ impl Message631 {
         if !(-4611686018427387904..=4611686018427387903).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message631::MESSAGE_ID,
-                signal: "s63",
+                signal: Some("s63"),
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
@@ -787,7 +787,7 @@ impl Message63big {
         if !(-4611686018427387904..=4611686018427387903).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message63big::MESSAGE_ID,
-                signal: "s63big",
+                signal: Some("s63big"),
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
@@ -907,7 +907,7 @@ impl Message63 {
         if !(-4611686018427387904..=4611686018427387903).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message63::MESSAGE_ID,
-                signal: "s63",
+                signal: Some("s63"),
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
@@ -1127,7 +1127,7 @@ impl Message33big {
         if !(-4294967296..=4294967295).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message33big::MESSAGE_ID,
-                signal: "s33big",
+                signal: Some("s33big"),
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
@@ -1359,7 +1359,7 @@ impl Message64 {
         if !(-9223372036854775808_i64..=9223372036854775807_i64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message64::MESSAGE_ID,
-                signal: "s64",
+                signal: Some("s64"),
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
@@ -1476,7 +1476,7 @@ impl Message33 {
         if !(-4294967296_i64..=4294967295_i64).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Message33::MESSAGE_ID,
-                signal: "s33",
+                signal: Some("s33"),
             });
         }
         let value = u64::from_ne_bytes(value.to_ne_bytes());
@@ -1639,8 +1639,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc

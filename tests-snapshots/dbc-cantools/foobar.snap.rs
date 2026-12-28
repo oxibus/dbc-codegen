@@ -110,7 +110,7 @@ impl Foo {
         if !(229.53_f32..=270.47_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
-                signal: "Foo",
+                signal: Some("Foo"),
             });
         }
         let factor = 0.01_f32;
@@ -172,7 +172,7 @@ impl Foo {
         if !(0_f32..=5_f32).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
-                signal: "Bar",
+                signal: Some("Bar"),
             });
         }
         let factor = 0.1_f32;
@@ -181,7 +181,7 @@ impl Foo {
         if value.is_finite() && !raw.is_finite() {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foo::MESSAGE_ID,
-                signal: "Bar",
+                signal: Some("Bar"),
             });
         }
         let value = raw;
@@ -298,7 +298,7 @@ impl Fum {
         if !(0_i16..=10_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Fum::MESSAGE_ID,
-                signal: "Fum",
+                signal: Some("Fum"),
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -363,7 +363,7 @@ impl Fum {
         if !(0_i16..=8_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Fum::MESSAGE_ID,
-                signal: "Fam",
+                signal: Some("Fam"),
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -768,7 +768,7 @@ impl Foobar {
         if !(0_i16..=1_i16).contains(&value) {
             return Err(CanError::ParameterOutOfRange {
                 message_id: Foobar::MESSAGE_ID,
-                signal: "ACC_02_CRC",
+                signal: Some("ACC_02_CRC"),
             });
         }
         let value = u16::from_ne_bytes(value.to_ne_bytes());
@@ -824,8 +824,9 @@ pub enum CanError {
     ParameterOutOfRange {
         /// dbc message id
         message_id: embedded_can::Id,
-        /// dbc signal name, with a number if it was renamed to avoid a name clash
-        signal: &'static str,
+        /// dbc signal name, with a number if it was renamed to avoid a name clash.
+        /// `None` if `error_signal_names` is disabled in the code generator.
+        signal: Option<&'static str>,
     },
     InvalidPayloadSize,
     /// Multiplexor value not defined in the dbc
