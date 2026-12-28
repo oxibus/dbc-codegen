@@ -7,6 +7,58 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0](https://github.com/oxibus/dbc-codegen/compare/v0.4.0...v0.5.0) - 2026-12-28
+
+### Added
+
+- [**breaking**] make signal names in errors optional ([#256](https://github.com/oxibus/dbc-codegen/pull/256))
+- [**breaking**] convert scaled and inverted enums with `phys_val()` instead of `From` ([#255](https://github.com/oxibus/dbc-codegen/pull/255))
+- show where and why parsing a DBC file failed ([#241](https://github.com/oxibus/dbc-codegen/pull/241))
+- implement `defmt::Format` for `CanError` ([#240](https://github.com/oxibus/dbc-codegen/pull/240))
+- add physical value accessors to enum signals ([#237](https://github.com/oxibus/dbc-codegen/pull/237))
+- support IEEE 754 float signals ([#230](https://github.com/oxibus/dbc-codegen/pull/230))
+- derive `Clone` and `Copy` for `Messages` and multiplexed types ([#233](https://github.com/oxibus/dbc-codegen/pull/233))
+- share `CanError` between several DBC files ([#232](https://github.com/oxibus/dbc-codegen/pull/232))
+- [**breaking**] generate native shift/mask signal accessors instead of `bitvec` ([#218](https://github.com/oxibus/dbc-codegen/pull/218))
+
+### Fixed
+
+- round integer signals, and accept the values of getters at the limits ([#243](https://github.com/oxibus/dbc-codegen/pull/243))
+- [**breaking**] generate valid and distinct names for all signals and values ([#246](https://github.com/oxibus/dbc-codegen/pull/246))
+- [**breaking**] apply the factor and offset of single-bit signals ([#244](https://github.com/oxibus/dbc-codegen/pull/244))
+- [**breaking**] report repeated message IDs and other invalid DBC input ([#245](https://github.com/oxibus/dbc-codegen/pull/245))
+- read Windows-1252 files with a warning, keep the output on errors, use default cycle times ([#248](https://github.com/oxibus/dbc-codegen/pull/248))
+- update `can-dbc` to v12 to support more DBC files ([#250](https://github.com/oxibus/dbc-codegen/pull/250))
+- update `can-dbc` to v11 to generate correct message IDs ([#242](https://github.com/oxibus/dbc-codegen/pull/242))
+- [**breaking**] do not silently skip signals with extended multiplexing ([#236](https://github.com/oxibus/dbc-codegen/pull/236))
+- [**breaking**] replace multiplexed signals instead of merging them ([#235](https://github.com/oxibus/dbc-codegen/pull/235))
+- round scaled values to the nearest raw value ([#229](https://github.com/oxibus/dbc-codegen/pull/229))
+- treat `[0|0]` as unspecified signal limits ([#228](https://github.com/oxibus/dbc-codegen/pull/228))
+- generate unique names if DBC names clash ([#234](https://github.com/oxibus/dbc-codegen/pull/234))
+- treat value descriptions as raw values when setting enum signals ([#238](https://github.com/oxibus/dbc-codegen/pull/238))
+- treat multiplexor indexes as raw values and avoid name clashes ([#226](https://github.com/oxibus/dbc-codegen/pull/226))
+- [**breaking**] read and write inverted and signed single-bit signals correctly ([#231](https://github.com/oxibus/dbc-codegen/pull/231))
+- use `Self::MESSAGE_ID` instead of `self.id()` in generated code ([#227](https://github.com/oxibus/dbc-codegen/pull/227))
+- generate code without default lint warnings instead of allowing them ([#225](https://github.com/oxibus/dbc-codegen/pull/225))
+- handle values, limits and offsets that do not fit into the signal type ([#222](https://github.com/oxibus/dbc-codegen/pull/222))
+- generated code for scaled signed enums and negative factors ([#220](https://github.com/oxibus/dbc-codegen/pull/220))
+
+### Other
+
+- skip float range checks that can never fail ([#254](https://github.com/oxibus/dbc-codegen/pull/254))
+- leave all formatting of generated code to `prettyplease` ([#253](https://github.com/oxibus/dbc-codegen/pull/253))
+- write enum signals once, fix the upgrade notes, and update dependencies ([#252](https://github.com/oxibus/dbc-codegen/pull/252))
+- add upgrade notes for v0.5, and document missing options ([#249](https://github.com/oxibus/dbc-codegen/pull/249))
+- [**breaking**] name the signal in errors, and read multiplexors without `&mut` ([#247](https://github.com/oxibus/dbc-codegen/pull/247))
+- declare all dependencies in the workspace ([#251](https://github.com/oxibus/dbc-codegen/pull/251))
+- [**breaking**] rename the `_Other` enum variant to `Other` ([#239](https://github.com/oxibus/dbc-codegen/pull/239))
+- *(deps)* bump rust-toolchain from 1.97.0 to 1.101.0 ([#224](https://github.com/oxibus/dbc-codegen/pull/224))
+- pin the Rust version in rust-toolchain.toml ([#223](https://github.com/oxibus/dbc-codegen/pull/223))
+- *(deps)* bump the all-cargo-version-updates group across 1 directory with 3 updates ([#219](https://github.com/oxibus/dbc-codegen/pull/219))
+- *(deps)* bump approx from 0.5.1 to 0.7.0 in the all-cargo-version-updates group across 1 directory ([#214](https://github.com/oxibus/dbc-codegen/pull/214))
+- fix security audit on Dependabot pushes ([#215](https://github.com/oxibus/dbc-codegen/pull/215))
+- cargo update, fix serde_json advisories ([#213](https://github.com/oxibus/dbc-codegen/pull/213))
+
 ## [0.4.0](https://github.com/oxibus/dbc-codegen/compare/v0.3.0...v0.4.0) - 2026-09-22
 
 ### Added
